@@ -1,0 +1,32 @@
+{
+  "name": "oneshot-marketing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "1Shot API marketing site — vinext on Cloudflare Workers",
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "start": "vinext start",
+    "deploy": "vinext deploy",
+    "preview": "vinext deploy --preview",
+    "lint": "vinext lint",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vinext": "latest"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "latest",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-rsc": "latest",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.5.0",
+    "vite": "latest",
+    "wrangler": "latest"
+  }
+}
