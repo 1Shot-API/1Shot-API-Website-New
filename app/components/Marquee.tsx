@@ -1,10 +1,8 @@
 const logos = [
-  "QUANTUM_SYS",
-  "LITHIUM_DAO",
-  "ORBIT_PROTO",
-  "VORTEX_FI",
-  "NODE_FLOW",
-  "VECTOR_X",
+  "OKX Wallet",
+  "Namefi",
+  "1ShotPay",
+  "x402.eco"
 ];
 
 export function Marquee() {
@@ -13,7 +11,7 @@ export function Marquee() {
     <section className="py-20 overflow-hidden border-y border-slate-100 bg-slate-50/50">
       <div className="max-w-7xl mx-auto px-8 mb-10 text-center">
         <h2 className="text-xs font-label uppercase tracking-[0.4em] text-slate-400 font-bold">
-          Trusted by Infrastructure Leaders
+          Trusted by Product Leaders
         </h2>
       </div>
       <div className="flex whitespace-nowrap animate-marquee">

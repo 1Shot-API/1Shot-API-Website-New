@@ -13,14 +13,14 @@ const features: Feature[] = [
   {
     icon: "token",
     title: "Account Abstraction",
-    body: "Native ERC-7702 and 7710 support for gasless transactions and customizable stablecoin payments.",
+    body: "Native ERC-7702 and EIP-7710 support for gasless transactions and delegated transaction execution. Built-in permission context storage.",
     span: "md:col-span-3",
     size: "lg",
   },
   {
     icon: "smart_toy",
     title: "Smart Contract Skills",
-    body: "Curated prompts for interacting with smart contracts across a variety of blockchains.",
+    body: "Curated prompts allow agentic coding tools to build with smart contracts across a variety of blockchains while minimizing token usage and guessing solutions.",
     span: "md:col-span-3",
     size: "lg",
   },
@@ -41,7 +41,7 @@ const features: Feature[] = [
   {
     icon: "monitoring",
     title: "Real-time Analytics",
-    body: "Full visibility into function calls, gas usage, and transaction status.",
+    body: "Full historical visibility into your function calls, gas usage, and transaction status.",
     span: "md:col-span-2",
     size: "sm",
   },
@@ -55,7 +55,7 @@ export function FeatureGrid() {
           Engineered for Performance
         </h2>
         <p className="text-slate-500 max-w-2xl mx-auto text-lg">
-          The full-stack platform for building sovereign agents, smart wallets,
+          The full-stack platform for building sovereign agents, smart wallets, neobanks,
           and unstoppable money flows.
         </p>
       </div>

@@ -23,13 +23,13 @@ type Speed = {
 };
 
 const speeds: Speed[] = [
-  { name: "Slow", icon: "electric_scooter", duration: "1 min", gwei: "0.90 Gwei", cost: "0.000031 ETH", usd: "$0.07" },
-  { name: "Average", icon: "directions_car", duration: "30 sec", gwei: "1.49 Gwei", cost: "0.000051 ETH", usd: "$0.12" },
-  { name: "Fast", icon: "rocket_launch", duration: "15 sec", gwei: "2.69 Gwei", cost: "0.000093 ETH", usd: "$0.21" },
+  { name: "Slow", icon: "electric_scooter", duration: "1 min", gwei: "0.90 Gwei", cost: "0.000031 ETH", usd: "0.07 USDT" },
+  { name: "Average", icon: "directions_car", duration: "30 sec", gwei: "1.49 Gwei", cost: "0.000051 ETH", usd: "0.12 USDT" },
+  { name: "Fast", icon: "rocket_launch", duration: "15 sec", gwei: "2.69 Gwei", cost: "0.000093 ETH", usd: "0.21 USDT" },
 ];
 
 function NetworkFeeCard() {
-  const selectedToken = "ETH";
+  const selectedToken = "USDT";
   const selectedSpeed = "Average";
 
   return (

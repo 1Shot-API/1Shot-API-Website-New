@@ -4,12 +4,12 @@ const points = [
   {
     icon: "hub",
     title: "Unified Development Experience",
-    body: "Deploy agents across 15+ chains with a single API.",
+    body: "Choose between pay-per-tx public relayers or create a team account and build your own custom relayer solution.",
   },
   {
     icon: "shield",
     title: "Institutional Security",
-    body: "1Shot API server wallets powered by Google KMS.",
+    body: "1Shot API server wallets are powered by Google KMS.",
   },
 ];
 
@@ -26,8 +26,8 @@ export function ProblemSolution() {
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed mb-10 font-body">
             Fragmentation, high latency, and poor abstraction layers prevent
-            developers from scaling smart-money applications. 1Shot API
-            consolidates everything into a single, high-performance execution
+            developers from getting their onchain products to market. 1Shot API
+            consolidates everything you needinto a single, high-performance execution
             layer.
           </p>
           <div className="space-y-8">

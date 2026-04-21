@@ -1,9 +1,9 @@
 import { Icon } from "./Icon";
 
 const checkItems = [
-  "Import smart contract functions your app needs",
-  "Unified error handling",
-  "Multi-chain support",
+  "First-class support for ERC-7702 and EIP-7710",
+  "Unified transaction history and error visibility",
+  "Multi-chain reads and writes",
 ];
 
 type Line = {
@@ -16,74 +16,74 @@ const lines: Line[] = [
     n: "01",
     parts: [
       { text: "import ", color: "text-cyan-400" },
-      { text: "{ OneShot } ", color: "text-white" },
+      { text: "{ OneShotClient } ", color: "text-white" },
       { text: "from ", color: "text-cyan-400" },
-      { text: "'@1shot/sdk'", color: "text-emerald-400" },
+      { text: "'@1shotapi/client-sdk'", color: "text-emerald-400" },
       { text: ";" },
     ],
   },
-  {
-    n: "02",
-    parts: [{ text: "// Initialize client", color: "text-slate-500" }],
-  },
+  { n: "02", parts: [{ text: "\u00a0" }] },
   {
     n: "03",
+    parts: [{ text: "// Initialize Transaction", color: "text-slate-500" }],
+  },
+  {
+    n: "04",
     parts: [
       { text: "const ", color: "text-cyan-400" },
       { text: "client = ", color: "text-white" },
       { text: "new ", color: "text-cyan-400" },
-      { text: "OneShot", color: "text-amber-300" },
-      { text: "({ " },
-      { text: "apiKey: process.env.API_KEY", color: "text-emerald-400" },
-      { text: " });" },
+      { text: "OneShotClient", color: "text-amber-300" },
+      { text: "({" },
     ],
   },
-  { n: "04", parts: [{ text: "\u00a0" }] },
   {
     n: "05",
     parts: [
-      {
-        text: "// Deploy enterprise server wallet in one shot",
-        color: "text-slate-500",
-      },
+      { text: "\u00a0\u00a0apiKey: ", color: "text-white" },
+      { text: "process", color: "text-amber-300" },
+      { text: ".env.API_KEY_1SHOT", color: "text-white" },
     ],
   },
   {
     n: "06",
     parts: [
-      { text: "const ", color: "text-cyan-400" },
-      { text: "wallet = ", color: "text-white" },
+      { text: "\u00a0\u00a0apiSecret: ", color: "text-white" },
+      { text: "process", color: "text-amber-300" },
+      { text: ".env.API_SECRET_1SHOT", color: "text-white" },
+    ],
+  },
+  { n: "07", parts: [{ text: "});", color: "text-white" }] },
+  { n: "08", parts: [{ text: "\u00a0" }] },
+  {
+    n: "09",
+    parts: [
       { text: "await ", color: "text-cyan-400" },
-      { text: "client.", color: "text-white" },
-      { text: "deployWallet", color: "text-amber-300" },
+      { text: "client.contractMethods.", color: "text-white" },
+      { text: "execute", color: "text-amber-300" },
       { text: "({" },
     ],
   },
   {
-    n: "07",
+    n: "10",
     parts: [
-      { text: "\u00a0\u00a0chain: ", color: "text-white" },
-      { text: "'ethereum'", color: "text-emerald-400" },
+      { text: "\u00a0\u00a0contractMethodId: ", color: "text-white" },
+      {
+        text: "'d53a7e53-2576-4f8c-a825-ae18b59826ca'",
+        color: "text-emerald-400",
+      },
       { text: "," },
     ],
   },
   {
-    n: "08",
+    n: "11",
     parts: [
-      { text: "\u00a0\u00a0type: ", color: "text-white" },
-      { text: "'smart_agent'", color: "text-emerald-400" },
-      { text: "," },
+      { text: "\u00a0\u00a0params: { owner: ", color: "text-white" },
+      { text: '"0x..."', color: "text-emerald-400" },
+      { text: " }," },
     ],
   },
-  {
-    n: "09",
-    parts: [
-      { text: "\u00a0\u00a0policy: { spendLimit: ", color: "text-white" },
-      { text: "1000", color: "text-amber-300" },
-      { text: " }", color: "text-white" },
-    ],
-  },
-  { n: "10", parts: [{ text: "});", color: "text-white" }] },
+  { n: "12", parts: [{ text: "})", color: "text-white" }] },
 ];
 
 export function SdkPreview() {
@@ -107,6 +107,39 @@ export function SdkPreview() {
               </li>
             ))}
           </ul>
+          <div className="mt-10">
+            <div className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-500 mb-4">
+              Plug the 1Shot MCP into your coding agent
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="https://cursor.com/en-US/install-mcp?name=1Shot%20API&config=eyJ1cmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIiwidHJhbnNwb3J0Ijoic3RyZWFtYWJsZUh0dHAiLCJhdXRoIjp7IkNMSUVOVF9JRCI6IlA1SmR1dzgwdnBWQUlOZ1c4bG5Od2dhazlBTGdmQklTIiwic2NvcGVzIjpbIm9wZW5pZCIsInByb2ZpbGUiLCJlbWFpbCIsIm9mZmxpbmVfYWNjZXNzIl19LCJoZWFkZXJzIjp7fX0%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex transition-transform hover:-translate-y-0.5"
+                aria-label="Add 1Shot API MCP to Cursor"
+              >
+                <img
+                  src="/images/logos/agents/add-to-cursor.svg"
+                  alt="Add to Cursor"
+                  className="h-8 w-auto"
+                />
+              </a>
+              <a
+                href="https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IjFTaG90IEFQSSIsImJhc2VVcmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIn0="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex transition-transform hover:-translate-y-0.5"
+                aria-label="Add 1Shot API MCP to Replit"
+              >
+                <img
+                  src="/images/logos/agents/add-to-replit.svg"
+                  alt="Add to Replit"
+                  className="h-9 w-auto"
+                />
+              </a>
+            </div>
+          </div>
         </div>
         <div className="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
           <div className="flex items-center justify-between px-6 py-4 bg-slate-800/50 border-b border-slate-800">
@@ -116,7 +149,7 @@ export function SdkPreview() {
               <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
             </div>
             <span className="text-[10px] font-label text-slate-500 uppercase tracking-widest font-bold">
-              SDK Preview: Deploy_Server_Wallet.js
+              SDK Preview: Execute_Transaction.js
             </span>
           </div>
           <div className="p-8 font-mono text-sm leading-relaxed overflow-x-auto text-slate-300">
@@ -134,7 +167,7 @@ export function SdkPreview() {
             ))}
             <div className="mt-8 flex items-center space-x-2 text-[#239aaa] font-label text-xs">
               <Icon name="terminal" className="text-[14px]" />
-              <span>Deployment successful: 0x221...ff4e</span>
+              <span>Transaction executed: 0x221...ff4e</span>
             </div>
           </div>
         </div>
