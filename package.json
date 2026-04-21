@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "1Shot API marketing site — vinext on Cloudflare Workers",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
