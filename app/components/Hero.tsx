@@ -5,18 +5,12 @@ export function Hero() {
     <section className="relative min-h-[85vh] flex items-center px-8 max-w-7xl mx-auto hero-gradient">
       <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
         <div className="z-10">
-          <div className="inline-flex items-center space-x-2 bg-cyan-50 px-4 py-1.5 rounded-full mb-8 border border-cyan-100">
-            <span className="flex h-2 w-2 rounded-full bg-[#239aaa]" />
-            <span className="text-xs font-label uppercase tracking-widest text-[#239aaa] font-bold">
-              Network Status: Live
-            </span>
-          </div>
           <h1 className="text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-slate-900 mb-8 font-headline">
             Smart Tools for <br />
             <span className="text-gradient">Smart Money</span>
           </h1>
           <p className="text-lg text-slate-600 max-w-lg mb-12 leading-relaxed font-body">
-            The ultimate high-performance API for autonomous agents and
+            The ultimate high-performance Web3 API for autonomous agents and
             intelligent wallets. Build institutional-grade Web3 products in a
             single shot.
           </p>

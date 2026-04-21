@@ -23,7 +23,6 @@ const features: Feature[] = [
     body: "Curated prompts for interacting with smart contracts across a variety of blockchains.",
     span: "md:col-span-3",
     size: "lg",
-    pattern: true,
   },
   {
     icon: "bolt",
