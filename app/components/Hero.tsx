@@ -132,7 +132,7 @@ type PermissionField = {
 };
 
 const permissionSummary: PermissionField[] = [
-  { label: "Amount", value: "0.01 USDC" },
+  { label: "Amount", value: "25.00 USDC" },
   { label: "Transfer window", value: "Daily" },
 ];
 
