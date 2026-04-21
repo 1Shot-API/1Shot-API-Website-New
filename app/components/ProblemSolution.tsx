@@ -27,7 +27,7 @@ export function ProblemSolution() {
           <p className="text-lg text-slate-600 leading-relaxed mb-10 font-body">
             Fragmentation, high latency, and poor abstraction layers prevent
             developers from getting their onchain products to market. 1Shot API
-            consolidates everything you needinto a single, high-performance execution
+            consolidates everything you need into a single, high-performance execution
             layer.
           </p>
           <div className="space-y-8">
@@ -46,37 +46,143 @@ export function ProblemSolution() {
             ))}
           </div>
         </div>
-        <div className="bg-slate-50 rounded-[2.5rem] p-2 border border-slate-100 shadow-sm">
-          <div className="rounded-[2.25rem] bg-white p-10 border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col justify-center">
-            <div className="text-center space-y-4">
-              <div className="text-[#239aaa] font-label text-5xl font-black tracking-tighter">
-                99.99%
-              </div>
-              <div className="text-slate-900 font-extrabold text-xl">
-                API Uptime
-              </div>
-              <div className="text-slate-500 text-sm">
-                Zero-failure rate during peak congestion events.
-              </div>
-            </div>
-            <div className="mt-10 pt-10 border-t border-slate-100 flex justify-around">
-              <Stat label="Latency" value="12ms" />
-              <Stat label="Ops/Sec" value="1.2M" />
-              <Stat label="Egress" value="FREE" />
-            </div>
-          </div>
-        </div>
+        <FragmentationDiagram />
       </div>
     </section>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+type Logo = {
+  name: string;
+  src: string;
+  rotate: string;
+  translate: string;
+};
+
+const fragmentedLogos: Logo[] = [
+  { name: "ethers.js", src: "/images/logos/problemstatement/ethers-seeklogo.svg", rotate: "-rotate-6", translate: "translate-y-1" },
+  { name: "Alchemy", src: "/images/logos/problemstatement/alchemy.avif", rotate: "rotate-3", translate: "-translate-y-2" },
+  { name: "Infura", src: "/images/logos/problemstatement/infura.jpeg", rotate: "-rotate-3", translate: "translate-y-2" },
+  { name: "Ankr", src: "/images/logos/problemstatement/Ankr-logo.svg", rotate: "rotate-6", translate: "-translate-y-1" },
+  { name: "Redis", src: "/images/logos/problemstatement/redis.svg", rotate: "-rotate-2", translate: "translate-y-3" },
+  { name: "Etherscan", src: "/images/logos/problemstatement/etherscan.svg", rotate: "rotate-4", translate: "-translate-y-2" },
+  { name: "Google Cloud KMS", src: "/images/logos/problemstatement/google-cloud-svgrepo-com.svg", rotate: "-rotate-5", translate: "translate-y-1" },
+  { name: "Flashbots", src: "/images/logos/problemstatement/flashbots_icon.svg", rotate: "rotate-2", translate: "-translate-y-1" },
+];
+
+const unifiedFeatures = [
+  { icon: "hub", label: "Unified Public or Private Relayer" },
+  { icon: "shield_lock", label: "Google KMS Signing" },
+  { icon: "language", label: "Multi-chain Read/Writes" },
+  { icon: "bolt", label: "MEV Protection" },
+];
+
+function FragmentationDiagram() {
   return (
-    <div className="text-center">
-      <div className="text-slate-900 font-extrabold text-lg">{value}</div>
-      <div className="text-[10px] text-slate-400 font-label font-bold uppercase tracking-wider">
-        {label}
+    <div className="relative bg-gradient-to-b from-slate-50 to-white rounded-[2.5rem] p-6 border border-slate-100 shadow-xl shadow-slate-200/50">
+      <div className="mb-4 flex items-center justify-between">
+        <span className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-400">
+          Today · Fragmented
+        </span>
+        <span className="text-[10px] font-label font-bold uppercase tracking-widest text-rose-400">
+          Pain
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl bg-slate-50/70 border border-slate-100 p-5 overflow-hidden">
+        <svg
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full text-slate-300"
+          preserveAspectRatio="none"
+          viewBox="0 0 400 200"
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="3 4"
+            opacity="0.6"
+          >
+            <path d="M 40 40 C 120 20, 180 180, 260 60" />
+            <path d="M 60 160 C 160 100, 220 40, 360 140" />
+            <path d="M 20 100 C 140 60, 200 160, 380 90" />
+            <path d="M 100 30 C 160 120, 280 80, 340 180" />
+            <path d="M 40 180 C 150 140, 240 20, 360 40" />
+          </g>
+        </svg>
+
+        <div className="relative grid grid-cols-4 gap-2">
+          {fragmentedLogos.map((logo) => (
+            <div
+              key={logo.name}
+              className={`${logo.rotate} ${logo.translate} bg-white border border-slate-200 rounded-lg px-2 py-2 flex items-center justify-center h-14 shadow-sm`}
+              title={logo.name}
+            >
+              <img
+                src={logo.src}
+                alt={logo.name}
+                className="max-h-8 max-w-full object-contain grayscale opacity-70"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative flex items-center justify-center my-5">
+        <div className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
+        <div className="relative bg-white border border-[#239aaa]/30 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-sm">
+          <Icon
+            name="arrow_downward"
+            className="text-[#239aaa] text-[16px] leading-none"
+          />
+          <span className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa]">
+            1Shot Fix
+          </span>
+        </div>
+      </div>
+
+      <div className="mb-4 flex items-center justify-between">
+        <span className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-400">
+          With 1Shot · Unified
+        </span>
+        <span className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa]">
+          One API
+        </span>
+      </div>
+
+      <div className="relative rounded-2xl bg-white border border-[#239aaa] shadow-lg shadow-cyan-100/60 p-5">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 rounded-xl bg-[#239aaa] flex items-center justify-center shadow-sm">
+            <span className="text-white font-black text-sm tracking-tight">
+              1S
+            </span>
+          </div>
+          <div className="min-w-0">
+            <div className="text-sm font-extrabold text-slate-900 leading-tight">
+              1Shot API
+            </div>
+            <div className="text-[11px] text-slate-500 leading-tight">
+              Single execution layer · Institutional grade
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          {unifiedFeatures.map((f) => (
+            <div
+              key={f.label}
+              className="flex items-center gap-2 bg-cyan-50/60 border border-cyan-100 rounded-lg px-3 py-2"
+            >
+              <Icon
+                name={f.icon}
+                className="text-[#239aaa] text-[18px] leading-none"
+              />
+              <span className="text-xs font-bold text-slate-800 leading-tight">
+                {f.label}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
