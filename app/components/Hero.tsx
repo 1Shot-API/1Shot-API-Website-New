@@ -181,7 +181,7 @@ function PermissionsCard() {
                 className="text-white text-[16px] leading-none"
               />
             </div>
-            <span className="font-bold text-slate-900">Account 5</span>
+            <span className="font-bold text-slate-900">Alice's Wallet</span>
             <Icon name="content_copy" className="text-slate-400 text-[14px]" />
           </div>
         </div>
@@ -200,14 +200,27 @@ function PermissionsCard() {
         <div className="flex items-center justify-between text-sm">
           <span className="text-slate-500">Networks</span>
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-full bg-slate-50 flex items-center justify-center overflow-hidden">
-              <img
-                alt="Ethereum logo"
-                src="/images/logos/networks/ethereum-eth-logo.png"
-                className="w-5 h-5 object-contain"
-              />
+            <div className="flex items-center gap-1.5">
+              <div className="w-5 h-5 rounded-full bg-slate-50 flex items-center justify-center overflow-hidden">
+                <img
+                  alt="Ethereum logo"
+                  src="/images/logos/networks/ethereum-eth-logo.png"
+                  className="w-5 h-5 object-contain"
+                />
+              </div>
+              <span className="font-bold text-slate-900">Ethereum</span>
             </div>
-            <span className="font-bold text-slate-900">Ethereum</span>
+            <span className="text-slate-300">·</span>
+            <div className="flex items-center gap-1.5">
+              <div className="w-5 h-5 rounded-full bg-slate-50 flex items-center justify-center overflow-hidden">
+                <img
+                  alt="BSC logo"
+                  src="/images/logos/networks/binance-logo.png"
+                  className="w-5 h-5 object-contain"
+                />
+              </div>
+              <span className="font-bold text-slate-900">BSC</span>
+            </div>
           </div>
         </div>
 
@@ -230,10 +243,10 @@ function PermissionsCard() {
 function CardShuffle() {
   return (
     <div className="relative group grid place-items-center w-full [perspective:1200px]">
-      <div className="col-start-1 row-start-1 w-full flex justify-center z-10 transition-all duration-500 ease-out translate-x-[1.8rem] translate-y-[2.4rem] rotate-3 group-hover:-translate-x-[15%] group-hover:translate-y-0 group-hover:-rotate-[20deg] group-hover:z-20">
+      <div className="col-start-1 row-start-1 w-full flex justify-center z-10 transition-all duration-500 ease-out translate-x-[1.8rem] translate-y-[2.4rem] rotate-3 group-hover:-translate-x-[15%] group-hover:translate-y-0 group-hover:-rotate-[15deg] group-hover:z-20">
         <NetworkFeeCard />
       </div>
-      <div className="col-start-1 row-start-1 w-full flex justify-center z-20 transition-all duration-500 ease-out -translate-x-[15%] -rotate-[20deg] group-hover:translate-x-[1.8rem] group-hover:translate-y-[2.4rem] group-hover:rotate-3 group-hover:z-10">
+      <div className="col-start-1 row-start-1 w-full flex justify-center z-20 transition-all duration-500 ease-out -translate-x-[15%] -rotate-[15deg] group-hover:translate-x-[1.8rem] group-hover:translate-y-[2.4rem] group-hover:rotate-3 group-hover:z-10">
         <PermissionsCard />
       </div>
     </div>
