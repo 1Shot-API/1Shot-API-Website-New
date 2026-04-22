@@ -113,7 +113,7 @@ function NetworkFeeCard() {
                   <div className="text-sm font-bold text-slate-900 leading-tight">
                     {s.duration}
                   </div>
-                  <div className="text-xs text-slate-500 leading-tight mt-0.5">
+                  <div className="hidden sm:block text-xs text-slate-500 leading-tight mt-0.5">
                     {s.cost}≈ {s.usd}
                   </div>
                 </div>
