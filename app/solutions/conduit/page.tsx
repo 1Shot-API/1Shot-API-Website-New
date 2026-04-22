@@ -341,9 +341,9 @@ function FlowStep({
 
 function PermissionDialogMock() {
   const capabilities = [
-    "Auto-renew 'USDC on Linea' session",
-    "Dynamic gas fee optimization",
-    "Fraudulent contract detection",
+    "$50 daily spend allowance on BSC",
+    "Allow swaps from USDC to WBTC",
+    "Expires in 3 days",
   ];
   return (
     <div className="w-full max-w-[340px] bg-slate-200/90 backdrop-blur-sm rounded-[24px] border border-slate-300/80 shadow-xl p-5 text-slate-900 select-none">
@@ -366,10 +366,7 @@ function PermissionDialogMock() {
           </div>
           <div className="min-w-0">
             <div className="font-headline font-bold text-[13px] leading-tight">
-              Sentient Portfolio Agent
-            </div>
-            <div className="text-[11px] text-slate-500 mt-0.5">
-              Verified Service · 12,402 Sessions
+              Let my ClawBot buy WBTC
             </div>
           </div>
         </div>
@@ -416,50 +413,41 @@ function PermissionDialogMock() {
 function AgentSelectMock() {
   const agents = [
     {
-      name: "ChatGPT-4",
+      name: "ChatGPT",
       sub: "Advanced reasoning",
-      icon: "chat_bubble",
-      bg: "bg-emerald-100",
-      fg: "text-emerald-600",
+      logo: "/images/logos/agents/ChatGPT_logo.svg",
+      bg: "bg-emerald-50",
       selected: true,
     },
     {
-      name: "Claude 3.5",
+      name: "Claude",
       sub: "Precise coding",
-      icon: "auto_awesome",
-      bg: "bg-amber-100",
-      fg: "text-amber-600",
+      logo: "/images/logos/agents/claude-code-logo.svg",
+      bg: "bg-amber-50",
     },
     {
       name: "Replit",
       sub: "Cloud execution",
-      icon: "terminal",
-      bg: "bg-rose-100",
-      fg: "text-rose-600",
+      logo: "/images/logos/agents/replit-logo.svg",
+      bg: "bg-slate-100",
     },
     {
-      name: "Cursor AI",
+      name: "Cursor",
       sub: "IDE native",
-      icon: "adjust",
-      bg: "bg-slate-200",
-      fg: "text-slate-700",
+      logo: "/images/logos/agents/cursor-logo.svg",
+      bg: "bg-slate-900",
     },
   ];
   return (
     <div className="w-full max-w-[340px] bg-white/95 rounded-[22px] border border-slate-200 shadow-xl overflow-hidden text-slate-900 select-none">
-      {/* Header: "ChatGPT Integration" */}
+      {/* Header: "ChatGPT Wallet Budget" */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-            <Icon name="chat_bubble" className="text-[16px]" />
+        <div className="min-w-0">
+          <div className="font-headline font-bold text-[13px] leading-tight">
+            ChatGPT Wallet Budget
           </div>
-          <div className="min-w-0">
-            <div className="font-headline font-bold text-[13px] leading-tight">
-              ChatGPT Integration
-            </div>
-            <div className="text-[9px] font-mono text-slate-500 tracking-tight truncate">
-              ID: PERM_0x7715_AUTO_DEFI
-            </div>
+          <div className="text-[9px] font-mono text-slate-500 tracking-tight truncate">
+            ID: PERM_0x7715_AUTO_DEFI
           </div>
         </div>
         <Icon name="close" className="text-slate-400 text-[18px] shrink-0" />
@@ -481,9 +469,13 @@ function AgentSelectMock() {
               }`}
             >
               <div
-                className={`w-6 h-6 rounded-md ${a.bg} ${a.fg} flex items-center justify-center shrink-0`}
+                className={`w-6 h-6 rounded-md ${a.bg} flex items-center justify-center shrink-0 p-0.5`}
               >
-                <Icon name={a.icon} className="text-[13px]" />
+                <img
+                  src={a.logo}
+                  alt=""
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-bold leading-tight truncate">
