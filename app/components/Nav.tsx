@@ -1,40 +1,112 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const links = [
+type SolutionItem = {
+  label: string;
+  description: string;
+  href: string;
+  icon: string;
+  external?: boolean;
+};
+
+const solutions: SolutionItem[] = [
+  {
+    label: "Self-service Web3 Platform",
+    description: "Spin up smart-contract workflows from a dashboard.",
+    href: "https://app.1shotapi.com",
+    icon: "dashboard",
+    external: true,
+  },
+  {
+    label: "Gas-Abstraction Relayer",
+    description: "Sponsor user transactions — permissionless and policy-driven.",
+    href: "/solutions/gas-relayer",
+    icon: "local_gas_station",
+  },
+  {
+    label: "1Shot Conduit",
+    description: "Adaptive routing through public or private execution channels.",
+    href: "/solutions/conduit",
+    icon: "conversion_path",
+  },
+  {
+    label: "1ShotPay",
+    description: "Turn-key merchant stablecoin wallet for accepting payments.",
+    href: "https://1shotpay.com",
+    icon: "payments",
+    external: true,
+  },
+];
+
+type NavLink = {
+  label: string;
+  href?: string;
+  external?: boolean;
+  children?: SolutionItem[];
+};
+
+const links: NavLink[] = [
+  { label: "Solutions", children: solutions },
   { label: "1Shot Prompts", href: "/1shotprompts" },
   { label: "Documentation", href: "https://docs.1shotapi.com", external: true },
   { label: "Pricing", href: "#pricing" },
 ];
 
 export function Nav() {
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const solutionsRef = useRef<HTMLDivElement>(null);
 
-  // Lock body scroll while the mobile menu is open and close it on resize to desktop.
+  // Lock body scroll while the mobile menu is open; close on resize to desktop.
   useEffect(() => {
-    if (!open) return;
+    if (!mobileOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onResize = () => {
-      if (window.innerWidth >= 768) setOpen(false);
+      if (window.innerWidth >= 768) setMobileOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("resize", onResize);
     };
-  }, [open]);
+  }, [mobileOpen]);
 
-  // Close on Escape for accessibility.
+  // Escape closes whichever menu is open.
   useEffect(() => {
-    if (!open) return;
+    if (!mobileOpen && !solutionsOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setSolutionsOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [mobileOpen, solutionsOpen]);
+
+  // Click-outside closes the desktop Solutions dropdown.
+  useEffect(() => {
+    if (!solutionsOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (
+        solutionsRef.current &&
+        !solutionsRef.current.contains(e.target as Node)
+      ) {
+        setSolutionsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [solutionsOpen]);
+
+  const closeAll = () => {
+    setMobileOpen(false);
+    setSolutionsOpen(false);
+    setMobileSolutionsOpen(false);
+  };
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm shadow-cyan-900/5 transition-all">
@@ -42,24 +114,87 @@ export function Nav() {
         <a
           href="/"
           className="text-2xl font-black text-[#239aaa] tracking-tighter shrink-0"
-          onClick={() => setOpen(false)}
+          onClick={closeAll}
         >
           1Shot API
         </a>
 
         <div className="hidden md:flex items-center space-x-8">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              className="text-slate-600 font-semibold tracking-tight font-headline hover:text-[#239aaa] transition-colors"
-              href={link.href}
-              {...(link.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              {link.label}
-            </a>
-          ))}
+          {links.map((link) =>
+            link.children ? (
+              <div
+                key={link.label}
+                ref={solutionsRef}
+                className="relative"
+              >
+                <button
+                  type="button"
+                  onClick={() => setSolutionsOpen((v) => !v)}
+                  aria-expanded={solutionsOpen}
+                  aria-haspopup="menu"
+                  className="text-slate-600 font-semibold tracking-tight font-headline hover:text-[#239aaa] transition-colors inline-flex items-center gap-1"
+                >
+                  {link.label}
+                  <span
+                    className={`material-symbols-outlined text-[18px] transition-transform ${
+                      solutionsOpen ? "rotate-180" : ""
+                    }`}
+                  >
+                    expand_more
+                  </span>
+                </button>
+                {solutionsOpen && (
+                  <div
+                    role="menu"
+                    className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[28rem] bg-white rounded-2xl border border-slate-100 shadow-xl shadow-cyan-900/5 p-2 animate-[slide-down_0.18s_ease-out]"
+                  >
+                    {link.children.map((item) => (
+                      <a
+                        key={item.label}
+                        role="menuitem"
+                        href={item.href}
+                        onClick={closeAll}
+                        {...(item.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group"
+                      >
+                        <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-50 text-[#239aaa] group-hover:bg-[#239aaa] group-hover:text-white transition-colors">
+                          <span className="material-symbols-outlined text-[20px]">
+                            {item.icon}
+                          </span>
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-1.5 text-slate-900 font-semibold font-headline">
+                            {item.label}
+                            {item.external && (
+                              <span className="material-symbols-outlined text-[14px] text-slate-400">
+                                open_in_new
+                              </span>
+                            )}
+                          </span>
+                          <span className="block text-sm text-slate-500 leading-snug mt-0.5">
+                            {item.description}
+                          </span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <a
+                key={link.label}
+                className="text-slate-600 font-semibold tracking-tight font-headline hover:text-[#239aaa] transition-colors"
+                href={link.href}
+                {...(link.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {link.label}
+              </a>
+            ),
+          )}
         </div>
 
         <div className="hidden md:flex items-center space-x-4">
@@ -83,50 +218,107 @@ export function Nav() {
 
         <button
           type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setMobileOpen((v) => !v)}
           className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:text-[#239aaa] hover:bg-slate-100 transition-colors active:scale-95"
         >
           <span className="material-symbols-outlined text-[28px]">
-            {open ? "close" : "menu"}
+            {mobileOpen ? "close" : "menu"}
           </span>
         </button>
       </div>
 
-      {open && (
+      {mobileOpen && (
         <>
           <button
             type="button"
             aria-label="Close menu"
-            onClick={() => setOpen(false)}
+            onClick={() => setMobileOpen(false)}
             className="md:hidden fixed inset-x-0 top-[68px] bottom-0 bg-slate-900/30 backdrop-blur-sm"
           />
           <div
             id="mobile-nav"
-            className="md:hidden absolute top-full left-0 right-0 bg-white border-t border-slate-100 shadow-lg shadow-cyan-900/5 animate-[slide-down_0.2s_ease-out]"
+            className="md:hidden absolute top-full left-0 right-0 bg-white border-t border-slate-100 shadow-lg shadow-cyan-900/5 animate-[slide-down_0.2s_ease-out] max-h-[calc(100vh-68px)] overflow-y-auto"
           >
             <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col">
-              {links.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="text-slate-700 font-semibold tracking-tight font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
-                  {...(link.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                >
-                  {link.label}
-                </a>
-              ))}
+              {links.map((link) =>
+                link.children ? (
+                  <div
+                    key={link.label}
+                    className="border-b border-slate-100"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setMobileSolutionsOpen((v) => !v)}
+                      aria-expanded={mobileSolutionsOpen}
+                      className="w-full flex items-center justify-between text-slate-700 font-semibold tracking-tight font-headline py-3 hover:text-[#239aaa] transition-colors"
+                    >
+                      <span>{link.label}</span>
+                      <span
+                        className={`material-symbols-outlined text-[22px] transition-transform ${
+                          mobileSolutionsOpen ? "rotate-180" : ""
+                        }`}
+                      >
+                        expand_more
+                      </span>
+                    </button>
+                    {mobileSolutionsOpen && (
+                      <div className="pb-2 pl-2">
+                        {link.children.map((item) => (
+                          <a
+                            key={item.label}
+                            href={item.href}
+                            onClick={closeAll}
+                            {...(item.external
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                            className="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors"
+                          >
+                            <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-50 text-[#239aaa]">
+                              <span className="material-symbols-outlined text-[18px]">
+                                {item.icon}
+                              </span>
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="flex items-center gap-1.5 text-slate-900 font-semibold font-headline text-sm">
+                                {item.label}
+                                {item.external && (
+                                  <span className="material-symbols-outlined text-[12px] text-slate-400">
+                                    open_in_new
+                                  </span>
+                                )}
+                              </span>
+                              <span className="block text-xs text-slate-500 leading-snug mt-0.5">
+                                {item.description}
+                              </span>
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={closeAll}
+                    className="text-slate-700 font-semibold tracking-tight font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
+                    {...(link.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    {link.label}
+                  </a>
+                ),
+              )}
               <div className="flex flex-col gap-3 mt-5 mb-2">
                 <a
                   href="https://app.1shotapi.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
+                  onClick={closeAll}
                   className="text-center text-slate-700 font-semibold tracking-tight font-headline py-3 rounded-lg border border-slate-200 hover:border-[#239aaa] hover:text-[#239aaa] transition-colors"
                 >
                   Log In
@@ -135,7 +327,7 @@ export function Nav() {
                   href="https://app.1shotapi.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
+                  onClick={closeAll}
                   className="text-center bg-[#239aaa] text-white font-semibold tracking-tight font-headline py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors"
                 >
                   Get Started
