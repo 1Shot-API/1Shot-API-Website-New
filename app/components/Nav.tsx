@@ -1,8 +1,7 @@
 const links = [
-  { label: "Features", href: "#features" },
+  { label: "1Shot Prompts", href: "/1shotprompts" },
   { label: "Documentation", href: "#docs" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Changelog", href: "#changelog" },
 ];
 
 export function Nav() {
