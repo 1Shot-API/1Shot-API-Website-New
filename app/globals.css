@@ -138,3 +138,122 @@
 .shuffle-group:hover .shuffle-card-back {
   animation: shuffle-to-front 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
+
+/* Problem/Solution visual — subtle ambient micro-animations */
+@keyframes problem-float-a {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-2px, -3px); }
+}
+@keyframes problem-float-b {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(3px, -2px); }
+}
+@keyframes problem-float-c {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-1px, 3px); }
+}
+@keyframes problem-float-d {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(2px, 2px); }
+}
+
+@keyframes problem-dash-flow {
+  to { stroke-dashoffset: -14; }
+}
+
+@keyframes problem-pill-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 1px 2px 0 rgba(35, 154, 170, 0.10);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 4px 14px 0 rgba(35, 154, 170, 0.25);
+  }
+}
+
+@keyframes problem-arrow-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(2px); }
+}
+
+@keyframes problem-reveal-up {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Float variations staggered across the grayscale logo chips */
+.problem-logo-float {
+  animation: problem-float-a 5s ease-in-out infinite;
+  animation-delay: 0s;
+  will-change: transform;
+}
+.problem-logo-float:nth-child(4n+1) { animation-name: problem-float-a; animation-duration: 5s;   animation-delay: -0.4s; }
+.problem-logo-float:nth-child(4n+2) { animation-name: problem-float-b; animation-duration: 4.5s; animation-delay: -1.8s; }
+.problem-logo-float:nth-child(4n+3) { animation-name: problem-float-c; animation-duration: 5.5s; animation-delay: -1.1s; }
+.problem-logo-float:nth-child(4n)   { animation-name: problem-float-d; animation-duration: 6s;   animation-delay: -2.6s; }
+
+.problem-dash-flow {
+  animation: problem-dash-flow 1.4s linear infinite;
+}
+
+.problem-pill-pulse {
+  animation: problem-pill-pulse 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.problem-arrow-bob {
+  animation: problem-arrow-bob 2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll-reveal for the unified 1Shot card — tied to the view timeline so it
+   fades+slides in as the section enters the viewport. Falls back to a
+   standard load-time reveal in browsers that don't support view(). */
+.problem-reveal {
+  animation: problem-reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 35%;
+}
+
+@keyframes problem-chip-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(35, 154, 170, 0);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 4px rgba(35, 154, 170, 0.12);
+  }
+}
+
+@keyframes problem-chip-icon-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+
+.problem-chip {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.problem-chip:hover {
+  animation: problem-chip-pulse 1.2s ease-in-out infinite;
+  background-color: rgb(207 250 254 / 0.8);
+  border-color: rgb(103 232 249);
+}
+
+.problem-chip:hover .problem-chip-icon {
+  animation: problem-chip-icon-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-logo-float,
+  .problem-dash-flow,
+  .problem-pill-pulse,
+  .problem-arrow-bob,
+  .problem-reveal,
+  .problem-chip:hover,
+  .problem-chip:hover .problem-chip-icon {
+    animation: none;
+  }
+}

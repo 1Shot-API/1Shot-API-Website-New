@@ -103,11 +103,11 @@ function FragmentationDiagram() {
             strokeDasharray="3 4"
             opacity="0.6"
           >
-            <path d="M 40 40 C 120 20, 180 180, 260 60" />
-            <path d="M 60 160 C 160 100, 220 40, 360 140" />
-            <path d="M 20 100 C 140 60, 200 160, 380 90" />
-            <path d="M 100 30 C 160 120, 280 80, 340 180" />
-            <path d="M 40 180 C 150 140, 240 20, 360 40" />
+            <path className="problem-dash-flow" d="M 40 40 C 120 20, 180 180, 260 60" />
+            <path className="problem-dash-flow" style={{ animationDuration: "1.9s" }} d="M 60 160 C 160 100, 220 40, 360 140" />
+            <path className="problem-dash-flow" style={{ animationDuration: "1.2s" }} d="M 20 100 C 140 60, 200 160, 380 90" />
+            <path className="problem-dash-flow" style={{ animationDuration: "2.3s", animationDirection: "reverse" }} d="M 100 30 C 160 120, 280 80, 340 180" />
+            <path className="problem-dash-flow" style={{ animationDuration: "1.6s", animationDirection: "reverse" }} d="M 40 180 C 150 140, 240 20, 360 40" />
           </g>
         </svg>
 
@@ -115,7 +115,7 @@ function FragmentationDiagram() {
           {fragmentedLogos.map((logo) => (
             <div
               key={logo.name}
-              className={`${logo.rotate} ${logo.translate} bg-white border border-slate-200 rounded-lg px-2 py-2 flex items-center justify-center h-14 shadow-sm`}
+              className={`problem-logo-float ${logo.rotate} ${logo.translate} bg-white border border-slate-200 rounded-lg px-2 py-2 flex items-center justify-center h-14 shadow-sm`}
               title={logo.name}
             >
               <img
@@ -130,11 +130,13 @@ function FragmentationDiagram() {
 
       <div className="relative flex items-center justify-center my-5">
         <div className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-        <div className="relative bg-white border border-[#239aaa]/30 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-sm">
-          <Icon
-            name="arrow_downward"
-            className="text-[#239aaa] text-[16px] leading-none"
-          />
+        <div className="problem-pill-pulse relative bg-white border border-[#239aaa]/30 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-sm">
+          <span className="problem-arrow-bob inline-flex">
+            <Icon
+              name="arrow_downward"
+              className="text-[#239aaa] text-[16px] leading-none"
+            />
+          </span>
           <span className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa]">
             1Shot Fix
           </span>
@@ -150,7 +152,7 @@ function FragmentationDiagram() {
         </span>
       </div>
 
-      <div className="relative rounded-2xl bg-white border border-[#239aaa] shadow-lg shadow-cyan-100/60 p-5">
+      <div className="problem-reveal relative rounded-2xl bg-white border border-[#239aaa] shadow-lg shadow-cyan-100/60 p-5">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-xl bg-[#239aaa] flex items-center justify-center shadow-sm">
             <span className="text-white font-black text-sm tracking-tight">
@@ -171,12 +173,14 @@ function FragmentationDiagram() {
           {unifiedFeatures.map((f) => (
             <div
               key={f.label}
-              className="flex items-center gap-2 bg-cyan-50/60 border border-cyan-100 rounded-lg px-3 py-2"
+              className="problem-chip flex items-center gap-2 bg-cyan-50/60 border border-cyan-100 rounded-lg px-3 py-2 cursor-default"
             >
-              <Icon
-                name={f.icon}
-                className="text-[#239aaa] text-[18px] leading-none"
-              />
+              <span className="problem-chip-icon inline-flex">
+                <Icon
+                  name={f.icon}
+                  className="text-[#239aaa] text-[18px] leading-none"
+                />
+              </span>
               <span className="text-xs font-bold text-slate-800 leading-tight">
                 {f.label}
               </span>
