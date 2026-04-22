@@ -268,18 +268,22 @@ export function Hero() {
             single shot.
           </p>
           <div className="flex flex-wrap gap-5">
-            <button
-              type="button"
-              className="bg-[#239aaa] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-cyan-200 hover:bg-[#1d7f8d] hover:-translate-y-0.5 transition-all"
+            <a
+              href="https://app.1shotapi.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#239aaa] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-cyan-200 hover:bg-[#1d7f8d] hover:-translate-y-0.5 transition-all inline-block"
             >
               Get Started
-            </button>
-            <button
-              type="button"
-              className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all"
+            </a>
+            <a
+              href="https://docs.1shotapi.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all inline-block"
             >
               View Docs
-            </button>
+            </a>
           </div>
         </div>
 

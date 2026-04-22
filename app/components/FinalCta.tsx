@@ -9,18 +9,20 @@ export function FinalCta() {
         Join thousands of developers building the future of autonomous finance.
       </p>
       <div className="flex flex-col md:flex-row justify-center gap-5">
-        <button
-          type="button"
-          className="bg-[#239aaa] text-white px-12 py-5 rounded-xl font-bold text-xl shadow-xl shadow-cyan-200 hover:bg-[#1d7f8d] hover:-translate-y-1 transition-all"
+        <a
+          href="https://app.1shotapi.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#239aaa] text-white px-12 py-5 rounded-xl font-bold text-xl shadow-xl shadow-cyan-200 hover:bg-[#1d7f8d] hover:-translate-y-1 transition-all inline-block"
         >
           Get Started for Free
-        </button>
-        <button
-          type="button"
-          className="bg-white text-slate-900 border border-slate-200 px-12 py-5 rounded-xl font-bold text-xl hover:bg-slate-50 transition-all"
+        </a>
+        <a
+          href="mailto:info@1shotapi.com"
+          className="bg-white text-slate-900 border border-slate-200 px-12 py-5 rounded-xl font-bold text-xl hover:bg-slate-50 transition-all inline-block"
         >
           Talk to Sales
-        </button>
+        </a>
       </div>
     </section>
   );
