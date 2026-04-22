@@ -101,3 +101,40 @@
   animation: marquee 30s linear infinite;
   will-change: transform;
 }
+
+/* Hero card shuffle — cards slide horizontally in opposite directions,
+   swap z-index while separated, then cross each other with the permissions
+   card passing behind the network fee card. */
+@keyframes shuffle-to-back {
+  0%   { translate: -15% 0;        rotate: -15deg; z-index: 20; }
+  35%  { translate: -55% 0;        rotate: -24deg; z-index: 20; }
+  50%  { translate: -55% 0;        rotate: -24deg; z-index: 10; }
+  75%  { translate: -15% 2.4rem;   rotate: -5deg;  z-index: 10; }
+  100% { translate: 1.8rem 2.4rem; rotate: 3deg;   z-index: 10; }
+}
+
+@keyframes shuffle-to-front {
+  0%   { translate: 1.8rem 2.4rem; rotate: 3deg;   z-index: 10; }
+  35%  { translate: 40% 2.4rem;    rotate: 10deg;  z-index: 10; }
+  50%  { translate: 40% 2.4rem;    rotate: 10deg;  z-index: 20; }
+  75%  { translate: 5% 0;          rotate: -8deg;  z-index: 20; }
+  100% { translate: -15% 0;        rotate: -15deg; z-index: 20; }
+}
+
+.shuffle-card-front {
+  animation: shuffle-to-front 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: translate, rotate;
+}
+
+.shuffle-card-back {
+  animation: shuffle-to-back 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: translate, rotate;
+}
+
+.shuffle-group:hover .shuffle-card-front {
+  animation: shuffle-to-back 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.shuffle-group:hover .shuffle-card-back {
+  animation: shuffle-to-front 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}

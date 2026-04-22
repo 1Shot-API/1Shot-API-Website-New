@@ -242,11 +242,11 @@ function PermissionsCard() {
 
 function CardShuffle() {
   return (
-    <div className="relative group grid place-items-center w-full [perspective:1200px]">
-      <div className="col-start-1 row-start-1 w-full flex justify-center z-10 transition-all duration-500 ease-out translate-x-[1.8rem] translate-y-[2.4rem] rotate-3 group-hover:-translate-x-[15%] group-hover:translate-y-0 group-hover:-rotate-[15deg] group-hover:z-20">
+    <div className="shuffle-group relative grid place-items-center w-full [perspective:1200px]">
+      <div className="shuffle-card-back col-start-1 row-start-1 w-full flex justify-center">
         <NetworkFeeCard />
       </div>
-      <div className="col-start-1 row-start-1 w-full flex justify-center z-20 transition-all duration-500 ease-out -translate-x-[15%] -rotate-[15deg] group-hover:translate-x-[1.8rem] group-hover:translate-y-[2.4rem] group-hover:rotate-3 group-hover:z-10">
+      <div className="shuffle-card-front col-start-1 row-start-1 w-full flex justify-center">
         <PermissionsCard />
       </div>
     </div>
