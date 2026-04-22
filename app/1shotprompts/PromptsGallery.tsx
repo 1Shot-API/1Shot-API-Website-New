@@ -98,18 +98,19 @@ export function PromptsGallery({
     return () => controller.abort();
   }, [debouncedSearch, selectedChain, selectedTag, page]);
 
+  // Show every supported chain in the dropdown (not just the ones present on
+  // the current page). Mainnets first, then testnets, each alphabetical.
   const chainOptions = useMemo(() => {
-    const ids = new Set<string>();
-    initialPrompts.forEach((p) => ids.add(String(p.chain)));
-    prompts.forEach((p) => ids.add(String(p.chain)));
-    return Array.from(ids)
-      .filter((id) => CHAIN_INFO[Number(id)])
+    return Object.keys(CHAIN_INFO)
+      .map((id) => ({ id, info: CHAIN_INFO[Number(id)] }))
       .sort((a, b) => {
-        const na = CHAIN_INFO[Number(a)]?.name ?? a;
-        const nb = CHAIN_INFO[Number(b)]?.name ?? b;
-        return na.localeCompare(nb);
-      });
-  }, [initialPrompts, prompts]);
+        if (!!a.info.isTestnet !== !!b.info.isTestnet) {
+          return a.info.isTestnet ? 1 : -1;
+        }
+        return a.info.name.localeCompare(b.info.name);
+      })
+      .map((c) => c.id);
+  }, []);
 
   // All tags sourced from the upstream (preferred) or derived from visible
   // prompts as a fallback. No slicing — the strip is horizontally scrollable.

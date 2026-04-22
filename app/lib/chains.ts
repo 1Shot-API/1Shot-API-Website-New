@@ -46,6 +46,7 @@ export enum EChain {
   Conflux = 1030,
   Scroll = 534352,
   Monad = 143,
+  ApeChain = 33139,
 }
 
 const LOGOS_DIR = "/images/logos/networks";
@@ -230,6 +231,11 @@ export const CHAIN_INFO: Record<number, ChainInfo> = {
     name: "Scroll",
     logo: `${LOGOS_DIR}/Scroll-logo.png`,
     explorer: "https://scrollscan.com/address/",
+  },
+  [EChain.ApeChain]: {
+    name: "ApeChain",
+    logo: `${LOGOS_DIR}/ape-chain-logo.jpg`,
+    explorer: "https://apescan.io/address/",
   },
 };
 
