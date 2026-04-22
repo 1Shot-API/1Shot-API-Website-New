@@ -190,9 +190,9 @@ const mcpLines: Line[] = [
 
 type TabId = "sdk" | "mcp";
 
-const tabs: { id: TabId; label: string }[] = [
-  { id: "sdk", label: "execute_transaction.js" },
-  { id: "mcp", label: "mcp_config.json" },
+const tabs: { id: TabId; label: string; shortLabel: string }[] = [
+  { id: "sdk", label: "execute_transaction.js", shortLabel: "SDK" },
+  { id: "mcp", label: "mcp_config.json", shortLabel: "MCP" },
 ];
 
 export function SdkPreview() {
@@ -254,8 +254,8 @@ export function SdkPreview() {
           </div>
         </div>
         <div className="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
-          <div className="flex items-center justify-between px-6 py-3 bg-slate-800/50 border-b border-slate-800 gap-4">
-            <div className="flex space-x-2 shrink-0">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-slate-800/50 border-b border-slate-800 gap-3">
+            <div className="hidden sm:flex space-x-2 shrink-0">
               <div className="w-3 h-3 rounded-full bg-red-400/80" />
               <div className="w-3 h-3 rounded-full bg-amber-400/80" />
               <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
@@ -263,7 +263,7 @@ export function SdkPreview() {
             <div
               role="tablist"
               aria-label="Code preview"
-              className="flex items-center gap-1 p-1 rounded-lg bg-slate-900/60 border border-slate-800"
+              className="flex items-center gap-1 p-1 rounded-lg bg-slate-900/60 border border-slate-800 min-w-0 max-w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
             >
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -274,13 +274,14 @@ export function SdkPreview() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-3 py-1 text-[10px] font-label font-bold uppercase tracking-widest rounded-md transition-all ${
+                    className={`shrink-0 px-2.5 sm:px-3 py-1 text-[10px] font-label font-bold uppercase tracking-widest rounded-md transition-all whitespace-nowrap ${
                       isActive
                         ? "bg-[#239aaa] text-white shadow-sm"
                         : "text-slate-400 hover:text-slate-200"
                     }`}
                   >
-                    {tab.label}
+                    <span className="sm:hidden">{tab.shortLabel ?? tab.label}</span>
+                    <span className="hidden sm:inline">{tab.label}</span>
                   </button>
                 );
               })}
