@@ -31,6 +31,12 @@ const solutions: SolutionItem[] = [
     icon: "conversion_path",
   },
   {
+    label: "WebAuthn PRF Wallet",
+    description: "Browser-native self-custody built on hardware authenticators.",
+    href: "/solutions/webauthn-prf-wallet",
+    icon: "fingerprint",
+  },
+  {
     label: "1ShotPay",
     description: "Turn-key merchant stablecoin wallet for accepting payments.",
     href: "https://1shotpay.com",
