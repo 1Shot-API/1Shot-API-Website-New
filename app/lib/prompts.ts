@@ -9,6 +9,7 @@ export type ContractFunctionParam = {
 export type ContractFunctionDescription = {
   name: string;
   description?: string;
+  tags?: string[];
   inputs?: ContractFunctionParam[];
   outputs?: ContractFunctionParam[];
   stateMutability?: "view" | "pure" | "payable" | "nonpayable" | string;
@@ -30,7 +31,9 @@ export type ContractDescriptionModel = {
 
 export type ListResponse<T> = {
   response: T[];
+  // Upstream uses `totalResults`; we keep `total` as a normalized alias.
   total?: number;
+  totalResults?: number;
   page?: number;
   pageSize?: number;
 };
@@ -77,7 +80,12 @@ export async function fetchPromptList(
     );
     return { response: [] };
   }
-  return (await res.json()) as ListResponse<ContractDescriptionModel>;
+  const data = (await res.json()) as ListResponse<ContractDescriptionModel>;
+  // Normalize upstream's `totalResults` -> `total` so callers can rely on one field.
+  if (data.total == null && typeof data.totalResults === "number") {
+    data.total = data.totalResults;
+  }
+  return data;
 }
 
 export async function fetchPromptById(
@@ -140,7 +148,27 @@ export async function fetchTags(): Promise<string[]> {
 }
 
 export function isReadFunction(mutability: string | undefined): boolean {
-  return mutability === "view" || mutability === "pure";
+  const m = (mutability ?? "").toLowerCase();
+  return m === "view" || m === "pure" || m === "read";
+}
+
+// The upstream prompt objects don't include `stateMutability`. They signal
+// read-vs-write through `tags` (e.g. ["Write"] vs ["function"]) and a
+// parenthetical "(read)"/"(write)" suffix in the description. This helper
+// derives a best-effort mutability from those signals so classification works
+// even when the ABI lookup is missing or partial (proxy contracts, overloads,
+// internal helpers, etc.).
+function classifyFromPrompt(
+  fn: ContractFunctionDescription,
+): "view" | "nonpayable" | null {
+  const tags = (fn.tags ?? []).map((t) => t.toLowerCase());
+  if (tags.includes("write")) return "nonpayable";
+  if (tags.includes("read") || tags.includes("view") || tags.includes("pure"))
+    return "view";
+  const desc = (fn.description ?? "").toLowerCase();
+  if (/\(\s*write\s*\)/.test(desc)) return "nonpayable";
+  if (/\(\s*read\s*\)/.test(desc)) return "view";
+  return null;
 }
 
 type AbiInput = {
@@ -189,33 +217,51 @@ export function enrichFunctions(
     return aNames === bNames;
   };
 
+  const byIndex = (
+    a: ContractFunctionParam,
+    b: ContractFunctionParam,
+  ): number => (a.index ?? 0) - (b.index ?? 0);
+
   return promptFunctions.map((fn) => {
     const sameName = abiFns.filter((abiFn) => abiFn.name === fn.name);
     const match =
       sameName.find((abiFn) => namesMatch(fn.inputs, abiFn.inputs)) ??
       sameName[0];
 
-    const inputs: ContractFunctionParam[] = (fn.inputs ?? []).map((input) => {
-      const abiInput = match?.inputs.find((a) => a.name === input.name);
-      return { ...input, type: abiInput?.type ?? input.type ?? "unknown" };
-    });
+    // The upstream returns inputs/outputs with scrambled order; sort by `index`
+    // so the param list renders in the correct positional order.
+    const inputs: ContractFunctionParam[] = [...(fn.inputs ?? [])]
+      .sort(byIndex)
+      .map((input) => {
+        const abiInput = match?.inputs.find((a) => a.name === input.name);
+        return { ...input, type: abiInput?.type ?? input.type ?? "unknown" };
+      });
 
-    const outputs: ContractFunctionParam[] = (fn.outputs ?? []).map(
-      (output) => {
+    const outputs: ContractFunctionParam[] = [...(fn.outputs ?? [])]
+      .sort(byIndex)
+      .map((output) => {
         const abiOutput = match?.outputs.find((a) => a.name === output.name);
         return {
           ...output,
           type: abiOutput?.type ?? output.type ?? "unknown",
         };
-      },
-    );
+      });
+
+    // Prefer the prompt's own tag/description classification — it's the
+    // authoritative signal from upstream. Fall back to the ABI match, and
+    // only then to "nonpayable" as a last resort.
+    const promptClassification = classifyFromPrompt(fn);
+    const stateMutability =
+      promptClassification ??
+      match?.stateMutability ??
+      fn.stateMutability ??
+      "nonpayable";
 
     return {
       ...fn,
       inputs,
       outputs,
-      stateMutability:
-        match?.stateMutability ?? fn.stateMutability ?? "nonpayable",
+      stateMutability,
     };
   });
 }

@@ -5,160 +5,231 @@ export type ChainInfo = {
   isTestnet?: boolean;
 };
 
+// Source of truth for chain IDs supported by 1Shot API. Mirrors the upstream
+// EChain enum on the business API.
+export enum EChain {
+  EthereumMainnet = 1,
+  Sepolia = 11155111,
+  Polygon = 137,
+  DevTest = 31337,
+  Avalanche = 43114,
+  Fuji = 43113,
+  Amoy = 80002,
+  Solana = -1,
+  SolanaTestnet = -2,
+  Gnosis = 100,
+  Binance = 56,
+  Moonbeam = 1284,
+  Arbitrum = 42161,
+  Optimism = 10,
+  Linea = 59144,
+  Astar = 592,
+  Shibuya = 81,
+  BinanceTestnet = 97,
+  Sui = 101,
+  ZkSyncEra = 324,
+  Base = 8453,
+  BaseSepolia = 84532,
+  Chiliz = 88888,
+  Palm = 11297108109,
+  Celo = 42220,
+  Unichain = 130,
+  Worldchain = 480,
+  Blast = 81457,
+  XLayer = 196,
+  XLayerTestnet = 195,
+  MonadTestnet = 10143,
+  Flow = 747,
+  SKALEBaseTestnet = 324705682,
+  SKALEFAIRTestnet = 935,
+  Sonic = 146,
+  Conflux = 1030,
+  Scroll = 534352,
+  Monad = 143,
+}
+
+const LOGOS_DIR = "/images/logos/networks";
+
 export const CHAIN_INFO: Record<number, ChainInfo> = {
-  1: {
+  [EChain.EthereumMainnet]: {
     name: "Ethereum",
-    logo: "/images/logos/networks/ethereum-eth-logo.png",
+    logo: `${LOGOS_DIR}/ethereum-eth-logo.png`,
     explorer: "https://etherscan.io/address/",
   },
-  11155111: {
+  [EChain.Sepolia]: {
     name: "Sepolia",
-    logo: "/images/logos/networks/ethereum-eth-logo.png",
+    logo: `${LOGOS_DIR}/ethereum-eth-logo.png`,
     explorer: "https://sepolia.etherscan.io/address/",
     isTestnet: true,
   },
-  137: {
+  [EChain.Polygon]: {
     name: "Polygon",
-    logo: "/images/logos/networks/polygon-logo.png",
+    logo: `${LOGOS_DIR}/polygon-logo.png`,
     explorer: "https://polygonscan.com/address/",
   },
-  80002: {
+  [EChain.Amoy]: {
     name: "Amoy",
-    logo: "/images/logos/networks/polygon-logo.png",
+    logo: `${LOGOS_DIR}/polygon-logo.png`,
     explorer: "https://amoy.polygonscan.com/address/",
     isTestnet: true,
   },
-  43114: {
+  [EChain.Avalanche]: {
     name: "Avalanche",
-    logo: "/images/logos/networks/avalanche-avax-logo.png",
+    logo: `${LOGOS_DIR}/avalanche-avax-logo.png`,
     explorer: "https://snowtrace.io/address/",
   },
-  43113: {
+  [EChain.Fuji]: {
     name: "Fuji",
-    logo: "/images/logos/networks/avalanche-avax-logo.png",
+    logo: `${LOGOS_DIR}/avalanche-avax-logo.png`,
     explorer: "https://testnet.snowtrace.io/address/",
     isTestnet: true,
   },
-  56: {
-    name: "Binance",
-    logo: "/images/logos/networks/binance-logo.png",
+  [EChain.Gnosis]: {
+    name: "Gnosis",
+    logo: `${LOGOS_DIR}/gnosis-gno-gno-logo.png`,
+    explorer: "https://gnosisscan.io/address/",
+  },
+  [EChain.Binance]: {
+    name: "BNB Smart Chain",
+    logo: `${LOGOS_DIR}/binance-logo.png`,
     explorer: "https://bscscan.com/address/",
   },
-  97: {
+  [EChain.BinanceTestnet]: {
     name: "BSC Testnet",
-    logo: "/images/logos/networks/binance-testnet-logo.png",
+    logo: `${LOGOS_DIR}/binance-testnet-logo.png`,
     explorer: "https://testnet.bscscan.com/address/",
     isTestnet: true,
   },
-  42161: {
+  [EChain.Moonbeam]: {
+    name: "Moonbeam",
+    logo: `${LOGOS_DIR}/moonbeam-glmr-logo.png`,
+    explorer: "https://moonscan.io/address/",
+  },
+  [EChain.Arbitrum]: {
     name: "Arbitrum",
-    logo: "/images/logos/networks/arbitrum-logo.png",
+    logo: `${LOGOS_DIR}/arbitrum-logo.png`,
     explorer: "https://arbiscan.io/address/",
   },
-  10: {
+  [EChain.Optimism]: {
     name: "Optimism",
-    logo: "/images/logos/networks/optimism-logo.png",
+    logo: `${LOGOS_DIR}/optimism-logo.png`,
     explorer: "https://optimistic.etherscan.io/address/",
   },
-  8453: {
+  [EChain.Linea]: {
+    name: "Linea",
+    logo: `${LOGOS_DIR}/linea-logo.png`,
+    explorer: "https://lineascan.build/address/",
+  },
+  [EChain.Astar]: {
+    name: "Astar",
+    logo: `${LOGOS_DIR}/astar.png`,
+    explorer: "https://astar.subscan.io/address/",
+  },
+  [EChain.Shibuya]: {
+    name: "Shibuya",
+    logo: `${LOGOS_DIR}/astar.png`,
+    explorer: "https://shibuya.subscan.io/address/",
+    isTestnet: true,
+  },
+  [EChain.ZkSyncEra]: {
+    name: "zkSync Era",
+    logo: `${LOGOS_DIR}/zkSync-logo.png`,
+    explorer: "https://explorer.zksync.io/address/",
+  },
+  [EChain.Base]: {
     name: "Base",
-    logo: "/images/logos/networks/coinbase-base-logo.png",
+    logo: `${LOGOS_DIR}/coinbase-base-logo.png`,
     explorer: "https://basescan.org/address/",
   },
-  84532: {
+  [EChain.BaseSepolia]: {
     name: "Base Sepolia",
-    logo: "/images/logos/networks/coinbase-base-logo.png",
+    logo: `${LOGOS_DIR}/coinbase-base-logo.png`,
     explorer: "https://sepolia.basescan.org/address/",
     isTestnet: true,
   },
-  59144: {
-    name: "Linea",
-    logo: "/images/logos/networks/linea-logo.png",
-    explorer: "https://lineascan.build/address/",
+  [EChain.Chiliz]: {
+    name: "Chiliz",
+    logo: `${LOGOS_DIR}/chiliz-logo.png`,
+    explorer: "https://scan.chiliz.com/address/",
   },
-  324: {
-    name: "zkSync Era",
-    logo: "/images/logos/networks/zkSync-logo.png",
-    explorer: "https://explorer.zksync.io/address/",
+  [EChain.Palm]: {
+    name: "Palm",
+    logo: `${LOGOS_DIR}/palm-logo.png`,
+    explorer: "https://www.ondora.xyz/network/palm/address/",
   },
-  130: {
+  [EChain.Celo]: {
+    name: "Celo",
+    logo: `${LOGOS_DIR}/celo-logo.png`,
+    explorer: "https://celoscan.io/address/",
+  },
+  [EChain.Unichain]: {
     name: "Unichain",
-    logo: "/images/logos/networks/unichain-logo.png",
+    logo: `${LOGOS_DIR}/unichain-logo.png`,
     explorer: "https://uniscan.xyz/address/",
   },
-  480: {
+  [EChain.Worldchain]: {
     name: "Worldchain",
-    logo: "/images/logos/networks/worldcoin-logo.png",
+    logo: `${LOGOS_DIR}/worldcoin-logo.png`,
     explorer: "https://worldscan.org/address/",
   },
-  81457: {
+  [EChain.Blast]: {
     name: "Blast",
-    logo: "/images/logos/networks/blast-logo.png",
+    logo: `${LOGOS_DIR}/blast-logo.png`,
     explorer: "https://blastscan.io/address/",
   },
-  196: {
+  [EChain.XLayer]: {
     name: "XLayer",
-    logo: "/images/logos/networks/xlayer-logo.jpeg",
+    logo: `${LOGOS_DIR}/xlayer-logo.jpeg`,
     explorer: "https://www.oklink.com/x-layer/address/",
   },
-  195: {
+  [EChain.XLayerTestnet]: {
     name: "XLayer Testnet",
-    logo: "/images/logos/networks/xlayer-logo.jpeg",
+    logo: `${LOGOS_DIR}/xlayer-logo.jpeg`,
     explorer: "https://www.oklink.com/x-layer-testnet/address/",
     isTestnet: true,
   },
-  10143: {
+  [EChain.Monad]: {
+    name: "Monad",
+    logo: `${LOGOS_DIR}/monad-logo.png`,
+    explorer: "https://monadexplorer.com/address/",
+  },
+  [EChain.MonadTestnet]: {
     name: "Monad Testnet",
-    logo: "/images/logos/networks/monad-logo.png",
+    logo: `${LOGOS_DIR}/monad-logo.png`,
     explorer: "https://testnet.monadexplorer.com/address/",
     isTestnet: true,
   },
-  747: {
+  [EChain.Flow]: {
     name: "Flow",
-    logo: "/images/logos/networks/flow-logo.png",
+    logo: `${LOGOS_DIR}/flow-logo.png`,
     explorer: "https://www.flowscan.io/evm/address/",
   },
-  88888: {
-    name: "Chiliz",
-    logo: "/images/logos/networks/chiliz-logo.png",
-    explorer: "https://scan.chiliz.com/address/",
-  },
-  42220: {
-    name: "Celo",
-    logo: "/images/logos/networks/celo-logo.png",
-    explorer: "https://celoscan.io/address/",
-  },
-  100: {
-    name: "Gnosis",
-    logo: "/images/logos/networks/gnosis-gno-gno-logo.png",
-    explorer: "https://gnosisscan.io/address/",
-  },
-  1284: {
-    name: "Moonbeam",
-    logo: "/images/logos/networks/moonbeam-glmr-logo.png",
-    explorer: "https://moonscan.io/address/",
-  },
-  11297108109: {
-    name: "Palm",
-    logo: "/images/logos/networks/palm-logo.png",
-    explorer: "https://www.ondora.xyz/network/palm/address/",
-  },
-  324705682: {
+  [EChain.SKALEBaseTestnet]: {
     name: "SKALE Base Testnet",
-    logo: "/images/logos/networks/skale-base-testnet-logo.png",
+    logo: `${LOGOS_DIR}/skale-base-testnet-logo.png`,
     explorer: "https://base-sepolia-testnet-explorer.skalenodes.com/address/",
     isTestnet: true,
   },
-  935: {
+  [EChain.SKALEFAIRTestnet]: {
     name: "SKALE FAIR Testnet",
-    logo: "/images/logos/networks/skale-fair-testnet-logo.png",
+    logo: `${LOGOS_DIR}/skale-fair-testnet-logo.png`,
     explorer: "https://testnet-explorer.fair.cloud/address/",
     isTestnet: true,
   },
-  592: {
-    name: "Astar",
-    logo: "/images/logos/networks/astar.png",
-    explorer: "https://astar.subscan.io/address/",
+  [EChain.Sonic]: {
+    name: "Sonic",
+    logo: `${LOGOS_DIR}/Sonic-logo.jpg`,
+    explorer: "https://sonicscan.org/address/",
+  },
+  [EChain.Conflux]: {
+    name: "Conflux",
+    logo: `${LOGOS_DIR}/Conflux-logo.png`,
+    explorer: "https://evm.confluxscan.io/address/",
+  },
+  [EChain.Scroll]: {
+    name: "Scroll",
+    logo: `${LOGOS_DIR}/Scroll-logo.png`,
+    explorer: "https://scrollscan.com/address/",
   },
 };
 

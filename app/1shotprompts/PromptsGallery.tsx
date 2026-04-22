@@ -83,9 +83,10 @@ export function PromptsGallery({
         const data = (await res.json()) as {
           response: ContractDescriptionModel[];
           total?: number;
+          totalResults?: number;
         };
         setPrompts(data.response ?? []);
-        setTotal(data.total);
+        setTotal(data.total ?? data.totalResults);
       })
       .catch((err) => {
         if (err.name === "AbortError") return;

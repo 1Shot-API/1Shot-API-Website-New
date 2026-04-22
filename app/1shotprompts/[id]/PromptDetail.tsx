@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type {
   ContractDescriptionModel,
   ContractFunctionDescription,
@@ -39,19 +39,33 @@ export function PromptDetail({ prompt, abi }: Props) {
   const [abiOpen, setAbiOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const filtered = useMemo(() => {
-    let base: ContractFunctionDescription[];
-    if (filter === "read") base = readFns;
-    else if (filter === "write") base = writeFns;
-    else base = allFunctions;
+  // The list the sidebar filter pill is scoped to (independent of search).
+  const filterBase = useMemo(() => {
+    if (filter === "read") return readFns;
+    if (filter === "write") return writeFns;
+    return allFunctions;
+  }, [filter, readFns, writeFns, allFunctions]);
 
-    if (!search.trim()) return base;
+  const filtered = useMemo(() => {
+    if (!search.trim()) return filterBase;
     const q = search.toLowerCase();
-    return base.filter((f) => f.name.toLowerCase().includes(q));
-  }, [filter, search, readFns, writeFns, allFunctions]);
+    return filterBase.filter((f) => f.name.toLowerCase().includes(q));
+  }, [filterBase, search]);
+
+  // When the filter changes, keep the detail panel and the sidebar in sync:
+  // if the currently-selected function isn't in the new category, jump to the
+  // first entry of that category so they never show different things.
+  useEffect(() => {
+    if (filterBase.length === 0) return;
+    if (!filterBase.some((f) => f.name === selectedName)) {
+      setSelectedName(filterBase[0].name);
+    }
+  }, [filterBase, selectedName]);
 
   const selected =
-    allFunctions.find((f) => f.name === selectedName) ?? allFunctions[0];
+    filterBase.find((f) => f.name === selectedName) ??
+    filterBase[0] ??
+    allFunctions[0];
 
   const copyAddress = async () => {
     try {
