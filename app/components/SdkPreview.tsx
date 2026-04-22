@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Icon } from "./Icon";
 
 const checkItems = [
@@ -11,7 +14,7 @@ type Line = {
   parts: { text: string; color?: string }[];
 };
 
-const lines: Line[] = [
+const sdkLines: Line[] = [
   {
     n: "01",
     parts: [
@@ -86,7 +89,116 @@ const lines: Line[] = [
   { n: "12", parts: [{ text: "})", color: "text-white" }] },
 ];
 
+const mcpLines: Line[] = [
+  { n: "01", parts: [{ text: "{", color: "text-white" }] },
+  {
+    n: "02",
+    parts: [
+      { text: "\u00a0\u00a0" },
+      { text: '"mcpServers"', color: "text-cyan-400" },
+      { text: ": {", color: "text-white" },
+    ],
+  },
+  {
+    n: "03",
+    parts: [
+      { text: "\u00a0\u00a0\u00a0\u00a0" },
+      { text: '"1Shot API"', color: "text-cyan-400" },
+      { text: ": {", color: "text-white" },
+    ],
+  },
+  {
+    n: "04",
+    parts: [
+      { text: "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0" },
+      { text: '"url"', color: "text-cyan-400" },
+      { text: ": ", color: "text-white" },
+      { text: '"https://mcp.1shotapi.com/mcp"', color: "text-emerald-400" },
+      { text: ",", color: "text-white" },
+    ],
+  },
+  {
+    n: "05",
+    parts: [
+      { text: "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0" },
+      { text: '"transport"', color: "text-cyan-400" },
+      { text: ": ", color: "text-white" },
+      { text: '"streamableHttp"', color: "text-emerald-400" },
+      { text: ",", color: "text-white" },
+    ],
+  },
+  {
+    n: "06",
+    parts: [
+      { text: "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0" },
+      { text: '"auth"', color: "text-cyan-400" },
+      { text: ": {", color: "text-white" },
+    ],
+  },
+  {
+    n: "07",
+    parts: [
+      { text: "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0" },
+      { text: '"CLIENT_ID"', color: "text-cyan-400" },
+      { text: ": ", color: "text-white" },
+      {
+        text: '"P5Jduw80vpVAINgW8lnNwgak9ALgfBIS"',
+        color: "text-emerald-400",
+      },
+      { text: ",", color: "text-white" },
+    ],
+  },
+  {
+    n: "08",
+    parts: [
+      { text: "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0" },
+      { text: '"scopes"', color: "text-cyan-400" },
+      { text: ": [", color: "text-white" },
+      { text: '"openid"', color: "text-emerald-400" },
+      { text: ", ", color: "text-white" },
+      { text: '"profile"', color: "text-emerald-400" },
+      { text: ", ", color: "text-white" },
+      { text: '"email"', color: "text-emerald-400" },
+      { text: ", ", color: "text-white" },
+      { text: '"offline_access"', color: "text-emerald-400" },
+      { text: "]", color: "text-white" },
+    ],
+  },
+  {
+    n: "09",
+    parts: [
+      { text: "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0" },
+      { text: "}", color: "text-white" },
+    ],
+  },
+  {
+    n: "10",
+    parts: [
+      { text: "\u00a0\u00a0\u00a0\u00a0" },
+      { text: "}", color: "text-white" },
+    ],
+  },
+  {
+    n: "11",
+    parts: [
+      { text: "\u00a0\u00a0" },
+      { text: "}", color: "text-white" },
+    ],
+  },
+  { n: "12", parts: [{ text: "}", color: "text-white" }] },
+];
+
+type TabId = "sdk" | "mcp";
+
+const tabs: { id: TabId; label: string }[] = [
+  { id: "sdk", label: "execute_transaction.js" },
+  { id: "mcp", label: "mcp_config.json" },
+];
+
 export function SdkPreview() {
+  const [activeTab, setActiveTab] = useState<TabId>("sdk");
+  const lines = activeTab === "sdk" ? sdkLines : mcpLines;
+
   return (
     <section className="py-32 px-8 max-w-7xl mx-auto bg-slate-50 rounded-[3rem] my-16 border border-slate-100 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-100/30 blur-[100px] rounded-full -mr-48 -mt-48" />
@@ -142,21 +254,43 @@ export function SdkPreview() {
           </div>
         </div>
         <div className="bg-slate-900 rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
-          <div className="flex items-center justify-between px-6 py-4 bg-slate-800/50 border-b border-slate-800">
-            <div className="flex space-x-2">
+          <div className="flex items-center justify-between px-6 py-3 bg-slate-800/50 border-b border-slate-800 gap-4">
+            <div className="flex space-x-2 shrink-0">
               <div className="w-3 h-3 rounded-full bg-red-400/80" />
               <div className="w-3 h-3 rounded-full bg-amber-400/80" />
               <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
             </div>
-            <span className="text-[10px] font-label text-slate-500 uppercase tracking-widest font-bold">
-              SDK Preview: Execute_Transaction.js
-            </span>
+            <div
+              role="tablist"
+              aria-label="Code preview"
+              className="flex items-center gap-1 p-1 rounded-lg bg-slate-900/60 border border-slate-800"
+            >
+              {tabs.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3 py-1 text-[10px] font-label font-bold uppercase tracking-widest rounded-md transition-all ${
+                      isActive
+                        ? "bg-[#239aaa] text-white shadow-sm"
+                        : "text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
           <div className="p-8 font-mono text-sm leading-relaxed overflow-x-auto text-slate-300">
             {lines.map((line) => (
               <div key={line.n} className="flex">
                 <span className="text-slate-600 mr-4">{line.n}</span>
-                <span>
+                <span className="whitespace-pre">
                   {line.parts.map((part, i) => (
                     <span key={i} className={part.color}>
                       {part.text}
@@ -166,8 +300,15 @@ export function SdkPreview() {
               </div>
             ))}
             <div className="mt-8 flex items-center space-x-2 text-[#239aaa] font-label text-xs">
-              <Icon name="terminal" className="text-[14px]" />
-              <span>Transaction executed: 0x221...ff4e</span>
+              <Icon
+                name={activeTab === "sdk" ? "terminal" : "check_circle"}
+                className="text-[14px]"
+              />
+              <span>
+                {activeTab === "sdk"
+                  ? "Transaction executed: 0x221...ff4e"
+                  : "MCP server connected: mcp.1shotapi.com"}
+              </span>
             </div>
           </div>
         </div>
