@@ -26,9 +26,9 @@ const solutions: SolutionItem[] = [
   },
   {
     label: "1Shot Conduit",
-    description: "Adaptive routing through public or private execution channels.",
+    description: "Agentic Web3 for any wallet, built on EIP-7710 / 7715.",
     href: "/solutions/conduit",
-    icon: "conversion_path",
+    icon: "smart_toy",
   },
   {
     label: "WebAuthn PRF Wallet",
