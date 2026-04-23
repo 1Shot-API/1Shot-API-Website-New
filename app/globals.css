@@ -99,20 +99,6 @@
   }
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-  will-change: transform;
-}
-
 /* Hero card shuffle — cards slide horizontally in opposite directions,
    swap z-index while separated, then cross each other with the permissions
    card passing behind the network fee card.

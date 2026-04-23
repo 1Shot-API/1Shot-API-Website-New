@@ -1,6 +1,6 @@
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { Marquee } from "./components/Marquee";
+import { CustomerSpotlight } from "./components/CustomerSpotlight";
 import { ProblemSolution } from "./components/ProblemSolution";
 import { FeatureGrid } from "./components/FeatureGrid";
 import { SdkPreview } from "./components/SdkPreview";
@@ -13,7 +13,7 @@ export default function HomePage() {
       <Nav />
       <main className="pt-20">
         <Hero />
-        <Marquee />
+        <CustomerSpotlight />
         <ProblemSolution />
         <FeatureGrid />
         <SdkPreview />
