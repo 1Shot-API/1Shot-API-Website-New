@@ -53,9 +53,9 @@ function HeroSection() {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
             <Icon name="fingerprint" className="text-sm" />
-            Passkey-native wallet infrastructure
+            Passkey-native wallet pattern
           </div>
-          <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.05]">
+          <h1 className="font-headline text-[26px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.1] sm:leading-[1.05] break-words [hyphens:auto]">
             Embedded,{" "}
             <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               non-custodial wallet infrastructure

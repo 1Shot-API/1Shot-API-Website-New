@@ -29,7 +29,7 @@ export function InstallCommand({
   return (
     <div className="flex flex-col gap-2 min-w-0 w-full sm:w-auto sm:inline-flex">
       <div
-        className={`text-[10px] font-label font-bold uppercase tracking-[0.3em] ${
+        className={`text-[10px] font-label font-bold uppercase tracking-widest sm:tracking-[0.3em] leading-snug ${
           isDark ? "text-slate-400" : "text-slate-500"
         }`}
       >
