@@ -13,14 +13,14 @@ type SolutionItem = {
 const solutions: SolutionItem[] = [
   {
     label: "Self-service Web3 Platform",
-    description: "Spin up smart-contract workflows from a dashboard.",
+    description: "Build a custom solution with our SDK and API.",
     href: "https://app.1shotapi.com",
     icon: "dashboard",
     external: true,
   },
   {
     label: "Gas-Abstraction Relayer",
-    description: "Sponsor user transactions — permissionless and policy-driven.",
+    description: "Permissionless gas relayer for any wallet.",
     href: "/solutions/gas-relayer",
     icon: "local_gas_station",
   },
@@ -32,13 +32,13 @@ const solutions: SolutionItem[] = [
   },
   {
     label: "WebAuthn PRF Wallet",
-    description: "Browser-native self-custody built on hardware authenticators.",
+    description: "Browser-native self-custody with no 3rd party dependencies.",
     href: "/solutions/webauthn-prf-wallet",
     icon: "fingerprint",
   },
   {
     label: "1ShotPay",
-    description: "Turn-key merchant stablecoin wallet for accepting payments.",
+    description: "Turn-key merchant stablecoin wallet for accepting online or in-person.",
     href: "https://1shotpay.com",
     icon: "payments",
     external: true,
