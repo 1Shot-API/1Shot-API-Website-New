@@ -27,16 +27,16 @@ export function InstallCommand({
   const isDark = variant === "dark";
 
   return (
-    <div className="inline-flex flex-col gap-2 min-w-0 max-w-full">
+    <div className="flex flex-col gap-2 min-w-0 w-full sm:w-auto sm:inline-flex">
       <div
         className={`text-[10px] font-label font-bold uppercase tracking-[0.3em] ${
           isDark ? "text-slate-400" : "text-slate-500"
         }`}
       >
-        Install the skill
+        No dependencies needed, just install the skill
       </div>
       <div
-        className={`inline-flex items-center gap-3 rounded-lg pl-4 pr-2 py-2 border font-mono text-sm min-w-0 max-w-full ${
+        className={`flex items-center gap-2 sm:gap-3 rounded-lg pl-3 sm:pl-4 pr-2 py-2 border font-mono min-w-0 w-full sm:w-auto max-w-full ${
           isDark
             ? "bg-slate-950/60 border-white/10 text-slate-100"
             : "bg-slate-900 border-slate-900 text-slate-100"
@@ -44,20 +44,24 @@ export function InstallCommand({
       >
         <span
           aria-hidden
-          className={`select-none ${
+          className={`hidden sm:inline select-none ${
             isDark ? "text-cyan-300/70" : "text-cyan-300/80"
           }`}
         >
           $
         </span>
-        <code className="truncate" aria-label="Install command">
+        <code
+          className="flex-1 min-w-0 truncate text-[11px] sm:text-sm"
+          aria-label="Install command"
+          title={COMMAND}
+        >
           {COMMAND}
         </code>
         <button
           type="button"
           onClick={onCopy}
           aria-label={copied ? "Copied" : "Copy install command"}
-          className={`shrink-0 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+          className={`shrink-0 inline-flex items-center gap-1.5 rounded-md px-2 sm:px-2.5 py-1.5 text-xs font-semibold transition-colors ${
             copied
               ? "bg-[#239aaa] text-white"
               : isDark
@@ -69,7 +73,7 @@ export function InstallCommand({
             name={copied ? "check" : "content_copy"}
             className="text-[14px]"
           />
-          <span>{copied ? "Copied" : "Copy"}</span>
+          <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
     </div>

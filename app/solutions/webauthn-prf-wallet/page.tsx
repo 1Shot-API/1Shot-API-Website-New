@@ -18,6 +18,7 @@ export default function WebAuthnPrfWalletPage() {
         <HeroSection />
         <WhyTeamsSection />
         <HowItWorksSection />
+        <NativeKeySection />
         <TrustBoundarySection />
         <ComparisonSection />
         <SequenceFlowSection />
@@ -34,7 +35,7 @@ export default function WebAuthnPrfWalletPage() {
 
 function HeroSection() {
   return (
-    <section className="relative py-20 md:py-28 px-8 overflow-hidden bg-slate-50">
+    <section className="relative py-16 md:py-28 px-5 sm:px-8 overflow-hidden bg-slate-50">
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none opacity-[0.15]"
@@ -54,14 +55,14 @@ function HeroSection() {
             <Icon name="fingerprint" className="text-sm" />
             Passkey-native wallet infrastructure
           </div>
-          <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.05]">
+          <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.05]">
             Embedded,{" "}
             <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               non-custodial wallet infrastructure
             </span>{" "}
             you fully own.
           </h1>
-          <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8">
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8">
             Ship a passkey-powered Ethereum wallet experience that is secure by
             design, easy for users, and entirely under your control. Your app
             derives wallet keys from WebAuthn PRF, runs signing in an isolated
@@ -87,15 +88,8 @@ function HeroSection() {
             ))}
           </ul>
 
-          <div className="flex flex-col sm:flex-row sm:items-end gap-4">
+          <div className="flex">
             <InstallCommand variant="light" />
-            <a
-              href="#how-it-works"
-              className="bg-white text-slate-700 border border-slate-200 font-semibold px-6 py-3 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-2 h-fit"
-            >
-              How it works
-              <Icon name="arrow_downward" className="text-base" />
-            </a>
           </div>
         </div>
 
@@ -133,13 +127,17 @@ function ArchitectureDiagram() {
         </div>
         <ol className="flex flex-col gap-2">
           {clientNodes.map((n, i) => (
-            <li key={n.label} className="relative">
-              <div className="flex items-center gap-3 bg-white border border-slate-100 rounded-xl px-3 py-2.5 shadow-sm">
-                <span className="w-8 h-8 rounded-lg bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0">
+            <li key={n.label} className="relative group/step">
+              <div
+                className="flex items-center gap-3 bg-white border border-slate-100 rounded-xl px-3 py-2.5 shadow-sm transition-all duration-200 ease-out group-hover/step:-translate-y-0.5 group-hover/step:border-[#239aaa]/50 group-hover/step:shadow-md group-hover/step:shadow-cyan-100/60"
+              >
+                <span
+                  className="w-8 h-8 rounded-lg bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 transition-all duration-200 ease-out group-hover/step:bg-[#239aaa] group-hover/step:text-white group-hover/step:scale-110"
+                >
                   <Icon name={n.icon} className="text-[18px]" />
                 </span>
                 <div className="min-w-0">
-                  <div className="font-headline font-bold text-slate-900 text-sm leading-tight">
+                  <div className="font-headline font-bold text-slate-900 text-sm leading-tight transition-colors duration-200 group-hover/step:text-[#1d7f8d]">
                     {n.label}
                   </div>
                   <div className="text-[11px] text-slate-500 mt-0.5 truncate">
@@ -151,7 +149,7 @@ function ArchitectureDiagram() {
                 <div className="flex justify-center my-0.5">
                   <Icon
                     name="arrow_downward"
-                    className="text-slate-300 text-[16px]"
+                    className="text-slate-300 text-[16px] transition-all duration-200 group-hover/step:text-[#239aaa] group-hover/step:translate-y-0.5"
                   />
                 </div>
               ) : null}
@@ -241,16 +239,16 @@ function WhyTeamsSection() {
     },
   ];
   return (
-    <section className="py-20 md:py-24 px-8 bg-white">
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14">
+        <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Why teams choose this approach
           </div>
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
             The passkey-first wallet pattern
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             Everything you get without handing your users — or your wallet
             stack — to someone else.
           </p>
@@ -306,16 +304,16 @@ function HowItWorksSection() {
     },
   ];
   return (
-    <section id="how-it-works" className="py-20 md:py-28 px-8 bg-slate-50 border-y border-slate-100">
+    <section id="how-it-works" className="py-16 md:py-28 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14">
+        <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             How it works
           </div>
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
             Four steps from passkey to signature
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             No seed phrases, no server-side keys, no vendor in the middle. Just
             deterministic client-side cryptography.
           </p>
@@ -348,6 +346,178 @@ function HowItWorksSection() {
   );
 }
 
+/* ---------------------------- Native EVM Key ---------------------------- */
+
+function NativeKeySection() {
+  const points: { icon: string; label: string }[] = [
+    {
+      icon: "offline_bolt",
+      label:
+        "Standard EOA — no per-user smart-contract deploy on first transaction",
+    },
+    {
+      icon: "verified",
+      label: "Signatures verify natively in any EVM contract, on any chain",
+    },
+    {
+      icon: "hub",
+      label:
+        "Drop-in with 1Shot's public relayers, public RPCs, and any wallet connector",
+    },
+    {
+      icon: "savings",
+      label:
+        "No account-abstraction bundlers, no P-256 precompile dependencies, no custom validation contracts",
+    },
+  ];
+  return (
+    <section className="py-16 md:py-28 px-5 sm:px-8 bg-white">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="order-2 lg:order-1">
+            <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+              Native EVM, out of the box
+            </div>
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+              A real EVM key —{" "}
+              <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
+                not a smart-wallet workaround.
+              </span>
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-4">
+              Most passkey wallets hand you a P-256 key — which forces you into
+              a smart-contract wallet, on-chain signature validation, and
+              per-user deployments just to send a transaction. The PRF pattern
+              instead derives a{" "}
+              <strong className="text-slate-900">
+                native secp256k1 EVM private key
+              </strong>{" "}
+              on-device. Exactly what MetaMask, hardware wallets, and every EVM
+              tool already speak.
+            </p>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-7">
+              The result is a standard EOA that works everywhere — including{" "}
+              <strong className="text-slate-900">
+                1Shot's public relayers, out of the box
+              </strong>
+              . Sign a transaction in the iframe, hand the signed payload to a
+              relayer, and it lands on-chain like any other EOA tx.
+            </p>
+            <ul className="grid gap-2.5">
+              {points.map((p) => (
+                <li key={p.label} className="flex items-start gap-3">
+                  <span className="w-8 h-8 rounded-lg bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0">
+                    <Icon name={p.icon} className="text-[18px]" />
+                  </span>
+                  <span className="text-slate-700 text-sm md:text-base pt-1.5 leading-relaxed">
+                    {p.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="order-1 lg:order-2">
+            <KeyComparisonCard />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function KeyComparisonCard() {
+  const passkey = [
+    "Passkey ceremony → P-256 key",
+    "Deploy smart-contract wallet",
+    "On-chain P-256 signature validation",
+    "Bundler + paymaster → tx lands",
+  ];
+  const prf = [
+    "Passkey → PRF → secp256k1 EOA key",
+    "No contract to deploy",
+    "Native ECDSA signature — verifies anywhere",
+    "1Shot relayer → tx lands",
+  ];
+  return (
+    <div className="relative bg-gradient-to-br from-slate-50 to-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/60 p-5 sm:p-6">
+      <div className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-slate-500 mb-5">
+        Key-type comparison
+      </div>
+
+      <div className="grid gap-4 sm:gap-5">
+        {/* Typical passkey wallet path */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-3 gap-3">
+            <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              Typical passkey wallet
+            </div>
+            <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+              P-256 · smart wallet
+            </span>
+          </div>
+          <ol className="flex flex-col gap-2">
+            {passkey.map((step, i) => (
+              <li
+                key={step}
+                className="flex items-center gap-2.5 bg-slate-50 border border-slate-100 rounded-lg px-3 py-2"
+              >
+                <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px] font-bold font-mono shrink-0">
+                  {i + 1}
+                </span>
+                <span className="text-slate-700 text-[12px] sm:text-[13px] font-semibold leading-tight">
+                  {step}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* PRF wallet path */}
+        <div className="rounded-2xl border border-[#239aaa]/40 bg-gradient-to-br from-cyan-50/70 to-white p-4 sm:p-5 shadow-md shadow-cyan-100/60">
+          <div className="flex items-center justify-between mb-3 gap-3">
+            <div className="text-[10px] font-bold uppercase tracking-widest text-[#239aaa]">
+              PRF wallet · this pattern
+            </div>
+            <span className="px-2 py-0.5 rounded-full bg-[#239aaa] text-white text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+              secp256k1 · EOA
+            </span>
+          </div>
+          <ol className="flex flex-col gap-2">
+            {prf.map((step, i) => (
+              <li
+                key={step}
+                className="flex items-center gap-2.5 bg-white border border-cyan-100 rounded-lg px-3 py-2"
+              >
+                <span className="w-5 h-5 rounded-full bg-[#239aaa] text-white flex items-center justify-center text-[10px] font-bold font-mono shrink-0">
+                  {i + 1}
+                </span>
+                <span className="text-slate-800 text-[12px] sm:text-[13px] font-semibold leading-tight">
+                  {step}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="flex items-start gap-2.5 rounded-xl bg-slate-900 text-slate-100 px-3.5 py-3">
+          <Icon
+            name="bolt"
+            className="text-cyan-300 text-[18px] shrink-0 mt-0.5"
+          />
+          <div className="text-[12px] leading-relaxed">
+            <span className="text-white font-semibold">
+              Same key works with 1Shot relayers.
+            </span>{" "}
+            No bundler middleware, no contract upgrades, no chain-by-chain
+            P-256 precompile guesswork.
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ---------------------------- Trust Boundary ---------------------------- */
 
 function TrustBoundarySection() {
@@ -358,16 +528,16 @@ function TrustBoundarySection() {
     "Same-origin iframe isolation and CSP hardening improve defense-in-depth.",
   ];
   return (
-    <section className="py-20 md:py-28 px-8 bg-white">
+    <section className="py-16 md:py-28 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14">
+        <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Trust boundary
           </div>
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
             Where keys live — and where they don't
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             One diagram tells security reviewers everything they need to know.
           </p>
         </div>
@@ -410,7 +580,7 @@ function TrustBoundaryDiagram() {
   ];
   return (
     <div className="relative rounded-3xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-5 md:p-6 shadow-sm">
-      <div className="grid grid-cols-[1fr_auto_1fr] gap-3 md:gap-5 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-5 items-stretch">
         {/* Client zone */}
         <div className="rounded-2xl border-2 border-dashed border-[#239aaa]/50 bg-cyan-50/40 p-4">
           <div className="flex items-center justify-between mb-3">
@@ -437,11 +607,11 @@ function TrustBoundaryDiagram() {
           </ul>
         </div>
 
-        {/* Boundary */}
-        <div className="relative flex flex-col items-center justify-between py-2">
+        {/* Boundary — vertical column on desktop, horizontal row on mobile */}
+        <div className="relative flex md:flex-col items-center justify-between py-1 md:py-2 px-2 md:px-0 gap-2 md:gap-0">
           <div
             aria-hidden
-            className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px border-l-2 border-dashed border-slate-300"
+            className="absolute md:inset-y-0 md:left-1/2 md:-translate-x-1/2 md:w-px md:border-l-2 md:border-t-0 inset-x-0 top-1/2 -translate-y-1/2 h-px border-t-2 border-dashed border-slate-300"
           />
           <div className="relative z-10 bg-white border border-slate-200 rounded-full px-2 py-1 text-[9px] font-bold uppercase tracking-widest text-slate-500">
             Boundary
@@ -449,7 +619,7 @@ function TrustBoundaryDiagram() {
           <div className="relative z-10 bg-white border border-slate-200 rounded-full w-7 h-7 flex items-center justify-center">
             <Icon
               name="arrow_forward"
-              className="text-slate-500 text-[14px]"
+              className="text-slate-500 text-[14px] md:rotate-90"
             />
           </div>
           <div className="relative z-10 bg-white border border-slate-200 rounded-full px-2 py-1 text-[9px] font-semibold text-slate-500">
@@ -530,21 +700,21 @@ function ComparisonSection() {
     { title: "Embedded PRF", sub: "This pattern", tone: "brand" },
   ];
   return (
-    <section className="py-20 md:py-28 px-8 bg-slate-50 border-y border-slate-100">
+    <section className="py-16 md:py-28 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14">
+        <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             No third-party dependency
           </div>
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
             How it compares
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
-            Three wallet models, side-by-side.
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Three wallet models, side-by-side. Swipe horizontally on mobile.
           </p>
         </div>
 
-        <div className="overflow-x-auto -mx-8 px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div className="overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <div className="min-w-[720px] bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
             {/* Header row */}
             <div className="grid grid-cols-[1.2fr_repeat(3,1fr)] border-b border-slate-100">
@@ -627,22 +797,22 @@ function SequenceFlowSection() {
       { from: 2, to: 1, label: "Ready · address only", tone: "reply" },
     ];
   return (
-    <section className="py-20 md:py-28 px-8 bg-white">
+    <section className="py-16 md:py-28 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14">
+        <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Sequence flow
           </div>
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
             Registration &amp; signing at a glance
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             A swimlane for technical buyers and security reviewers: who talks
             to whom, and what the payload actually is.
           </p>
         </div>
 
-        <div className="overflow-x-auto -mx-8 px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div className="overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <div className="min-w-[720px] bg-slate-50/60 rounded-3xl border border-slate-100 p-6 md:p-8">
             {/* Lane headers */}
             <div className="grid grid-cols-4 gap-3 mb-5">
@@ -741,16 +911,16 @@ function SequenceMessage({
 
 function CompatibilitySection() {
   return (
-    <section className="py-20 md:py-28 px-8 bg-slate-50 border-y border-slate-100">
+    <section className="py-16 md:py-28 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14">
+        <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Compatibility &amp; fallback
           </div>
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
             PRF-first, with a path for every user
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             PRF is the happy path. For platforms that don't support it yet —
             we ship a graceful LongBlob + recovery-phrase fallback so no user
             is left out.
@@ -883,14 +1053,14 @@ function UseCasesSection() {
     },
   ];
   return (
-    <section className="py-20 md:py-24 px-8 bg-white">
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 items-start">
+        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-12 items-start">
           <div>
             <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               Built for control and interoperability
             </div>
-            <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5">
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5">
               Grow distribution without handing over your wallet.
             </h2>
             <p className="text-slate-600 leading-relaxed mb-4">
@@ -938,16 +1108,16 @@ function UseCasesSection() {
 
 function CtaSection() {
   return (
-    <section className="py-20 md:py-28 px-8 bg-slate-900 text-white">
+    <section className="py-16 md:py-28 px-5 sm:px-8 bg-slate-900 text-white">
       <div className="max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-6 border border-white/10">
           <Icon name="fingerprint" className="text-sm" />
           Early access
         </div>
-        <h2 className="font-headline text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
+        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
           Ship a wallet your users — and your security team — can trust.
         </h2>
-        <p className="text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
+        <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
           We're pairing with a small set of launch partners building consumer
           apps, white-labeled wallets, and delegated-access portals. Let's
           talk.
