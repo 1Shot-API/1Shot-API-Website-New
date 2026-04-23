@@ -413,10 +413,10 @@ function PermissionDialogMock() {
 function AgentSelectMock() {
   const agents = [
     {
-      name: "ChatGPT",
-      sub: "Advanced reasoning",
-      logo: "/images/logos/agents/ChatGPT_logo.svg",
-      bg: "bg-emerald-50",
+      name: "Codex",
+      sub: "CLI coding agent",
+      logo: "/images/logos/agents/codex-color.svg",
+      bg: "bg-slate-100",
       selected: true,
     },
     {
@@ -440,11 +440,11 @@ function AgentSelectMock() {
   ];
   return (
     <div className="w-full max-w-[340px] bg-white/95 rounded-[22px] border border-slate-200 shadow-xl overflow-hidden text-slate-900 select-none">
-      {/* Header: "ChatGPT Wallet Budget" */}
+      {/* Header: "Codex Wallet Budget" */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
         <div className="min-w-0">
           <div className="font-headline font-bold text-[13px] leading-tight">
-            ChatGPT Wallet Budget
+            Codex Wallet Budget
           </div>
           <div className="text-[9px] font-mono text-slate-500 tracking-tight truncate">
             ID: PERM_0x7715_AUTO_DEFI
@@ -511,8 +511,8 @@ function AgentSelectMock() {
             https://api.1shotapi.com/conduit/session
             {"\n\n"}
             <span className="italic text-slate-600">
-              &quot;You are granted temporary session keys to perform
-              &apos;swap&apos; and &apos;liquidity_provision&apos; within…
+              &quot;You are granted temporary delegation keys to perform
+              &apos;swap&apos; and &apos;transfer&apos; within…
             </span>
           </pre>
         </div>
