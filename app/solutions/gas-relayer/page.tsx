@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
+import { Icon } from "../../components/Icon";
+import { PermissionsCard, NetworkFeeCard } from "../../components/HeroCards";
 
 export const metadata: Metadata = {
-  title: "Gas Abstraction Relayer | 1Shot API",
+  title: "Gas-Abstraction Relayer | 1Shot API",
   description:
-    "Permissionless gas abstraction relayer — sponsored transactions, meta-transactions, and ERC-4337 paymasters for your users.",
+    "Permissionless gas-abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet — no business account, no SDK integration.",
 };
 
 export default function GasRelayerPage() {
@@ -13,117 +15,352 @@ export default function GasRelayerPage() {
     <>
       <Nav />
       <main className="pt-20">
-        <section className="relative py-24 md:py-32 px-8 overflow-hidden bg-slate-50">
-          <div
-            aria-hidden
-            className="absolute inset-0 pointer-events-none opacity-[0.15]"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 2px 2px, #94a3b8 1px, transparent 0)",
-              backgroundSize: "40px 40px",
-            }}
-          />
-          <div
-            aria-hidden
-            className="absolute top-0 right-0 w-[32rem] h-[32rem] bg-cyan-100/40 blur-[120px] rounded-full -mr-48 -mt-48 pointer-events-none"
-          />
-          <div className="relative z-10 max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
-              <span className="material-symbols-outlined text-sm">
-                local_gas_station
-              </span>
-              Coming Soon
-            </div>
-            <h1 className="font-headline text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">
-              Permissionless{" "}
-              <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-                Gas Abstraction Relayer
-              </span>
-            </h1>
-            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              A high-throughput relayer that sponsors transactions for your
-              users — no wallet-native gas required. Supports meta-transactions,
-              ERC-4337 paymasters, and custom policy engines out of the box.
-            </p>
-          </div>
-        </section>
-
-        <section className="px-8 pb-24 -mt-8 relative z-10">
-          <div className="max-w-5xl mx-auto bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 p-8 md:p-12">
-            <h2 className="font-headline text-2xl md:text-3xl font-bold text-slate-900 mb-8">
-              What you'll be able to do
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {[
-                {
-                  icon: "auto_awesome",
-                  title: "Sponsor any EOA or smart-account tx",
-                  body: "Pay gas on behalf of your users with a single API call. No wallet-side SDK integration required.",
-                },
-                {
-                  icon: "tune",
-                  title: "Granular spending policies",
-                  body: "Rate limits, allow-lists, per-user budgets, and programmable conditions — all configurable from the dashboard.",
-                },
-                {
-                  icon: "bolt",
-                  title: "MEV-protected submission",
-                  body: "Bundles routed through private relays by default to avoid front-running and reduce inclusion latency.",
-                },
-                {
-                  icon: "hub",
-                  title: "Multi-chain from day one",
-                  body: "Unified interface across every EVM chain 1Shot supports. One API, any network.",
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-slate-100 bg-slate-50/50 p-6"
-                >
-                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
-                    <span className="material-symbols-outlined text-xl">
-                      {item.icon}
-                    </span>
-                  </div>
-                  <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    {item.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10 pt-10 border-t border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div>
-                <h3 className="font-headline text-xl font-bold text-slate-900 mb-1">
-                  Want early access?
-                </h3>
-                <p className="text-slate-600 text-sm">
-                  We're onboarding design partners now — reach out and we'll
-                  get you in.
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <a
-                  href="mailto:info@1shotapi.com?subject=Gas%20Relayer%20early%20access"
-                  className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors"
-                >
-                  Request Access
-                </a>
-                <a
-                  href="/"
-                  className="bg-white text-slate-700 border border-slate-200 font-semibold px-6 py-3 rounded-lg hover:bg-slate-50 transition-colors"
-                >
-                  Back to home
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HeroSection />
+        <PillarsSection />
+        <VisualSection />
+        <PrfComboSection />
+        <CompatibilitySection />
+        <CtaSection />
       </main>
       <Footer />
     </>
+  );
+}
+
+/* ------------------------------ Hero ------------------------------ */
+
+function HeroSection() {
+  return (
+    <section className="relative w-full min-w-0 max-w-full overflow-x-clip py-16 md:py-24 px-5 sm:px-8 bg-slate-50">
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none opacity-[0.15]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 2px 2px, #94a3b8 1px, transparent 0)",
+          backgroundSize: "40px 40px",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute top-0 right-1/4 w-[32rem] max-w-[100vw] h-[32rem] bg-cyan-100/40 blur-[140px] rounded-full -mt-48 pointer-events-none"
+      />
+
+      <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
+          <Icon name="local_gas_station" className="text-sm" />
+          Gas-Abstraction Relayer
+        </div>
+        <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-4xl [overflow-wrap:anywhere]">
+          Sponsor gas for any{" "}
+          <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
+            smart-account wallet
+          </span>
+          . No SDK. No business account.
+        </h1>
+        <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl">
+          Point your app at{" "}
+          <code className="font-mono text-[0.95em] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-[#1d7f8d]">
+            relayer.1shotapi.com
+          </code>
+          , grant an EIP-7715 permission, and we&rsquo;ll cover gas on behalf
+          of your users — in a single action. Fully permissionless, fully
+          non-custodial.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="https://app.1shotapi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#239aaa] px-6 py-3 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
+          >
+            Start sponsoring gas
+            <Icon name="arrow_outward" className="text-base" />
+          </a>
+          <a
+            href="https://docs.1shotapi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+          >
+            View documentation
+            <Icon name="open_in_new" className="text-base" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------- Pillars ----------------------------- */
+
+function PillarsSection() {
+  const pillars: { icon: string; title: string; body: string }[] = [
+    {
+      icon: "api",
+      title: "No business account, no SDK",
+      body: "Just point your app at relayer.1shotapi.com. No integration code on the wallet side, no vendor sign-up required from your users.",
+    },
+    {
+      icon: "bolt",
+      title: "Upgrade + transact in one action",
+      body: "Upgrade any EOA into an EIP-7702 smart account and execute a gas-abstracted transaction in the same call. One user signature, one atomic action.",
+    },
+    {
+      icon: "payments",
+      title: "Sponsor exactly what matters",
+      body: "Pay for 7702 upgrades, onboarding flows, or individual DeFi trades — granular per-user budgets, programmable policies, and revocable permissions.",
+    },
+    {
+      icon: "verified_user",
+      title: "Non-custodial by design",
+      body: "EIP-7715 grants bound by scope, amount, and expiry. Users stay in full control of their keys; you only ever see what they explicitly delegate.",
+    },
+  ];
+
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-10 md:mb-14">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Why teams choose it
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            The simplest path from &ldquo;user has no ETH&rdquo; to
+            &ldquo;transaction confirmed&rdquo;
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            A relayer built around the wallet standards that are actually
+            shipping — EIP-7702, EIP-7710, and EIP-7715 — with the operational
+            rigor to run in production.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-5">
+          {pillars.map((p) => (
+            <div
+              key={p.title}
+              className="rounded-2xl border border-slate-100 bg-slate-50/60 p-6 hover:border-cyan-200 hover:bg-white transition-colors"
+            >
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-5">
+                <Icon name={p.icon} className="text-[22px]" />
+              </div>
+              <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                {p.title}
+              </h3>
+              <p className="text-slate-600 text-sm leading-relaxed">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------- Visual / Flow --------------------------- */
+
+function VisualSection() {
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="order-2 lg:order-1">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            How a sponsored transaction flows
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+            One permission. Any transaction. You pick up the gas tab.
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+            Your user grants an EIP-7715 permission scoped to your app. From
+            that point on, you can submit transactions on their behalf — we
+            cover the gas, enforce the permission limits, and settle with you
+            on your schedule.
+          </p>
+          <ul className="grid gap-3">
+            {[
+              "Scoped by amount, window, network, and expiry",
+              "Revocable by the user at any time, from their wallet",
+              "Works with any EIP-7710 / 7715 compatible smart account",
+              "Pay your gas tab in USDC, USDT, or native token",
+            ].map((t) => (
+              <li key={t} className="flex items-start gap-3">
+                <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon name="check" className="text-[14px]" />
+                </span>
+                <span className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  {t}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="order-1 lg:order-2 flex items-center justify-center">
+          <PermissionsCard />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------- PRF wallet combo section --------------------- */
+
+function PrfComboSection() {
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="flex items-center justify-center">
+          <NetworkFeeCard />
+        </div>
+        <div>
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Better together
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+            Pair with the WebAuthn PRF Wallet for non-custodial stablecoin
+            payments in minutes
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+            Combine the relayer with our passkey-derived, XSS-hardened wallet
+            to ship reliable stablecoin payments from day one — no seed
+            phrases, no browser extensions, no custodian in the middle. Users
+            sign in with a passkey; you sponsor the gas.
+          </p>
+          <ul className="grid gap-3 mb-8">
+            {[
+              "Passkey-derived Ethereum key, generated in an isolated iframe",
+              "Pay gas in stablecoins — ETH balances optional",
+              "Zero custodial exposure on either side of the stack",
+            ].map((t) => (
+              <li key={t} className="flex items-start gap-3">
+                <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon name="check" className="text-[14px]" />
+                </span>
+                <span className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  {t}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="/solutions/webauthn-prf-wallet"
+            className="inline-flex items-center gap-2 text-[#1d7f8d] font-semibold hover:text-[#239aaa] transition-colors"
+          >
+            Explore the WebAuthn PRF Wallet
+            <Icon name="arrow_forward" className="text-base" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------- Compatibility ------------------------- */
+
+function CompatibilitySection() {
+  const wallets: { name: string; tag: string; logo?: string; icon?: string }[] = [
+    {
+      name: "OKX Wallet",
+      tag: "Smart account standard",
+      icon: "account_balance_wallet",
+    },
+    {
+      name: "MetaMask",
+      tag: "EIP-7710 smart accounts",
+      logo: "/images/logos/metamask.svg",
+    },
+  ];
+
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-t border-slate-100">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-10 md:mb-14">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Works out of the box
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Compatible with the wallets your users already have
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Built on open standards. If a wallet implements the smart-account
+            permissions spec, the relayer works with it — no integration code
+            on your side.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          {wallets.map((w) => (
+            <div
+              key={w.name}
+              className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 transition-colors"
+            >
+              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden">
+                {w.logo ? (
+                  <img
+                    src={w.logo}
+                    alt={`${w.name} logo`}
+                    className="w-8 h-8 object-contain"
+                  />
+                ) : (
+                  <Icon
+                    name={w.icon ?? "account_balance_wallet"}
+                    className="text-[#1d7f8d] text-[24px]"
+                  />
+                )}
+              </div>
+              <div className="min-w-0">
+                <div className="font-headline text-base font-bold text-slate-900">
+                  {w.name}
+                </div>
+                <div className="text-sm text-slate-500 truncate">{w.tag}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------- CTA --------------------------------- */
+
+function CtaSection() {
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-900 text-white">
+      <div className="max-w-4xl mx-auto text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-6 border border-white/10">
+          <Icon name="local_gas_station" className="text-sm" />
+          Start sponsoring
+        </div>
+        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
+          Your users shouldn&rsquo;t need ETH to use your app.
+        </h2>
+        <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
+          Point at <span className="font-mono text-cyan-300">relayer.1shotapi.com</span>,
+          grant a permission, and start sponsoring. No business contract
+          required.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href="https://app.1shotapi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors inline-flex items-center justify-center gap-2"
+          >
+            Launch the dashboard
+            <Icon name="arrow_outward" className="text-base" />
+          </a>
+          <a
+            href="https://docs.1shotapi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
+          >
+            Read the docs
+            <Icon name="open_in_new" className="text-base" />
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
