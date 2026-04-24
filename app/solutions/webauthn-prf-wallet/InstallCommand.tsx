@@ -27,9 +27,9 @@ export function InstallCommand({
   const isDark = variant === "dark";
 
   return (
-    <div className="flex flex-col gap-2 min-w-0 w-full sm:w-auto sm:inline-flex">
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-2 sm:w-auto sm:inline-flex">
       <div
-        className={`text-[10px] font-label font-bold uppercase tracking-widest sm:tracking-[0.3em] leading-snug ${
+        className={`max-w-full text-[10px] font-label font-bold uppercase tracking-wide sm:tracking-widest md:tracking-[0.3em] leading-snug [overflow-wrap:anywhere] ${
           isDark ? "text-slate-400" : "text-slate-500"
         }`}
       >

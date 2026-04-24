@@ -35,7 +35,7 @@ export default function WebAuthnPrfWalletPage() {
 
 function HeroSection() {
   return (
-    <section className="relative py-16 md:py-28 px-5 sm:px-8 overflow-hidden bg-slate-50">
+    <section className="relative w-full min-w-0 max-w-full overflow-x-clip py-16 md:py-28 px-5 sm:px-8 bg-slate-50">
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none opacity-[0.15]"
@@ -47,29 +47,29 @@ function HeroSection() {
       />
       <div
         aria-hidden
-        className="absolute top-0 right-1/4 w-[32rem] h-[32rem] bg-cyan-100/40 blur-[140px] rounded-full -mt-48 pointer-events-none"
+        className="absolute top-0 right-1/4 w-[32rem] max-w-[100vw] h-[32rem] bg-cyan-100/40 blur-[140px] rounded-full -mt-48 pointer-events-none"
       />
-      <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
-            <Icon name="fingerprint" className="text-sm" />
-            Passkey-native wallet pattern
+      <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center">
+        <div className="min-w-0 w-full max-w-full">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-widest mb-6 border border-cyan-100">
+            <Icon name="fingerprint" className="text-sm shrink-0" />
+            <span className="leading-tight">Passkey-native wallet pattern</span>
           </div>
-          <h1 className="font-headline text-[26px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.1] sm:leading-[1.05] break-words [hyphens:auto]">
-            Embedded,{" "}
+          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] [overflow-wrap:anywhere] [hyphens:auto]">
+            The embedded,{" "}
             <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-              non-custodial wallet infrastructure
+              non-custodial wallet
             </span>{" "}
             you fully own.
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8">
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
             Ship a passkey-powered Ethereum wallet experience that is secure by
             design, easy for users, and entirely under your control. Your app
             derives wallet keys from WebAuthn PRF, runs signing in an isolated
             iframe, and keeps private keys out of your backend forever.
           </p>
 
-          <ul className="grid sm:grid-cols-3 gap-3 mb-10">
+          <ul className="grid sm:grid-cols-3 gap-3 mb-10 min-w-0">
             {[
               "No browser extension dependency",
               "No vendor lock-in",
@@ -77,23 +77,23 @@ function HeroSection() {
             ].map((t) => (
               <li
                 key={t}
-                className="flex items-start gap-2 bg-white rounded-xl border border-slate-100 px-3 py-2.5 text-sm font-semibold text-slate-800"
+                className="flex min-w-0 items-start gap-2 bg-white rounded-xl border border-slate-100 px-3 py-2.5 text-sm font-semibold text-slate-800"
               >
                 <Icon
                   name="block"
                   className="text-[#239aaa] text-[18px] shrink-0 mt-0.5"
                 />
-                <span>{t}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">{t}</span>
               </li>
             ))}
           </ul>
 
-          <div className="flex">
+          <div className="flex w-full min-w-0">
             <InstallCommand variant="light" />
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative w-full min-w-0 max-w-full">
           <ArchitectureDiagram />
         </div>
       </div>
@@ -109,38 +109,38 @@ function ArchitectureDiagram() {
     { icon: "shield_lock", label: "Iframe signer", sub: "Isolated · same-origin" },
   ];
   return (
-    <div className="relative bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/60 p-6 md:p-7">
-      <div className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-4">
+    <div className="relative w-full min-w-0 max-w-full overflow-hidden bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/60 p-4 sm:p-6 md:p-7">
+      <div className="text-[10px] font-label font-bold uppercase tracking-wider sm:tracking-[0.3em] text-[#239aaa] mb-4 [overflow-wrap:anywhere]">
         Architecture
       </div>
 
       {/* Client pipeline */}
-      <div className="rounded-2xl border border-cyan-100 bg-gradient-to-br from-cyan-50/60 to-white p-4 mb-4">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
+      <div className="min-w-0 rounded-2xl border border-cyan-100 bg-gradient-to-br from-cyan-50/60 to-white p-3 sm:p-4 mb-4">
+        <div className="flex min-w-0 items-center justify-between gap-2 mb-3">
+          <span className="min-w-0 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-widest text-slate-500 [overflow-wrap:anywhere]">
             Client · secure zone
           </span>
           <Icon
             name="lock"
-            className="text-[#239aaa] text-[16px]"
+            className="shrink-0 text-[#239aaa] text-[16px]"
           />
         </div>
-        <ol className="flex flex-col gap-2">
+        <ol className="flex min-w-0 flex-col gap-2">
           {clientNodes.map((n, i) => (
-            <li key={n.label} className="relative group/step">
+            <li key={n.label} className="relative min-w-0 group/step">
               <div
-                className="flex items-center gap-3 bg-white border border-slate-100 rounded-xl px-3 py-2.5 shadow-sm transition-all duration-200 ease-out group-hover/step:-translate-y-0.5 group-hover/step:border-[#239aaa]/50 group-hover/step:shadow-md group-hover/step:shadow-cyan-100/60"
+                className="flex min-w-0 items-center gap-2.5 sm:gap-3 bg-white border border-slate-100 rounded-xl px-2.5 sm:px-3 py-2.5 shadow-sm transition-all duration-200 ease-out group-hover/step:-translate-y-0.5 group-hover/step:border-[#239aaa]/50 group-hover/step:shadow-md group-hover/step:shadow-cyan-100/60"
               >
                 <span
-                  className="w-8 h-8 rounded-lg bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 transition-all duration-200 ease-out group-hover/step:bg-[#239aaa] group-hover/step:text-white group-hover/step:scale-110"
+                  className="h-8 w-8 overflow-hidden rounded-lg bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 transition-all duration-200 ease-out group-hover/step:bg-[#239aaa] group-hover/step:text-white group-hover/step:scale-110"
                 >
                   <Icon name={n.icon} className="text-[18px]" />
                 </span>
-                <div className="min-w-0">
-                  <div className="font-headline font-bold text-slate-900 text-sm leading-tight transition-colors duration-200 group-hover/step:text-[#1d7f8d]">
+                <div className="min-w-0 flex-1">
+                  <div className="font-headline font-bold text-slate-900 text-sm leading-tight transition-colors duration-200 group-hover/step:text-[#1d7f8d] [overflow-wrap:anywhere]">
                     {n.label}
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5 truncate">
+                  <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 min-w-0 [overflow-wrap:anywhere]">
                     {n.sub}
                   </div>
                 </div>
@@ -156,46 +156,46 @@ function ArchitectureDiagram() {
             </li>
           ))}
         </ol>
-        <div className="mt-3 flex items-center gap-2 bg-white/80 border border-cyan-100 rounded-lg px-3 py-2">
+        <div className="mt-3 flex min-w-0 items-start gap-2 bg-white/80 border border-cyan-100 rounded-lg px-2.5 sm:px-3 py-2">
           <Icon
             name="draw"
-            className="text-[#239aaa] text-[18px] shrink-0"
+            className="text-[#239aaa] text-[18px] shrink-0 mt-0.5"
           />
-          <div className="text-[11px] text-slate-700 font-semibold">
+          <div className="min-w-0 text-[10px] sm:text-[11px] text-slate-700 font-semibold [overflow-wrap:anywhere]">
             Out: signatures only · keys never leave the iframe
           </div>
         </div>
       </div>
 
       {/* Server zone */}
-      <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
+      <div className="min-w-0 rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4">
+        <div className="flex min-w-0 items-center justify-between gap-2 mb-3">
+          <span className="min-w-0 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-widest text-slate-500 [overflow-wrap:anywhere]">
             Server zone
           </span>
-          <Icon name="cloud" className="text-slate-400 text-[16px]" />
+          <Icon name="cloud" className="shrink-0 text-slate-400 text-[16px]" />
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          <div className="flex items-center gap-2 bg-white border border-slate-100 rounded-lg px-3 py-2">
+        <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="flex min-w-0 items-center gap-2 bg-white border border-slate-100 rounded-lg px-2.5 sm:px-3 py-2">
             <Icon
               name="shuffle"
-              className="text-slate-600 text-[16px] shrink-0"
+              className="shrink-0 text-slate-600 text-[16px]"
             />
-            <span className="text-[11px] font-semibold text-slate-700">
+            <span className="min-w-0 text-[10px] sm:text-[11px] font-semibold text-slate-700 [overflow-wrap:anywhere]">
               Challenge
             </span>
           </div>
-          <div className="flex items-center gap-2 bg-white border border-slate-100 rounded-lg px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2 bg-white border border-slate-100 rounded-lg px-2.5 sm:px-3 py-2">
             <Icon
               name="verified"
-              className="text-slate-600 text-[16px] shrink-0"
+              className="shrink-0 text-slate-600 text-[16px]"
             />
-            <span className="text-[11px] font-semibold text-slate-700">
+            <span className="min-w-0 text-[10px] sm:text-[11px] font-semibold text-slate-700 [overflow-wrap:anywhere]">
               Verify signature
             </span>
           </div>
         </div>
-        <div className="mt-3 text-[11px] italic text-slate-500 leading-snug">
+        <div className="mt-3 text-[10px] sm:text-[11px] italic text-slate-500 leading-snug [overflow-wrap:anywhere]">
           No private keys. No PRF output. No derived material. Ever.
         </div>
       </div>
@@ -710,7 +710,7 @@ function ComparisonSection() {
             How it compares
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Three wallet models, side-by-side. Swipe horizontally on mobile.
+            Three wallet models, side-by-side.
           </p>
         </div>
 
@@ -793,7 +793,7 @@ function SequenceFlowSection() {
       { from: 0, to: 2, label: "Biometric OK", tone: "reply" },
       { from: 2, to: 2, label: "HKDF → secp256k1" },
       { from: 2, to: 3, label: "Auth response" },
-      { from: 3, to: 2, label: "Session + address", tone: "reply" },
+      { from: 3, to: 2, label: "Session", tone: "reply" },
       { from: 2, to: 1, label: "Ready · address only", tone: "reply" },
     ];
   return (
