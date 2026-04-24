@@ -14,9 +14,8 @@ const solutions: SolutionItem[] = [
   {
     label: "Self-service Web3 Platform",
     description: "Build a custom solution with our SDK and API.",
-    href: "https://app.1shotapi.com",
+    href: "/solutions/devplatform",
     icon: "dashboard",
-    external: true,
   },
   {
     label: "Gas-Abstraction Relayer",

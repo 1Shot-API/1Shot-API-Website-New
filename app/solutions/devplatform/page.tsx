@@ -1,0 +1,608 @@
+import type { Metadata } from "next";
+import { Nav } from "../../components/Nav";
+import { Footer } from "../../components/Footer";
+import { Icon } from "../../components/Icon";
+
+export const metadata: Metadata = {
+  title:
+    "Self-service Web3 Platform | 1Shot API",
+  description:
+    "Institutional-grade server wallets, prebuilt smart-contract skills, a unified transaction dashboard, and real-time webhooks — all in one developer platform.",
+};
+
+export default function DevPlatformPage() {
+  return (
+    <>
+      <Nav />
+      <main className="pt-20">
+        <HeroSection />
+        <PillarsSection />
+        <WalletsMockSection />
+        <TransactionsMockSection />
+        <CtaSection />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+/* ------------------------------ Hero ------------------------------ */
+
+function HeroSection() {
+  return (
+    <section className="relative w-full min-w-0 max-w-full overflow-x-clip py-16 md:py-24 px-5 sm:px-8 bg-slate-50">
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none opacity-[0.15]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 2px 2px, #94a3b8 1px, transparent 0)",
+          backgroundSize: "40px 40px",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute top-0 right-1/4 w-[32rem] max-w-[100vw] h-[32rem] bg-cyan-100/40 blur-[140px] rounded-full -mt-48 pointer-events-none"
+      />
+
+      <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
+          <Icon name="dashboard" className="text-sm" />
+          Self-service Web3 Platform
+        </div>
+        <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-3xl [overflow-wrap:anywhere]">
+          One platform to ship{" "}
+          <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
+            production-grade Web3
+          </span>{" "}
+          — without the boilerplate.
+        </h1>
+        <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mb-10">
+          Server wallets, prebuilt contract skills, a unified transaction
+          dashboard, and real-time webhooks. The full stack for teams building
+          agents, neobanks, and money flows on EVM.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="https://app.1shotapi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#239aaa] px-6 py-3 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
+          >
+            Launch the dashboard
+            <Icon name="arrow_outward" className="text-base" />
+          </a>
+          <a
+            href="https://docs.1shotapi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+          >
+            View documentation
+            <Icon name="open_in_new" className="text-base" />
+          </a>
+        </div>
+
+        <div className="mt-8">
+          <div className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-500 mb-3">
+            Plug the 1Shot MCP into your coding agent
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="https://cursor.com/en-US/install-mcp?name=1Shot%20API&config=eyJ1cmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIiwidHJhbnNwb3J0Ijoic3RyZWFtYWJsZUh0dHAiLCJhdXRoIjp7IkNMSUVOVF9JRCI6IlA1SmR1dzgwdnBWQUlOZ1c4bG5Od2dhazlBTGdmQklTIiwic2NvcGVzIjpbIm9wZW5pZCIsInByb2ZpbGUiLCJlbWFpbCIsIm9mZmxpbmVfYWNjZXNzIl19LCJoZWFkZXJzIjp7fX0%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex transition-transform hover:-translate-y-0.5"
+              aria-label="Add 1Shot API MCP to Cursor"
+            >
+              <img
+                src="/images/logos/agents/add-to-cursor.svg"
+                alt="Add to Cursor"
+                className="h-8 w-auto"
+              />
+            </a>
+            <a
+              href="https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IjFTaG90IEFQSSIsImJhc2VVcmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIn0="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex transition-transform hover:-translate-y-0.5"
+              aria-label="Add 1Shot API MCP to Replit"
+            >
+              <img
+                src="/images/logos/agents/add-to-replit.svg"
+                alt="Add to Replit"
+                className="h-9 w-auto"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------ Pillars ------------------------------ */
+
+function PillarsSection() {
+  const pillars: { icon: string; title: string; body: string }[] = [
+    {
+      icon: "inventory_2",
+      title: "Import verified contracts or bring your own",
+      body: "Pull from the 1Shot Prompts library of pre-verified smart contracts, or generate endpoints for any custom, unverified contract with an ABI.",
+    },
+    {
+      icon: "groups",
+      title: "Unlimited team members",
+      body: "Invite your whole org at no extra cost. Role-based access, per-project permissions, and SSO-friendly auth out of the box.",
+    },
+    {
+      icon: "receipt_long",
+      title: "Unified transaction history dashboard",
+      body: "Every API-driven tx across every chain in one view — status, gas, counterparties, and calldata. Export to CSV in one click.",
+    },
+    {
+      icon: "webhook",
+      title: "Webhook events for real-time status",
+      body: "Subscribe to confirmations, failures, and mempool events. Signed payloads, automatic retries, and per-project delivery logs.",
+    },
+    {
+      icon: "hub",
+      title: "Most popular EVM chains supported",
+      body: "Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche, Linea, and more — with consistent APIs across every network.",
+    },
+  ];
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-10 md:mb-14">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            What you get
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            A complete backend for any Web3 product
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Batteries-included infrastructure so your team can focus on product
+            instead of plumbing.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {pillars.map((p) => (
+            <div
+              key={p.title}
+              className="rounded-2xl border border-slate-100 bg-slate-50/60 p-6 hover:border-cyan-200 hover:bg-white transition-colors"
+            >
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-5">
+                <Icon name={p.icon} className="text-[22px]" />
+              </div>
+              <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                {p.title}
+              </h3>
+              <p className="text-slate-600 text-sm leading-relaxed">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------- Server Wallets mock ------------------------- */
+
+function WalletsMockSection() {
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="order-2 lg:order-1">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Server wallets
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+            Institutional-grade signing, managed for you
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+            Programmatic signing wallets across every supported chain, with
+            real-time balance tracking, role-scoped access, and keys secured in
+            Google KMS. Provision a wallet in seconds — no HSM operator
+            required.
+          </p>
+          <ul className="grid gap-3">
+            {[
+              "Per-project spending limits and approvers",
+              "Balance & asset-distribution analytics out of the box",
+              "Unlimited team members across your organization",
+            ].map((t) => (
+              <li key={t} className="flex items-start gap-3">
+                <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon name="check" className="text-[14px]" />
+                </span>
+                <span className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  {t}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="order-1 lg:order-2">
+          <ServerWalletsMock />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ServerWalletsMock() {
+  const wallets: {
+    name: string;
+    chainLabel: string;
+    chainLogo: string;
+    addr: string;
+    bal: string;
+  }[] = [
+    {
+      name: "Main Treasury",
+      chainLabel: "Ethereum",
+      chainLogo: "/images/logos/networks/ethereum-eth-logo.png",
+      addr: "0x71C...4f32",
+      bal: "1.2 ETH",
+    },
+    {
+      name: "Op-Stack Deployer",
+      chainLabel: "Optimism",
+      chainLogo: "/images/logos/networks/optimism-logo.png",
+      addr: "0x2aF...9e21",
+      bal: "0.05 ETH",
+    },
+    {
+      name: "Gas Reserve",
+      chainLabel: "Polygon",
+      chainLogo: "/images/logos/networks/polygon-logo.png",
+      addr: "0x99B...d221",
+      bal: "120 POL",
+    },
+    {
+      name: "L2 Liquidity",
+      chainLabel: "Base",
+      chainLogo: "/images/logos/networks/coinbase-base-logo.png",
+      addr: "0x4bE...71ca",
+      bal: "0.23 ETH",
+    },
+  ];
+
+  return (
+    <div className="relative w-full max-w-[560px] mx-auto rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60 overflow-hidden select-none">
+      {/* Chain filter */}
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-100 bg-slate-50/70">
+        <div className="flex items-center gap-1.5 text-[12px] font-semibold overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <span className="px-3 py-1.5 rounded-md bg-slate-200/70 text-slate-900 whitespace-nowrap">
+            All chains
+          </span>
+          <span className="px-3 py-1.5 text-slate-500 whitespace-nowrap">
+            Ethereum
+          </span>
+          <span className="px-3 py-1.5 text-slate-500 whitespace-nowrap">
+            Polygon
+          </span>
+          <span className="px-3 py-1.5 text-slate-500 whitespace-nowrap">
+            Base
+          </span>
+        </div>
+        <div className="flex items-center gap-3 text-slate-400 shrink-0">
+          <Icon name="filter_alt" className="text-[18px]" />
+          <Icon name="download" className="text-[18px]" />
+        </div>
+      </div>
+
+      {/* Column headers */}
+      <div
+        className="grid items-center gap-3 px-4 py-3 text-[9px] font-bold uppercase tracking-widest text-slate-400 border-b border-slate-100"
+        style={{ gridTemplateColumns: "1.5fr 1fr 1fr 1fr" }}
+      >
+        <span>Wallet name</span>
+        <span>Chain</span>
+        <span>Address</span>
+        <span className="text-right">Balance</span>
+      </div>
+
+      {/* Rows */}
+      <div className="divide-y divide-slate-100">
+        {wallets.map((w) => (
+          <div
+            key={w.name}
+            className="grid items-center gap-3 px-4 py-5 text-[12px]"
+            style={{ gridTemplateColumns: "1.5fr 1fr 1fr 1fr" }}
+          >
+            <div className="flex items-center min-w-0">
+              <span className="font-semibold text-slate-900 truncate">
+                {w.name}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 min-w-0">
+              <img
+                src={w.chainLogo}
+                alt=""
+                aria-hidden="true"
+                className="w-5 h-5 rounded-full shrink-0 object-cover"
+              />
+              <span className="text-slate-700 truncate">{w.chainLabel}</span>
+            </div>
+            <span className="font-mono text-[10px] text-slate-600 bg-cyan-50/70 rounded px-1.5 py-0.5 w-fit truncate">
+              {w.addr}
+            </span>
+            <span className="font-semibold text-slate-900 text-right">
+              {w.bal}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-slate-100 bg-slate-50/60 text-[11px]">
+        <span className="text-slate-500">Showing 4 of 24 wallets</span>
+        <div className="flex items-center gap-1.5 font-semibold">
+          <span className="px-2.5 py-1 rounded-md text-slate-400 whitespace-nowrap">
+            Previous
+          </span>
+          <span className="w-7 h-7 rounded-md bg-[#239aaa] text-white flex items-center justify-center">
+            1
+          </span>
+          <span className="w-7 h-7 rounded-md border border-slate-200 text-slate-700 flex items-center justify-center">
+            2
+          </span>
+          <span className="w-7 h-7 rounded-md border border-slate-200 text-slate-700 flex items-center justify-center">
+            3
+          </span>
+          <span className="px-2.5 py-1 rounded-md border border-slate-200 text-slate-700 whitespace-nowrap">
+            Next
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------------- Transaction history mock ---------------------- */
+
+function TransactionsMockSection() {
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div>
+          <TransactionsMock />
+        </div>
+        <div>
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Unified transaction history
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+            Every API-driven tx, in one timeline
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+            Drop into any environment and see throughput, success rate, and
+            average gas at a glance. Drill into a single transaction for full
+            metadata — block, gas limit, program interaction, and re-runnable
+            calldata.
+          </p>
+          <ul className="grid gap-3">
+            {[
+              "Filter by status (success / pending / failed) or advanced rules",
+              "Attach semantically searchable memo fields to transactions for auditing and debugging",
+              "Signed webhook events for real-time confirmations and failures",
+              "CSV export for finance and compliance workflows",
+            ].map((t) => (
+              <li key={t} className="flex items-start gap-3">
+                <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon name="check" className="text-[14px]" />
+                </span>
+                <span className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  {t}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TransactionsMock() {
+  return (
+    <div className="relative w-full max-w-[560px] mx-auto rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60 overflow-hidden select-none">
+      {/* Filter tabs */}
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-100 bg-slate-50/70">
+        <div className="flex items-center gap-1 text-[11px] font-semibold overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[#1d7f8d] shadow-sm whitespace-nowrap">
+            All transactions
+          </span>
+          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">Confirmed</span>
+          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">Pending</span>
+          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">Failed</span>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 whitespace-nowrap shrink-0">
+          <Icon name="filter_alt" className="text-[16px]" />
+          Advanced filters
+        </span>
+      </div>
+
+      {/* Column headers */}
+      <div
+        className="grid items-center gap-2 px-4 py-2.5 text-[9px] font-bold uppercase tracking-widest text-slate-400 border-b border-slate-100"
+        style={{ gridTemplateColumns: "0.8fr 1fr 1.1fr 1fr 1fr 0.8fr" }}
+      >
+        <span>Status</span>
+        <span>Signature / ID</span>
+        <span>Method</span>
+        <span>Amount</span>
+        <span>Wallet</span>
+        <span className="text-right">Timestamp</span>
+      </div>
+
+      <div className="divide-y divide-slate-100">
+        <TxRow
+          status="success"
+          sig="5xR9...4zWp"
+          method="Mint NFT"
+          amount="0.05 ETH"
+          wallet="Primary Vault"
+          when="2 mins ago"
+        />
+        <TxRow
+          status="pending"
+          sig="2aB7...9kLm"
+          method="Token Swap"
+          amount="0.01 ETH"
+          wallet="Hot Wallet #2"
+          when="8 mins ago"
+          expanded
+        />
+      </div>
+    </div>
+  );
+}
+
+function TxRow({
+  status,
+  sig,
+  method,
+  amount,
+  wallet,
+  when,
+  expanded,
+}: {
+  status: "success" | "pending" | "failed";
+  sig: string;
+  method: string;
+  amount: string;
+  wallet: string;
+  when: string;
+  expanded?: boolean;
+}) {
+  const pill =
+    status === "success"
+      ? "text-emerald-600"
+      : status === "pending"
+        ? "text-[#1d7f8d]"
+        : "text-rose-600";
+  const pillBg =
+    status === "success"
+      ? "bg-emerald-50 border-emerald-100"
+      : status === "pending"
+        ? "bg-cyan-50 border-cyan-100"
+        : "bg-rose-50 border-rose-100";
+  const dot =
+    status === "success"
+      ? "bg-emerald-500"
+      : status === "pending"
+        ? "bg-[#239aaa]"
+        : "bg-rose-500";
+  return (
+    <div>
+      <div
+        className="grid items-center px-4 py-3 gap-2 text-[12px]"
+        style={{ gridTemplateColumns: "0.8fr 1fr 1.1fr 1fr 1fr 0.8fr" }}
+      >
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-semibold capitalize w-fit ${pillBg} ${pill}`}
+        >
+          <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
+          {status}
+        </span>
+        <span className="font-mono text-[10px] text-slate-500 truncate">
+          {sig}
+        </span>
+        <span className="font-semibold text-slate-900 truncate min-w-0">
+          {method}
+        </span>
+        <span className="font-semibold text-slate-900 truncate">{amount}</span>
+        <span className="text-slate-600 truncate">{wallet}</span>
+        <span className="text-slate-400 text-right truncate">{when}</span>
+      </div>
+      {expanded ? (
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 px-4 pb-8 pt-0 text-[10px] bg-slate-50/70">
+          <div className="pt-3">
+            <div className="font-bold uppercase tracking-widest text-slate-400 mb-1">
+              Transaction metadata
+            </div>
+            <div className="flex justify-between text-slate-500">
+              <span>Block number</span>
+              <span className="text-slate-600 font-mono">248,192,044</span>
+            </div>
+            <div className="flex justify-between text-slate-500">
+              <span>Gas limit</span>
+              <span className="text-slate-600 font-mono">21,000</span>
+            </div>
+            <div className="flex justify-between text-slate-500">
+              <span>Priority fee</span>
+              <span className="text-slate-600 font-mono">0.0001 ETH</span>
+            </div>
+          </div>
+          <div className="pt-3">
+            <div className="font-bold uppercase tracking-widest text-slate-400 mb-1">
+              Program interaction
+            </div>
+            <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg p-2">
+              <span className="w-7 h-7 rounded-md bg-[#239aaa] text-white flex items-center justify-center shrink-0">
+                <Icon name="code" className="text-[14px]" />
+              </span>
+              <div className="min-w-0">
+                <div className="font-semibold text-slate-900 truncate">
+                  Uniswap V4 Router
+                </div>
+                <div className="font-mono text-slate-500 truncate">
+                  0x0000…7ff9
+                </div>
+              </div>
+            </div>
+          </div>
+          <span className="self-end inline-flex rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-semibold text-slate-700 whitespace-nowrap">
+            View on explorer
+          </span>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/* --------------------------------- CTA --------------------------------- */
+
+function CtaSection() {
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-900 text-white">
+      <div className="max-w-4xl mx-auto text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-6 border border-white/10">
+          <Icon name="dashboard" className="text-sm" />
+          Start free
+        </div>
+        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
+          Get startedin under a minute.
+        </h2>
+        <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
+          Sign in, spin up a server wallet, import a contract skill, and start
+          sending real transactions — no call with sales required.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href="https://app.1shotapi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors inline-flex items-center justify-center gap-2"
+          >
+            Launch the dashboard
+            <Icon name="arrow_outward" className="text-base" />
+          </a>
+          <a
+            href="https://docs.1shotapi.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
+          >
+            Read the docs
+            <Icon name="open_in_new" className="text-base" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
