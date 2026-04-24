@@ -104,7 +104,7 @@ function PillarsSection() {
     {
       icon: "api",
       title: "No business account, no SDK",
-      body: "Just point your app at relayer.1shotapi.com. No integration code on the wallet side, no vendor sign-up required from your users.",
+      body: "Just point your app at relayer.1shotapi.com. No special integration code on the wallet side, no vendor sign-up required from your users.",
     },
     {
       icon: "bolt",
@@ -114,7 +114,7 @@ function PillarsSection() {
     {
       icon: "payments",
       title: "Sponsor exactly what matters",
-      body: "Pay for 7702 upgrades, onboarding flows, or individual DeFi trades — granular per-user budgets, programmable policies, and revocable permissions.",
+      body: "Perform 7702 upgrades, token transfers or DeFi trades — sponsor your users or lets them pay in stablecoins they already have.",
     },
     {
       icon: "verified_user",
@@ -173,20 +173,19 @@ function VisualSection() {
             How a sponsored transaction flows
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
-            One permission. Any transaction. You pick up the gas tab.
+          Building on MetaMask Smart Accounts?
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
-            Your user grants an EIP-7715 permission scoped to your app. From
+            Save you and your customers money by upgrading to a smart account 
+            with EIP-7702. Your user grants an EIP-7715 permission scoped to your app. From
             that point on, you can submit transactions on their behalf — we
-            cover the gas, enforce the permission limits, and settle with you
-            on your schedule.
+            provide the gas and get the transaction confirmed.
           </p>
           <ul className="grid gap-3">
             {[
-              "Scoped by amount, window, network, and expiry",
-              "Revocable by the user at any time, from their wallet",
-              "Works with any EIP-7710 / 7715 compatible smart account",
-              "Pay your gas tab in USDC, USDT, or native token",
+              "Save up to 50% on gas costs compated to EIP-4337",
+              "Pay your gas tab in USDC, USDT, or any popular stablecoin",
+              "Works with canonical EIP-7710 smart contract deployments"
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
