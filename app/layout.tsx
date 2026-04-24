@@ -200,7 +200,7 @@ export default function RootLayout({
           }}
         />
         <JsonLd data={[ORGANIZATION_JSONLD, WEBSITE_JSONLD]} />
-        <Analytics />
+        <Analytics ga4Id="G-EDEV8QK0H0" />
       </head>
       <body>{children}</body>
     </html>
