@@ -138,7 +138,7 @@ function PillarsSection() {
     {
       icon: "receipt_long",
       title: "Unified transaction history dashboard",
-      body: "Every API-driven tx across every chain in one view — status, gas, counterparties, and calldata. Export to CSV in one click.",
+      body: "Every API-driven tx across every chain in one view — status, gas, counterparties, and calldata. Export full transaction history.",
     },
     {
       icon: "webhook",
@@ -389,7 +389,7 @@ function TransactionsMockSection() {
               "Filter by status (success / pending / failed) or advanced rules",
               "Attach semantically searchable memo fields to transactions for auditing and debugging",
               "Signed webhook events for real-time confirmations and failures",
-              "CSV export for finance and compliance workflows",
+              "Export history for finance and compliance workflows",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
