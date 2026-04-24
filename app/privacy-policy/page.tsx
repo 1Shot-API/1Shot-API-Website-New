@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
+import { absoluteUrl } from "../lib/site";
+
+const PATH = "/privacy-policy";
+const TITLE = "Privacy Policy";
+const DESCRIPTION =
+  "Learn how 1Shot API collects, uses, and protects your personal information.";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | 1Shot API",
-  description:
-    "Learn how 1Shot API collects, uses, and protects your personal information.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: absoluteUrl(PATH),
+    type: "website",
+  },
+  twitter: { title: TITLE, description: DESCRIPTION },
 };
 
 export default function PrivacyPolicyPage() {

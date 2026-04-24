@@ -344,6 +344,10 @@ function ChainDropdown({
               <img
                 src={selectedInfo.logo}
                 alt={selectedInfo.name}
+                width={16}
+                height={16}
+                loading="lazy"
+                decoding="async"
                 className="w-4 h-4 object-contain"
               />
             )}
@@ -387,6 +391,10 @@ function ChainDropdown({
                   <img
                     src={info.logo}
                     alt={info.name}
+                    width={16}
+                    height={16}
+                    loading="lazy"
+                    decoding="async"
                     className="w-4 h-4 object-contain"
                   />
                 )}
@@ -446,6 +454,10 @@ function PromptCard({ prompt }: { prompt: ContractDescriptionModel }) {
         <img
           src={avatarUrl}
           alt={`${prompt.name} logo`}
+          width={56}
+          height={56}
+          loading="lazy"
+          decoding="async"
           className="w-14 h-14 rounded-2xl object-cover border border-slate-100 bg-slate-50"
         />
         <div className="flex flex-col items-end">
@@ -479,6 +491,10 @@ function PromptCard({ prompt }: { prompt: ContractDescriptionModel }) {
             <img
               src={chainInfo.logo}
               alt={chainInfo.name}
+              width={16}
+              height={16}
+              loading="lazy"
+              decoding="async"
               className="w-4 h-4 object-contain"
             />
           )}

@@ -3,12 +3,42 @@ import Link from "next/link";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { Icon } from "../components/Icon";
+import { JsonLd } from "../components/JsonLd";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../lib/site";
 import { BLOG_POSTS } from "../lib/blog";
 
+const PATH = "/blog";
+const TITLE = "Blog";
+const DESCRIPTION =
+  "Product updates, customer stories, and technical notes from the 1Shot API team.";
+
 export const metadata: Metadata = {
-  title: "Blog | 1Shot API",
-  description:
-    "Product updates, customer stories, and technical notes from the 1Shot API team.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: absoluteUrl(PATH),
+    type: "website",
+  },
+  twitter: { title: TITLE, description: DESCRIPTION },
+};
+
+const BLOG_JSONLD = {
+  "@type": "Blog",
+  name: "1Shot API Blog",
+  description: DESCRIPTION,
+  url: absoluteUrl(PATH),
+  publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  blogPost: BLOG_POSTS.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    url: absoluteUrl(`/blog/${post.slug}`),
+    datePublished: post.date,
+    dateModified: post.date,
+  })),
 };
 
 function formatDate(iso: string) {
@@ -23,6 +53,7 @@ function formatDate(iso: string) {
 export default function BlogIndexPage() {
   return (
     <>
+      <JsonLd data={BLOG_JSONLD} />
       <Nav />
       <main className="pt-20">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16 md:py-24">

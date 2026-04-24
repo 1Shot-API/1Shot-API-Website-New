@@ -2,16 +2,51 @@ import type { Metadata } from "next";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
+import { JsonLd } from "../../components/JsonLd";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
+
+const PATH = "/solutions/conduit";
+const TITLE = "1Shot Conduit | Agentic Web3 on EIP-7710/7715";
+const DESCRIPTION =
+  "Turn any wallet into an agent-ready wallet. 1Shot Conduit is a non-custodial permission relayer, LLM-native API, and whitelabel UI built on EIP-7710/7715 — so any LLM can transact for a user within limits they signed.";
 
 export const metadata: Metadata = {
-  title: "1Shot Conduit | Agentic Web3 on EIP-7710/7715",
-  description:
-    "Turn any wallet into an agent-ready wallet. 1Shot Conduit is a non-custodial permission relayer, LLM-native API, and whitelabel UI built on EIP-7710/7715 — so any LLM can transact for a user within limits they signed.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: absoluteUrl(PATH),
+    type: "website",
+  },
+  twitter: { title: TITLE, description: DESCRIPTION },
+};
+
+const SERVICE_JSONLD = {
+  "@type": "Service",
+  name: "1Shot Conduit",
+  serviceType: "Agentic Web3 permission relayer",
+  description: DESCRIPTION,
+  url: absoluteUrl(PATH),
+  provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  areaServed: "Global",
+  category: "Web3 Infrastructure",
+};
+
+const BREADCRUMB_JSONLD = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
+    { "@type": "ListItem", position: 3, name: "1Shot Conduit", item: absoluteUrl(PATH) },
+  ],
 };
 
 export default function ConduitPage() {
   return (
     <>
+      <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD]} />
       <Nav />
       <main className="pt-20">
         <HeroSection />
@@ -474,6 +509,11 @@ function AgentSelectMock() {
                 <img
                   src={a.logo}
                   alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain"
                 />
               </div>

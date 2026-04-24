@@ -2,17 +2,52 @@ import type { Metadata } from "next";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
+import { JsonLd } from "../../components/JsonLd";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
 import { InstallCommand } from "./InstallCommand";
 
+const PATH = "/solutions/webauthn-prf-wallet";
+const TITLE = "WebAuthn PRF Wallet | Embedded Non-Custodial Wallet Infrastructure";
+const DESCRIPTION =
+  "Ship a passkey-powered Ethereum wallet experience that is secure by design, easy for users, and entirely under your control. No extensions, no vendor lock-in, no custody risk.";
+
 export const metadata: Metadata = {
-  title: "WebAuthn PRF Wallet | Embedded Non-Custodial Wallet Infrastructure",
-  description:
-    "Ship a passkey-powered Ethereum wallet experience that is secure by design, easy for users, and entirely under your control. No extensions, no vendor lock-in, no custody risk.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: absoluteUrl(PATH),
+    type: "website",
+  },
+  twitter: { title: TITLE, description: DESCRIPTION },
+};
+
+const SERVICE_JSONLD = {
+  "@type": "Service",
+  name: "1Shot WebAuthn PRF Wallet",
+  serviceType: "Embedded non-custodial wallet infrastructure",
+  description: DESCRIPTION,
+  url: absoluteUrl(PATH),
+  provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  areaServed: "Global",
+  category: "Web3 Infrastructure",
+};
+
+const BREADCRUMB_JSONLD = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
+    { "@type": "ListItem", position: 3, name: "WebAuthn PRF Wallet", item: absoluteUrl(PATH) },
+  ],
 };
 
 export default function WebAuthnPrfWalletPage() {
   return (
     <>
+      <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD]} />
       <Nav />
       <main className="pt-20">
         <HeroSection />

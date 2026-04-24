@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type SolutionItem = {
@@ -115,13 +116,14 @@ export function Nav() {
   return (
     <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm shadow-cyan-900/5 transition-all">
       <div className="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto">
-        <a
+        <Link
           href="/"
           className="text-2xl font-black text-[#239aaa] tracking-tighter shrink-0"
           onClick={closeAll}
+          aria-label="1Shot API — home"
         >
           1Shot API
-        </a>
+        </Link>
 
         <div className="hidden md:flex items-center space-x-8">
           {links.map((link) =>
@@ -152,51 +154,76 @@ export function Nav() {
                     role="menu"
                     className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[28rem] bg-white rounded-2xl border border-slate-100 shadow-xl shadow-cyan-900/5 p-2 animate-[slide-down_0.18s_ease-out]"
                   >
-                    {link.children.map((item) => (
-                      <a
-                        key={item.label}
-                        role="menuitem"
-                        href={item.href}
-                        onClick={closeAll}
-                        {...(item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group"
-                      >
-                        <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-50 text-[#239aaa] group-hover:bg-[#239aaa] group-hover:text-white transition-colors">
-                          <span className="material-symbols-outlined text-[20px]">
-                            {item.icon}
+                    {link.children.map((item) => {
+                      const innerContent = (
+                        <>
+                          <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-50 text-[#239aaa] group-hover:bg-[#239aaa] group-hover:text-white transition-colors">
+                            <span className="material-symbols-outlined text-[20px]">
+                              {item.icon}
+                            </span>
                           </span>
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-1.5 text-slate-900 font-semibold font-headline">
-                            {item.label}
-                            {item.external && (
-                              <span className="material-symbols-outlined text-[14px] text-slate-400">
-                                open_in_new
-                              </span>
-                            )}
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-center gap-1.5 text-slate-900 font-semibold font-headline">
+                              {item.label}
+                              {item.external && (
+                                <span className="material-symbols-outlined text-[14px] text-slate-400">
+                                  open_in_new
+                                </span>
+                              )}
+                            </span>
+                            <span className="block text-sm text-slate-500 leading-snug mt-0.5">
+                              {item.description}
+                            </span>
                           </span>
-                          <span className="block text-sm text-slate-500 leading-snug mt-0.5">
-                            {item.description}
-                          </span>
-                        </span>
-                      </a>
-                    ))}
+                        </>
+                      );
+                      const className =
+                        "flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group";
+                      return item.external ? (
+                        <a
+                          key={item.label}
+                          role="menuitem"
+                          href={item.href}
+                          onClick={closeAll}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={className}
+                        >
+                          {innerContent}
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.label}
+                          role="menuitem"
+                          href={item.href}
+                          onClick={closeAll}
+                          className={className}
+                        >
+                          {innerContent}
+                        </Link>
+                      );
+                    })}
                   </div>
                 )}
               </div>
-            ) : (
+            ) : link.external ? (
               <a
                 key={link.label}
                 className="text-slate-600 font-semibold tracking-tight font-headline hover:text-[#239aaa] transition-colors"
                 href={link.href}
-                {...(link.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 {link.label}
               </a>
+            ) : (
+              <Link
+                key={link.label}
+                className="text-slate-600 font-semibold tracking-tight font-headline hover:text-[#239aaa] transition-colors"
+                href={link.href ?? "#"}
+              >
+                {link.label}
+              </Link>
             ),
           )}
         </div>
@@ -270,51 +297,76 @@ export function Nav() {
                     </button>
                     {mobileSolutionsOpen && (
                       <div className="pb-2 pl-2">
-                        {link.children.map((item) => (
-                          <a
-                            key={item.label}
-                            href={item.href}
-                            onClick={closeAll}
-                            {...(item.external
-                              ? { target: "_blank", rel: "noopener noreferrer" }
-                              : {})}
-                            className="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors"
-                          >
-                            <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-50 text-[#239aaa]">
-                              <span className="material-symbols-outlined text-[18px]">
-                                {item.icon}
+                        {link.children.map((item) => {
+                          const content = (
+                            <>
+                              <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-50 text-[#239aaa]">
+                                <span className="material-symbols-outlined text-[18px]">
+                                  {item.icon}
+                                </span>
                               </span>
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="flex items-center gap-1.5 text-slate-900 font-semibold font-headline text-sm">
-                                {item.label}
-                                {item.external && (
-                                  <span className="material-symbols-outlined text-[12px] text-slate-400">
-                                    open_in_new
-                                  </span>
-                                )}
+                              <span className="min-w-0 flex-1">
+                                <span className="flex items-center gap-1.5 text-slate-900 font-semibold font-headline text-sm">
+                                  {item.label}
+                                  {item.external && (
+                                    <span className="material-symbols-outlined text-[12px] text-slate-400">
+                                      open_in_new
+                                    </span>
+                                  )}
+                                </span>
+                                <span className="block text-xs text-slate-500 leading-snug mt-0.5">
+                                  {item.description}
+                                </span>
                               </span>
-                              <span className="block text-xs text-slate-500 leading-snug mt-0.5">
-                                {item.description}
-                              </span>
-                            </span>
-                          </a>
-                        ))}
+                            </>
+                          );
+                          const className =
+                            "flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors";
+                          return item.external ? (
+                            <a
+                              key={item.label}
+                              href={item.href}
+                              onClick={closeAll}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={className}
+                            >
+                              {content}
+                            </a>
+                          ) : (
+                            <Link
+                              key={item.label}
+                              href={item.href}
+                              onClick={closeAll}
+                              className={className}
+                            >
+                              {content}
+                            </Link>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
-                ) : (
+                ) : link.external ? (
                   <a
                     key={link.label}
                     href={link.href}
                     onClick={closeAll}
                     className="text-slate-700 font-semibold tracking-tight font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
-                    {...(link.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     {link.label}
                   </a>
+                ) : (
+                  <Link
+                    key={link.label}
+                    href={link.href ?? "#"}
+                    onClick={closeAll}
+                    className="text-slate-700 font-semibold tracking-tight font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
                 ),
               )}
               <div className="flex flex-col gap-3 mt-5 mb-2">

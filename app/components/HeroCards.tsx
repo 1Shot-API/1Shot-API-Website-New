@@ -65,6 +65,10 @@ export function NetworkFeeCard() {
                   <img
                     alt={`${t.symbol} logo`}
                     src={t.logo}
+                    width={36}
+                    height={36}
+                    loading="lazy"
+                    decoding="async"
                     className="w-9 h-9 object-contain"
                   />
                 </div>
@@ -205,6 +209,10 @@ export function PermissionsCard() {
                 <img
                   alt="Ethereum logo"
                   src="/images/logos/networks/ethereum-eth-logo.png"
+                  width={20}
+                  height={20}
+                  loading="lazy"
+                  decoding="async"
                   className="w-5 h-5 object-contain"
                 />
               </div>
@@ -216,6 +224,10 @@ export function PermissionsCard() {
                 <img
                   alt="BSC logo"
                   src="/images/logos/networks/binance-logo.png"
+                  width={20}
+                  height={20}
+                  loading="lazy"
+                  decoding="async"
                   className="w-5 h-5 object-contain"
                 />
               </div>

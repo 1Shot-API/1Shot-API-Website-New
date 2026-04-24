@@ -95,6 +95,10 @@ export function PromptDetail({ prompt, abi }: Props) {
                 <img
                   src={prompt.image}
                   alt={prompt.name}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -126,6 +130,10 @@ export function PromptDetail({ prompt, abi }: Props) {
                     <img
                       src={chainInfo.logo}
                       alt={chainInfo.name}
+                      width={14}
+                      height={14}
+                      loading="lazy"
+                      decoding="async"
                       className="w-3.5 h-3.5 object-contain"
                     />
                   )}
@@ -348,9 +356,9 @@ function FunctionDetail({ fn }: { fn: ContractFunctionDescription }) {
     <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="md:col-span-2 bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
         <div className="flex flex-wrap items-center gap-3 mb-5">
-          <span className="text-[#239aaa] font-headline font-bold text-2xl">
+          <h3 className="text-[#239aaa] font-headline font-bold text-2xl m-0">
             {fn.name}()
-          </span>
+          </h3>
           <span
             className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
               readOnly

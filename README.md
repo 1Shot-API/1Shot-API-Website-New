@@ -124,6 +124,32 @@ npm run deploy
 
 3. Make sure the API token used in CI has **Zone → Workers Routes → Edit** permission for that zone.
 
+## SEO, analytics, and search verification
+
+All SEO-related constants live in [`app/lib/site.ts`](app/lib/site.ts). Update that file when the production URL, tagline, or social handles change — root metadata, canonical URLs, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt`, and JSON-LD all read from it.
+
+### Environment variables
+
+Set these on your Cloudflare Worker (or in a local `.env` for testing):
+
+| Variable                                  | Purpose                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL`                    | Canonical site origin (e.g. `https://www.1shotapi.com`). Drives `metadataBase`, sitemap, JSON-LD. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`    | Google Search Console meta-tag verification value (the HTML tag content).                 |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`            | Enables Plausible. Set to the domain registered in Plausible (e.g. `1shotapi.com`).       |
+| `NEXT_PUBLIC_PLAUSIBLE_SRC`               | (optional) Override the Plausible script URL for self-hosted instances.                    |
+| `NEXT_PUBLIC_GA4_MEASUREMENT_ID`          | Enables Google Analytics 4. Use the `G-XXXXXXXXXX` measurement ID.                        |
+
+If none of the analytics variables are set, no tracking script is emitted.
+
+### Post-deploy checklist
+
+1. Hit `/robots.txt` and `/sitemap.xml` on the live domain and confirm they render correctly.
+2. Submit the sitemap in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters).
+3. Run a fresh Lighthouse audit on `/`, a solution page, and the blog post; the SEO score should be 100.
+4. Validate rich results with the [Rich Results Test](https://search.google.com/test/rich-results) (expect `Organization`, `WebSite`, and `Article` on the blog post).
+5. Re-check social cards with the [Twitter Card Validator](https://cards-dev.twitter.com/validator) and the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
+
 ## Notes on vinext
 
 - `next/*` imports (`next/link`, `next/image`, `next/server`, etc.) work as-is — do not rewrite them.

@@ -12,7 +12,10 @@ declare module "next" {
   // full Next.js Metadata shape without us having to mirror the entire type.
   // See: https://nextjs.org/docs/app/api-reference/functions/generate-metadata
   export interface Metadata {
-    title?: string | { default: string; template?: string; absolute?: string };
+    title?:
+      | string
+      | { default: string; template?: string }
+      | { absolute: string };
     description?: string;
     keywords?: string | string[];
     authors?: { name?: string; url?: string } | { name?: string; url?: string }[];
@@ -81,4 +84,64 @@ declare module "next" {
       | "dark light"
       | "only light";
   }
+}
+
+// vinext exposes `next/link` via its Vite plugin at runtime but the types are
+// shipped under `vinext/shims/link` rather than `next/link`, so TypeScript
+// can't resolve the bare `next/link` import path. We re-export the shim's
+// types here so `import Link from "next/link"` type-checks in app code.
+declare module "next/link" {
+  export { default, useLinkStatus } from "vinext/shims/link";
+}
+
+declare module "next/navigation" {
+  export * from "vinext/shims/navigation";
+}
+
+declare module "next/image" {
+  const Image: React.ForwardRefExoticComponent<
+    React.ImgHTMLAttributes<HTMLImageElement> & {
+      src: string | { src: string; width?: number; height?: number };
+      alt: string;
+      width?: number | `${number}`;
+      height?: number | `${number}`;
+      priority?: boolean;
+      loading?: "lazy" | "eager";
+      quality?: number | `${number}`;
+      placeholder?: "blur" | "empty";
+      blurDataURL?: string;
+      unoptimized?: boolean;
+      fill?: boolean;
+      sizes?: string;
+      onLoadingComplete?: (img: HTMLImageElement) => void;
+    } & React.RefAttributes<HTMLImageElement>
+  >;
+  export default Image;
+}
+
+declare module "next/og" {
+  export { ImageResponse } from "vinext/shims/og";
+}
+
+declare module "next/font/google" {
+  type FontOptions = {
+    weight?: string | string[];
+    style?: string | string[];
+    subsets?: string[];
+    display?: "auto" | "block" | "swap" | "fallback" | "optional";
+    preload?: boolean;
+    fallback?: string[];
+    adjustFontFallback?: boolean | string;
+    variable?: string;
+  };
+  type FontResult = {
+    className: string;
+    style: { fontFamily: string; fontWeight?: number; fontStyle?: string };
+    variable: string;
+  };
+  export function Inter(options?: FontOptions): FontResult;
+  export function Manrope(options?: FontOptions): FontResult;
+  export function Space_Grotesk(options?: FontOptions): FontResult;
+  const fonts: Record<string, (options?: FontOptions) => FontResult>;
+  export default fonts;
 }

@@ -234,6 +234,10 @@ export function SdkPreview() {
                 <img
                   src="/images/logos/agents/add-to-cursor.svg"
                   alt="Add to Cursor"
+                  width={140}
+                  height={32}
+                  loading="lazy"
+                  decoding="async"
                   className="h-8 w-auto"
                 />
               </a>
@@ -247,6 +251,10 @@ export function SdkPreview() {
                 <img
                   src="/images/logos/agents/add-to-replit.svg"
                   alt="Add to Replit"
+                  width={140}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
                   className="h-9 w-auto"
                 />
               </a>

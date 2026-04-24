@@ -3,29 +3,80 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
+import { JsonLd } from "../../components/JsonLd";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "okx-wallet-gas-station";
+const PATH = `/blog/${SLUG}`;
 
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
       title: `${postMeta.title} | 1Shot API Blog`,
       description: postMeta.description,
+      alternates: { canonical: PATH },
       openGraph: {
         title: postMeta.title,
         description: postMeta.description,
+        url: absoluteUrl(PATH),
         type: "article",
+        publishedTime: postMeta.date,
+        modifiedTime: postMeta.date,
+        authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
+        section: postMeta.category,
+        images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: postMeta.title }],
+      },
+      twitter: {
+        title: postMeta.title,
+        description: postMeta.description,
       },
     }
-  : { title: "Not found" };
+  : { title: "Not found", robots: { index: false, follow: false } };
 
 export default function OkxWalletGasStationPostPage() {
   const post = getPostBySlug(SLUG);
   if (!post) notFound();
 
+  const articleJsonLd = {
+    "@type": "BlogPosting",
+    headline: post!.title,
+    description: post!.description,
+    url: absoluteUrl(PATH),
+    datePublished: post!.date,
+    dateModified: post!.date,
+    author: post!.author
+      ? { "@type": "Person", name: post!.author.name, url: post!.author.url }
+      : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.svg") },
+    },
+    image: [absoluteUrl(DEFAULT_OG_IMAGE)],
+    mainEntityOfPage: absoluteUrl(PATH),
+    articleSection: post!.category,
+    inLanguage: "en-US",
+  };
+
+  const breadcrumbJsonLd = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: post!.title, item: absoluteUrl(PATH) },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={[articleJsonLd, breadcrumbJsonLd]} />
       <Nav />
       <main className="pt-20">
         <article className="max-w-3xl mx-auto px-5 sm:px-8 py-12 md:py-20">
@@ -41,7 +92,18 @@ export default function OkxWalletGasStationPostPage() {
               Custom transaction relay infrastructure for one of the
               world&apos;s most widely used self-custodial wallets.
             </p>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
+              {post.author ? (
+                <>
+                  <span>
+                    By{" "}
+                    <span className="text-slate-700 font-semibold">
+                      {post.author.name}
+                    </span>
+                  </span>
+                  <span aria-hidden="true">·</span>
+                </>
+              ) : null}
               <time dateTime={post.date}>
                 {new Date(post.date + "T12:00:00").toLocaleDateString("en-US", {
                   year: "numeric",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
 import { CustomerSpotlight } from "./components/CustomerSpotlight";
@@ -6,10 +7,42 @@ import { FeatureGrid } from "./components/FeatureGrid";
 import { SdkPreview } from "./components/SdkPreview";
 import { FinalCta } from "./components/FinalCta";
 import { Footer } from "./components/Footer";
+import { JsonLd } from "./components/JsonLd";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "./lib/site";
+
+const HOME_TITLE = "1Shot API — Web3 Infrastructure for Autonomous Agents";
+const HOME_DESCRIPTION =
+  "Ship gas-abstracted transactions, smart-wallet infrastructure, and institutional-grade server wallets in a single shot. 1Shot API is the high-performance execution layer for modern Web3 products.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    type: "website",
+  },
+  twitter: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+};
+
+const HOMEPAGE_JSONLD = {
+  "@type": "WebPage",
+  name: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  url: SITE_URL,
+  isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+  primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl("/og/default.svg") },
+};
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={HOMEPAGE_JSONLD} />
       <Nav />
       <main className="pt-20">
         <Hero />

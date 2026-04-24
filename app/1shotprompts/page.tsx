@@ -1,13 +1,34 @@
 import type { Metadata } from "next";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
+import { JsonLd } from "../components/JsonLd";
+import { absoluteUrl } from "../lib/site";
 import { fetchPromptList, fetchTags, PROMPTS_PAGE_SIZE } from "../lib/prompts";
 import { PromptsGallery } from "./PromptsGallery";
 
+const PATH = "/1shotprompts";
+const TITLE = "1Shot Prompts | Smart Contracts with Context";
+const DESCRIPTION =
+  "A curated library of annotated smart contracts ready for your AI agents to build, deploy, and interact.";
+
 export const metadata: Metadata = {
-  title: "1Shot Prompts | Smart Contracts with Context",
-  description:
-    "A curated library of annotated smart contracts ready for your AI agents to build, deploy, and interact.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: absoluteUrl(PATH),
+    type: "website",
+  },
+  twitter: { title: TITLE, description: DESCRIPTION },
+};
+
+const COLLECTION_JSONLD = {
+  "@type": "CollectionPage",
+  name: TITLE,
+  description: DESCRIPTION,
+  url: absoluteUrl(PATH),
 };
 
 export default async function PromptsGalleryPage() {
@@ -20,6 +41,7 @@ export default async function PromptsGalleryPage() {
 
   return (
     <>
+      <JsonLd data={COLLECTION_JSONLD} />
       <Nav />
       <main className="pt-20">
         <section className="relative py-24 px-8 overflow-hidden bg-slate-50">

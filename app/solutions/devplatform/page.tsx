@@ -2,18 +2,52 @@ import type { Metadata } from "next";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
+import { JsonLd } from "../../components/JsonLd";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
 import { InstallCommand } from "../webauthn-prf-wallet/InstallCommand";
 
+const PATH = "/solutions/devplatform";
+const TITLE = "Self-service Web3 Platform";
+const DESCRIPTION =
+  "Institutional-grade server wallets, prebuilt smart-contract skills, a unified transaction dashboard, and real-time webhooks — all in one developer platform.";
+
 export const metadata: Metadata = {
-  title:
-    "Self-service Web3 Platform | 1Shot API",
-  description:
-    "Institutional-grade server wallets, prebuilt smart-contract skills, a unified transaction dashboard, and real-time webhooks — all in one developer platform.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: absoluteUrl(PATH),
+    type: "website",
+  },
+  twitter: { title: TITLE, description: DESCRIPTION },
+};
+
+const SERVICE_JSONLD = {
+  "@type": "Service",
+  name: "1Shot Developer Platform",
+  serviceType: "Web3 developer platform",
+  description: DESCRIPTION,
+  url: absoluteUrl(PATH),
+  provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  areaServed: "Global",
+  category: "Web3 Infrastructure",
+};
+
+const BREADCRUMB_JSONLD = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
+    { "@type": "ListItem", position: 3, name: "Developer Platform", item: absoluteUrl(PATH) },
+  ],
 };
 
 export default function DevPlatformPage() {
   return (
     <>
+      <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD]} />
       <Nav />
       <main className="pt-20">
         <HeroSection />
@@ -112,6 +146,9 @@ function HeroSection() {
                   <img
                     src="/images/logos/agents/add-to-cursor.svg"
                     alt="Add to Cursor"
+                    width={140}
+                    height={32}
+                    decoding="async"
                     className="h-8 w-auto"
                   />
                 </a>
@@ -125,6 +162,9 @@ function HeroSection() {
                   <img
                     src="/images/logos/agents/add-to-replit.svg"
                     alt="Add to Replit"
+                    width={140}
+                    height={36}
+                    decoding="async"
                     className="h-9 w-auto"
                   />
                 </a>
@@ -339,6 +379,10 @@ function ServerWalletsMock() {
                 src={w.chainLogo}
                 alt=""
                 aria-hidden="true"
+                width={20}
+                height={20}
+                loading="lazy"
+                decoding="async"
                 className="w-5 h-5 rounded-full shrink-0 object-cover"
               />
               <span className="text-slate-700 truncate">{w.chainLabel}</span>

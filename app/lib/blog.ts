@@ -1,9 +1,22 @@
+export type BlogAuthor = {
+  name: string;
+  url?: string;
+  title?: string;
+};
+
 export type BlogListItem = {
   slug: string;
   title: string;
   description: string;
   date: string; // ISO YYYY-MM-DD
   category?: string;
+  author?: BlogAuthor;
+};
+
+const DEFAULT_AUTHOR: BlogAuthor = {
+  name: "The 1Shot API Team",
+  url: "https://www.1shotapi.com",
+  title: "1Shot API",
 };
 
 /** Order: newest first */
@@ -16,6 +29,7 @@ export const BLOG_POSTS: BlogListItem[] = [
       "Custom transaction relay infrastructure for one of the world's most widely used self-custodial wallets.",
     date: "2026-04-23",
     category: "Customer story",
+    author: DEFAULT_AUTHOR,
   },
 ];
 

@@ -105,6 +105,10 @@ function FeatureCard({ feature }: { feature: Feature }) {
         <img
           alt=""
           aria-hidden="true"
+          width={192}
+          height={192}
+          loading="lazy"
+          decoding="async"
           className="absolute bottom-0 right-0 w-48 h-48 object-cover opacity-5 group-hover:opacity-10 transition-opacity"
           src="/images/tech-pattern.jpg"
         />

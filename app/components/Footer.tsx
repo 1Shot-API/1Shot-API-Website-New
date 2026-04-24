@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type SocialLink = {
   label: string;
   href: string;
@@ -66,15 +68,20 @@ export function Footer() {
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
-          {footerLinks.map((link) => (
-            <a
-              key={link.label}
-              className="text-sm text-slate-500 hover:text-[#239aaa] hover:underline decoration-cyan-500/30 transition-all"
-              href={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
+          {footerLinks.map((link) => {
+            const className =
+              "text-sm text-slate-500 hover:text-[#239aaa] hover:underline decoration-cyan-500/30 transition-all";
+            const isExternal = /^(mailto:|tel:|https?:\/\/)/.test(link.href);
+            return isExternal ? (
+              <a key={link.label} className={className} href={link.href}>
+                {link.label}
+              </a>
+            ) : (
+              <Link key={link.label} className={className} href={link.href}>
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
         <div className="flex space-x-3 mt-6 md:mt-0">
           {socials.map((social) => (

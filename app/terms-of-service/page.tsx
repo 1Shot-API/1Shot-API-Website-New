@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
+import { absoluteUrl } from "../lib/site";
+
+const PATH = "/terms-of-service";
+const TITLE = "Terms of Service";
+const DESCRIPTION =
+  "The terms that govern your access to and use of the 1Shot API service.";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | 1Shot API",
-  description:
-    "The terms that govern your access to and use of the 1Shot API service.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: absoluteUrl(PATH),
+    type: "website",
+  },
+  twitter: { title: TITLE, description: DESCRIPTION },
 };
 
 export default function TermsOfServicePage() {

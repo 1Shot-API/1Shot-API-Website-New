@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "./Icon";
 
 const points = [
@@ -28,7 +29,28 @@ export function ProblemSolution() {
             Fragmentation, high latency, and poor abstraction layers prevent
             developers from getting their onchain products to market. 1Shot API
             consolidates everything you need into a single, high-performance execution
-            layer.
+            layer — from our{" "}
+            <Link
+              href="/solutions/gas-relayer"
+              className="text-[#239aaa] font-semibold hover:underline"
+            >
+              gas-abstraction relayer
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/solutions/devplatform"
+              className="text-[#239aaa] font-semibold hover:underline"
+            >
+              self-service developer platform
+            </Link>{" "}
+            to{" "}
+            <Link
+              href="/solutions/webauthn-prf-wallet"
+              className="text-[#239aaa] font-semibold hover:underline"
+            >
+              embedded passkey wallets
+            </Link>
+            .
           </p>
           <div className="space-y-8">
             {points.map((p) => (
@@ -37,9 +59,9 @@ export function ProblemSolution() {
                   <Icon name={p.icon} className="text-[#239aaa]" />
                 </div>
                 <div>
-                  <h4 className="text-slate-900 font-bold mb-1 text-lg">
+                  <h3 className="text-slate-900 font-bold mb-1 text-lg">
                     {p.title}
-                  </h4>
+                  </h3>
                   <p className="text-slate-500">{p.body}</p>
                 </div>
               </div>
@@ -121,6 +143,10 @@ function FragmentationDiagram() {
               <img
                 src={logo.src}
                 alt={logo.name}
+                width={120}
+                height={32}
+                loading="lazy"
+                decoding="async"
                 className="max-h-8 max-w-full object-contain grayscale opacity-70"
               />
             </div>
@@ -158,6 +184,9 @@ function FragmentationDiagram() {
             <img
               src="/images/1shot-api-icon.svg"
               alt="1Shot API"
+              width={40}
+              height={40}
+              decoding="async"
               className="w-full h-full object-contain"
             />
           </div>

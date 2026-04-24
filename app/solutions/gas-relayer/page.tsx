@@ -2,21 +2,56 @@ import type { Metadata } from "next";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
+import { JsonLd } from "../../components/JsonLd";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
 import {
   PermissionsCard,
   NetworkFeeCard,
   SendMoneyCard,
 } from "../../components/HeroCards";
 
+const PATH = "/solutions/gas-relayer";
+const TITLE = "Gas-Abstraction Relayer";
+const DESCRIPTION =
+  "Permissionless gas-abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet — no business account, no SDK integration.";
+
 export const metadata: Metadata = {
-  title: "Gas-Abstraction Relayer | 1Shot API",
-  description:
-    "Permissionless gas-abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet — no business account, no SDK integration.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: absoluteUrl(PATH),
+    type: "website",
+  },
+  twitter: { title: TITLE, description: DESCRIPTION },
+};
+
+const SERVICE_JSONLD = {
+  "@type": "Service",
+  name: "1Shot Gas-Abstraction Relayer",
+  serviceType: "Transaction relayer",
+  description: DESCRIPTION,
+  url: absoluteUrl(PATH),
+  provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  areaServed: "Global",
+  category: "Web3 Infrastructure",
+};
+
+const BREADCRUMB_JSONLD = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
+    { "@type": "ListItem", position: 3, name: "Gas-Abstraction Relayer", item: absoluteUrl(PATH) },
+  ],
 };
 
 export default function GasRelayerPage() {
   return (
     <>
+      <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD]} />
       <Nav />
       <main className="pt-20">
         <HeroSection />
@@ -354,6 +389,10 @@ function CompatibilitySection() {
                     <img
                       src={w.logo}
                       alt={`${w.name} logo`}
+                      width={32}
+                      height={32}
+                      loading="lazy"
+                      decoding="async"
                       className="w-8 h-8 object-contain"
                     />
                   ) : (
