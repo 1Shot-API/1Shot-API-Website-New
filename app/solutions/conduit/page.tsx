@@ -312,7 +312,7 @@ function FlowSection() {
           <FlowStep
             step={3}
             title="Use in any LLM"
-            body="Paste the prompt into ChatGPT, Claude, or any LLM. The user asks in plain English — the model calls Conduit's API, Conduit relays, and the transaction lands on-chain within the signed limits."
+            body="Paste the prompt into any LLM context with web request tools. The user asks in plain English — the model calls Conduit's API, Conduit relays, and the transaction lands on-chain within the signed limits."
             tone="from-slate-100 to-slate-200/60"
             visualSide="right"
           >
