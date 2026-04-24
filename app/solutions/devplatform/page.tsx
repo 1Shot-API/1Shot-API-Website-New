@@ -19,6 +19,7 @@ export default function DevPlatformPage() {
         <PillarsSection />
         <WalletsMockSection />
         <TransactionsMockSection />
+        <PricingSection />
         <CtaSection />
       </main>
       <Footer />
@@ -562,6 +563,146 @@ function TxRow({
         </div>
       ) : null}
     </div>
+  );
+}
+
+/* ------------------------------ Pricing ------------------------------ */
+
+function PricingSection() {
+  const tiers: {
+    name: string;
+    price: string;
+    priceSuffix?: string;
+    tagline: string;
+    quota: string;
+    cta: string;
+    href: string;
+    highlighted?: boolean;
+    external?: boolean;
+  }[] = [
+    {
+      name: "Free",
+      price: "$0",
+      priceSuffix: "/mo",
+      tagline: "For experimenting and small projects",
+      quota: "100 reads & writes / month",
+      cta: "Start free",
+      href: "https://app.1shotapi.com",
+      external: true,
+    },
+    {
+      name: "Basic",
+      price: "$25",
+      priceSuffix: "/mo",
+      tagline: "For small teams shipping to production",
+      quota: "10,000 reads & writes / month",
+      cta: "Choose Basic",
+      href: "https://app.1shotapi.com",
+      external: true,
+    },
+    {
+      name: "Pro",
+      price: "$50",
+      priceSuffix: "/mo",
+      tagline: "For larger projects with real volume",
+      quota: "50,000 reads & writes / month",
+      cta: "Choose Pro",
+      href: "https://app.1shotapi.com",
+      highlighted: true,
+      external: true,
+    },
+    {
+      name: "Enterprise",
+      price: "Custom",
+      tagline: "Dedicated infra, SLAs, and white-glove support",
+      quota: "Unlimited volume & custom integrations",
+      cta: "Contact sales",
+      href: "mailto:sales@1shotapi.com",
+    },
+  ];
+
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white border-t border-slate-100">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-10 md:mb-14">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Pricing
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Simple, predictable pricing that scales with you
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Start free and upgrade when you need more throughput. Every plan
+            includes unlimited team members, every supported chain, and every
+            core feature.
+          </p>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {tiers.map((t) => (
+            <div
+              key={t.name}
+              className={`relative flex flex-col rounded-2xl border p-6 transition-colors ${
+                t.highlighted
+                  ? "border-[#239aaa] bg-white shadow-xl shadow-cyan-100/60 ring-1 ring-[#239aaa]/20"
+                  : "border-slate-200 bg-slate-50/60 hover:border-cyan-200 hover:bg-white"
+              }`}
+            >
+              {t.highlighted ? (
+                <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-[#239aaa] text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">
+                  Most popular
+                </span>
+              ) : null}
+
+              <div className="mb-4">
+                <div className="font-headline text-lg font-bold text-slate-900">
+                  {t.name}
+                </div>
+                <p className="text-sm text-slate-600 mt-1 leading-snug">
+                  {t.tagline}
+                </p>
+              </div>
+
+              <div className="flex items-baseline gap-1 mb-5">
+                <span className="font-headline text-4xl font-extrabold tracking-tight text-slate-900">
+                  {t.price}
+                </span>
+                {t.priceSuffix ? (
+                  <span className="text-slate-500 text-sm font-semibold">
+                    {t.priceSuffix}
+                  </span>
+                ) : null}
+              </div>
+
+              <div className="flex items-start gap-2 text-sm text-slate-700 mb-6">
+                <Icon
+                  name="bolt"
+                  className="text-[16px] text-[#239aaa] mt-0.5 shrink-0"
+                />
+                <span className="leading-snug">{t.quota}</span>
+              </div>
+
+              <a
+                href={t.href}
+                target={t.external ? "_blank" : undefined}
+                rel={t.external ? "noopener noreferrer" : undefined}
+                className={`mt-auto inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  t.highlighted
+                    ? "bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
+                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                {t.cta}
+                <Icon
+                  name={t.external ? "arrow_outward" : "mail"}
+                  className="text-base"
+                />
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
