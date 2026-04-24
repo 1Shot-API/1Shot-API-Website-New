@@ -3,20 +3,25 @@
 import { useState } from "react";
 import { Icon } from "../../components/Icon";
 
-const COMMAND = "npx skills add 1Shot-API/skills/webauthn-prf-wallet";
+const DEFAULT_COMMAND = "npx skills add 1Shot-API/skills/webauthn-prf-wallet";
+const DEFAULT_LABEL = "No dependencies needed, just install the skill";
 
 type Variant = "light" | "dark";
 
 export function InstallCommand({
   variant = "light",
+  command = DEFAULT_COMMAND,
+  label = DEFAULT_LABEL,
 }: {
   variant?: Variant;
+  command?: string;
+  label?: string;
 }) {
   const [copied, setCopied] = useState(false);
 
   const onCopy = async () => {
     try {
-      await navigator.clipboard.writeText(COMMAND);
+      await navigator.clipboard.writeText(command);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -33,7 +38,7 @@ export function InstallCommand({
           isDark ? "text-slate-400" : "text-slate-500"
         }`}
       >
-        No dependencies needed, just install the skill
+        {label}
       </div>
       <div
         className={`flex items-center gap-2 sm:gap-3 rounded-lg pl-3 sm:pl-4 pr-2 py-2 border font-mono min-w-0 w-full sm:w-auto max-w-full ${
@@ -53,9 +58,9 @@ export function InstallCommand({
         <code
           className="flex-1 min-w-0 truncate text-[11px] sm:text-sm"
           aria-label="Install command"
-          title={COMMAND}
+          title={command}
         >
-          {COMMAND}
+          {command}
         </code>
         <button
           type="button"

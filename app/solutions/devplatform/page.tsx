@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
+import { InstallCommand } from "../webauthn-prf-wallet/InstallCommand";
 
 export const metadata: Metadata = {
   title:
@@ -46,75 +47,89 @@ function HeroSection() {
         className="absolute top-0 right-1/4 w-[32rem] max-w-[100vw] h-[32rem] bg-cyan-100/40 blur-[140px] rounded-full -mt-48 pointer-events-none"
       />
 
-      <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
-          <Icon name="dashboard" className="text-sm" />
-          Self-service Web3 Platform
-        </div>
-        <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-3xl [overflow-wrap:anywhere]">
-          One platform to ship{" "}
-          <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-            production-grade Web3
-          </span>{" "}
-          — without the boilerplate.
-        </h1>
-        <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mb-10">
-          Server wallets, prebuilt contract skills, a unified transaction
-          dashboard, and real-time webhooks. The full stack for teams building
-          agents, neobanks, and money flows on EVM.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="https://app.1shotapi.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#239aaa] px-6 py-3 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
-          >
-            Launch the dashboard
-            <Icon name="arrow_outward" className="text-base" />
-          </a>
-          <a
-            href="https://docs.1shotapi.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
-          >
-            View documentation
-            <Icon name="open_in_new" className="text-base" />
-          </a>
+      <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="lg:col-span-7">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
+            <Icon name="dashboard" className="text-sm" />
+            Self-service Web3 Platform
+          </div>
+          <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] [overflow-wrap:anywhere]">
+            One platform to ship{" "}
+            <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
+              production-grade Web3
+            </span>{" "}
+            — without the boilerplate.
+          </h1>
+          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed">
+            Server wallets, prebuilt contract skills, a unified transaction
+            dashboard, and real-time webhooks. The full stack for teams building
+            agents, neobanks, and money flows on EVM.
+          </p>
         </div>
 
-        <div className="mt-8">
-          <div className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-500 mb-3">
-            Plug the 1Shot MCP into your coding agent
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://cursor.com/en-US/install-mcp?name=1Shot%20API&config=eyJ1cmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIiwidHJhbnNwb3J0Ijoic3RyZWFtYWJsZUh0dHAiLCJhdXRoIjp7IkNMSUVOVF9JRCI6IlA1SmR1dzgwdnBWQUlOZ1c4bG5Od2dhazlBTGdmQklTIiwic2NvcGVzIjpbIm9wZW5pZCIsInByb2ZpbGUiLCJlbWFpbCIsIm9mZmxpbmVfYWNjZXNzIl19LCJoZWFkZXJzIjp7fX0%3D"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex transition-transform hover:-translate-y-0.5"
-              aria-label="Add 1Shot API MCP to Cursor"
-            >
-              <img
-                src="/images/logos/agents/add-to-cursor.svg"
-                alt="Add to Cursor"
-                className="h-8 w-auto"
+        <div className="lg:col-span-5 w-full min-w-0">
+          <div className="relative rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-xl shadow-slate-200/50 p-6 sm:p-7 flex flex-col gap-6">
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://app.1shotapi.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#239aaa] px-5 py-3 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
+              >
+                Launch the dashboard
+                <Icon name="arrow_outward" className="text-base" />
+              </a>
+              <a
+                href="https://docs.1shotapi.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-5 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+              >
+                View documentation
+                <Icon name="open_in_new" className="text-base" />
+              </a>
+            </div>
+
+            <div className="w-full min-w-0">
+              <InstallCommand
+                command="npx skills add 1Shot-API/skills/1shot-api"
+                label="Install the 1Shot API skill"
               />
-            </a>
-            <a
-              href="https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IjFTaG90IEFQSSIsImJhc2VVcmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIn0="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex transition-transform hover:-translate-y-0.5"
-              aria-label="Add 1Shot API MCP to Replit"
-            >
-              <img
-                src="/images/logos/agents/add-to-replit.svg"
-                alt="Add to Replit"
-                className="h-9 w-auto"
-              />
-            </a>
+            </div>
+
+            <div>
+              <div className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-500 mb-3">
+                Plug the 1Shot MCP into your coding agent
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://cursor.com/en-US/install-mcp?name=1Shot%20API&config=eyJ1cmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIiwidHJhbnNwb3J0Ijoic3RyZWFtYWJsZUh0dHAiLCJhdXRoIjp7IkNMSUVOVF9JRCI6IlA1SmR1dzgwdnBWQUlOZ1c4bG5Od2dhazlBTGdmQklTIiwic2NvcGVzIjpbIm9wZW5pZCIsInByb2ZpbGUiLCJlbWFpbCIsIm9mZmxpbmVfYWNjZXNzIl19LCJoZWFkZXJzIjp7fX0%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex transition-transform hover:-translate-y-0.5"
+                  aria-label="Add 1Shot API MCP to Cursor"
+                >
+                  <img
+                    src="/images/logos/agents/add-to-cursor.svg"
+                    alt="Add to Cursor"
+                    className="h-8 w-auto"
+                  />
+                </a>
+                <a
+                  href="https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IjFTaG90IEFQSSIsImJhc2VVcmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIn0="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex transition-transform hover:-translate-y-0.5"
+                  aria-label="Add 1Shot API MCP to Replit"
+                >
+                  <img
+                    src="/images/logos/agents/add-to-replit.svg"
+                    alt="Add to Replit"
+                    className="h-9 w-auto"
+                  />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -129,7 +144,7 @@ function PillarsSection() {
     {
       icon: "inventory_2",
       title: "Import verified contracts or bring your own",
-      body: "Pull from the 1Shot Prompts library of pre-verified smart contracts, or generate endpoints for any custom, unverified contract with an ABI.",
+      body: "Pull from the 1Shot Prompts library of pre-verified smart contracts, or generate endpoints for any custom, unverified contract with or without an ABI.",
     },
     {
       icon: "groups",
