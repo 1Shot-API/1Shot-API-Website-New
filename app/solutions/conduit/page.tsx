@@ -135,7 +135,7 @@ function ValuePropsSection() {
     {
       icon: "download_done",
       title: "Zero new installs for users",
-      body: "No browser extension, no companion app. Users paste a prompt into any LLM they already use — ChatGPT, Claude, Gemini, Cursor — and it just works.",
+      body: "No browser extension, no companion app. Users paste a prompt into any agentic environment they already use — OpenClaw, Codex, Cursor, Replit, etc. — and it just works.",
     },
   ];
   return (
@@ -455,9 +455,9 @@ function AgentSelectMock() {
       selected: true,
     },
     {
-      name: "Claude",
-      sub: "Precise coding",
-      logo: "/images/logos/agents/claude-code-logo.svg",
+      name: "OpenClaw",
+      sub: "Agentic helper",
+      logo: "/images/logos/agents/openclaw-dark.svg",
       bg: "bg-amber-50",
     },
     {

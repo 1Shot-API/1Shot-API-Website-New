@@ -106,9 +106,9 @@ function HeroSection() {
 
           <ul className="grid sm:grid-cols-3 gap-3 mb-10 min-w-0">
             {[
-              "No browser extension dependency",
+              "No extensions",
               "No vendor lock-in",
-              "No key custody risk",
+              "No custody risk",
             ].map((t) => (
               <li
                 key={t}
