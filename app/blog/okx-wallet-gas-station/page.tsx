@@ -220,7 +220,14 @@ export default function OkxWalletGasStationPostPage() {
                 from day one. The feature was announced directly by the OKX
                 Wallet team and quickly picked up by the community — a reflection
                 of how much demand exists for this kind of frictionless,
-                chain-agnostic experience in self-custodial wallets.
+                chain-agnostic experience in self-custodial wallets. Try it in{" "}
+                <Link
+                  href="https://chromewebstore.google.com/detail/okx-wallet/mcohilncbfahbmgdjkbpemcciiolgcge"
+                  className="font-semibold text-[#239aaa] hover:underline"
+                >
+                  OKX Wallet for Chrome 
+                </Link> or{" "}
+                visit the app store for iOS and Android.
               </p>
             </section>
 
