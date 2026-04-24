@@ -1038,8 +1038,8 @@ function UseCasesSection() {
     },
     {
       icon: "store",
-      title: "White-labeled wallet infrastructure",
-      body: "Wallet-as-a-service without giving up the wallet. Ship under your brand, on your stack.",
+      title: "Browser-native wallets",
+      body: "Wallet-as-a-pattern: absolutely no user limits or dependencies on external providers.",
     },
     {
       icon: "hub",
@@ -1110,10 +1110,15 @@ function CtaSection() {
   return (
     <section className="py-16 md:py-28 px-5 sm:px-8 bg-slate-900 text-white">
       <div className="max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-6 border border-white/10">
-          <Icon name="fingerprint" className="text-sm" />
-          Early access
-        </div>
+        <a
+          href="https://1shotpay.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 text-cyan-300 font-bold text-xs tracking-wide sm:tracking-widest mb-6 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+        >
+          <Icon name="open_in_new" className="text-sm" />
+          See it in action
+        </a>
         <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
           Ship a wallet your users — and your security team — can trust.
         </h2>
