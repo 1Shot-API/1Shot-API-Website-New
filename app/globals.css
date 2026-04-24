@@ -219,6 +219,117 @@
   animation-range: entry 10% cover 35%;
 }
 
+@keyframes prf-terminal-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes prf-terminal-type {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: var(--prf-type-width);
+  }
+}
+
+@keyframes prf-terminal-reveal-alt {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes prf-terminal-type-alt {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: var(--prf-type-width);
+  }
+}
+
+.prf-terminal-reveal {
+  opacity: 0;
+  animation: prf-terminal-reveal 0.36s ease-out forwards;
+}
+
+.prf-terminal-type {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: prf-terminal-type var(--prf-type-duration) steps(var(--prf-type-steps), end) var(--prf-type-delay) forwards;
+}
+
+.prf-replay-toggle:checked ~ .prf-terminal-body .prf-terminal-reveal {
+  animation-name: prf-terminal-reveal-alt;
+}
+
+.prf-replay-toggle:checked ~ .prf-terminal-body .prf-terminal-type {
+  animation-name: prf-terminal-type-alt;
+}
+
+.prf-type-command {
+  --prf-type-width: 56ch;
+  --prf-type-steps: 56;
+  --prf-type-duration: 1.45s;
+  --prf-type-delay: 0.35s;
+}
+
+.prf-type-request-1 {
+  --prf-type-width: 41ch;
+  --prf-type-steps: 41;
+  --prf-type-duration: 1.05s;
+  --prf-type-delay: 4.45s;
+}
+
+.prf-type-request-2 {
+  --prf-type-width: 39ch;
+  --prf-type-steps: 39;
+  --prf-type-duration: 1s;
+  --prf-type-delay: 5.55s;
+}
+
+.prf-type-request-3 {
+  --prf-type-width: 53ch;
+  --prf-type-steps: 53;
+  --prf-type-duration: 1.35s;
+  --prf-type-delay: 6.6s;
+}
+
+.prf-type-request-4 {
+  --prf-type-width: 49ch;
+  --prf-type-steps: 49;
+  --prf-type-duration: 1.25s;
+  --prf-type-delay: 8s;
+}
+
+.prf-type-request-5 {
+  --prf-type-width: 30ch;
+  --prf-type-steps: 30;
+  --prf-type-duration: 0.8s;
+  --prf-type-delay: 9.3s;
+}
+
+.prf-type-agent {
+  --prf-type-width: 78ch;
+  --prf-type-steps: 78;
+  --prf-type-duration: 1.65s;
+  --prf-type-delay: 10.85s;
+}
+
 @keyframes problem-chip-pulse {
   0%, 100% {
     transform: scale(1);
@@ -255,8 +366,19 @@
   .problem-pill-pulse,
   .problem-arrow-bob,
   .problem-reveal,
+  .prf-terminal-reveal,
+  .prf-terminal-type,
   .problem-chip:hover,
   .problem-chip:hover .problem-chip-icon {
     animation: none;
+  }
+
+  .prf-terminal-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .prf-terminal-type {
+    max-width: none;
   }
 }
