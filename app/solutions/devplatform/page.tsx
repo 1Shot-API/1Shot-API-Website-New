@@ -206,6 +206,11 @@ function PillarsSection() {
       title: "Most popular EVM chains supported",
       body: "Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche, Linea, and more — with consistent APIs across every network.",
     },
+    {
+      icon: "account_balance_wallet",
+      title: "Private x402 Facilitator",
+      body: "Facilitate x402 payments in any compatible token from relayer wallets you control with the fastest settlement times available.",
+    },
   ];
   return (
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
