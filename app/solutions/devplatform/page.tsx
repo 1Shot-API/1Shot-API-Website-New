@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Link from "next/link";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
@@ -180,11 +182,23 @@ function HeroSection() {
 /* ------------------------------ Pillars ------------------------------ */
 
 function PillarsSection() {
-  const pillars: { icon: string; title: string; body: string }[] = [
+  const pillars: { icon: string; title: string; body: ReactNode }[] = [
     {
       icon: "inventory_2",
       title: "Import verified contracts or bring your own",
-      body: "Pull from the 1Shot Prompts library of pre-verified smart contracts, or generate endpoints for any custom, unverified contract with or without an ABI.",
+      body: (
+        <>
+          Pull from the{" "}
+          <Link
+            href="/1shotprompts"
+            className="font-semibold text-[#239aaa] hover:underline"
+          >
+            1Shot Prompts
+          </Link>{" "}
+          library of pre-verified smart contracts, or generate endpoints for any
+          custom, unverified contract with or without an ABI.
+        </>
+      ),
     },
     {
       icon: "groups",

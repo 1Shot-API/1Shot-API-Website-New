@@ -4,16 +4,12 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import {
-  DEFAULT_OG_IMAGE,
-  SITE_NAME,
-  SITE_URL,
-  absoluteUrl,
-} from "../../lib/site";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "okx-wallet-gas-station";
 const PATH = `/blog/${SLUG}`;
+const PREVIEW_IMAGE = "/images/preview/OKXGasStation.png";
 
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
@@ -30,11 +26,14 @@ export const metadata: Metadata = postMeta
         modifiedTime: postMeta.date,
         authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
         section: postMeta.category,
-        images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: postMeta.title }],
+        images: [
+          { url: PREVIEW_IMAGE, width: 1200, height: 630, alt: postMeta.title },
+        ],
       },
       twitter: {
         title: postMeta.title,
         description: postMeta.description,
+        images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
       },
     }
   : { title: "Not found", robots: { index: false, follow: false } };
@@ -59,7 +58,7 @@ export default function OkxWalletGasStationPostPage() {
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.svg") },
     },
-    image: [absoluteUrl(DEFAULT_OG_IMAGE)],
+    image: [absoluteUrl(PREVIEW_IMAGE)],
     mainEntityOfPage: absoluteUrl(PATH),
     articleSection: post!.category,
     inLanguage: "en-US",
