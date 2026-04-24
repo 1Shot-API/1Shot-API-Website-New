@@ -154,10 +154,12 @@ function FragmentationDiagram() {
 
       <div className="problem-reveal relative rounded-2xl bg-white border border-[#239aaa] shadow-lg shadow-cyan-100/60 p-5">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-[#239aaa] flex items-center justify-center shadow-sm">
-            <span className="text-white font-black text-sm tracking-tight">
-              1S
-            </span>
+          <div className="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shadow-sm shrink-0">
+            <img
+              src="/images/1shot-api-icon.svg"
+              alt="1Shot API"
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="min-w-0">
             <div className="text-sm font-extrabold text-slate-900 leading-tight">

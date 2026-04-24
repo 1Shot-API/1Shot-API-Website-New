@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "The ultimate high-performance API for autonomous agents and intelligent wallets. Build institutional-grade Web3 products in a single shot.",
   icons: {
-    icon: "/favicon.svg",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
     title: "1Shot API | Smart Tools for Smart Money",
