@@ -533,7 +533,7 @@ function TransactionsMock() {
           method="Token Swap"
           amount="0.01 ETH"
           wallet="Hot Wallet #2"
-          when="8 mins ago"
+          when="2 secs ago"
           expanded
         />
       </div>
@@ -610,7 +610,7 @@ function TxRow({
             </div>
             <div className="flex justify-between text-slate-500">
               <span>Gas limit</span>
-              <span className="text-slate-600 font-mono">21,000</span>
+              <span className="text-slate-600 font-mono">141,000</span>
             </div>
             <div className="flex justify-between text-slate-500">
               <span>Priority fee</span>
