@@ -197,7 +197,7 @@ export function PermissionsCard() {
         <div className="flex items-start justify-between text-sm gap-6">
           <span className="text-slate-500 shrink-0">Justification</span>
           <span className="font-medium text-slate-700 text-right">
-            ChatGPT stablecoin budget
+            ClawdBot stablecoin budget
           </span>
         </div>
 
