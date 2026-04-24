@@ -12,6 +12,7 @@ const socials: SocialLink[] = [
 ];
 
 const footerLinks = [
+  { label: "Blog", href: "/blog" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms of Service", href: "/terms-of-service" },
   { label: "Email: info@1shotapi.com", href: "mailto:info@1shotapi.com" },

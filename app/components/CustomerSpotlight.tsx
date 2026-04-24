@@ -27,12 +27,10 @@ export function CustomerSpotlight() {
 
           {/* Content panel */}
           <div className="relative p-8 md:p-10 flex flex-col">
-            {/* Corner arrow link */}
+            {/* Link to full blog write-up */}
             <a
-              href="https://x.com/wallet/status/2044137203786215609"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Read the OKX Wallet case study"
+              href="/blog/okx-wallet-gas-station"
+              aria-label="Read the OKX Wallet Gas Station article"
               className="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#239aaa] text-white flex items-center justify-center hover:bg-[#1d7f8d] hover:scale-105 transition-all shadow-md shadow-cyan-900/10"
             >
               <Icon name="arrow_outward" className="text-[20px]" />
