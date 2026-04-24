@@ -732,7 +732,7 @@ function CtaSection() {
           Start free
         </div>
         <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
-          Get startedin under a minute.
+          Get started in under a minute.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
           Sign in, spin up a server wallet, import a contract skill, and start
