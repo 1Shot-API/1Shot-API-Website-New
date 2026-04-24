@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
-import { PermissionsCard, NetworkFeeCard } from "../../components/HeroCards";
+import {
+  PermissionsCard,
+  NetworkFeeCard,
+  SendMoneyCard,
+} from "../../components/HeroCards";
 
 export const metadata: Metadata = {
   title: "Gas-Abstraction Relayer | 1Shot API",
@@ -18,6 +22,7 @@ export default function GasRelayerPage() {
         <HeroSection />
         <PillarsSection />
         <VisualSection />
+        <CrossNetworkStablecoinSection />
         <PrfComboSection />
         <CompatibilitySection />
         <CtaSection />
@@ -203,16 +208,58 @@ function VisualSection() {
   );
 }
 
+/* ---------------- Cross-network stablecoin gas section ---------------- */
+
+function CrossNetworkStablecoinSection() {
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="order-2 lg:order-1 flex items-center justify-center">
+          <NetworkFeeCard />
+        </div>
+        <div className="order-1 lg:order-2">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Any stablecoin. Any network.
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+            Let users pay for transactions in stablecoins they already have
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+            Your users pick the token they want to pay with — USDC, USDT, USDG,
+            or the native asset. We bridge, swap, and settle the gas fee under
+            the hood, even when the transaction is executing on a different
+            network than the token sits on.
+          </p>
+          <ul className="grid gap-3">
+            {[
+              "Users never need native gas on the destination chain",
+              "Transparent fee quote shown in the currency they\u2019re paying with",
+              "Speed tiers map to priority fees — slow, average, or fast",
+              "Works across every EVM chain the relayer supports",
+            ].map((t) => (
+              <li key={t} className="flex items-start gap-3">
+                <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon name="check" className="text-[14px]" />
+                </span>
+                <span className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  {t}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* --------------------- PRF wallet combo section --------------------- */
 
 function PrfComboSection() {
   return (
-    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div className="flex items-center justify-center">
-          <NetworkFeeCard />
-        </div>
-        <div>
+        <div className="order-2 lg:order-1">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Better together
           </div>
@@ -250,6 +297,10 @@ function PrfComboSection() {
             <Icon name="arrow_forward" className="text-base" />
           </a>
         </div>
+
+        <div className="order-1 lg:order-2 flex items-center justify-center">
+          <SendMoneyCard />
+        </div>
       </div>
     </section>
   );
@@ -258,7 +309,13 @@ function PrfComboSection() {
 /* ------------------------- Compatibility ------------------------- */
 
 function CompatibilitySection() {
-  const wallets: { name: string; tag: string; logo?: string; icon?: string }[] = [
+  const wallets: {
+    name: string;
+    tag: string;
+    logo?: string;
+    icon?: string;
+    href?: string;
+  }[] = [
     {
       name: "OKX Wallet",
       tag: "Smart account standard",
@@ -268,54 +325,82 @@ function CompatibilitySection() {
       name: "MetaMask",
       tag: "EIP-7710 smart accounts",
       logo: "/images/logos/metamask.svg",
+      href: "https://eips.ethereum.org/EIPS/eip-7710",
     },
   ];
 
   return (
-    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-t border-slate-100">
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Works out of the box
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
-            Compatible with the wallets your users already have
+            Compatible with industry tested smart account wallets
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Built on open standards. If a wallet implements the smart-account
-            permissions spec, the relayer works with it — no integration code
+            Built on open standards. If a wallet implements the smart account
+            specs, the relayer works with it — no special integration code
             on your side.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">
-          {wallets.map((w) => (
-            <div
-              key={w.name}
-              className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 transition-colors"
-            >
-              <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden">
-                {w.logo ? (
-                  <img
-                    src={w.logo}
-                    alt={`${w.name} logo`}
-                    className="w-8 h-8 object-contain"
-                  />
-                ) : (
-                  <Icon
-                    name={w.icon ?? "account_balance_wallet"}
-                    className="text-[#1d7f8d] text-[24px]"
-                  />
-                )}
-              </div>
-              <div className="min-w-0">
-                <div className="font-headline text-base font-bold text-slate-900">
-                  {w.name}
+          {wallets.map((w) => {
+            const content = (
+              <>
+                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden">
+                  {w.logo ? (
+                    <img
+                      src={w.logo}
+                      alt={`${w.name} logo`}
+                      className="w-8 h-8 object-contain"
+                    />
+                  ) : (
+                    <Icon
+                      name={w.icon ?? "account_balance_wallet"}
+                      className="text-[#1d7f8d] text-[24px]"
+                    />
+                  )}
                 </div>
-                <div className="text-sm text-slate-500 truncate">{w.tag}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="font-headline text-base font-bold text-slate-900">
+                    {w.name}
+                  </div>
+                  <div className="text-sm text-slate-500 truncate">{w.tag}</div>
+                </div>
+                {w.href ? (
+                  <Icon
+                    name="arrow_outward"
+                    className="text-slate-400 text-[18px] shrink-0"
+                  />
+                ) : null}
+              </>
+            );
+
+            const baseClass =
+              "flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-colors";
+
+            return w.href ? (
+              <a
+                key={w.name}
+                href={w.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${baseClass} hover:border-cyan-200 hover:shadow-sm`}
+              >
+                {content}
+              </a>
+            ) : (
+              <div
+                key={w.name}
+                className={`${baseClass} hover:border-cyan-200`}
+              >
+                {content}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

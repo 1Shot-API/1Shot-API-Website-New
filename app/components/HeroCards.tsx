@@ -240,6 +240,80 @@ export function PermissionsCard() {
   );
 }
 
+export function SendMoneyCard() {
+  return (
+    <div className="relative w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-slate-200 p-7">
+      <div className="flex items-center justify-between pb-5 mb-5 border-b border-slate-100">
+        <h3 className="text-xl font-extrabold text-slate-900 font-headline">
+          Send Money
+        </h3>
+        <button
+          type="button"
+          aria-label="Close"
+          className="w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 transition-colors"
+        >
+          <Icon name="close" className="text-xl" />
+        </button>
+      </div>
+
+      <div className="rounded-2xl bg-slate-50 p-4 mb-3">
+        <div className="text-sm text-slate-500 mb-2">Sending $25.00 to</div>
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] flex items-center justify-center text-white font-extrabold text-lg shrink-0 shadow-sm">
+            C
+          </div>
+          <span className="font-extrabold text-lg text-slate-900">
+            Charlie
+          </span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        className="w-full rounded-full border border-slate-300 py-2 text-slate-900 font-semibold hover:bg-slate-50 transition-colors mb-5"
+      >
+        Change User
+      </button>
+
+      <div className="mb-4">
+        <div className="text-sm text-slate-700 mb-1.5 font-medium">To</div>
+        <div className="w-full rounded-full bg-slate-50 border border-slate-200 px-4 py-2.5 text-slate-900 text-sm">
+          Charlie
+        </div>
+      </div>
+
+      <div className="mb-4">
+        <div className="text-sm text-slate-700 mb-1.5 font-medium">
+          Amount (USD)
+        </div>
+        <div className="w-full rounded-full bg-white border border-slate-200 px-4 py-2.5 text-slate-900 text-sm">
+          25
+        </div>
+      </div>
+
+      <div className="mb-6">
+        <div className="text-sm text-slate-700 mb-1.5 font-medium">Memo</div>
+        <div className="w-full rounded-full bg-white border-2 border-slate-400 px-4 py-2.5 text-slate-900 text-sm flex items-center">
+          <span>Jinsho</span>
+          <span
+            aria-hidden
+            className="ml-0.5 inline-block w-0.5 h-4 bg-[#239aaa] animate-pulse"
+          />
+        </div>
+      </div>
+
+      <div className="flex justify-center">
+        <button
+          type="button"
+          className="rounded-full bg-[#239aaa] px-10 py-2.5 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
+        >
+          Send Funds
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function CardShuffle() {
   return (
     <div className="shuffle-group relative grid place-items-center w-full [perspective:1200px]">
