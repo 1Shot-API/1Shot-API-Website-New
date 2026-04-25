@@ -3,7 +3,13 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from "../../lib/site";
 import {
   enrichFunctions,
   fetchContractAbi,
@@ -27,25 +33,34 @@ export async function generateMetadata({
     };
   }
   const pagePath = `/1shotprompts/${id}`;
-  const title = `${prompt.name} | 1Shot Prompts`;
-  const description =
-    prompt.description ||
+  const listTitle = `1Shot Prompts: ${prompt.name}`;
+  const rawDescription =
+    prompt.description?.trim() ||
     `Explore the ${prompt.name} smart contract prompt on 1Shot API.`;
+  const description = rawDescription
+    .replace(/\r?\n/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const previewImage = prompt.image
+    ? absoluteUrl(prompt.image)
+    : absoluteUrl(DEFAULT_OG_IMAGE);
+  const imageAlt = prompt.image ? prompt.name : DEFAULT_OG_IMAGE_ALT;
+
   return {
-    title,
+    title: { absolute: listTitle },
     description,
     alternates: { canonical: pagePath },
     openGraph: {
-      title,
+      title: listTitle,
       description,
       url: absoluteUrl(pagePath),
       type: "article",
-      images: prompt.image ? [prompt.image] : undefined,
+      images: [{ url: previewImage, alt: imageAlt }],
     },
     twitter: {
-      title,
+      title: listTitle,
       description,
-      images: prompt.image ? [prompt.image] : undefined,
+      images: [{ url: previewImage, alt: imageAlt }],
     },
   };
 }
@@ -62,16 +77,21 @@ export default async function PromptDetailPage({ params }: PageProps) {
   const enriched = enrichFunctions(prompt.functions ?? [], abi);
 
   const pagePath = `/1shotprompts/${id}`;
+  const listTitle = `1Shot Prompts: ${prompt.name}`;
   const description =
-    prompt.description ||
+    prompt.description?.trim() ||
     `Explore the ${prompt.name} smart contract prompt on 1Shot API.`;
 
   const promptJsonLd = {
     "@type": "TechArticle",
-    headline: prompt.name,
+    headline: listTitle,
     description,
     url: absoluteUrl(pagePath),
-    image: prompt.image ? [prompt.image] : undefined,
+    image: [
+      prompt.image
+        ? absoluteUrl(prompt.image)
+        : absoluteUrl(DEFAULT_OG_IMAGE),
+    ],
     dateModified: prompt.updatedAt,
     datePublished: prompt.createdAt,
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
