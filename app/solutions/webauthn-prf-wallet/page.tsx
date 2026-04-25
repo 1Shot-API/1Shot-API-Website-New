@@ -277,8 +277,8 @@ function SkillInstallDemoSection() {
         className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-400/20 blur-[120px]"
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
-        <div>
+      <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
+        <div className="order-1 min-w-0 lg:order-2">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-400/10 text-cyan-200 font-bold text-[10px] sm:text-xs uppercase tracking-widest mb-5 border border-cyan-300/20">
             <Icon name="auto_awesome" className="text-sm" />
             Skill-driven integration
@@ -293,7 +293,7 @@ function SkillInstallDemoSection() {
           </p>
         </div>
 
-        <div className="relative">
+        <div className="order-2 relative min-w-0 lg:order-1">
           <div
             aria-hidden
             className="absolute -inset-4 rounded-[2rem] bg-cyan-400/10 blur-2xl"
@@ -325,7 +325,7 @@ function SkillInstallDemoSection() {
               <div>
                 <div className="flex items-center gap-2 text-slate-500 mb-2">
                   <Icon name="person" className="text-[15px] text-cyan-300" />
-                  <span>ghost-user@1shot</span>
+                  <span>alice@1shot</span>
                 </div>
                 <div className="text-cyan-100">
                   <span className="text-cyan-400">$ </span>
@@ -356,7 +356,7 @@ function SkillInstallDemoSection() {
               >
                 <div className="flex items-center gap-2 text-slate-500 mb-2">
                   <Icon name="chat" className="text-[15px] text-cyan-300" />
-                  <span>ghost-user prompt</span>
+                  <span>alice prompt</span>
                 </div>
                 <div className="rounded-2xl rounded-tl-sm border border-cyan-300/20 bg-cyan-300/10 p-3 text-cyan-50">
                   <span className="block">
@@ -395,7 +395,7 @@ function SkillInstallDemoSection() {
                 </div>
                 <div className="rounded-2xl rounded-tl-sm border border-emerald-300/20 bg-emerald-300/10 p-3 text-emerald-50">
                   <span className="prf-terminal-type prf-type-agent">
-                    I&apos;ll implement the prf pattern, found skill, reviewing iframe
+                    I&apos;ll implement the wallet, found skill, reviewing iframe
                     pattern...
                   </span>
                   <span className="inline-block h-3 w-[1px] translate-y-0.5 bg-emerald-300 animate-pulse" />
