@@ -8,13 +8,18 @@ import { SdkPreview } from "./components/SdkPreview";
 import { FinalCta } from "./components/FinalCta";
 import { Footer } from "./components/Footer";
 import { JsonLd } from "./components/JsonLd";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "./lib/site";
+import {
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_LINK_PREVIEW,
+  SOCIAL_LINK_PREVIEW_HEIGHT,
+  SOCIAL_LINK_PREVIEW_WIDTH,
+  absoluteUrl,
+} from "./lib/site";
 
 const HOME_TITLE = "1Shot API — Web3 Infrastructure for Autonomous Agents";
 const HOME_DESCRIPTION =
   "Ship gas-abstracted transactions, smart-wallet infrastructure, and institutional-grade server wallets in a single shot. 1Shot API is the high-performance execution layer for modern Web3 products.";
-
-const HOME_OG_IMAGE = "/images/preview/Default-preview.png";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -27,9 +32,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: absoluteUrl(HOME_OG_IMAGE),
-        width: 1280,
-        height: 720,
+        url: absoluteUrl(SOCIAL_LINK_PREVIEW),
+        width: SOCIAL_LINK_PREVIEW_WIDTH,
+        height: SOCIAL_LINK_PREVIEW_HEIGHT,
         alt: HOME_TITLE,
       },
     ],
@@ -37,7 +42,7 @@ export const metadata: Metadata = {
   twitter: {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [{ url: absoluteUrl(HOME_OG_IMAGE), alt: HOME_TITLE }],
+    images: [{ url: absoluteUrl(SOCIAL_LINK_PREVIEW), alt: HOME_TITLE }],
   },
 };
 
@@ -49,9 +54,9 @@ const HOMEPAGE_JSONLD = {
   isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
   primaryImageOfPage: {
     "@type": "ImageObject",
-    url: absoluteUrl(HOME_OG_IMAGE),
-    width: 1280,
-    height: 720,
+    url: absoluteUrl(SOCIAL_LINK_PREVIEW),
+    width: SOCIAL_LINK_PREVIEW_WIDTH,
+    height: SOCIAL_LINK_PREVIEW_HEIGHT,
   },
 };
 

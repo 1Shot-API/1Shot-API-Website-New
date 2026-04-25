@@ -22,6 +22,11 @@ export const DEFAULT_OG_IMAGE = "/og/default.svg";
 export const DEFAULT_OG_IMAGE_ALT =
   "1Shot API — Smart Tools for Smart Money";
 
+/** Default PNG for Open Graph / Twitter (home, `/solutions/*`, etc.). */
+export const SOCIAL_LINK_PREVIEW = "/images/preview/Default-preview.png";
+export const SOCIAL_LINK_PREVIEW_WIDTH = 1280;
+export const SOCIAL_LINK_PREVIEW_HEIGHT = 720;
+
 export const SOCIAL_LINKS = {
   x: "https://x.com/1ShotAPI",
   github: "https://github.com/UXWing/1shot-public-samples",

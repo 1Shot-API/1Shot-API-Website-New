@@ -3,7 +3,14 @@ import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
+import {
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_LINK_PREVIEW,
+  SOCIAL_LINK_PREVIEW_HEIGHT,
+  SOCIAL_LINK_PREVIEW_WIDTH,
+  absoluteUrl,
+} from "../../lib/site";
 import {
   PermissionsCard,
   NetworkFeeCard,
@@ -24,8 +31,20 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: absoluteUrl(PATH),
     type: "website",
+    images: [
+      {
+        url: absoluteUrl(SOCIAL_LINK_PREVIEW),
+        width: SOCIAL_LINK_PREVIEW_WIDTH,
+        height: SOCIAL_LINK_PREVIEW_HEIGHT,
+        alt: TITLE,
+      },
+    ],
   },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  twitter: {
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: absoluteUrl(SOCIAL_LINK_PREVIEW), alt: TITLE }],
+  },
 };
 
 const SERVICE_JSONLD = {

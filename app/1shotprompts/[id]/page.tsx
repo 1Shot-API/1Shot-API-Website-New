@@ -4,10 +4,11 @@ import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
 import {
-  DEFAULT_OG_IMAGE,
-  DEFAULT_OG_IMAGE_ALT,
   SITE_NAME,
   SITE_URL,
+  SOCIAL_LINK_PREVIEW,
+  SOCIAL_LINK_PREVIEW_HEIGHT,
+  SOCIAL_LINK_PREVIEW_WIDTH,
   absoluteUrl,
 } from "../../lib/site";
 import {
@@ -41,10 +42,27 @@ export async function generateMetadata({
     .replace(/\r?\n/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const previewImage = prompt.image
-    ? absoluteUrl(prompt.image)
-    : absoluteUrl(DEFAULT_OG_IMAGE);
-  const imageAlt = prompt.image ? prompt.name : DEFAULT_OG_IMAGE_ALT;
+
+  /** Contract art is square; use Twitter "summary" (thumbnail + text) instead of a wide hero crop. */
+  const hasSquareImage = Boolean(prompt.image);
+  const openGraphImages = hasSquareImage
+    ? [{ url: absoluteUrl(prompt.image!), alt: prompt.name }]
+    : [
+        {
+          url: absoluteUrl(SOCIAL_LINK_PREVIEW),
+          width: SOCIAL_LINK_PREVIEW_WIDTH,
+          height: SOCIAL_LINK_PREVIEW_HEIGHT,
+          alt: `1Shot Prompts: ${prompt.name}`,
+        },
+      ];
+  const twitterImages = hasSquareImage
+    ? [{ url: absoluteUrl(prompt.image!), alt: prompt.name }]
+    : [
+        {
+          url: absoluteUrl(SOCIAL_LINK_PREVIEW),
+          alt: `1Shot Prompts: ${prompt.name}`,
+        },
+      ];
 
   return {
     title: { absolute: listTitle },
@@ -55,12 +73,13 @@ export async function generateMetadata({
       description,
       url: absoluteUrl(pagePath),
       type: "article",
-      images: [{ url: previewImage, alt: imageAlt }],
+      images: openGraphImages,
     },
     twitter: {
+      card: hasSquareImage ? "summary" : "summary_large_image",
       title: listTitle,
       description,
-      images: [{ url: previewImage, alt: imageAlt }],
+      images: twitterImages,
     },
   };
 }
@@ -90,7 +109,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
     image: [
       prompt.image
         ? absoluteUrl(prompt.image)
-        : absoluteUrl(DEFAULT_OG_IMAGE),
+        : absoluteUrl(SOCIAL_LINK_PREVIEW),
     ],
     dateModified: prompt.updatedAt,
     datePublished: prompt.createdAt,
