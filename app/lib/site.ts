@@ -27,6 +27,17 @@ export const SOCIAL_LINK_PREVIEW = "/images/preview/Default-preview.png";
 export const SOCIAL_LINK_PREVIEW_WIDTH = 1280;
 export const SOCIAL_LINK_PREVIEW_HEIGHT = 720;
 
+/**
+ * X (Twitter) Card fields. Routes that set `metadata.twitter` replace the root
+ * layout’s `twitter` in full, so each page should spread this (and override
+ * `card` when needed) or large-image previews and @ handles are omitted.
+ */
+export const TWITTER_CARD_BASE = {
+  card: "summary_large_image" as const,
+  site: "@1ShotAPI" as const,
+  creator: "@1ShotAPI" as const,
+} as const;
+
 export const SOCIAL_LINKS = {
   x: "https://x.com/1ShotAPI",
   github: "https://github.com/UXWing/1shot-public-samples",

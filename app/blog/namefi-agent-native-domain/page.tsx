@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
+import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "namefi-agent-native-domain";
@@ -32,6 +32,7 @@ export const metadata: Metadata = postMeta
         ],
       },
       twitter: {
+        ...TWITTER_CARD_BASE,
         title: postMeta.title,
         description: postMeta.description,
         images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],

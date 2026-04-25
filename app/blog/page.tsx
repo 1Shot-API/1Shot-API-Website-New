@@ -4,7 +4,7 @@ import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { Icon } from "../components/Icon";
 import { JsonLd } from "../components/JsonLd";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "../lib/site";
+import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../lib/site";
 import { BLOG_POSTS } from "../lib/blog";
 
 const PATH = "/blog";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     url: absoluteUrl(PATH),
     type: "website",
   },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  twitter: { ...TWITTER_CARD_BASE, title: TITLE, description: DESCRIPTION },
 };
 
 const BLOG_JSONLD = {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
-import { absoluteUrl } from "../lib/site";
+import { TWITTER_CARD_BASE, absoluteUrl } from "../lib/site";
 
 const PATH = "/privacy-policy";
 const TITLE = "Privacy Policy";
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: absoluteUrl(PATH),
     type: "website",
   },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  twitter: { ...TWITTER_CARD_BASE, title: TITLE, description: DESCRIPTION },
 };
 
 export default function PrivacyPolicyPage() {

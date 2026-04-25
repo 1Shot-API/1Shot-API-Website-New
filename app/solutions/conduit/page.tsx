@@ -9,6 +9,7 @@ import {
   SOCIAL_LINK_PREVIEW,
   SOCIAL_LINK_PREVIEW_HEIGHT,
   SOCIAL_LINK_PREVIEW_WIDTH,
+  TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
 
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    ...TWITTER_CARD_BASE,
     title: TITLE,
     description: DESCRIPTION,
     images: [{ url: absoluteUrl(SOCIAL_LINK_PREVIEW), alt: TITLE }],

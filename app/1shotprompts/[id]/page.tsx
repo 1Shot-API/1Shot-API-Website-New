@@ -9,6 +9,7 @@ import {
   SOCIAL_LINK_PREVIEW,
   SOCIAL_LINK_PREVIEW_HEIGHT,
   SOCIAL_LINK_PREVIEW_WIDTH,
+  TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
 import {
@@ -76,6 +77,7 @@ export async function generateMetadata({
       images: openGraphImages,
     },
     twitter: {
+      ...TWITTER_CARD_BASE,
       card: hasSquareImage ? "summary" : "summary_large_image",
       title: listTitle,
       description,
