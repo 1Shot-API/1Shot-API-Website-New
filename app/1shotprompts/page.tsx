@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { JsonLd } from "../components/JsonLd";
-import { absoluteUrl } from "../lib/site";
+import {
+  SOCIAL_LINK_PREVIEW,
+  SOCIAL_LINK_PREVIEW_HEIGHT,
+  SOCIAL_LINK_PREVIEW_WIDTH,
+  absoluteUrl,
+} from "../lib/site";
 import { fetchPromptList, fetchTags, PROMPTS_PAGE_SIZE } from "../lib/prompts";
 import { PromptsGallery } from "./PromptsGallery";
 
@@ -20,8 +25,20 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: absoluteUrl(PATH),
     type: "website",
+    images: [
+      {
+        url: absoluteUrl(SOCIAL_LINK_PREVIEW),
+        width: SOCIAL_LINK_PREVIEW_WIDTH,
+        height: SOCIAL_LINK_PREVIEW_HEIGHT,
+        alt: TITLE,
+      },
+    ],
   },
-  twitter: { title: TITLE, description: DESCRIPTION },
+  twitter: {
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: absoluteUrl(SOCIAL_LINK_PREVIEW), alt: TITLE }],
+  },
 };
 
 const COLLECTION_JSONLD = {

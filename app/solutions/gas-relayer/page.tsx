@@ -18,7 +18,7 @@ import {
 } from "../../components/HeroCards";
 
 const PATH = "/solutions/gas-relayer";
-const TITLE = "Gas-Abstraction Relayer";
+const TITLE = "1Shot API | Gas-Abstraction Relayer";
 const DESCRIPTION =
   "Permissionless gas-abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet — no business account, no SDK integration.";
 

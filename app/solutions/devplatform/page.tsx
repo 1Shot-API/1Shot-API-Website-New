@@ -17,7 +17,7 @@ import { InstallCommand } from "../webauthn-prf-wallet/InstallCommand";
 import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
 
 const PATH = "/solutions/devplatform";
-const TITLE = "Self-service Web3 Platform";
+const TITLE = "1Shot API | Self-service Web3 Platform";
 const DESCRIPTION =
   "Institutional-grade server wallets, prebuilt smart-contract skills, a unified transaction dashboard, and real-time webhooks — all in one developer platform.";
 

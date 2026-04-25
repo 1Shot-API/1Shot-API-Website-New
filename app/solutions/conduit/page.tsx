@@ -13,7 +13,7 @@ import {
 } from "../../lib/site";
 
 const PATH = "/solutions/conduit";
-const TITLE = "1Shot Conduit | Agentic Web3 on EIP-7710/7715";
+const TITLE = "1Shot Conduit | Agentic Web3 for Any Wallet";
 const DESCRIPTION =
   "Turn any wallet into an agent-ready wallet. 1Shot Conduit is a non-custodial permission relayer, LLM-native API, and whitelabel UI built on EIP-7710/7715 — so any LLM can transact for a user within limits they signed.";
 

@@ -14,9 +14,9 @@ import {
 import { InstallCommand } from "./InstallCommand";
 
 const PATH = "/solutions/webauthn-prf-wallet";
-const TITLE = "WebAuthn PRF Wallet | Embedded Non-Custodial Wallet Infrastructure";
+const TITLE = "1Shot API | WebAuthn PRF Wallet";
 const DESCRIPTION =
-  "Ship a passkey-powered Ethereum wallet experience that is secure by design, easy for users, and entirely under your control. No extensions, no vendor lock-in, no custody risk.";
+  "Ship a passkey-powered Ethereum wallet experience that is secure by design, easy for users, and entirely under your control.";
 
 export const metadata: Metadata = {
   title: TITLE,

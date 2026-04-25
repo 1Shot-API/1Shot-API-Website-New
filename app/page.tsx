@@ -17,9 +17,9 @@ import {
   absoluteUrl,
 } from "./lib/site";
 
-const HOME_TITLE = "1Shot API — Web3 Infrastructure for Autonomous Agents";
+const HOME_TITLE = "1Shot API — Web3 Infrastructure for Wallets and Agents";
 const HOME_DESCRIPTION =
-  "Ship gas-abstracted transactions, smart-wallet infrastructure, and institutional-grade server wallets in a single shot. 1Shot API is the high-performance execution layer for modern Web3 products.";
+  "Ship gas-abstracted transactions, smart-wallet infrastructure, and institutional-grade server wallets in a single shot.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
