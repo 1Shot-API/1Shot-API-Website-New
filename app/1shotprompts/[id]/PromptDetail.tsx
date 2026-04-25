@@ -180,7 +180,7 @@ export function PromptDetail({ prompt, abi }: Props) {
               View ABI
             </button>
             <a
-              href="https://app.1shotapi.com"
+              href={`https://app.1shotapi.com/1shot-prompts/${encodeURIComponent(prompt.id)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-lg text-white font-headline font-semibold shadow-md shadow-cyan-900/10 bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] hover:shadow-lg hover:shadow-cyan-900/15 transition-all"
