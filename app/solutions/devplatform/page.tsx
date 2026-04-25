@@ -7,6 +7,7 @@ import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "../../lib/site";
 import { InstallCommand } from "../webauthn-prf-wallet/InstallCommand";
+import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
 
 const PATH = "/solutions/devplatform";
 const TITLE = "Self-service Web3 Platform";
@@ -53,6 +54,7 @@ export default function DevPlatformPage() {
       <Nav />
       <main className="pt-20">
         <HeroSection />
+        <NamefiCustomerSpotlight />
         <PillarsSection />
         <WalletsMockSection />
         <TransactionsMockSection />
