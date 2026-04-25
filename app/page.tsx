@@ -14,6 +14,8 @@ const HOME_TITLE = "1Shot API — Web3 Infrastructure for Autonomous Agents";
 const HOME_DESCRIPTION =
   "Ship gas-abstracted transactions, smart-wallet infrastructure, and institutional-grade server wallets in a single shot. 1Shot API is the high-performance execution layer for modern Web3 products.";
 
+const HOME_OG_IMAGE = "/images/preview/Default-preview.png";
+
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
@@ -23,10 +25,19 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     url: SITE_URL,
     type: "website",
+    images: [
+      {
+        url: absoluteUrl(HOME_OG_IMAGE),
+        width: 1280,
+        height: 720,
+        alt: HOME_TITLE,
+      },
+    ],
   },
   twitter: {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: [{ url: absoluteUrl(HOME_OG_IMAGE), alt: HOME_TITLE }],
   },
 };
 
@@ -36,7 +47,12 @@ const HOMEPAGE_JSONLD = {
   description: HOME_DESCRIPTION,
   url: SITE_URL,
   isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
-  primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl("/og/default.svg") },
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: absoluteUrl(HOME_OG_IMAGE),
+    width: 1280,
+    height: 720,
+  },
 };
 
 export default function HomePage() {
