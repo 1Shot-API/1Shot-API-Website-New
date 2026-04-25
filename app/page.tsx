@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { CustomerSpotlight } from "./components/CustomerSpotlight";
+import { OKXCustomerSpotlight } from "./components/OKXCustomerSpotlight";
 import { ProblemSolution } from "./components/ProblemSolution";
 import { FeatureGrid } from "./components/FeatureGrid";
 import { SdkPreview } from "./components/SdkPreview";
@@ -46,7 +46,7 @@ export default function HomePage() {
       <Nav />
       <main className="pt-20">
         <Hero />
-        <CustomerSpotlight />
+        <OKXCustomerSpotlight />
         <ProblemSolution />
         <FeatureGrid />
         <SdkPreview />

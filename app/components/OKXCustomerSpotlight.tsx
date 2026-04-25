@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
 
-export function CustomerSpotlight() {
+export function OKXCustomerSpotlight() {
   return (
     <section className="py-20 md:py-24 px-8 bg-slate-50/50 border-y border-slate-100">
       <div className="max-w-6xl mx-auto">
@@ -16,7 +16,7 @@ export function CustomerSpotlight() {
               letterbox space so the full asset is always visible. */}
           <div className="relative bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 flex items-center justify-center p-4 md:p-6">
             <img
-              src="/images/GasStation.jpeg"
+              src="/images/blog/GasStation.jpeg"
               alt="OKX Wallet Gas Station powered by 1Shot API"
               width={859}
               height={678}

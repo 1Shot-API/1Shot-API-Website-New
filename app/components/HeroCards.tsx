@@ -8,9 +8,9 @@ type Token = {
 
 const tokens: Token[] = [
   { symbol: "ETH", logo: "/images/logos/networks/ethereum-eth-logo.png", balance: "0.000346 ETH" },
-  { symbol: "USDT", logo: "/images/logos/tetherUSD.svg", balance: "20.65 USDT" },
-  { symbol: "USDG", logo: "/images/logos/GlobalDollarUSDG.svg", balance: "47.30 USDG" },
-  { symbol: "USDC", logo: "/images/logos/CircleUSDC.svg", balance: "67.42 USDC" },
+  { symbol: "USDT", logo: "/images/tokens/tetherUSD.svg", balance: "20.65 USDT" },
+  { symbol: "USDG", logo: "/images/tokens/GlobalDollarUSDG.svg", balance: "47.30 USDG" },
+  { symbol: "USDC", logo: "/images/tokens/CircleUSDC.svg", balance: "67.42 USDC" },
 ];
 
 type Speed = {
