@@ -393,12 +393,15 @@ function SkillInstallDemoSection() {
                   <Icon name="smart_toy" className="text-[15px] text-emerald-300" />
                   <span>Coding agent</span>
                 </div>
-                <div className="rounded-2xl rounded-tl-sm border border-emerald-300/20 bg-emerald-300/10 p-3 text-emerald-50">
-                  <span className="prf-terminal-type prf-type-agent">
+                <div className="min-w-0 rounded-2xl rounded-tl-sm border border-emerald-300/20 bg-emerald-300/10 p-3 text-emerald-50">
+                  <span className="prf-terminal-type prf-type-agent [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
                     I&apos;ll implement the wallet, found skill, reviewing iframe
                     pattern...
                   </span>
-                  <span className="inline-block h-3 w-[1px] translate-y-0.5 bg-emerald-300 animate-pulse" />
+                  <span
+                    className="inline-block h-3 w-[1px] translate-y-0.5 bg-emerald-300 animate-pulse sm:inline-block max-sm:mt-0.5 max-sm:align-baseline"
+                    aria-hidden
+                  />
                 </div>
               </div>
             </div>

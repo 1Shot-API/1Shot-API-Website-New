@@ -330,6 +330,21 @@
   --prf-type-delay: 10.85s;
 }
 
+/* Agent reply uses a long single-line typewriter; on narrow viewports 78ch + nowrap
+   clips text. Show wrapped copy instead (desktop keeps the typewriter). */
+@media (max-width: 639px) {
+  .prf-terminal-body .prf-type-agent.prf-terminal-type {
+    display: block;
+    width: 100%;
+    max-width: 100% !important;
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+    vertical-align: baseline;
+    animation: none;
+  }
+}
+
 @keyframes problem-chip-pulse {
   0%, 100% {
     transform: scale(1);
