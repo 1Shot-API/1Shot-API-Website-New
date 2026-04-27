@@ -5,6 +5,7 @@
 
 import { BLOG_POSTS } from "../lib/blog";
 import { fetchPromptList } from "../lib/prompts";
+import { fetchPublishedSkills } from "../lib/skills";
 import { SITE_URL } from "../lib/site";
 
 type ChangeFrequency =
@@ -110,10 +111,24 @@ export async function GET(): Promise<Response> {
     console.error("[sitemap] prompt fetch failed", err);
   }
 
+  let skillEntries: SitemapEntry[] = [];
+  try {
+    const skills = await fetchPublishedSkills();
+    skillEntries = skills.map((skill) => ({
+      url: `${SITE_URL}${skill.path}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.5,
+    }));
+  } catch (err) {
+    console.error("[sitemap] skills fetch failed", err);
+  }
+
   const body = renderSitemap([
     ...staticEntries,
     ...blogEntries,
     ...promptEntries,
+    ...skillEntries,
   ]);
 
   return new Response(body, {
