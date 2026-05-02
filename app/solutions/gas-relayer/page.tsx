@@ -369,12 +369,14 @@ function CompatibilitySection() {
     tag: string;
     logo?: string;
     icon?: string;
+    iconBg?: string;
     href?: string;
   }[] = [
     {
       name: "OKX Wallet",
       tag: "Smart account standard",
-      icon: "account_balance_wallet",
+      logo: "/images/logos/wallets/okx-logo.svg",
+      iconBg: "#9aed2c",
     },
     {
       name: "MetaMask",
@@ -405,7 +407,14 @@ function CompatibilitySection() {
           {wallets.map((w) => {
             const content = (
               <>
-                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden">
+                <div
+                  className={
+                    w.iconBg
+                      ? "w-12 h-12 rounded-xl border border-black/10 flex items-center justify-center shrink-0 overflow-hidden"
+                      : "w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden"
+                  }
+                  style={w.iconBg ? { backgroundColor: w.iconBg } : undefined}
+                >
                   {w.logo ? (
                     <img
                       src={w.logo}
