@@ -379,7 +379,7 @@ function CompatibilitySection() {
     {
       name: "MetaMask",
       tag: "EIP-7710 smart accounts",
-      logo: "/images/logos/metamask.svg",
+      logo: "/images/logos/wallets/metamask.svg",
       href: "https://eips.ethereum.org/EIPS/eip-7710",
     },
   ];
