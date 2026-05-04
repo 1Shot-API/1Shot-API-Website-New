@@ -10,7 +10,7 @@ import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "rip-embedded-wallets-stop-paying-privy";
 const PATH = `/blog/${SLUG}`;
-const PREVIEW_IMAGE = "/images/blog/rip-embedded-wallets-header.png";
+const PREVIEW_IMAGE = "/images/blog/RIP-Embedded-Wallets.jpg";
 const SEO_DESCRIPTION =
   "Embedded wallets are obsolete in 2026. Learn how to replace Privy, Thirdweb, Turnkey, and Web3Auth with a non-custodial WebAuthn PRF wallet built directly in the browser, with zero per-signature fees.";
 const SEO_KEYWORDS = [
