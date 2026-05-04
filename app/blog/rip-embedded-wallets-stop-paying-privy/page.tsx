@@ -31,43 +31,43 @@ const SEO_KEYWORDS = [
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
-      title: `${postMeta.title} | 1Shot API Blog`,
-      description: SEO_DESCRIPTION,
-      keywords: SEO_KEYWORDS,
-      category: "Embedded wallets",
-      alternates: { canonical: PATH },
-      robots: {
+    title: `${postMeta.title} | 1Shot API Blog`,
+    description: SEO_DESCRIPTION,
+    keywords: SEO_KEYWORDS,
+    category: "Embedded wallets",
+    alternates: { canonical: PATH },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
         index: true,
         follow: true,
-        googleBot: {
-          index: true,
-          follow: true,
-          "max-snippet": -1,
-          "max-image-preview": "large",
-          "max-video-preview": -1,
-        },
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
       },
-      openGraph: {
-        title: postMeta.title,
-        description: SEO_DESCRIPTION,
-        url: absoluteUrl(PATH),
-        type: "article",
-        publishedTime: postMeta.date,
-        modifiedTime: postMeta.date,
-        authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
-        section: postMeta.category,
-        tags: SEO_KEYWORDS,
-        images: [
-          { url: PREVIEW_IMAGE, width: 1200, height: 630, alt: postMeta.title },
-        ],
-      },
-      twitter: {
-        ...TWITTER_CARD_BASE,
-        title: postMeta.title,
-        description: SEO_DESCRIPTION,
-        images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
-      },
-    }
+    },
+    openGraph: {
+      title: postMeta.title,
+      description: SEO_DESCRIPTION,
+      url: absoluteUrl(PATH),
+      type: "article",
+      publishedTime: postMeta.date,
+      modifiedTime: postMeta.date,
+      authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
+      section: postMeta.category,
+      tags: SEO_KEYWORDS,
+      images: [
+        { url: PREVIEW_IMAGE, width: 1200, height: 630, alt: postMeta.title },
+      ],
+    },
+    twitter: {
+      ...TWITTER_CARD_BASE,
+      title: postMeta.title,
+      description: SEO_DESCRIPTION,
+      images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
+    },
+  }
   : { title: "Not found", robots: { index: false, follow: false } };
 
 export default function RipEmbeddedWalletsBlogPage() {
@@ -246,20 +246,20 @@ export default function RipEmbeddedWalletsBlogPage() {
                 insidious part. Every one of these vendors requires a business
                 account which means another vendor relationship, another set of
                 team permissions, another API key to rotate and secure before you
-                can let Cursor or Claude Code build your onchain feature. If you
-                want gas abstraction, you need to pre-fund a 4337 paymaster
-                before a single user can transact. For smaller teams, that&apos;s
-                real overhead at exactly the stage when resources are tightest.
+                can let Cursor or Claude Code build your onchain feature. For smaller 
+                teams, that&apos;s real overhead at exactly the stage when resources 
+                are tightest.
               </p>
               <p>
                 And then there&apos;s the technical debt baked into the
                 architecture. Many of these products are built on EIP-4337, a
                 smart wallet standard that carries at least 2x the gas overhead
                 per transaction compared to the newer EIP-7702 smart account
-                approach. So in addition to paying the embedded wallet vendor you
-                are also paying extra on every transaction, forever, and your
-                users are locked into their specific smart wallet implementation.
-                Not very web3 for products that claim to be.
+                approach. You'll need to pre-fund a 4337 paymaster before a 
+                single user can transact. So in addition to paying the embedded 
+                wallet vendor you are also paying extra on every transaction, 
+                forever, and your users are locked into their specific smart 
+                wallet implementation. Not very web3 for products that claim to be.
               </p>
             </section>
 
@@ -270,78 +270,78 @@ export default function RipEmbeddedWalletsBlogPage() {
               <div className="flex justify-center">
                 <div className="origin-top scale-[0.67] -mb-[174px]">
                   <div className="w-[704px] rounded-[28px] border border-slate-700 bg-[#191b1f] text-slate-100 shadow-[0_20px_50px_rgba(2,6,23,0.45)] p-5 sm:p-7">
-                <div className="flex items-center gap-2.5 text-slate-200 mb-5">
-                  <span className="relative inline-flex h-7 w-7 items-center justify-center">
-                    <span
-                      aria-hidden
-                      className="absolute inset-0 rounded-full"
-                      style={{
-                        background:
-                          "conic-gradient(#4285F4 0deg 92deg, #34A853 92deg 182deg, #FBBC05 182deg 260deg, #EA4335 260deg 360deg)",
-                      }}
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute inset-[4px] rounded-full bg-[#191b1f]"
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute right-[2px] h-[4px] w-[9px] rounded-sm bg-[#4285F4]"
-                    />
-                  </span>
-                  <span className="text-sm sm:text-base font-semibold">
-                    Google Password Manager
-                  </span>
-                </div>
+                    <div className="flex items-center gap-2.5 text-slate-200 mb-5">
+                      <span className="relative inline-flex h-7 w-7 items-center justify-center">
+                        <span
+                          aria-hidden
+                          className="absolute inset-0 rounded-full"
+                          style={{
+                            background:
+                              "conic-gradient(#4285F4 0deg 92deg, #34A853 92deg 182deg, #FBBC05 182deg 260deg, #EA4335 260deg 360deg)",
+                          }}
+                        />
+                        <span
+                          aria-hidden
+                          className="absolute inset-[4px] rounded-full bg-[#191b1f]"
+                        />
+                        <span
+                          aria-hidden
+                          className="absolute right-[2px] h-[4px] w-[9px] rounded-sm bg-[#4285F4]"
+                        />
+                      </span>
+                      <span className="text-sm sm:text-base font-semibold">
+                        Google Password Manager
+                      </span>
+                    </div>
 
-                <p className="font-headline text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
-                  Use a saved passkey for 1shotapi.com
-                </p>
-                <p className="mt-2 text-base sm:text-lg text-slate-200">
-                  1shotapi.com wants to verify it&apos;s you
-                </p>
-
-                <div className="mt-7 flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-200">
-                    <Icon name="person" className="text-[18px]" />
-                  </span>
-                  <div>
-                    <p className="text-lg sm:text-xl font-semibold text-white leading-tight">
-                      Alice
+                    <p className="font-headline text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
+                      Use a saved passkey for 1shotapi.com
                     </p>
-                    <p className="text-lg sm:text-xl text-slate-200 leading-tight mt-1">
-                      Passkey
+                    <p className="mt-2 text-base sm:text-lg text-slate-200">
+                      1shotapi.com wants to verify it&apos;s you
                     </p>
-                  </div>
-                </div>
 
-                <div className="mt-8 flex flex-col items-center">
-                  <span className="inline-flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#9b1f44] bg-[#2b1520] text-[#d8446e]">
-                    <Icon
-                      name="fingerprint"
-                      className="block leading-none"
-                      style={{ fontSize: 88, lineHeight: 1 }}
-                    />
-                  </span>
-                  <p className="mt-4 text-2xl font-semibold text-slate-100">
-                    Touch ID to continue
-                  </p>
-                </div>
+                    <div className="mt-7 flex items-start gap-3">
+                      <span className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-200">
+                        <Icon name="person" className="text-[18px]" />
+                      </span>
+                      <div>
+                        <p className="text-lg sm:text-xl font-semibold text-white leading-tight">
+                          Alice
+                        </p>
+                        <p className="text-lg sm:text-xl text-slate-200 leading-tight mt-1">
+                          Passkey
+                        </p>
+                      </div>
+                    </div>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-between">
-                  <button
-                    type="button"
-                    className="rounded-full border-2 border-[#0c6bb8] bg-transparent px-6 py-3 text-xl font-semibold text-[#89c2ff]"
-                  >
-                    Use a different passkey
-                  </button>
-                  <button
-                    type="button"
-                    className="rounded-full border border-[#0a4f86] bg-[#0a5e9f] px-8 py-3 text-xl font-semibold text-white"
-                  >
-                    Cancel
-                  </button>
-                </div>
+                    <div className="mt-8 flex flex-col items-center">
+                      <span className="inline-flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#9b1f44] bg-[#2b1520] text-[#d8446e]">
+                        <Icon
+                          name="fingerprint"
+                          className="block leading-none"
+                          style={{ fontSize: 88, lineHeight: 1 }}
+                        />
+                      </span>
+                      <p className="mt-4 text-2xl font-semibold text-slate-100">
+                        Touch ID to continue
+                      </p>
+                    </div>
+
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-between">
+                      <button
+                        type="button"
+                        className="rounded-full border-2 border-[#0c6bb8] bg-transparent px-6 py-3 text-xl font-semibold text-[#89c2ff]"
+                      >
+                        Use a different passkey
+                      </button>
+                      <button
+                        type="button"
+                        className="rounded-full border border-[#0a4f86] bg-[#0a5e9f] px-8 py-3 text-xl font-semibold text-white"
+                      >
+                        Cancel
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -389,11 +389,10 @@ export default function RipEmbeddedWalletsBlogPage() {
                     {["User", "Parent App", "Wallet Iframe", "Server"].map((lane, i) => (
                       <div
                         key={lane}
-                        className={`rounded-xl px-3 py-2.5 text-center text-xs md:text-sm font-headline font-bold ${
-                          i === 2
+                        className={`rounded-xl px-3 py-2.5 text-center text-xs md:text-sm font-headline font-bold ${i === 2
                             ? "bg-[#239aaa] text-white"
                             : "bg-white border border-slate-200 text-slate-800"
-                        }`}
+                          }`}
                       >
                         {lane}
                       </div>
@@ -481,11 +480,10 @@ export default function RipEmbeddedWalletsBlogPage() {
                     {["User", "Parent App", "Wallet Iframe", "Server"].map((lane, i) => (
                       <div
                         key={lane}
-                        className={`rounded-xl px-3 py-2.5 text-center text-xs md:text-sm font-headline font-bold ${
-                          i === 2
+                        className={`rounded-xl px-3 py-2.5 text-center text-xs md:text-sm font-headline font-bold ${i === 2
                             ? "bg-[#239aaa] text-white"
                             : "bg-white border border-slate-200 text-slate-800"
-                        }`}
+                          }`}
                       >
                         {lane}
                       </div>
@@ -658,13 +656,12 @@ function SequenceMessage({
       style={{ gridColumnStart: min + 1, gridColumnEnd: `span ${span}` }}
     >
       <div
-        className={`relative flex items-center gap-2 rounded-lg px-3 py-2 shadow-sm border text-[11px] md:text-xs font-semibold ${
-          self
+        className={`relative flex items-center gap-2 rounded-lg px-3 py-2 shadow-sm border text-[11px] md:text-xs font-semibold ${self
             ? "bg-cyan-50/80 border-cyan-200 text-[#1d7f8d] italic"
             : reply
               ? "bg-white border-slate-200 text-slate-700"
               : "bg-[#239aaa] text-white border-[#239aaa]"
-        }`}
+          }`}
       >
         {!self ? (
           <Icon
@@ -675,9 +672,8 @@ function SequenceMessage({
                   ? "arrow_back"
                   : "arrow_forward"
             }
-            className={`text-[14px] shrink-0 ${
-              reply ? "text-slate-400" : "text-white/80"
-            } ${from > to && !reply ? "text-white/80" : ""}`}
+            className={`text-[14px] shrink-0 ${reply ? "text-slate-400" : "text-white/80"
+              } ${from > to && !reply ? "text-white/80" : ""}`}
           />
         ) : (
           <Icon
