@@ -295,10 +295,10 @@ export default function RipEmbeddedWalletsBlogPage() {
                 </div>
 
                 <p className="font-headline text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
-                  Use a saved passkey for 1shotpay.com
+                  Use a saved passkey for 1shotapi.com
                 </p>
                 <p className="mt-2 text-base sm:text-lg text-slate-200">
-                  1shotpay.com wants to verify it&apos;s you
+                  1shotapi.com wants to verify it&apos;s you
                 </p>
 
                 <div className="mt-7 flex items-start gap-3">
@@ -307,7 +307,7 @@ export default function RipEmbeddedWalletsBlogPage() {
                   </span>
                   <div>
                     <p className="text-lg sm:text-xl font-semibold text-white leading-tight">
-                      402xPress
+                      Alice
                     </p>
                     <p className="text-lg sm:text-xl text-slate-200 leading-tight mt-1">
                       Passkey
