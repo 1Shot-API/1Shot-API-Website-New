@@ -623,7 +623,7 @@ export default function RipEmbeddedWalletsBlogPage() {
               </h2>
               <p>
                 With a third-party embedded wallet vendor, you own an integration.
-                When they change their pricing — and they will — your options are
+                When they change their pricing, and they will, your options are
                 renegotiate or rebuild. When they get acquired, you wait and see
                 what the new owners decide. When they deprecate an API version,
                 you scramble.
