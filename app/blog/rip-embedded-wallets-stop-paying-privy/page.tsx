@@ -214,30 +214,73 @@ export default function RipEmbeddedWalletsBlogPage() {
               </p>
               <ul className="list-disc pl-6 space-y-3 marker:text-[#239aaa]">
                 <li>
-                  <strong className="text-slate-900">Privy</strong> — free for
-                  500 users, $300/month for up to 2,499, $500/month for up to
-                  10,000. Enterprise accounts pay $0.001 per wallet signature on
-                  top of that.
-                </li>
-                <li>
-                  <strong className="text-slate-900">Thirdweb</strong> —
-                  $100–$1,500/month for the server wallet platform, then
-                  $0.0015–$0.01 per user wallet depending on volume.
-                </li>
-                <li>
-                  <strong className="text-slate-900">Turnkey</strong> — $0.10 per
-                  signature on the variable plan; $0.05 per signature on the
-                  $99/month plan.
+                  <strong className="text-slate-900">
+                    <a
+                      href="https://www.privy.io/pricing"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                    >
+                      Privy
+                    </a>
+                  </strong>{" "}
+                  — free for 500 users, $300/month for up to 2,499, $500/month
+                  for up to 10,000. Enterprise accounts pay $0.001 per wallet
+                  signature on top of that.
                 </li>
                 <li>
                   <strong className="text-slate-900">
-                    Coinbase Developer Platform
+                    <a
+                      href="https://thirdweb.com/pricing"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                    >
+                      Thirdweb
+                    </a>
+                  </strong>{" "}
+                  — $100–$1,500/month for the server wallet platform, then
+                  $0.0015–$0.01 per user wallet depending on volume.
+                </li>
+                <li>
+                  <strong className="text-slate-900">
+                    <a
+                      href="https://www.turnkey.com/pricing"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                    >
+                      Turnkey
+                    </a>
+                  </strong>{" "}
+                  — $0.10 per signature on the variable plan; $0.05 per signature
+                  on the $99/month plan.
+                </li>
+                <li>
+                  <strong className="text-slate-900">
+                    <a
+                      href="https://www.coinbase.com/developer-platform/pricing"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                    >
+                      Coinbase Developer Platform
+                    </a>
                   </strong>{" "}
                   — $0.005 per wallet operation.
                 </li>
                 <li>
-                  <strong className="text-slate-900">Web3Auth</strong> —
-                  $69/month for 3,000 MAUs, $0.045 per MAU over that; $399/month
+                  <strong className="text-slate-900">
+                    <a
+                      href="https://web3auth.io/pricing.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                    >
+                      Web3Auth
+                    </a>
+                  </strong>{" "}
+                  — $69/month for 3,000 MAUs, $0.045 per MAU over that; $399/month
                   for 10,000 MAUs.
                 </li>
               </ul>
@@ -347,8 +390,26 @@ export default function RipEmbeddedWalletsBlogPage() {
               </div>
               <p>
                 The W3C proposed the PRF extension to the WebAuthn specification
-                in January 2023. By summer 2025, Chrome, Safari, Firefox, and
-                Edge all shipped support. iOS and Android followed.
+                in{" "}
+                <a
+                  href="https://github.com/w3c/webauthn/wiki/Explainer:-PRF-extension/_history"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  January 2023
+                </a>
+                . By summer 2025, Chrome, Safari, Firefox, and
+                Edge all{" "}
+                <a
+                  href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API/WebAuthn_extensions#browser_compatibility"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  shipped support
+                </a>
+                . iOS and Android followed.
               </p>
               <p>
                 Note the timing: nearly every embedded wallet product on the
