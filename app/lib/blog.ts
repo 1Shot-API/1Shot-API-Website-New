@@ -22,6 +22,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
+    slug: "rip-embedded-wallets-stop-paying-privy",
+    title:
+      "RIP Embedded Wallets: Stop Paying Privy - Your Browser Does This for Free.",
+    description:
+      "Embedded wallets are obsolete in 2026. Replace Privy, Thirdweb, Turnkey, and Web3Auth with a non-custodial WebAuthn PRF wallet built directly in the browser, with zero per-signature fees.",
+    date: "2026-05-03",
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
     slug: "namefi-agent-native-domain",
     title:
       "Powering Namefi's Agent-Native Domain Registry: Autonomous Domain Management with x402 and SIWE",
