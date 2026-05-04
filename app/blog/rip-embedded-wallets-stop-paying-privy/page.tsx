@@ -195,9 +195,18 @@ export default function RipEmbeddedWalletsBlogPage() {
                 private key and storing it somewhere the user can access it after
                 authenticating. The hard part was always the authentication,
                 secure storage, onchain smart wallet deployment and P256 signature
-                verifications. As of the summer of 2025, every major browser
-                and mobile operating system handles that natively, for free, using
-                a W3C standard called WebAuthn PRF.
+                verifications.                 As of the summer of 2025, every major browser and mobile
+                operating system handles that natively, for free, using a W3C
+                standard called{" "}
+                <a
+                  href="https://github.com/w3c/webauthn/blob/main/explainers/prf-extension.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  WebAuthn PRF
+                </a>
+                .
               </p>
               <p>
                 You are paying Privy $500 a month for a wrapper around something
