@@ -425,57 +425,110 @@ export const DOC_PAGES: Record<string, DocPage> = {
   },
   "/docs/skills": {
     title: "Skills",
-    description: "Agent-first documentation and usage patterns for 1Shot skills.",
+    description:
+      "Agent-first implementation playbook for the installed 1Shot skills: `1shot-api` and `webauthn-prf-wallet`.",
     category: "Skills",
     sections: [
       {
-        heading: "Overview",
+        heading: "What this page is for",
         paragraphs: [
-          "Skills are the primary implementation interface for agentic coding workflows.",
+          "Use this page to choose the right 1Shot skill for your task, install it quickly, and hand your coding agent a prompt that produces implementation-ready output.",
+          "These skills are designed to reduce guesswork by bundling proven architecture decisions, required configuration, and common failure modes.",
         ],
       },
       {
-        heading: "Install and use",
+        heading: "Installed skills in this project",
         bullets: [
-          "Install `1shot-api` skill for general platform integrations.",
-          "Install `webauthn-prf-wallet` for passkey wallet builds.",
-          "Use one skill per clear objective, then compose workflows.",
+          "`1shot-api` — TypeScript integrations for server wallets, smart contracts, transaction execution, webhooks, x402 facilitator, and 1ShotPay.",
+          "`webauthn-prf-wallet` — passkey-derived, non-custodial wallet pattern (WebAuthn PRF + iframe isolation + recovery fallback guidance).",
         ],
       },
       {
-        heading: "Skill: webauthn-prf-wallet",
+        heading: "Install commands",
         paragraphs: [
-          "Use for iframe isolation, PRF derivation, fallback flows, and recovery architecture.",
+          "Use these commands in a coding-agent session to ensure the right context is loaded before implementation begins.",
+        ],
+        bullets: [
+          "`npx skills add 1Shot-API/skills/1shot-api`",
+          "`npx skills add 1Shot-API/skills/webauthn-prf-wallet`",
+          "If both are needed, install both and scope each prompt to one objective at a time.",
         ],
       },
       {
-        heading: "Skill: 1shot-api",
+        heading: "When to use `1shot-api`",
         paragraphs: [
-          "Use for Dev Platform endpoint integration, execution patterns, and operational flows.",
+          "Use this skill when your build goal is API-driven backend or full-stack integration with the 1Shot platform.",
+        ],
+        bullets: [
+          "Server wallet creation/management and transaction signing flows",
+          "Smart contract reads/writes/simulation/event workflows",
+          "Transaction execution and delegated execution patterns",
+          "Webhook verification and operational event handling",
+          "x402 facilitator setup and payment integration",
+          "1Shot API MCP server setup for account configuration inside the IDE",
         ],
       },
       {
-        heading: "Patterns",
+        heading: "When to use `webauthn-prf-wallet`",
+        paragraphs: [
+          "Use this skill when building a browser-native, non-custodial embedded wallet based on passkeys.",
+        ],
         bullets: [
-          "Skill chaining for multi-step builds",
-          "Prompt structure for reliable agent outcomes",
-          "Validation checkpoints between generated steps",
+          "Deterministic `passkey => EVM private key` derivation via PRF + HKDF",
+          "Iframe-isolated signer architecture to reduce XSS/supply-chain key exposure",
+          "Platform support gating and webview compatibility checks",
+          "LongBlob fallback strategy for environments without PRF",
+          "Recovery flow design (encrypted backup + phrase-based restoration)",
+          "EIP-1193-style connector and wallet RPC integration patterns",
         ],
       },
       {
-        heading: "Troubleshooting and FAQ",
+        heading: "Use both skills together when",
+        paragraphs: [
+          "Many production apps combine browser wallet UX with backend execution/payment systems. In those cases, chain the skills in sequence rather than mixing concerns in one large prompt.",
+        ],
         bullets: [
-          "Common install errors",
-          "Model/tooling compatibility notes",
-          "Fallback to direct docs pages when needed",
+          "Step 1: use `webauthn-prf-wallet` for wallet architecture and client security boundary.",
+          "Step 2: use `1shot-api` for API integration, relay/execution flows, and webhooks.",
+          "Step 3: ask for end-to-end validation checks that cross iframe + backend boundaries.",
         ],
       },
       {
-        heading: "Machine-readable links",
+        heading: "Prompting patterns that work best",
         bullets: [
-          "/.well-known/skills/index.json",
-          "/.well-known/skills/webauthn-prf-wallet/SKILL.md",
-          "/.well-known/skills/1shot-api/SKILL.md",
+          "Specify one primary outcome per prompt (for example: \"implement server wallet creation API route\").",
+          "Include constraints early: runtime, framework, network, custody model, and security requirements.",
+          "Ask for explicit deliverables: plan, code, config/env vars, validation checks, risks/TODOs.",
+          "After each milestone, prompt for integration of the next layer instead of asking for everything at once.",
+        ],
+      },
+      {
+        heading: "Production safety checks",
+        bullets: [
+          "Never log PRF output or derived private keys.",
+          "Keep signing key material inside iframe/client boundary; server handles challenge + verification only.",
+          "Preserve user-gesture requirements for WebAuthn calls (especially cross-frame flows).",
+          "Implement retry policy by error class (`RequestError`, validation errors, signature errors) for API flows.",
+          "Ship recovery before launch for passkey-based wallets.",
+        ],
+      },
+      {
+        heading: "Machine-readable sources",
+        paragraphs: [
+          "For automation and agent retrieval, use these endpoints first before relying on scraped UI text.",
+        ],
+        bullets: [
+          "`/.well-known/skills/index.json`",
+          "`/.well-known/skills/1shot-api/SKILL.md`",
+          "`/.well-known/skills/webauthn-prf-wallet/SKILL.md`",
+        ],
+      },
+      {
+        heading: "Quick prompt templates",
+        bullets: [
+          "`Use the 1shot-api skill to implement server wallet creation + execute transaction endpoint in TypeScript. Return: Plan, Code, Config, Validation, Risks.`",
+          "`Use the webauthn-prf-wallet skill to implement an iframe-isolated passkey wallet in Next.js with PRF-first and LongBlob fallback, including recovery flow hooks.`",
+          "`First apply webauthn-prf-wallet for client wallet architecture, then apply 1shot-api for backend execution and webhook verification. Keep each phase in separate commits.`",
         ],
       },
     ],

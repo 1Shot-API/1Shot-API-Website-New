@@ -5,6 +5,7 @@ import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
+import { CopyCommandRow } from "../components/CopyCommandRow";
 import { OpenApiRenderer } from "../components/OpenApiRenderer";
 import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
 import { DOC_NAV_GROUPS, DOC_PAGES, type DocPage } from "../docs-content";
@@ -57,6 +58,7 @@ export default async function DocsPage({ params }: RouteParams) {
   if (!doc) notFound();
   const isDevPlatformSpecPage = path === "/docs/api-reference/dev-platform";
   const isDocsHome = path === "/docs";
+  const isSkillsPage = path === "/docs/skills";
 
   const articleJsonLd = {
     "@type": "TechArticle",
@@ -180,6 +182,187 @@ export default async function DocsPage({ params }: RouteParams) {
             </header>
 
             <div className="space-y-8 text-slate-700 leading-relaxed">
+              {isSkillsPage ? (
+                <>
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-2xl font-bold text-slate-900">
+                      Skill-driven development workflow
+                    </h2>
+                    <p>
+                      1Shot skills are designed for agentic coding: you define the build objective,
+                      install the right skill context, and ask your coding agent for production-ready
+                      implementation output in small, verifiable steps.
+                    </p>
+                    <p>
+                      Use <code>1shot-api</code> for authenticated Dev Platform integration and{" "}
+                      <code>webauthn-prf-wallet</code> for browser-native non-custodial wallet
+                      architecture.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-2xl font-bold text-slate-900">
+                      Install commands
+                    </h2>
+                    <div className="space-y-3">
+                      <CopyCommandRow
+                        label="Dev platform skill"
+                        command="npx skills add 1Shot-API/skills/1shot-api"
+                      />
+                      <CopyCommandRow
+                        label="Passkey wallet skill"
+                        command="npx skills add 1Shot-API/skills/webauthn-prf-wallet"
+                      />
+                    </div>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-2xl font-bold text-slate-900">
+                      Pick the right skill
+                    </h2>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-3">
+                          <Icon name="api" className="text-[20px]" />
+                        </div>
+                        <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                          1shot-api
+                        </h3>
+                        <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
+                          <li>Server wallets and transaction execution</li>
+                          <li>Smart contract read/write/simulate flows</li>
+                          <li>Webhooks, delegated execution, x402 facilitator</li>
+                          <li>1Shot API MCP setup and account configuration</li>
+                        </ul>
+                      </div>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-3">
+                          <Icon name="fingerprint" className="text-[20px]" />
+                        </div>
+                        <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                          webauthn-prf-wallet
+                        </h3>
+                        <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
+                          <li>PRF + HKDF passkey-derived EVM key flow</li>
+                          <li>Iframe-isolated signer architecture</li>
+                          <li>Platform support gating + LongBlob fallback</li>
+                          <li>Recovery architecture and security hardening</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-2xl font-bold text-slate-900">
+                      Best practice: chain skills in phases
+                    </h2>
+                    <ol className="list-decimal pl-6 space-y-2 marker:text-[#239aaa]">
+                      <li>
+                        <strong className="text-slate-900">Phase 1 (wallet boundary):</strong> use{" "}
+                        <code>webauthn-prf-wallet</code> to implement client-side wallet architecture.
+                      </li>
+                      <li>
+                        <strong className="text-slate-900">Phase 2 (backend flows):</strong> use{" "}
+                        <code>1shot-api</code> for execution APIs, relay/payment flows, and webhooks.
+                      </li>
+                      <li>
+                        <strong className="text-slate-900">Phase 3 (validation):</strong> ask for test
+                        checks that verify client + backend paths together.
+                      </li>
+                    </ol>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-2xl font-bold text-slate-900">
+                      Prompt templates
+                    </h2>
+                    <div className="space-y-3">
+                      {[
+                        "Use the 1shot-api skill to implement server wallet creation plus execution endpoint in TypeScript. Return: Plan, Code, Config, Validation, Risks.",
+                        "Use the webauthn-prf-wallet skill to implement a PRF-first embedded wallet in Next.js with iframe isolation, LongBlob fallback, and recovery hooks.",
+                        "Apply webauthn-prf-wallet first, then 1shot-api. Keep each phase in separate commits and include integration test checkpoints.",
+                      ].map((template) => (
+                        <div
+                          key={template}
+                          className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
+                        >
+                          <code className="text-sm text-slate-800 break-words">{template}</code>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-2xl font-bold text-slate-900">
+                      Security and reliability checks
+                    </h2>
+                    <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
+                      <li>Never log PRF outputs or derived private keys.</li>
+                      <li>Keep signing key material inside the iframe/client boundary.</li>
+                      <li>
+                        Preserve WebAuthn user-activation requirements across frame boundaries.
+                      </li>
+                      <li>
+                        Implement explicit retry policy by error class (request, validation,
+                        signature).
+                      </li>
+                      <li>
+                        Ship recovery before launch for passkey wallet implementations.
+                      </li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-2xl font-bold text-slate-900">
+                      Machine-readable skill sources
+                    </h2>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href="/.well-known/skills/index.json"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        Skills index
+                        <Icon name="open_in_new" className="text-[16px]" />
+                      </a>
+                      <a
+                        href="/.well-known/skills/1shot-api/SKILL.md"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        1shot-api SKILL.md
+                        <Icon name="open_in_new" className="text-[16px]" />
+                      </a>
+                      <a
+                        href="/.well-known/skills/webauthn-prf-wallet/SKILL.md"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        webauthn-prf-wallet SKILL.md
+                        <Icon name="open_in_new" className="text-[16px]" />
+                      </a>
+                    </div>
+                  </section>
+                </>
+              ) : null}
+
+              {!isSkillsPage &&
+                isDocsHome &&
+                doc.sections.map((section) => (
+                  <section key={section.heading} className="space-y-3">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      {section.heading}
+                    </h2>
+                    {section.paragraphs?.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                    {section.bullets?.length ? (
+                      <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
+                        {section.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </section>
+                ))}
+
               {isDocsHome ? (
                 <>
                   <section className="space-y-4">
@@ -318,14 +501,16 @@ export default async function DocsPage({ params }: RouteParams) {
                 </section>
               ) : null}
 
-              {!isDocsHome ? (
+              {!isDocsHome && !isSkillsPage ? (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
                   Draft documentation scaffold. Replace placeholder sections with production
                   content, code examples, and finalized API details.
                 </div>
               ) : null}
 
-              {doc.sections.map((section) => (
+              {!isSkillsPage &&
+                !isDocsHome &&
+                doc.sections.map((section) => (
                 <section key={section.heading} className="space-y-3">
                   <h2 className="font-headline text-xl font-bold text-slate-900">
                     {section.heading}
