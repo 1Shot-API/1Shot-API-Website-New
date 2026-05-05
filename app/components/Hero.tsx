@@ -1,4 +1,5 @@
 import { CardShuffle } from "./HeroCards";
+import Link from "next/link";
 
 export function Hero() {
   return (
@@ -23,14 +24,12 @@ export function Hero() {
             >
               Get Started
             </a>
-            <a
-              href="https://docs.1shotapi.com"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/docs"
               className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all inline-block"
             >
               View Docs
-            </a>
+            </Link>
           </div>
         </div>
 

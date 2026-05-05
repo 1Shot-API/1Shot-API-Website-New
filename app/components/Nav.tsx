@@ -55,7 +55,7 @@ type NavLink = {
 const links: NavLink[] = [
   { label: "Solutions", children: solutions },
   { label: "1Shot Prompts", href: "/1shotprompts" },
-  { label: "Documentation", href: "https://docs.1shotapi.com", external: true },
+  { label: "Documentation", href: "/docs" },
 ];
 
 export function Nav() {

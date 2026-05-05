@@ -138,15 +138,13 @@ function HeroSection() {
                 Launch the dashboard
                 <Icon name="arrow_outward" className="text-base" />
               </a>
-              <a
-                href="https://docs.1shotapi.com"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/docs/dev-platform/get-started/overview"
                 className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-5 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
               >
                 View documentation
                 <Icon name="open_in_new" className="text-base" />
-              </a>
+              </Link>
             </div>
 
             <div className="w-full min-w-0">
@@ -834,15 +832,13 @@ function CtaSection() {
             Launch the dashboard
             <Icon name="arrow_outward" className="text-base" />
           </a>
-          <a
-            href="https://docs.1shotapi.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/docs/dev-platform/get-started/overview"
             className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
           >
             Read the docs
             <Icon name="open_in_new" className="text-base" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

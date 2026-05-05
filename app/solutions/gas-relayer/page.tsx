@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
@@ -138,15 +139,13 @@ function HeroSection() {
             Start sponsoring gas
             <Icon name="arrow_outward" className="text-base" />
           </a>
-          <a
-            href="https://docs.1shotapi.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/docs/relayer/get-started/overview"
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
           >
             View documentation
             <Icon name="open_in_new" className="text-base" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
@@ -503,15 +502,13 @@ function CtaSection() {
             Launch the dashboard
             <Icon name="arrow_outward" className="text-base" />
           </a>
-          <a
-            href="https://docs.1shotapi.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/docs/relayer/get-started/overview"
             className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
           >
             Read the docs
             <Icon name="open_in_new" className="text-base" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
