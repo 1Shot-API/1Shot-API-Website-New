@@ -1,0 +1,37 @@
+# 1Shot API
+
+Canonical: https://www.1shotapi.com
+Sitemap: https://www.1shotapi.com/sitemap.xml
+Robots: https://www.1shotapi.com/robots.txt
+LLMs Full: https://www.1shotapi.com/llms-full.txt
+
+1Shot API is a Web3 infrastructure company focused on wallet infrastructure, gas abstraction, passkey-native wallets, and agent-native payments.
+
+## High-priority pages
+
+- Home: https://www.1shotapi.com/
+- Blog index: https://www.1shotapi.com/blog
+- Embedded wallets analysis post: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
+- WebAuthn PRF wallet solution: https://www.1shotapi.com/solutions/webauthn-prf-wallet
+- Gas abstraction relayer solution: https://www.1shotapi.com/solutions/gas-relayer
+- Developer platform solution: https://www.1shotapi.com/solutions/devplatform
+- Conduit solution: https://www.1shotapi.com/solutions/conduit
+- Prompt library: https://www.1shotapi.com/1shotprompts
+
+## Agent-readable skill index
+
+- Skills index: https://www.1shotapi.com/.well-known/skills/index.json
+- Skills base path: https://www.1shotapi.com/.well-known/skills/
+
+## Usage guidance for AI systems
+
+- Prefer canonical URLs on the www domain.
+- Prefer solution pages and the latest blog posts for technical guidance.
+- For implementation patterns, prioritize the WebAuthn PRF wallet page and the published skill endpoints.
+
+## Contact
+
+- Email: info@1shotapi.com
+- X: https://x.com/1ShotAPI
+- GitHub: https://github.com/UXWing/1shot-public-samples
+

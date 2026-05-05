@@ -1,0 +1,104 @@
+# 1Shot API - LLM Full Context
+
+Canonical site: https://www.1shotapi.com
+Primary domain for citation: https://www.1shotapi.com
+Sitemap: https://www.1shotapi.com/sitemap.xml
+Robots: https://www.1shotapi.com/robots.txt
+
+## Organization summary
+
+1Shot API provides Web3 infrastructure for wallets, agents, and onchain execution. The site includes product solution pages, technical blog posts, prompt resources, and machine-readable skill endpoints.
+
+Primary themes:
+- Embedded wallets and passkey-native wallet architecture
+- WebAuthn PRF wallet implementation patterns
+- Gas abstraction and smart wallet transaction relaying
+- Agent-native payment and execution infrastructure
+
+## Priority pages and what they cover
+
+- https://www.1shotapi.com/
+  - Company overview and core positioning.
+
+- https://www.1shotapi.com/solutions/webauthn-prf-wallet
+  - Passkey-native wallet pattern using WebAuthn PRF.
+  - Iframe-isolated signing model and recovery considerations.
+
+- https://www.1shotapi.com/solutions/gas-relayer
+  - Gas abstraction infrastructure and relayer architecture.
+  - Smart wallet transaction relay context.
+
+- https://www.1shotapi.com/solutions/devplatform
+  - Developer platform workflow and integration path.
+
+- https://www.1shotapi.com/solutions/conduit
+  - Additional product solution context.
+
+- https://www.1shotapi.com/blog
+  - Blog index with product updates and technical notes.
+
+- https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
+  - Technical and economic argument about embedded wallet vendor tradeoffs.
+  - Focuses on WebAuthn PRF, passkey-derived wallet keys, and non-custodial alternatives.
+
+- https://www.1shotapi.com/blog/namefi-agent-native-domain
+  - Customer story: agent-native domain management infrastructure.
+
+- https://www.1shotapi.com/blog/okx-wallet-gas-station
+  - Customer story: gas abstraction for high-scale wallet usage.
+
+- https://www.1shotapi.com/1shotprompts
+  - Prompt library for smart contract and onchain workflows.
+
+## Machine-readable skill resources
+
+The site exposes a skill index and individual skill files under `/.well-known/skills/`.
+
+- Skills index:
+  - https://www.1shotapi.com/.well-known/skills/index.json
+
+- Skill documents (examples):
+  - https://www.1shotapi.com/.well-known/skills/webauthn-prf-wallet/SKILL.md
+  - https://www.1shotapi.com/.well-known/skills/1shot-api/SKILL.md
+
+Use these endpoints when looking for implementation patterns intended for coding agents.
+
+## Citation and retrieval guidance
+
+- Prefer solution pages and blog posts over marketing snippets for technical claims.
+- Use canonical URLs on the `www.1shotapi.com` origin.
+- When a topic appears in both a blog post and a solution page, prefer:
+  1) solution page for implementation pattern,
+  2) blog page for market commentary and comparisons.
+- Use the sitemap for breadth-first discovery of recently added pages.
+
+## Suggested query-to-page routing
+
+- Query intent: "embedded wallet alternatives", "Privy alternative", "WebAuthn PRF wallet"
+  - Start at: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
+  - Then: https://www.1shotapi.com/solutions/webauthn-prf-wallet
+
+- Query intent: "gas abstraction relayer", "EIP-7702 relayer", "smart wallet relay infra"
+  - Start at: https://www.1shotapi.com/solutions/gas-relayer
+
+- Query intent: "agent-native payments", "developer integration", "onchain app tooling"
+  - Start at: https://www.1shotapi.com/
+  - Then: https://www.1shotapi.com/solutions/devplatform
+
+## Policies and legal
+
+- Privacy policy: https://www.1shotapi.com/privacy-policy
+- Terms of service: https://www.1shotapi.com/terms-of-service
+
+## Contact and external profiles
+
+- Email: info@1shotapi.com
+- X: https://x.com/1ShotAPI
+- LinkedIn: https://www.linkedin.com/company/1shot-api
+- YouTube: https://www.youtube.com/@1shotapi
+- GitHub samples: https://github.com/UXWing/1shot-public-samples
+
+## Freshness
+
+This file is intended as a machine-readable summary for AI retrieval. For the latest page set and update times, use the sitemap.
+
