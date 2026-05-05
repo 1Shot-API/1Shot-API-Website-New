@@ -40,7 +40,7 @@ export const TWITTER_CARD_BASE = {
 
 export const SOCIAL_LINKS = {
   x: "https://x.com/1ShotAPI",
-  github: "https://github.com/UXWing/1shot-public-samples",
+  github: "https://github.com/1shot-api/",
   linkedin: "https://www.linkedin.com/company/1shot-api",
   youtube: "https://www.youtube.com/@1shotapi",
 } as const;

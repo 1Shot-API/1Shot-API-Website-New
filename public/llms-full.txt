@@ -96,7 +96,7 @@ Use these endpoints when looking for implementation patterns intended for coding
 - X: https://x.com/1ShotAPI
 - LinkedIn: https://www.linkedin.com/company/1shot-api
 - YouTube: https://www.youtube.com/@1shotapi
-- GitHub samples: https://github.com/UXWing/1shot-public-samples
+- GitHub organization: https://github.com/1shot-api/
 
 ## Freshness
 

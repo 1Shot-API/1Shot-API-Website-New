@@ -33,5 +33,5 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 
 - Email: info@1shotapi.com
 - X: https://x.com/1ShotAPI
-- GitHub: https://github.com/UXWing/1shot-public-samples
+- GitHub: https://github.com/1shot-api/
 
