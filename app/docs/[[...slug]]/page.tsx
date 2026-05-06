@@ -401,10 +401,10 @@ export default async function DocsPage({ params }: RouteParams) {
                           <Icon name="local_gas_station" className="text-[20px]" />
                         </div>
                         <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
-                          Sponsor gas (public relayer)
+                          Gas abstraction (public relayer)
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                          Integrate the permissionless relayer with EIP-7702/7715 permission
+                          Pay for transactions with stablecoins. Integrate the permissionless relayer with EIP-7702/7715 permission
                           contexts.
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
@@ -429,6 +429,29 @@ export default async function DocsPage({ params }: RouteParams) {
                         <p className="text-sm text-slate-600 leading-relaxed mb-3">
                           Build bounded agent execution flows with signed permissions and
                           non-custodial controls.
+                        </p>
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
+                          Open path
+                          <Icon
+                            name="arrow_forward"
+                            className="text-base group-hover:translate-x-0.5 transition-transform"
+                          />
+                        </span>
+                      </Link>
+
+                      <Link
+                        href="/docs/dev-platform/get-started/overview"
+                        className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all sm:col-span-2"
+                      >
+                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
+                          <Icon name="hub" className="text-[20px]" />
+                        </div>
+                        <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                          Build a custom relayer
+                        </h3>
+                        <p className="text-sm text-slate-600 leading-relaxed mb-3">
+                          Build what you need with server wallets, onchain reads, transaction
+                          history, custom webhooks and team management.
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
                           Open path
