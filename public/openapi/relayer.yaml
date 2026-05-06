@@ -1,0 +1,1122 @@
+openapi: 3.0.3
+info:
+  title: 1Shot OKX Relayer API
+  description: |
+    High-volume transaction relayer for OKX gasless and 1ShotPay sponsored flows.
+    Uses JSON-RPC 2.0 for most endpoints. Authenticated endpoints require a Bearer token
+    obtained from `POST /token` (OAuth 2 client credentials).
+  version: 1.0.0
+  contact:
+    name: 1Shot Relayer
+  license:
+    name: (see repository)
+
+servers:
+  - url: /
+    description: Base path (configure base URL per environment)
+
+tags:
+  - name: Health
+    description: Health and info
+  - name: Wallets
+    description: Pool wallet addresses
+  - name: Auth
+    description: Token (JWT) issuance
+  - name: Relayers
+    description: Core relayer JSON-RPC (send tx, status, capabilities, exchange rate)
+  - name: Payments
+    description: 1Shot payments (with fee)
+  - name: Sponsored
+    description: Sponsored flows (ERC-3009, add signer, delegated transfer, disable delegation, redeem delegations)
+  - name: Webhook
+    description: 1Shot webhook (incoming events)
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Health check
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+
+  /:
+    get:
+      tags: [Health]
+      summary: Root / API info
+      operationId: getRoot
+      responses:
+        "200":
+          description: API info and endpoint list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RootResponse"
+
+  /token:
+    post:
+      tags: [Auth]
+      summary: Get JWT (client credentials)
+      operationId: getToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenRequest"
+      responses:
+        "200":
+          description: Access token for Bearer auth
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+
+  /relayers:
+    post:
+      tags: [Relayers]
+      summary: Relayer JSON-RPC dispatch
+      description: |
+        Single endpoint for relayer methods. Send a JSON-RPC 2.0 request with one of:
+        - `relayer_getFeeData`
+        - `relayer_getCapabilities`
+        - `relayer_sendTransaction`
+        - `relayer_sendTransactionMultichain`
+        - `relayer_send7710Transaction`
+        - `relayer_send7710TransactionMultichain`
+        - `relayer_getStatus`
+
+        **`relayer_sendTransaction`** validates the execution target `to` for OKX / EIP-7702:
+        - If **`authorizationList`** is **provided** (single entry): the EIP-7702 signature must recover to `to`,
+          the delegate `address` must match the relayer-configured OKX smart wallet contract for the chain, and
+          the authorization `chainId` must match the request; validation failures use **4210** (INVALID_AUTHORIZATION_LIST)
+          per [relayer error codes](https://github.com/limyeechern/relayer-spec/blob/main/spec.md#error-codes).
+        - If **`authorizationList`** is **omitted or empty**: the relayer uses on-chain bytecode inspection
+          (`eth_getCode` via 1Shot API) at `to`. The account must already be EIP-7702–delegated with implementation
+          equal to that OKX smart wallet contract; otherwise error **4209** (UNSUPPORTED_CAPABILITY) — including when
+          `to` is delegated to a different implementation than this relayer’s configured OKX smart wallet.
+        Upstream failures when fetching bytecode may surface as server errors (-32603).
+      operationId: postRelayers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: "#/components/schemas/RelayerExchangeRateRequest"
+                - $ref: "#/components/schemas/RelayerGetCapabilitiesRequest"
+                - $ref: "#/components/schemas/RelayerSendTransactionRequest"
+                - $ref: "#/components/schemas/RelayerSendTransactionMultichainRequest"
+                - $ref: "#/components/schemas/RelayerSend7710TransactionRequest"
+                - $ref: "#/components/schemas/RelayerSend7710TransactionMultichainRequest"
+                - $ref: "#/components/schemas/RelayerGetStatusRequest"
+      responses:
+        "200":
+          description: JSON-RPC 2.0 response with result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONRPCResponse"
+
+  /payments:
+    post:
+      tags: [Payments]
+      summary: 1Shot payments (with fee)
+      description: |
+        JSON-RPC. Method `1shot_payments`. Submit a payment that includes a fee (ERC-3009).
+      operationId: postPayments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OneShotPaymentsRequest"
+      responses:
+        "200":
+          description: JSON-RPC response with relayer transaction ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONRPCResponse"
+
+  /payments/sponsored:
+    post:
+      tags: [Sponsored]
+      summary: Sponsored payment (no fee, Bearer auth)
+      description: |
+        JSON-RPC. Method `send_sponsored_payment`. ERC-3009 transferWithAuthorization
+        with no fee. Requires Authorization: Bearer &lt;token&gt;.
+      operationId: postPaymentsSponsored
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendSponsoredPaymentRequest"
+      responses:
+        "200":
+          description: JSON-RPC response with relayer transaction ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONRPCResponse"
+
+  /sponsored:
+    post:
+      tags: [Sponsored]
+      summary: Sponsored JSON-RPC dispatch (Bearer auth)
+      description: |
+        Single authenticated endpoint. JSON-RPC method one of:
+        - `sponsored_addSigner` – add signer to sub-account (no delegation param)
+        - `sponsored_delegatedTransfer` – delegated USDC transfer (requires delegation to the relayer Target wallet)
+        - `sponsored_disableDelegation` – use one delegation to disable another
+        - `send_sponsored_payment` – same as POST /payments/sponsored
+      operationId: postSponsored
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: "#/components/schemas/SponsoredAddSignerRequest"
+                - $ref: "#/components/schemas/SponsoredDelegatedTransferRequest"
+                - $ref: "#/components/schemas/SponsoredDisableDelegationRequest"
+                - $ref: "#/components/schemas/SendSponsoredPaymentRequest"
+      responses:
+        "200":
+          description: JSON-RPC 2.0 response with result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JSONRPCResponse"
+
+  /1shot/webhook:
+    post:
+      tags: [Webhook]
+      summary: 1Shot webhook (incoming events)
+      description: |
+        Receives events from 1Shot (TransactionExecutionSuccess, TransactionExecutionFailure,
+        TransactionExecutionSubmitted, WalletLowBalanceDetected). Signature validated by server; body shape depends on eventName.
+      operationId: postOneShotWebhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebhookContent"
+      responses:
+        "200":
+          description: Acknowledged
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT from POST /token
+
+  schemas:
+    # --- Health / Root ---
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: healthy
+        service:
+          type: string
+          example: "1Shot Relayer"
+        version:
+          type: string
+          example: "1.0.0"
+        timestamp:
+          type: string
+          format: date-time
+        environment:
+          type: string
+        chains:
+          type: array
+          items: {}
+
+    RootResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "1Shot ERC-7702 Relayer for OKX Core Wallet"
+        version:
+          type: string
+        endpoints:
+          type: object
+          additionalProperties:
+            type: string
+        documentation:
+          type: string
+          format: uri
+
+    # --- Wallets ---
+    PoolWalletsResponse:
+      type: object
+      required: [chainId, addresses]
+      properties:
+        chainId:
+          type: integer
+          description: Chain ID (e.g. 8453)
+          example: 8453
+        addresses:
+          type: array
+          items:
+            type: string
+            description: EVM address (0x...)
+            example: "0x1234567890123456789012345678901234567890"
+
+    # --- Auth ---
+    TokenRequest:
+      type: object
+      required: [client_id, client_secret, grant_type]
+      properties:
+        client_id:
+          type: string
+        client_secret:
+          type: string
+        grant_type:
+          type: string
+          enum: [client_credentials]
+
+    TokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+          description: JWT for Authorization Bearer header
+        token_type:
+          type: string
+          example: Bearer
+        expires_in:
+          type: integer
+          description: Seconds until expiry
+          example: 3600
+
+    # --- JSON-RPC envelope ---
+    JSONRPCResponse:
+      type: object
+      required: [jsonrpc, id]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+          description: Same as request id
+        result:
+          description: Method-specific result (omitted on error)
+        error:
+          type: object
+          description: |
+            Present on failure. Relayer spec codes include 4209 (UNSUPPORTED_CAPABILITY), 4210
+            (INVALID_AUTHORIZATION_LIST), 4213 (INVALID_TASK_ID), 4214 (DUPLICATE_TASK_ID); see
+            `relayer_sendTransaction` notes on `SendTransactionParam`.
+          properties:
+            code:
+              type: integer
+            message:
+              type: string
+
+    # --- Relayer: exchange rate ---
+    RelayerExchangeRateRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_getFeeData"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: object
+          required: [chainId, token]
+          properties:
+            chainId:
+              type: string
+              description: Chain ID as string (e.g. "8453")
+            token:
+              type: string
+              description: Token contract address (0x...)
+
+    # --- Relayer: get capabilities ---
+    RelayerGetCapabilitiesRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_getCapabilities"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: array
+          items:
+            type: string
+          description: Array of chain IDs as strings (e.g. ["8453", "84532"])
+
+    # --- Relayer: send transaction (single) ---
+    RelayerSendTransactionRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_sendTransaction"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          $ref: "#/components/schemas/SendTransactionParam"
+
+    SendTransactionParam:
+      type: object
+      description: |
+        OKX execute-with-relayer intent. **`to`** is the account that must execute the call: either an EOA / smart
+        account that will run OKX smart wallet code. Provide **`authorizationList`** to include an EIP-7702
+        upgrade in the same submission, or omit it only if **`to`** is already EIP-7702–delegated to the OKX
+        implementation (verified on-chain). **4209** when the on-chain `to` check fails (no `authorizationList`);
+        **4210** when `authorizationList` is present but invalid.
+      required: [chainId, payment, to, data]
+      properties:
+        chainId:
+          type: string
+          example: "8453"
+        payment:
+          $ref: "#/components/schemas/Payment"
+        to:
+          type: string
+          description: >
+            Target address (0x…). Must be the account whose code runs the relayer call: with `authorizationList`,
+            the EIP-7702 auth must upgrade this address; without it, on-chain code at this address must show
+            EIP-7702 delegation to the configured OKX smart wallet implementation.
+        data:
+          type: string
+          description: Call data (0x-prefixed hex)
+        context:
+          type: string
+          description: Optional JSON string context
+        authorizationList:
+          type: array
+          description: >
+            Optional. Omitted or empty array: the relayer requires `to` to already be EIP-7702–delegated to the
+            OKX smart wallet (on-chain check). Non-empty: must be exactly one EIP-7702 authorization tuple
+            (`r`, `s`, `yParity`); the relayer validates signature, delegate, and `to` (see method description).
+          items:
+            $ref: "#/components/schemas/AuthorizationListEntry"
+        taskId:
+          type: string
+          description: Optional 32-byte hex task ID (0x + 64 hex chars). If omitted, relayer generates one. If provided, must be unique (error 4214 if duplicate, 4213 if invalid format).
+
+    Payment:
+      oneOf:
+        - type: object
+          required: [type, address]
+          properties:
+            type:
+              type: string
+              enum: [token]
+            address:
+              type: string
+              description: Payment token contract address (zero address for native token)
+            data:
+              type: string
+              description: Optional arbitrary data to send to relayer
+        - type: object
+          properties:
+            type:
+              type: string
+              enum: [sponsored]
+            data:
+              type: string
+              description: Optional arbitrary data to send to relayer
+
+    AuthorizationListEntry:
+      type: object
+      description: >
+        EIP-7702 authorization tuple. The relayer verifies the signing hash and recovers the signer;
+        `address` is the delegate (OKX smart wallet contract for this relayer). `chainId` and `nonce`
+        may be sent as decimal numbers or `0x`-prefixed hex strings. `r`, `s`, `yParity` are combined for storage.
+      required: [address, chainId, nonce, r, s, yParity]
+      properties:
+        address:
+          type: string
+          description: Delegate contract address (0x…); must match relayer OKX smart wallet for the chain.
+        chainId:
+          oneOf:
+            - type: integer
+            - type: string
+          description: Chain ID (e.g. 196 or "0xc4"); must match request `chainId`.
+        nonce:
+          oneOf:
+            - type: integer
+            - type: string
+          description: Authorization nonce (decimal or hex string).
+        r:
+          type: string
+          description: Hex string (32-byte secp256k1 r component).
+        s:
+          type: string
+          description: Hex string (32-byte secp256k1 s component).
+        yParity:
+          oneOf:
+            - type: integer
+              enum: [0, 1]
+            - type: string
+          description: Recovery id (0 or 1), or hex string such as "0x0" / "0x1"; not legacy v (27/28).
+
+    # --- Relayer: send transaction multichain ---
+    RelayerSendTransactionMultichainRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_sendTransactionMultichain"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: array
+          items:
+            $ref: "#/components/schemas/SendTransactionParam"
+
+    # --- Relayer: send 7710 / delegation redeem (single) ---
+    RelayerSend7710TransactionRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_send7710Transaction"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          $ref: "#/components/schemas/Send7710TransactionParam"
+
+    Send7710TransactionParam:
+      type: object
+      description: |
+        ERC-7710-style delegated executions for a single chain. At least one execution must pay the relayer
+        (transfer to the chain fee collector address from `relayer_getCapabilities`). `transactions` groups delegation chains with their inner calls.
+      required: [chainId, transactions]
+      properties:
+        chainId:
+          type: string
+          example: "8453"
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/DelegatedTransaction7710"
+        authorizationList:
+          type: array
+          items:
+            $ref: "#/components/schemas/AuthorizationListEntry"
+        context:
+          type: string
+          description: Optional JSON string context
+        taskId:
+          type: string
+          description: Optional 32-byte hex task ID (0x + 64 hex chars)
+        destinationUrl:
+          type: string
+          maxLength: 256
+          description: Optional webhook URL for status callbacks
+
+    DelegatedTransaction7710:
+      type: object
+      required: [delegation, executions]
+      properties:
+        delegation:
+          type: array
+          description: Delegation chain (permission context); root is conventionally last in the array
+          items:
+            $ref: "#/components/schemas/Delegation7710"
+        executions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Execution7710"
+
+    Delegation7710:
+      type: object
+      required: [delegate, delegator, authority, caveats, salt, signature]
+      properties:
+        delegate:
+          type: string
+        delegator:
+          type: string
+        authority:
+          type: string
+        caveats:
+          type: array
+          items:
+            $ref: "#/components/schemas/Caveat7710"
+        salt:
+          type: string
+        signature:
+          type: string
+
+    Caveat7710:
+      type: object
+      required: [enforcer, terms, args]
+      properties:
+        enforcer:
+          type: string
+        terms:
+          type: string
+        args:
+          type: string
+
+    Execution7710:
+      type: object
+      required: [target, value, data]
+      properties:
+        target:
+          type: string
+        value:
+          type: string
+          description: Value in wei as decimal string
+        data:
+          type: string
+          description: Call data (0x-prefixed hex)
+
+    # --- Relayer: send 7710 multichain (one compound bundle) ---
+    RelayerSend7710TransactionMultichainRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_send7710TransactionMultichain"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: array
+          items:
+            $ref: "#/components/schemas/Send7710TransactionParam"
+
+    # --- Relayer: get status (single id + logs; result is one Status variant per spec) ---
+    RelayerGetStatusRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_getStatus"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: object
+          required: [id, logs]
+          properties:
+            id:
+              type: string
+              description: Task ID (32-byte hex, 0x-prefixed) returned by relayer_sendTransaction
+            logs:
+              type: boolean
+              description: If true, receipt includes logs; if false, omit to reduce response size
+      description: Response result is a single status object; see RelayerGetStatusResult (oneOf Pending/Submitted/Confirmed/Rejected/Reverted).
+
+    # --- relayer_getStatus result: single Status (one of five variants per spec) ---
+    RelayerGetStatusResult:
+      oneOf:
+        - $ref: "#/components/schemas/PendingStatus"
+        - $ref: "#/components/schemas/SubmittedStatus"
+        - $ref: "#/components/schemas/ConfirmedStatus"
+        - $ref: "#/components/schemas/RejectedStatus"
+        - $ref: "#/components/schemas/RevertedStatus"
+      description: Result of relayer_getStatus. Shape depends on status (100/110/200/400/500).
+
+    BaseStatus:
+      type: object
+      required: [chainId, createdAt, status]
+      properties:
+        id:
+          type: string
+          description: Task ID (32-byte hex, 0x-prefixed). This will match the id field in the request.
+        chainId:
+          type: string
+        createdAt:
+          type: number
+          description: Unix timestamp when the intent was received
+        status:
+          type: integer
+          description: 100=Pending, 110=Submitted, 200=Confirmed, 400=Rejected, 500=Reverted
+
+    PendingStatus:
+      allOf:
+        - $ref: "#/components/schemas/BaseStatus"
+        - type: object
+          properties:
+            status:
+              enum: [100]
+              description: Intent received, not yet submitted on-chain
+
+    SubmittedStatus:
+      allOf:
+        - $ref: "#/components/schemas/BaseStatus"
+        - type: object
+          required: [hash]
+          properties:
+            status:
+              enum: [110]
+              description: Transaction submitted on-chain, awaiting confirmation
+            hash:
+              type: string
+              description: Transaction hash (0x-prefixed hex)
+
+    ConfirmedStatus:
+      allOf:
+        - $ref: "#/components/schemas/BaseStatus"
+        - type: object
+          required: [receipt]
+          properties:
+            status:
+              enum: [200]
+              description: Transaction included on-chain successfully
+            receipt:
+              $ref: "#/components/schemas/StatusReceipt"
+
+    RejectedStatus:
+      allOf:
+        - $ref: "#/components/schemas/BaseStatus"
+        - type: object
+          required: [message]
+          properties:
+            status:
+              enum: [400]
+              description: Relayer rejected the intent (e.g. invalid signature, insufficient fee)
+            message:
+              type: string
+            data: {}
+
+    RevertedStatus:
+      allOf:
+        - $ref: "#/components/schemas/BaseStatus"
+        - type: object
+          required: [data]
+          properties:
+            status:
+              enum: [500]
+              description: Transaction reverted on-chain
+            message:
+              type: string
+            data:
+              type: string
+              description: Revert data (hex)
+
+    StatusReceipt:
+      type: object
+      required: [blockHash, blockNumber, gasUsed, transactionHash]
+      properties:
+        blockHash:
+          type: string
+        blockNumber:
+          type: string
+        gasUsed:
+          type: string
+        transactionHash:
+          type: string
+        logs:
+          type: array
+          description: Present when params.logs was true; omitted otherwise to reduce size
+          items:
+            $ref: "#/components/schemas/StatusLog"
+
+    StatusLog:
+      type: object
+      required: [address, topics, data]
+      properties:
+        address:
+          type: string
+        topics:
+          type: array
+          items:
+            type: string
+        data:
+          type: string
+
+    # --- Payments: 1shot_payments ---
+    OneShotPaymentsRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["1shot_payments"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: object
+          required: [chainId, fee, payment]
+          properties:
+            chainId:
+              type: string
+            fee:
+              $ref: "#/components/schemas/ERC3009TransferWithAuthorization"
+            payment:
+              $ref: "#/components/schemas/ERC3009TransferWithAuthorization"
+
+    ERC3009TransferWithAuthorization:
+      type: object
+      required: [from, to, value, validAfter, validBefore, nonce, signature]
+      properties:
+        from:
+          type: string
+          description: EVM address
+        to:
+          type: string
+          description: EVM address
+        value:
+          type: string
+          description: Amount in token wei (BigNumber string)
+        validAfter:
+          type: integer
+          description: Unix timestamp
+        validBefore:
+          type: integer
+          description: Unix timestamp
+        nonce:
+          type: string
+          description: Hex (0x...)
+        signature:
+          type: string
+          description: Hex signature
+
+    # --- Sponsored: send_sponsored_payment ---
+    SendSponsoredPaymentRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["send_sponsored_payment"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: object
+          required: [chainId, payment]
+          properties:
+            chainId:
+              type: string
+            payment:
+              $ref: "#/components/schemas/ERC3009TransferWithAuthorization"
+            destinationUrl:
+              type: string
+              maxLength: 256
+              description: Optional webhook callback URL. When provided, the relayer will POST status updates to this URL.
+
+    # --- Sponsored: sponsored_addSigner ---
+    SponsoredAddSignerRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["sponsored_addSigner"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          $ref: "#/components/schemas/SponsoredAddSignerParams"
+
+    SponsoredAddSignerParams:
+      type: object
+      required:
+        [
+          chainId,
+          mainAccountAddress,
+          subAccountAddress,
+          signerAddress,
+          signature,
+          signerNonce,
+          subAccountAuthorization,
+        ]
+      properties:
+        chainId:
+          type: string
+        mainAccountAddress:
+          type: string
+          description: Main account (delegator) address
+        subAccountAddress:
+          type: string
+          description: Sub-account (delegate) address
+        signerAddress:
+          type: string
+          description: EOA signer address
+        signature:
+          type: string
+          description: Hex signature
+        signerNonce:
+          type: string
+          description: Hex nonce
+        subAccountAuthorization:
+          $ref: "#/components/schemas/ERC7702Authorization"
+        mainAccountAuthorization:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ERC7702Authorization"
+        destinationUrl:
+          type: string
+          maxLength: 256
+          description: Optional webhook callback URL. When provided, the relayer will POST status updates to this URL.
+
+    Delegation:
+      type: object
+      description: Metamask Delegation (from @metamask/smart-accounts-kit)
+      properties:
+        delegate:
+          type: string
+        delegator:
+          type: string
+        authority:
+          type: string
+        caveats:
+          type: array
+          items:
+            type: object
+            properties:
+              enforcer:
+                type: string
+              terms:
+                type: string
+              args:
+                type: string
+        salt:
+          type: string
+        signature:
+          type: string
+
+    ERC7702Authorization:
+      type: object
+      properties:
+        address:
+          type: string
+        nonce:
+          type: string
+        chainId:
+          type: string
+        signature:
+          type: string
+
+    # --- Sponsored: sponsored_delegatedTransfer ---
+    SponsoredDelegatedTransferRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["sponsored_delegatedTransfer"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          $ref: "#/components/schemas/SponsoredDelegatedTransferParams"
+
+    SponsoredDelegatedTransferParams:
+      type: object
+      required:
+        [chainId, mainAccountAddress, subAccountAddress, amount, delegation]
+      properties:
+        chainId:
+          type: string
+        mainAccountAddress:
+          type: string
+          description: Main account (token holder)
+        subAccountAddress:
+          type: string
+          description: Sub-account (recipient)
+        amount:
+          type: string
+          description: USDC amount in wei (6 decimals, BigNumber string)
+        delegation:
+          $ref: "#/components/schemas/Delegation"
+          description: Delegation to the relayer Target wallet (delegate must equal the chain’s target wallet address)
+        destinationUrl:
+          type: string
+          maxLength: 256
+          description: Optional webhook callback URL. When provided, the relayer will POST status updates to this URL.
+
+    # --- Sponsored: sponsored_disableDelegation ---
+    SponsoredDisableDelegationRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["sponsored_disableDelegation"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          $ref: "#/components/schemas/SponsoredDisableDelegationParams"
+
+    SponsoredDisableDelegationParams:
+      type: object
+      required: [chainId, delegationToDisable, delegationToAllowDisable]
+      properties:
+        chainId:
+          type: string
+          description: Chain ID (e.g. 8453 for Base)
+        delegationToDisable:
+          $ref: "#/components/schemas/Delegation"
+          description: The delegation to disable
+        delegationToAllowDisable:
+          $ref: "#/components/schemas/Delegation"
+          description: Delegation that authorizes the relayer to perform the disable (delegate must be the relayer Target wallet)
+        destinationUrl:
+          type: string
+          maxLength: 256
+          description: Optional webhook callback URL. When provided, the relayer will POST status updates to this URL.
+
+    # --- Webhook ---
+    # --- Result types (JSON-RPC result field) ---
+    ExchangeRateResult:
+      type: object
+      properties:
+        chainId:
+          type: string
+        token:
+          type: object
+          properties:
+            address:
+              type: string
+            decimals:
+              type: integer
+            symbol:
+              type: string
+            name:
+              type: string
+        rate:
+          type: number
+        minFee:
+          type: string
+        expiry:
+          type: integer
+        gasPrice:
+          type: string
+        context:
+          type: string
+
+    GetCapabilitiesResult:
+      type: object
+      additionalProperties:
+        $ref: "#/components/schemas/Capability"
+      description: Key is chain ID as string (e.g. "8453")
+
+    Capability:
+      type: object
+      properties:
+        feeCollector:
+          type: string
+          description: |
+            EVM address that receives relayer fees for this chain (native transfers and ERC-20 `transfer` recipients in execute-with-relayer payloads). This need not be the same as the 1Shot Target wallet used for ERC-7710 delegations.
+        tokens:
+          type: array
+          items:
+            type: object
+            properties:
+              address:
+                type: string
+              symbol:
+                type: string
+              decimals:
+                type: string
+
+    # --- Webhook ---
+    WebhookContent:
+      type: object
+      required: [apiVersion, eventName, data, timestamp, signature]
+      properties:
+        apiVersion:
+          type: integer
+        eventName:
+          type: string
+          enum:
+            - TransactionExecutionSuccess
+            - TransactionExecutionFailure
+            - TransactionExecutionSubmitted
+            - WalletLowBalanceDetected
+        data: {}
+        timestamp:
+          type: integer
+        signature:
+          type: string

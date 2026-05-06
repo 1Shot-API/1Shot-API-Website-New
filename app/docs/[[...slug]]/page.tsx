@@ -57,6 +57,7 @@ export default async function DocsPage({ params }: RouteParams) {
   const doc = getDoc(path);
   if (!doc) notFound();
   const isDevPlatformSpecPage = path === "/docs/api-reference/dev-platform";
+  const isPublicRelayerSpecPage = path === "/docs/api-reference/public-relayer";
   const isDocsHome = path === "/docs";
   const isSkillsPage = path === "/docs/skills";
 
@@ -521,6 +522,25 @@ export default async function DocsPage({ params }: RouteParams) {
                     </a>
                   </div>
                   <OpenApiRenderer specUrl="/openapi/m2mGatewaySpec.yaml" />
+                </section>
+              ) : null}
+
+              {isPublicRelayerSpecPage ? (
+                <section className="space-y-4">
+                  <div className="rounded-xl border border-cyan-200 bg-cyan-50 px-4 py-3 text-sm text-cyan-900 flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      Rendering live from <code>/openapi/relayer.yaml</code>
+                    </span>
+                    <a
+                      href="/openapi/relayer.yaml"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#1d7f8d] hover:underline"
+                    >
+                      View raw YAML
+                    </a>
+                  </div>
+                  <OpenApiRenderer specUrl="/openapi/relayer.yaml" />
                 </section>
               ) : null}
 
