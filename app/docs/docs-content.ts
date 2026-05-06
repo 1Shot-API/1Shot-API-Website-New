@@ -69,8 +69,8 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
   {
     title: "API Reference",
     links: [
-      { label: "Dev Platform Spec", href: "/docs/api-reference/dev-platform" },
       { label: "Public Relayer Spec", href: "/docs/api-reference/public-relayer" },
+      { label: "Dev Platform Spec", href: "/docs/api-reference/dev-platform" },
     ],
   },
   {
@@ -389,16 +389,86 @@ export const DOC_PAGES: Record<string, DocPage> = {
       {
         heading: "Outcome",
         paragraphs: [
-          "Implement deterministic key derivation, iframe-isolated signing, and an agent-ready integration path.",
+          "Ship a non-custodial passkey wallet where users unlock signing with biometrics, while your app keeps private keys out of the main JavaScript context.",
+          "Connect that wallet directly to the 1Shot Public Relayer so users can submit transactions without holding native gas, creating a smoother first-transaction experience.",
         ],
       },
       {
-        heading: "Draft content to add",
+        heading: "Why teams choose this architecture",
         bullets: [
-          "Prerequisites and support matrix",
-          "Install command with `webauthn-prf-wallet` skill",
-          "End-to-end code path",
-          "Verification checklist",
+          "No server-side custody: the wallet key is derived on the client from passkey PRF material and never needs backend key storage.",
+          "Better security boundary: signing key material stays inside a dedicated iframe, reducing XSS and supply-chain blast radius in the main app.",
+          "Frictionless UX: users approve wallet operations with the same Face ID / Touch ID / device PIN gesture they already trust.",
+          "Predictable account identity: the same passkey plus fixed `infoLabel` deterministically maps to the same EVM address on every sign-in.",
+        ],
+      },
+      {
+        heading: "How it works (mental model)",
+        bullets: [
+          "Registration creates a WebAuthn credential and verifies it server-side; challenge state is short-lived and stored with TTL.",
+          "Sign-in requests PRF evaluation from the authenticator, then derives a valid secp256k1 private key via HKDF in the browser.",
+          "An iframe-local signer caches the unlocked wallet in memory and exposes narrow RPC methods (`signIn`, `getAccountAddress`, `signMessage`, typed tx signing).",
+          "Each sensitive wallet operation can require a fresh passkey ceremony, so session cookies do not replace biometric approval for signing.",
+        ],
+      },
+      {
+        heading: "Why this pairs naturally with the Public Relayer",
+        paragraphs: [
+          "Passkeys solve user authorization and key ownership; the Public Relayer solves gas abstraction and broadcast execution. Together, they separate concerns cleanly: users prove intent with biometrics, then your app relays permission-scoped transactions without requiring users to hold native gas.",
+        ],
+        bullets: [
+          "Use passkey signatures to authorize wallet actions and permission payloads.",
+          "Submit the signed transaction or permission-bound call to the permissionless relayer JSON-RPC endpoint.",
+          "Let sponsorship/policy logic cover gas payment paths so onboarding does not depend on pre-funded EOAs.",
+          "Preserve non-custodial guarantees while still delivering an app-like checkout and agent flow experience.",
+        ],
+      },
+      {
+        heading: "Prerequisites",
+        bullets: [
+          "Web app with a same-origin iframe route for wallet execution (for example `/wallet/local`).",
+          "Server endpoints for WebAuthn registration/login challenge generation and verification.",
+          "`@simplewebauthn/browser` and `@simplewebauthn/server` wired for credential ceremonies.",
+          "Client support gating for PRF capability and webview detection, plus fallback strategy for unsupported platforms.",
+          "Public Relayer endpoint configured for your target network and sponsorship policy.",
+        ],
+      },
+      {
+        heading: "Build sequence",
+        bullets: [
+          "1) Pick a permanent PRF `infoLabel` (for example `com.yourcompany.yourapp.eth-key-v1`) and never mutate it after launch.",
+          "2) Implement registration/login endpoints with strict base64url handling and short-TTL challenge storage.",
+          "3) Build the wallet iframe model and parent proxy bridge (Postmate or equivalent) with explicit RPC methods.",
+          "4) In iframe sign-in, run PRF -> HKDF -> secp256k1 validation loop and instantiate the local signer.",
+          "5) Gate unsupported platforms and add LongBlob/recovery fallback before broad rollout.",
+          "6) Pipe signed wallet actions into Public Relayer JSON-RPC calls for gas-abstracted execution.",
+        ],
+      },
+      {
+        heading: "Verification checklist",
+        bullets: [
+          "Repeated sign-ins with the same passkey produce the same wallet address.",
+          "No logs, telemetry, or API payloads contain PRF output or derived private key material.",
+          "Iframe has `allow=\"publickey-credentials-get publickey-credentials-create\"` and remains WebAuthn-visible during ceremonies.",
+          "Wallet operations still require passkey approval even when the user has an active app session.",
+          "At least one full transaction path succeeds via Public Relayer without user-funded native gas.",
+        ],
+      },
+      {
+        heading: "Common failure modes",
+        bullets: [
+          "Changing `infoLabel` after users register (creates a different wallet and appears as account loss).",
+          "Passing PRF salt with wrong encoding shape (PRF result missing even though auth appears successful).",
+          "Triggering iframe calls outside user activation windows (biometric prompt fails to appear).",
+          "Treating server session as signer authorization (must still re-run passkey ceremony for signing).",
+        ],
+      },
+      {
+        heading: "Use the skill to accelerate implementation",
+        bullets: [
+          "Install: `npx skills add 1Shot-API/skills/webauthn-prf-wallet -y`",
+          "Prompt your coding agent with concrete outcomes: iframe wallet boundary, PRF derivation, platform gating, and relayer handoff.",
+          "For end-to-end builds, follow with `1shot-api` skill work for backend execution, webhooks, and relay/payment operations.",
         ],
       },
     ],

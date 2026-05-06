@@ -60,6 +60,7 @@ export default async function DocsPage({ params }: RouteParams) {
   const isPublicRelayerSpecPage = path === "/docs/api-reference/public-relayer";
   const isDocsHome = path === "/docs";
   const isSkillsPage = path === "/docs/skills";
+  const isPasskeyQuickstartPage = path === "/docs/quickstarts/passkey-wallet-prf";
 
   const articleJsonLd = {
     "@type": "TechArticle",
@@ -183,6 +184,24 @@ export default async function DocsPage({ params }: RouteParams) {
             </header>
 
             <div className="space-y-8 text-slate-700 leading-relaxed">
+              {isPasskeyQuickstartPage ? (
+                <section className="space-y-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5">
+                  <h2 className="font-headline text-2xl font-bold text-slate-900">
+                    Recommended first step: load the skill
+                  </h2>
+                  <p>
+                    For best results, install and use the{" "}
+                    <code>webauthn-prf-wallet</code> skill before implementing this quickstart.
+                    It includes proven defaults for PRF derivation, iframe isolation, platform
+                    gating, and fallback/recovery behavior.
+                  </p>
+                  <CopyCommandRow
+                    label="Install skill"
+                    command="npx skills add 1Shot-API/skills/webauthn-prf-wallet -y"
+                  />
+                </section>
+              ) : null}
+
               {isSkillsPage ? (
                 <>
                   <section className="space-y-4">
@@ -473,7 +492,7 @@ export default async function DocsPage({ params }: RouteParams) {
                       {[
                         {
                           label: "API reference",
-                          href: "/docs/api-reference/dev-platform",
+                          href: "/docs/api-reference/public-relayer",
                           icon: "api",
                         },
                         {
@@ -544,7 +563,7 @@ export default async function DocsPage({ params }: RouteParams) {
                 </section>
               ) : null}
 
-              {!isDocsHome && !isSkillsPage ? (
+              {!isDocsHome && !isSkillsPage && !isPasskeyQuickstartPage ? (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
                   Draft documentation scaffold. Replace placeholder sections with production
                   content, code examples, and finalized API details.
