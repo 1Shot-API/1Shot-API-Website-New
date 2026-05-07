@@ -20,6 +20,12 @@ function getDoc(path: string): DocPage | undefined {
   return DOC_PAGES[path];
 }
 
+function docMetaDescription(doc: DocPage): string {
+  if (!doc.descriptionEmphasisLines?.length) return doc.description;
+  const tail = doc.descriptionEmphasisLines.map((l) => `${l.label}: ${l.text}`).join(" ");
+  return `${doc.description} ${tail}`;
+}
+
 type RouteParams = {
   params: Promise<{ slug?: string[] }>;
 };
@@ -33,13 +39,14 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   }
 
   const title = `${doc.title} | 1Shot Docs`;
+  const metaDescription = docMetaDescription(doc);
   return {
     title,
-    description: doc.description,
+    description: metaDescription,
     alternates: { canonical: path },
     openGraph: {
       title,
-      description: doc.description,
+      description: metaDescription,
       url: absoluteUrl(path),
       type: "article",
       siteName: SITE_NAME,
@@ -47,7 +54,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
     twitter: {
       ...TWITTER_CARD_BASE,
       title,
-      description: doc.description,
+      description: metaDescription,
     },
   };
 }
@@ -66,7 +73,7 @@ export default async function DocsPage({ params }: RouteParams) {
   const articleJsonLd = {
     "@type": "TechArticle",
     headline: doc.title,
-    description: doc.description,
+    description: docMetaDescription(doc),
     url: absoluteUrl(path),
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: {
@@ -181,7 +188,30 @@ export default async function DocsPage({ params }: RouteParams) {
               <h1 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3 leading-tight">
                 {doc.title}
               </h1>
-              <p className="text-slate-600 text-lg leading-relaxed">{doc.description}</p>
+              <div className="space-y-3 text-slate-600 text-lg leading-relaxed">
+                <p>{doc.description}</p>
+                {doc.descriptionEmphasisLines?.length ? (
+                  <div className="space-y-3 pt-1">
+                    {doc.descriptionEmphasisLines.map((line) => (
+                      <p key={line.label} className="space-y-1">
+                        <strong className="block font-semibold text-slate-900">{line.label}</strong>
+                        {line.href ? (
+                          <a
+                            href={line.href}
+                            className="block font-mono text-base text-[#1d7f8d] underline-offset-2 hover:underline break-all"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {line.text}
+                          </a>
+                        ) : (
+                          <span className="block font-mono text-base break-all">{line.text}</span>
+                        )}
+                      </p>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             </header>
 
             <div className="space-y-8 text-slate-700 leading-relaxed">
@@ -562,13 +592,6 @@ export default async function DocsPage({ params }: RouteParams) {
                   </div>
                   <OpenRpcRenderer specUrl="/openrpc/openrpc.json" />
                 </section>
-              ) : null}
-
-              {!isDocsHome && !isSkillsPage && !isPasskeyQuickstartPage ? (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-                  Draft documentation scaffold. Replace placeholder sections with production
-                  content, code examples, and finalized API details.
-                </div>
               ) : null}
 
               {!isSkillsPage &&

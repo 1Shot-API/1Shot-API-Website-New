@@ -4,11 +4,19 @@ export type DocSection = {
   bullets?: string[];
 };
 
+export type DocDescriptionEmphasisLine = {
+  label: string;
+  text: string;
+  href?: string;
+};
+
 export type DocPage = {
   title: string;
   description: string;
   category: string;
   sections: DocSection[];
+  /** Optional labeled lines under the hero description (e.g. environment endpoints). */
+  descriptionEmphasisLines?: DocDescriptionEmphasisLine[];
 };
 
 export type DocNavGroup = {
@@ -607,41 +615,24 @@ export const DOC_PAGES: Record<string, DocPage> = {
     title: "Dev Platform API Reference",
     description: "OpenAPI-based reference for authenticated Dev Platform endpoints.",
     category: "API Reference",
-    sections: [
-      {
-        heading: "Spec source",
-        paragraphs: [
-          "This page is intended to host the full Dev Platform OpenAPI spec and generated endpoint reference.",
-        ],
-      },
-      {
-        heading: "Draft content to add",
-        bullets: [
-          "Embed or render OpenAPI specification",
-          "Auth, schema, and pagination conventions",
-          "Error model and rate-limit headers",
-        ],
-      },
-    ],
+    sections: [],
   },
   "/docs/api-reference/public-relayer": {
     title: "Public Relayer API Reference",
-    description: "JSON-RPC reference for the permissionless public relayer.",
+    description:
+      "OpenRPC-based reference for the permissionless public relayer JSON-RPC surface (POST /relayers on the spec’s server entry).",
     category: "API Reference",
-    sections: [
+    sections: [],
+    descriptionEmphasisLines: [
       {
-        heading: "Spec source",
-        paragraphs: [
-          "This page is intended to host the full public relayer JSON-RPC spec, including methods and examples.",
-        ],
+        label: "Mainnet",
+        text: "https://relayer.1shotapi.com/relayer",
+        href: "https://relayer.1shotapi.com/relayer",
       },
       {
-        heading: "Draft content to add",
-        bullets: [
-          "Method catalog and parameters",
-          "Response schemas and error codes",
-          "End-to-end request examples",
-        ],
+        label: "Testnet",
+        text: "https://relayer.1shotapi.dev/relayer",
+        href: "https://relayer.1shotapi.dev/relayer",
       },
     ],
   },
