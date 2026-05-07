@@ -68,7 +68,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
         label: "Authentication & Requests",
         href: "/docs/dev-platform/get-started/authentication",
       },
-      { label: "Error Handling", href: "/docs/dev-platform/get-started/error-handling" },
+      { label: "Webhooks", href: "/docs/dev-platform/get-started/error-handling" },
       { label: "x402 Facilitator", href: "/docs/dev-platform/get-started/x402-facilitator" },
     ],
   },
@@ -139,7 +139,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
           "Server Wallets",
           "Smart Contracts",
           "Authentication & Requests",
-          "Error Handling",
+          "Webhooks",
           "x402 Facilitator",
         ],
       },
@@ -334,23 +334,23 @@ export const DOC_PAGES: Record<string, DocPage> = {
     ],
   },
   "/docs/dev-platform/get-started/error-handling": {
-    title: "Dev Platform: Error Handling",
-    description: "Interpret and handle Dev Platform errors in production services.",
+    title: "Dev Platform: Webhooks",
+    description: "Subscribe to transaction lifecycle events and process webhook deliveries reliably.",
     category: "Dev Platform",
     sections: [
       {
         heading: "Purpose",
         paragraphs: [
-          "Define retry behavior, non-retryable classes, and observability expectations.",
+          "Use webhooks to receive transaction status updates and downstream automation signals in real time.",
         ],
       },
       {
         heading: "Draft content to add",
         bullets: [
-          "Error taxonomy and status mapping",
-          "Retry/backoff guidance",
-          "Idempotency recommendations",
-          "Runbook hints for on-call teams",
+          "Webhook endpoint setup and signature verification",
+          "Event taxonomy and payload schema",
+          "Idempotent processing and replay protection",
+          "Retry policy and operational monitoring",
         ],
       },
     ],

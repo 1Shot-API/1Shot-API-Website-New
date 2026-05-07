@@ -113,7 +113,7 @@ export default async function DocsPage({ params }: RouteParams) {
     { label: "Server Wallets", href: "/docs/dev-platform/get-started/server-wallets" },
     { label: "Smart Contracts", href: "/docs/dev-platform/get-started/smart-contracts" },
     { label: "Authentication & Requests", href: "/docs/dev-platform/get-started/authentication" },
-    { label: "Error Handling", href: "/docs/dev-platform/get-started/error-handling" },
+    { label: "Webhooks", href: "/docs/dev-platform/get-started/error-handling" },
     { label: "x402 Facilitator", href: "/docs/dev-platform/get-started/x402-facilitator" },
   ];
 
