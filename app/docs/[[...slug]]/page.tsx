@@ -7,6 +7,7 @@ import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
 import { CopyCommandRow } from "../components/CopyCommandRow";
 import { OpenApiRenderer } from "../components/OpenApiRenderer";
+import { OpenRpcRenderer } from "../components/OpenRpcRenderer";
 import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
 import { DOC_NAV_GROUPS, DOC_PAGES, type DocPage } from "../docs-content";
 
@@ -548,18 +549,18 @@ export default async function DocsPage({ params }: RouteParams) {
                 <section className="space-y-4">
                   <div className="rounded-xl border border-cyan-200 bg-cyan-50 px-4 py-3 text-sm text-cyan-900 flex flex-wrap items-center justify-between gap-2">
                     <span>
-                      Rendering live from <code>/openapi/relayer.yaml</code>
+                      Rendering live from <code>/openrpc/openrpc.json</code>
                     </span>
                     <a
-                      href="/openapi/relayer.yaml"
+                      href="/openrpc/openrpc.json"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-[#1d7f8d] hover:underline"
                     >
-                      View raw YAML
+                      View raw JSON
                     </a>
                   </div>
-                  <OpenApiRenderer specUrl="/openapi/relayer.yaml" />
+                  <OpenRpcRenderer specUrl="/openrpc/openrpc.json" />
                 </section>
               ) : null}
 
