@@ -106,15 +106,13 @@ export default async function DocsPage({ params }: RouteParams) {
   const isDevPlatformOverviewPage = path === "/docs/dev-platform/get-started/overview";
   const isDevPlatformServerWalletsPage = path === "/docs/dev-platform/get-started/server-wallets";
   const isDevPlatformSmartContractsPage = path === "/docs/dev-platform/get-started/smart-contracts";
+  const isDevPlatformAuthenticationPage = path === "/docs/dev-platform/get-started/authentication";
+  const isDevPlatformApiKeysEnvironmentsPage =
+    path === "/docs/dev-platform/get-started/api-keys-environments";
   const devPlatformOverviewQuickLinks = [
     { label: "Server Wallets", href: "/docs/dev-platform/get-started/server-wallets" },
     { label: "Smart Contracts", href: "/docs/dev-platform/get-started/smart-contracts" },
-    { label: "Authentication", href: "/docs/dev-platform/get-started/authentication" },
-    {
-      label: "API Keys & Environments",
-      href: "/docs/dev-platform/get-started/api-keys-environments",
-    },
-    { label: "First Request", href: "/docs/dev-platform/get-started/first-request" },
+    { label: "Authentication & Requests", href: "/docs/dev-platform/get-started/authentication" },
     { label: "Error Handling", href: "/docs/dev-platform/get-started/error-handling" },
     { label: "x402 Facilitator", href: "/docs/dev-platform/get-started/x402-facilitator" },
   ];
@@ -280,6 +278,297 @@ export default async function DocsPage({ params }: RouteParams) {
                     command="npx skills add 1Shot-API/skills/webauthn-prf-wallet -y"
                   />
                 </section>
+              ) : null}
+
+              {isDevPlatformAuthenticationPage ? (
+                <>
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">API Keys</h2>
+                    <p>
+                      Once you have funded a wallet and configured a contract method, create an
+                      onchain transaction by making a POST request to the 1Shot API. First,
+                      generate a bearer token from your API key and secret.
+                    </p>
+                    <p>
+                      Create an API key and secret from the{" "}
+                      <a
+                        href="https://app.1shotapi.com/api-keys"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        API Keys
+                      </a>{" "}
+                      tab in the 1Shot API console. Click Create New Key and give it a name. Keys
+                      are active immediately and can be used to generate bearer tokens right away.
+                      If a key is deleted, it is immediately and permanently deactivated.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      Generating a Bearer Token
+                    </h2>
+                    <p>
+                      1Shot API uses the{" "}
+                      <a
+                        href="https://auth0.com/blog/using-m2m-authorization/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        machine-to-machine (M2M)
+                      </a>{" "}
+                      flow for authentication. Generate a bearer token with a POST request to{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        https://api.1shotapi.com/v0/token
+                      </code>
+                      .
+                    </p>
+                    <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
+                      <pre className="overflow-x-auto text-sm leading-relaxed text-slate-100">
+                        <code>{`curl -X POST https://api.1shotapi.com/v0/token \\
+    -H "Content-Type: application/json" \\
+    -d '{"grant_type": "client_credentials", "client_id":"{YOUR_API_CLIENT_ID}", "client_secret": "{YOUR_API_CLIENT_SECRET}"}'`}</code>
+                      </pre>
+                    </div>
+                    <p>
+                      A successful request returns status 200 with a JSON payload containing your
+                      access token:
+                    </p>
+                    <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
+                      <pre className="overflow-x-auto text-sm leading-relaxed text-slate-100">
+                        <code>{`{
+    "access_token": "string",
+    "token_type": "Bearer",
+    "expires_in": 0,
+    "scope": "string"
+}`}</code>
+                      </pre>
+                    </div>
+                    <p>
+                      You can inspect your access token in{" "}
+                      <a
+                        href="https://jwt.io/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        JWT.io
+                      </a>
+                      . Bearer tokens expire after 1 hour, so generate a new token when needed.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      Triggering a Transaction
+                    </h2>
+                    <p>
+                      Trigger a transaction with{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        POST https://api.1shotapi.com/v0/methods/{`{CONTRACT_METHOD_ID}`}/execute
+                      </code>{" "}
+                      and your bearer token:
+                    </p>
+                    <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
+                      <pre className="overflow-x-auto text-sm leading-relaxed text-slate-100">
+                        <code>{`# Transfer 1 ERC-20 token to address 0xE936e8FAf4A5655469182A49a505055B71C17604
+curl -X POST https://api.1shotapi.com/v0/methods/{CONTRACT_METHOD_ID}/execute \\
+    -H "Authorization: Bearer YOUR_BEARER_TOKEN" \\
+    -H "Content-Type: application/json" \\
+    -d '{"params": {"to": "0xE936e8FAf4A5655469182A49a505055B71C17604", "value": "1000000000000000000"}}' | jq .`}</code>
+                      </pre>
+                    </div>
+                    <p>
+                      The object under{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">params</code>{" "}
+                      must match the input data your contract method endpoint is configured to
+                      accept.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      List Available Contract Methods
+                    </h2>
+                    <p>
+                      Get a JSON list of all transactions currently configured for your
+                      organization:
+                    </p>
+                    <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
+                      <pre className="overflow-x-auto text-sm leading-relaxed text-slate-100">
+                        <code>{`curl -X GET https://api.1shotapi.com/v0/business/{BUSINESS_ID}/methods \\
+    -H "Authorization: Bearer YOUR_BEARER_TOKEN" | jq .`}</code>
+                      </pre>
+                    </div>
+                    <p>
+                      See the{" "}
+                      <Link
+                        href="/docs/api-reference/dev-platform"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        OpenAPI specification
+                      </Link>{" "}
+                      for a complete reference of all 1Shot API endpoints.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">Client SDK</h2>
+                    <p>
+                      You can use the official 1Shot API{" "}
+                      <a
+                        href="https://www.npmjs.com/package/@1shotapi/client-sdk"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        TypeScript SDK
+                      </a>{" "}
+                      instead of raw HTTP requests. For agentic coding workflows, use it in
+                      combination with the 1Shot API skill and MCP server.
+                    </p>
+                  </section>
+                </>
+              ) : null}
+
+              {isDevPlatformApiKeysEnvironmentsPage ? (
+                <>
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      API Keys by Environment
+                    </h2>
+                    <p>
+                      Use separate API credentials for local development, staging, and production.
+                      This prevents accidental cross-environment transactions and makes revocation
+                      safer if a key is exposed.
+                    </p>
+                    <p>
+                      Create keys in the{" "}
+                      <a
+                        href="https://app.1shotapi.com/api-keys"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        API Keys
+                      </a>{" "}
+                      console and name them clearly, for example:
+                    </p>
+                    <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
+                      <pre className="overflow-x-auto text-sm leading-relaxed text-slate-100">
+                        <code>{`myapp-local-api
+myapp-staging-api
+myapp-production-api`}</code>
+                      </pre>
+                    </div>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      Secret Storage and Config
+                    </h2>
+                    <p>
+                      Never hardcode client secrets. Store credentials in environment variables or
+                      a managed secrets system and inject them at runtime.
+                    </p>
+                    <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
+                      <pre className="overflow-x-auto text-sm leading-relaxed text-slate-100">
+                        <code>{`# .env.local
+ONESHOT_CLIENT_ID=local_client_id
+ONESHOT_CLIENT_SECRET=local_client_secret
+ONESHOT_BUSINESS_ID=local_business_id
+
+# .env.staging
+ONESHOT_CLIENT_ID=staging_client_id
+ONESHOT_CLIENT_SECRET=staging_client_secret
+ONESHOT_BUSINESS_ID=staging_business_id
+
+# .env.production
+ONESHOT_CLIENT_ID=prod_client_id
+ONESHOT_CLIENT_SECRET=prod_client_secret
+ONESHOT_BUSINESS_ID=prod_business_id`}</code>
+                      </pre>
+                    </div>
+                    <p>
+                      Add secret files to git ignore and keep production credentials in your
+                      deployment platform secret manager.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      Generate Tokens Server-Side
+                    </h2>
+                    <p>
+                      Mint bearer tokens from your backend using client credentials. Avoid exposing
+                      API client secrets in browser code.
+                    </p>
+                    <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
+                      <pre className="overflow-x-auto text-sm leading-relaxed text-slate-100">
+                        <code>{`import axios from "axios";
+
+export async function getOneShotAccessToken() {
+  const response = await axios.post(
+    "https://api.1shotapi.com/v0/token",
+    {
+      grant_type: "client_credentials",
+      client_id: process.env.ONESHOT_CLIENT_ID,
+      client_secret: process.env.ONESHOT_CLIENT_SECRET,
+    },
+    { headers: { "Content-Type": "application/json" } },
+  );
+
+  return response.data.access_token as string;
+}`}</code>
+                      </pre>
+                    </div>
+                    <p>
+                      Access tokens expire after one hour, so refresh when expired or when the API
+                      returns an authentication failure.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      Example Calls with Environment Variables
+                    </h2>
+                    <p>
+                      Use environment variables in scripts and CI jobs to avoid embedding secrets
+                      directly in commands.
+                    </p>
+                    <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
+                      <pre className="overflow-x-auto text-sm leading-relaxed text-slate-100">
+                        <code>{`# 1) Generate a bearer token
+TOKEN=$(curl -s -X POST https://api.1shotapi.com/v0/token \\
+  -H "Content-Type: application/json" \\
+  -d "{\\"grant_type\\":\\"client_credentials\\",\\"client_id\\":\\"$ONESHOT_CLIENT_ID\\",\\"client_secret\\":\\"$ONESHOT_CLIENT_SECRET\\"}" \\
+  | jq -r .access_token)
+
+# 2) List contract methods for the current environment
+curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" \\
+  -H "Authorization: Bearer $TOKEN" | jq .`}</code>
+                      </pre>
+                    </div>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      Rotation and Revocation Workflow
+                    </h2>
+                    <ol className="list-decimal pl-6 space-y-2 marker:text-[#239aaa]">
+                      <li>Create a new key for the same environment and service.</li>
+                      <li>Deploy with both old and new credentials supported during cutover.</li>
+                      <li>Verify token minting and transaction execution with the new key.</li>
+                      <li>Delete the old key once all workloads are using the new one.</li>
+                    </ol>
+                    <p>
+                      Deleted keys are permanently deactivated, so only remove old keys after
+                      rollout checks pass.
+                    </p>
+                  </section>
+                </>
               ) : null}
 
               {isSkillsPage ? (
@@ -983,6 +1272,8 @@ export default async function DocsPage({ params }: RouteParams) {
               {!isSkillsPage &&
                 !isDocsHome &&
                 !isPasskeyQuickstartPage &&
+                !isDevPlatformAuthenticationPage &&
+                !isDevPlatformApiKeysEnvironmentsPage &&
                 doc.sections.map((section) => (
                 <section key={section.heading} className="space-y-3">
                   <h2 className="font-headline text-xl font-bold text-slate-900">

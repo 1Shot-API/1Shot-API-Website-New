@@ -64,12 +64,10 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
       { label: "Get Started: Overview", href: "/docs/dev-platform/get-started/overview" },
       { label: "Server Wallets", href: "/docs/dev-platform/get-started/server-wallets" },
       { label: "Smart Contracts", href: "/docs/dev-platform/get-started/smart-contracts" },
-      { label: "Authentication", href: "/docs/dev-platform/get-started/authentication" },
       {
-        label: "API Keys & Environments",
-        href: "/docs/dev-platform/get-started/api-keys-environments",
+        label: "Authentication & Requests",
+        href: "/docs/dev-platform/get-started/authentication",
       },
-      { label: "First Request", href: "/docs/dev-platform/get-started/first-request" },
       { label: "Error Handling", href: "/docs/dev-platform/get-started/error-handling" },
       { label: "x402 Facilitator", href: "/docs/dev-platform/get-started/x402-facilitator" },
     ],
@@ -140,9 +138,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
         bullets: [
           "Server Wallets",
           "Smart Contracts",
-          "Authentication",
-          "API Keys & Environments",
-          "First Request",
+          "Authentication & Requests",
           "Error Handling",
           "x402 Facilitator",
         ],
@@ -200,7 +196,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
     ],
   },
   "/docs/dev-platform/get-started/smart-contracts": {
-    title: "Smart Contract Methods",
+    title: "Dev Platform: Smart Contract Methods",
     description:
       "Deploy and interact with contracts using Dev Platform patterns and prompt-driven workflows.",
     category: "Dev Platform",
@@ -247,23 +243,47 @@ export const DOC_PAGES: Record<string, DocPage> = {
     ],
   },
   "/docs/dev-platform/get-started/authentication": {
-    title: "Dev Platform: Authentication",
-    description: "Auth model, credentials, and request signing for the Dev Platform.",
+    title: "Dev Platform: Authentication & Requests",
+    description:
+      "Create API credentials, generate bearer tokens with M2M auth, and execute contract methods securely.",
     category: "Dev Platform",
     sections: [
       {
-        heading: "Purpose",
+        heading: "API Keys",
         paragraphs: [
-          "Document how clients authenticate to Dev Platform endpoints and how to scope access safely.",
+          "Create API credentials from the [API Keys](https://app.1shotapi.com/api-keys) page in the 1Shot API console.",
+          "Click Create New Key, name the key, and save both the API key and secret immediately. Credentials are active as soon as they are created.",
+          "If a key is deleted, it is immediately and permanently deactivated.",
         ],
       },
       {
-        heading: "Draft content to add",
+        heading: "Generating a Bearer Token",
+        paragraphs: [
+          "1Shot API uses [machine-to-machine (M2M)](https://auth0.com/blog/using-m2m-authorization/) authentication via the OAuth 2.0 client credentials flow.",
+          "Request a bearer token from `https://api.1shotapi.com/v0/token` using your API key and secret.",
+          "Tokens expire after one hour. Generate a new token when expired.",
+          "You can inspect token fields in [JWT.io](https://jwt.io/).",
+        ],
+      },
+      {
+        heading: "Triggering a Transaction",
+        paragraphs: [
+          "Call `POST https://api.1shotapi.com/v0/methods/{CONTRACT_METHOD_ID}/execute` with `Authorization: Bearer YOUR_BEARER_TOKEN`.",
+          "The JSON object under `params` must match the input schema configured on that contract method endpoint.",
+        ],
+      },
+      {
+        heading: "List Available Contract Methods",
+        paragraphs: [
+          "Fetch all configured transaction methods for your organization by business ID.",
+        ],
+      },
+      {
+        heading: "Client SDK",
         bullets: [
-          "Auth mechanism and token format",
-          "Header requirements",
-          "Key rotation strategy",
-          "Least-privilege recommendations",
+          "Use the official 1Shot API [TypeScript SDK](https://www.npmjs.com/package/@1shotapi/client-sdk) instead of raw HTTP when preferred.",
+          "For agentic implementation, combine the SDK with the 1Shot API skill and MCP server.",
+          "See the [OpenAPI specification](/docs/api-reference/dev-platform) for full endpoint coverage.",
         ],
       },
     ],
@@ -271,22 +291,24 @@ export const DOC_PAGES: Record<string, DocPage> = {
   "/docs/dev-platform/get-started/api-keys-environments": {
     title: "Dev Platform: API Keys & Environments",
     description:
-      "Use separate keys and configuration across local, staging, and production environments.",
+      "Separate API credentials by environment, wire secrets safely, and rotate keys without downtime.",
     category: "Dev Platform",
     sections: [
       {
-        heading: "Purpose",
+        heading: "Why environment separation matters",
         paragraphs: [
-          "Prevent cross-environment leakage and define a clean promotion path from test to production.",
+          "Use distinct API keys per environment to avoid cross-environment impact and to preserve least privilege.",
+          "Treat keys and bearer tokens as production secrets in every environment.",
         ],
       },
       {
-        heading: "Draft content to add",
+        heading: "Recommended practices",
         bullets: [
-          "Environment matrix",
-          "Key naming and storage conventions",
-          "CI/CD secret wiring",
-          "Rotation and revocation workflow",
+          "Create unique key pairs for local, staging, and production.",
+          "Use clear key names that encode service and environment.",
+          "Store secrets in environment variables or managed secret stores, never in source control.",
+          "Generate bearer tokens server-side and refresh on expiry.",
+          "Rotate keys using overlap windows before deleting old keys.",
         ],
       },
     ],
