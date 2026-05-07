@@ -69,6 +69,19 @@ export default async function DocsPage({ params }: RouteParams) {
   const isDocsHome = path === "/docs";
   const isSkillsPage = path === "/docs/skills";
   const isPasskeyQuickstartPage = path === "/docs/quickstarts/passkey-wallet-prf";
+  const isDevPlatformOverviewPage = path === "/docs/dev-platform/get-started/overview";
+  const devPlatformOverviewQuickLinks = [
+    { label: "Server Wallets", href: "/docs/dev-platform/get-started/server-wallets" },
+    { label: "Smart Contracts", href: "/docs/dev-platform/get-started/smart-contracts" },
+    { label: "Authentication", href: "/docs/dev-platform/get-started/authentication" },
+    {
+      label: "API Keys & Environments",
+      href: "/docs/dev-platform/get-started/api-keys-environments",
+    },
+    { label: "First Request", href: "/docs/dev-platform/get-started/first-request" },
+    { label: "Error Handling", href: "/docs/dev-platform/get-started/error-handling" },
+    { label: "x402 Facilitator", href: "/docs/dev-platform/get-started/x402-facilitator" },
+  ];
 
   const articleJsonLd = {
     "@type": "TechArticle",
@@ -891,10 +904,82 @@ export default async function DocsPage({ params }: RouteParams) {
                   <h2 className="font-headline text-xl font-bold text-slate-900">
                     {section.heading}
                   </h2>
+                  {isDevPlatformOverviewPage &&
+                  section.heading === "Fastest way to get started" ? (
+                    <CopyCommandRow
+                      label="Install 1shot-api skill"
+                      command="npx skills add 1Shot-API/skills/1shot-api"
+                    />
+                  ) : null}
                   {section.paragraphs?.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-                  {section.bullets?.length ? (
+                  {isDevPlatformOverviewPage &&
+                  section.heading === "Fastest way to get started" ? (
+                    <div className="pt-1">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <a
+                          href="https://cursor.com/en-US/install-mcp?name=1Shot%20API&config=eyJ1cmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIiwidHJhbnNwb3J0Ijoic3RyZWFtYWJsZUh0dHAiLCJhdXRoIjp7IkNMSUVOVF9JRCI6IlA1SmR1dzgwdnBWQUlOZ1c4bG5Od2dhazlBTGdmQklTIiwic2NvcGVzIjpbIm9wZW5pZCIsInByb2ZpbGUiLCJlbWFpbCIsIm9mZmxpbmVfYWNjZXNzIl19LCJoZWFkZXJzIjp7fX0%3D"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex transition-transform hover:-translate-y-0.5"
+                          aria-label="Add 1Shot API MCP to Cursor"
+                        >
+                          <img
+                            src="/images/logos/agents/add-to-cursor.svg"
+                            alt="Add to Cursor"
+                            width={140}
+                            height={32}
+                            decoding="async"
+                            className="h-8 w-auto"
+                          />
+                        </a>
+                        <a
+                          href="https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IjFTaG90IEFQSSIsImJhc2VVcmwiOiJodHRwczovL21jcC4xc2hvdGFwaS5jb20vbWNwIn0="
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex transition-transform hover:-translate-y-0.5"
+                          aria-label="Add 1Shot API MCP to Replit"
+                        >
+                          <img
+                            src="/images/logos/agents/add-to-replit.svg"
+                            alt="Add to Replit"
+                            width={140}
+                            height={36}
+                            decoding="async"
+                            className="h-9 w-auto"
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  ) : null}
+                  {isDevPlatformOverviewPage &&
+                  section.heading === "Recommended onboarding sequence" ? (
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {devPlatformOverviewQuickLinks.map((quickLink, index) => (
+                        <Link
+                          key={quickLink.href}
+                          href={quickLink.href}
+                          className="group rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 hover:bg-white hover:border-cyan-200 transition-colors"
+                        >
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-cyan-50 px-1.5 text-[11px] font-bold text-[#239aaa]">
+                                {(index + 1).toString().padStart(2, "0")}
+                              </span>
+                              <span className="text-sm font-semibold text-slate-800 truncate">
+                                {quickLink.label}
+                              </span>
+                            </div>
+                            <Icon
+                              name="arrow_forward"
+                              className="text-[16px] text-[#239aaa] group-hover:translate-x-0.5 transition-transform shrink-0"
+                            />
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : section.bullets?.length ? (
                     <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
                       {section.bullets.map((bullet) => (
                         <li key={bullet}>{bullet}</li>

@@ -117,17 +117,26 @@ export const DOC_PAGES: Record<string, DocPage> = {
   "/docs/dev-platform/get-started/overview": {
     title: "Dev Platform: Get Started",
     description:
-      "Overview of the authenticated 1Shot Dev Platform and recommended onboarding sequence.",
+      "Full-stack Web3 infrastructure for shipping reliable onchain agents, workflows, and products.",
     category: "Dev Platform",
     sections: [
       {
-        heading: "What this section covers",
+        heading: "What is the 1Shot API Developer Platform?",
         paragraphs: [
-          "This get-started track is for authenticated Dev Platform APIs, not the permissionless public relayer.",
+          "The 1Shot API Developer Platform is a full-stack Web3 infrastructure platform that helps teams bring reliable onchain agents, workflows, and products to market quickly.",
+          "It includes server wallets backed by Google KMS, onchain reads, annotated transaction history, event webhooks, and MCP tooling. With the Developer Platform, you can build custom high-throughput relayer solutions, institutional account abstraction products, and more.",
+          "There are no charges for adding team members, so you can invite collaborators to your project without upgrading your account.",
         ],
       },
       {
-        heading: "Recommended order",
+        heading: "Fastest way to get started",
+        paragraphs: [
+          "Start by creating a free account, then install the skills library and connect 1Shot API's MCP server to your preferred agentic development environment, such as Cursor or Replit.",
+          "Your coding agent can then help set up server wallets and import the smart contract methods your project needs.",
+        ],
+      },
+      {
+        heading: "Recommended onboarding sequence",
         bullets: [
           "Server Wallets",
           "Smart Contracts",
