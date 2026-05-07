@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
@@ -24,6 +25,39 @@ function docMetaDescription(doc: DocPage): string {
   if (!doc.descriptionEmphasisLines?.length) return doc.description;
   const tail = doc.descriptionEmphasisLines.map((l) => `${l.label}: ${l.text}`).join(" ");
   return `${doc.description} ${tail}`;
+}
+
+function renderParagraphWithLinks(paragraph: string) {
+  const regex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null = regex.exec(paragraph);
+
+  while (match) {
+    const [fullMatch, label, href] = match;
+    if (match.index > lastIndex) {
+      nodes.push(paragraph.slice(lastIndex, match.index));
+    }
+    nodes.push(
+      <a
+        key={`${href}-${match.index}`}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+      >
+        {label}
+      </a>,
+    );
+    lastIndex = match.index + fullMatch.length;
+    match = regex.exec(paragraph);
+  }
+
+  if (lastIndex < paragraph.length) {
+    nodes.push(paragraph.slice(lastIndex));
+  }
+
+  return nodes.length ? nodes : paragraph;
 }
 
 type RouteParams = {
@@ -70,6 +104,8 @@ export default async function DocsPage({ params }: RouteParams) {
   const isSkillsPage = path === "/docs/skills";
   const isPasskeyQuickstartPage = path === "/docs/quickstarts/passkey-wallet-prf";
   const isDevPlatformOverviewPage = path === "/docs/dev-platform/get-started/overview";
+  const isDevPlatformServerWalletsPage = path === "/docs/dev-platform/get-started/server-wallets";
+  const isDevPlatformSmartContractsPage = path === "/docs/dev-platform/get-started/smart-contracts";
   const devPlatformOverviewQuickLinks = [
     { label: "Server Wallets", href: "/docs/dev-platform/get-started/server-wallets" },
     { label: "Smart Contracts", href: "/docs/dev-platform/get-started/smart-contracts" },
@@ -414,18 +450,66 @@ export default async function DocsPage({ params }: RouteParams) {
                     <h2 className="font-headline text-xl font-bold text-slate-900">
                       {section.heading}
                     </h2>
-                    {section.paragraphs?.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
+                    {section.paragraphs?.map((paragraph, idx) => (
+                      <p key={`${section.heading}-paragraph-${idx}`}>
+                        {renderParagraphWithLinks(paragraph)}
+                      </p>
                     ))}
                     {section.bullets?.length ? (
                       <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
                         {section.bullets.map((bullet) => (
-                          <li key={bullet}>{bullet}</li>
+                          <li key={bullet}>{renderParagraphWithLinks(bullet)}</li>
                         ))}
                       </ul>
                     ) : null}
                   </section>
                 ))}
+
+              {isDevPlatformServerWalletsPage ? (
+                <section className="space-y-4">
+                  <h2 className="font-headline text-xl font-bold text-slate-900">
+                    Server wallet transaction flow
+                  </h2>
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-6">
+                    <div className="mx-auto max-w-xl space-y-3">
+                      <div className="rounded-xl border border-slate-300 bg-white px-4 py-5 text-center">
+                        <p className="font-semibold text-slate-900">Your App</p>
+                      </div>
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                          HTTP Request
+                        </span>
+                        <Icon name="arrow_downward" className="text-[22px] text-slate-500" />
+                      </div>
+                      <div className="rounded-xl border-2 border-slate-300 bg-white p-4">
+                        <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-3">
+                          1Shot API Service
+                        </p>
+                        <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+                          <div className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-sm font-semibold text-slate-800">
+                            Contract method endpoint
+                          </div>
+                          <div className="flex justify-center">
+                            <Icon name="arrow_forward" className="text-[18px] text-slate-500" />
+                          </div>
+                          <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-center text-sm font-semibold text-emerald-700">
+                            Server wallet
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                          RPC Call
+                        </span>
+                        <Icon name="arrow_downward" className="text-[22px] text-slate-500" />
+                      </div>
+                      <div className="rounded-xl border border-slate-300 bg-white px-4 py-5 text-center">
+                        <p className="font-semibold text-slate-900">Blockchain</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              ) : null}
 
               {isDocsHome ? (
                 <>
@@ -911,8 +995,27 @@ export default async function DocsPage({ params }: RouteParams) {
                       command="npx skills add 1Shot-API/skills/1shot-api"
                     />
                   ) : null}
-                  {section.paragraphs?.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                  {isDevPlatformSmartContractsPage &&
+                  section.heading === "Smart Contract Methods" &&
+                  section.paragraphs?.length ? (
+                    <div className="overflow-hidden rounded-xl border border-blue-200 bg-blue-50/40">
+                      <div className="flex items-center gap-2 border-b border-blue-200 bg-blue-100/70 px-4 py-2">
+                        <Icon name="info" className="text-[18px] text-blue-600" />
+                        <span className="text-sm font-semibold text-slate-900">Note</span>
+                      </div>
+                      <div className="px-4 py-4">
+                        <p>{renderParagraphWithLinks(section.paragraphs[0])}</p>
+                      </div>
+                    </div>
+                  ) : null}
+                  {section.paragraphs?.map((paragraph, idx) => (
+                    isDevPlatformSmartContractsPage &&
+                    section.heading === "Smart Contract Methods" &&
+                    idx === 0 ? null : (
+                    <p key={`${section.heading}-paragraph-${idx}`}>
+                      {renderParagraphWithLinks(paragraph)}
+                    </p>
+                    )
                   ))}
                   {isDevPlatformOverviewPage &&
                   section.heading === "Fastest way to get started" ? (
@@ -980,11 +1083,20 @@ export default async function DocsPage({ params }: RouteParams) {
                       ))}
                     </div>
                   ) : section.bullets?.length ? (
-                    <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
-                      {section.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
+                    isDevPlatformSmartContractsPage &&
+                    section.heading === "Importing contract methods" ? (
+                      <ol className="list-decimal pl-6 space-y-1 marker:text-[#239aaa]">
+                        {section.bullets.map((bullet) => (
+                          <li key={bullet}>{renderParagraphWithLinks(bullet)}</li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
+                        {section.bullets.map((bullet) => (
+                          <li key={bullet}>{renderParagraphWithLinks(bullet)}</li>
+                        ))}
+                      </ul>
+                    )
                   ) : null}
                 </section>
               ))}

@@ -151,45 +151,97 @@ export const DOC_PAGES: Record<string, DocPage> = {
   },
   "/docs/dev-platform/get-started/server-wallets": {
     title: "Dev Platform: Server Wallets",
-    description: "Create, manage, and operate server wallets in the Dev Platform.",
+    description:
+      "Ethereum-compatible server wallets managed by 1Shot API for REST-driven transaction execution.",
     category: "Dev Platform",
     sections: [
       {
-        heading: "Purpose",
+        heading: "Overview",
         paragraphs: [
-          "Introduce server wallet concepts, lifecycle, and key-management responsibilities for backend workflows.",
+          "1Shot API wallets are Ethereum-compatible signing keys managed by 1Shot API to submit transactions on your behalf when you make a REST call to one of your configured contract methods.",
+          "Each wallet can be linked to one or more smart contract methods, while each contract method has only one default wallet. You can override the default wallet when calling the endpoint from your API integration.",
+          "To submit transactions from any 1Shot API-managed wallet, you must first deposit native gas tokens.",
+          "1Shot API's server wallet infrastructure is built on [Google KMS](https://docs.cloud.google.com/kms/docs/key-management-service).",
+          "When a wallet runs low on funds, 1Shot API automatically sends an email notification. Deposits also trigger a confirmation email when detected by the service. You can configure the low-balance threshold in the wallet details page.",
         ],
       },
       {
-        heading: "Draft content to add",
+        heading: "Creating a Server Wallet",
+        paragraphs: [
+          "Navigate to [Wallets](https://app.1shotapi.com/wallets) in the 1Shot API dashboard.",
+          "Click Create Wallet, then enter a wallet name, description, and target blockchain network.",
+        ],
+      },
+      {
+        heading: "Funding Your Server Wallet",
+        paragraphs: [
+          "Deposit native gas tokens into your wallet so it can pay for transactions signed by that key.",
+          "Only fund the wallet with assets on the target blockchain the wallet is configured for.",
+        ],
         bullets: [
-          "Wallet creation flow",
-          "Signing flow and execution model",
-          "Operational controls and limits",
-          "Security recommendations",
+          "Ethereum mainnet wallet -> fund with mainnet ETH.",
+          "Polygon wallet -> fund with Polygon native gas token (POL).",
+        ],
+      },
+      {
+        heading: "Withdrawing Funds",
+        paragraphs: [
+          "You can withdraw funds at any time from a wallet detail page by clicking Withdraw.",
+          "Enter the amount of native gas tokens to withdraw, click Send, and confirm the withdrawal details before submission.",
+        ],
+      },
+      {
+        heading: "Account Delegation",
+        paragraphs: [
+          "1Shot API supports EIP-7710 account delegation, which lets you delegate permissions from a self-custodied wallet to the 1Shot API service while keeping control of your private keys.",
+          "Delegation is performed through MetaMask Delegation Toolkit. When signing a delegation, you can define time bounds and allowed contract methods, cryptographically constraining what 1Shot API can execute on your behalf.",
         ],
       },
     ],
   },
   "/docs/dev-platform/get-started/smart-contracts": {
-    title: "Dev Platform: Smart Contracts",
+    title: "Smart Contract Methods",
     description:
       "Deploy and interact with contracts using Dev Platform patterns and prompt-driven workflows.",
     category: "Dev Platform",
     sections: [
       {
-        heading: "Purpose",
+        heading: "Smart Contract Methods",
         paragraphs: [
-          "Map contract deployment and invocation patterns to Dev Platform primitives.",
+          "Before you can configure endpoints to call contract methods, you need to provision and fund a [server wallet](https://app.1shotapi.com/wallets).",
+          "Contract method endpoints are the core of the 1Shot API. They are REST endpoints you configure to read from and write to smart contracts onchain.",
+          "Each contract method endpoint is linked to a single default wallet and can be configured to accept a specific set of input parameters.",
         ],
       },
       {
-        heading: "Draft content to add",
+        heading: "Importing contract methods",
+        paragraphs: [
+          "There are three ways to import a smart contract method into your project:",
+        ],
         bullets: [
-          "Import or author contract interfaces",
-          "Invocation examples and transaction lifecycle",
-          "Environment and network selection",
-          "Common contract integration pitfalls",
+          "Find and import it from the [1Shot Prompts](https://app.1shotapi.com/1shot-prompts) directory.",
+          "Import a verified contract from the [My Smart Contracts](https://app.1shotapi.com/smart-contracts) page.",
+          'Use the method builder from the "My Smart Contracts" page (best if you are interacting with an unverified contract).',
+        ],
+      },
+      {
+        heading: "Method builder inputs for unverified contracts",
+        paragraphs: [
+          "When importing an unverified contract, provide the following:",
+        ],
+        bullets: [
+          "A target blockchain network (Ethereum mainnet, BNB Smart Chain, Avalanche, etc.).",
+          "The contract address you want to interact with.",
+          "The name of the method you want to call.",
+          "The input parameters the method expects.",
+          "Optional: a webhook URL to receive real-time status updates for transactions created by the endpoint.",
+        ],
+      },
+      {
+        heading: "Calling your contract method endpoint",
+        paragraphs: [
+          "After an endpoint is configured, trigger it by making a POST request to the 1Shot API with your API key and secret.",
+          "Copy the endpoint's `CONTRACT_METHOD_ENDPOINT_ID` from the 1Shot API dashboard and include it in your request path.",
         ],
       },
     ],
