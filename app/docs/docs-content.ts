@@ -38,7 +38,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     links: [
       { label: "Passkey Wallet (PRF)", href: "/docs/quickstarts/passkey-wallet-prf" },
       {
-        label: "Gas Sponsorship (EIP-7702)",
+        label: "Gas Abstraction (EIP-7702)",
         href: "/docs/quickstarts/gas-sponsorship-eip7702",
       },
     ],
@@ -85,18 +85,6 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     title: "Tutorials",
     links: [
       { label: "Tutorials Overview", href: "/docs/tutorials" },
-      {
-        label: "Passkey Wallet + Gas Sponsorship",
-        href: "/docs/tutorials/passkey-wallet-with-gas-sponsorship",
-      },
-      {
-        label: "Agent Permission + Execution",
-        href: "/docs/tutorials/agent-permission-execution",
-      },
-      {
-        label: "End-to-End Checkout",
-        href: "/docs/tutorials/end-to-end-checkout",
-      },
     ],
   },
 ];
@@ -482,7 +470,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
     ],
   },
   "/docs/quickstarts/gas-sponsorship-eip7702": {
-    title: "Quickstart: Gas Sponsorship (EIP-7702)",
+    title: "Quickstart: Gas Abstraction (EIP-7702)",
     description: "Run a minimal gas-sponsorship flow through the public relayer.",
     category: "Quickstart",
     sections: [
@@ -642,25 +630,15 @@ export const DOC_PAGES: Record<string, DocPage> = {
     category: "Tutorial",
     sections: [
       {
-        heading: "Available tutorials",
-        bullets: [
-          "Passkey wallet + gas sponsorship",
-          "Agent permission + execution",
-          "End-to-end checkout",
-        ],
-      },
-      {
-        heading: "Draft structure",
-        bullets: [
-          "Architecture overview",
-          "Build steps with checkpoints",
-          "Validation and production hardening",
+        heading: "Tutorials coming soon",
+        paragraphs: [
+          "End-to-end tutorials are in progress. Check back shortly.",
         ],
       },
     ],
   },
   "/docs/tutorials/passkey-wallet-with-gas-sponsorship": {
-    title: "Tutorial: Passkey Wallet + Gas Sponsorship",
+    title: "Tutorial: Passkey Wallet + Gas Abstraction",
     description:
       "Combine WebAuthn PRF wallet architecture with relayer-based gas sponsorship.",
     category: "Tutorial",
