@@ -7,6 +7,7 @@ import { BLOG_POSTS } from "../lib/blog";
 import { fetchPromptList } from "../lib/prompts";
 import { fetchPublishedSkills } from "../lib/skills";
 import { SITE_URL } from "../lib/site";
+import { DOC_PATHS } from "../docs/docs-content";
 
 type ChangeFrequency =
   | "always"
@@ -95,6 +96,13 @@ export async function GET(): Promise<Response> {
     priority: 0.7,
   }));
 
+  const docsEntries: SitemapEntry[] = DOC_PATHS.map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: path === "/docs" ? 0.8 : 0.6,
+  }));
+
   let promptEntries: SitemapEntry[] = [];
   try {
     const list = await fetchPromptList({
@@ -127,6 +135,7 @@ export async function GET(): Promise<Response> {
   const body = renderSitemap([
     ...staticEntries,
     ...blogEntries,
+    ...docsEntries,
     ...promptEntries,
     ...skillEntries,
   ]);
