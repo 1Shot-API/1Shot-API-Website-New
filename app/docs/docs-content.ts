@@ -51,10 +51,6 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
         label: "First Transaction",
         href: "/docs/relayer/get-started/first-json-rpc-call",
       },
-      {
-        label: "Permission Context",
-        href: "/docs/relayer/get-started/permission-context",
-      },
       { label: "Error Handling", href: "/docs/relayer/get-started/error-handling" },
     ],
   },
@@ -642,7 +638,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
   "/docs/skills": {
     title: "Skills",
     description:
-      "Agent-first implementation playbook for the installed 1Shot skills: `1shot-api` and `webauthn-prf-wallet`.",
+      "Agent-first implementation playbook for the installed 1Shot skills: `public-relayer`, `webauthn-prf-wallet`, and `1shot-api`.",
     category: "Skills",
     sections: [
       {

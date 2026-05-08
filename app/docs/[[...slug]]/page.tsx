@@ -514,7 +514,7 @@ export default async function DocsPage({ params }: RouteParams) {
                 {doc.title}
               </h1>
               <div className="space-y-3 text-slate-600 text-lg leading-relaxed">
-                <p>{doc.description}</p>
+                <p>{renderParagraphWithLinks(doc.description)}</p>
                 {doc.descriptionEmphasisLines?.length ? (
                   <div className="space-y-3 pt-1">
                     {doc.descriptionEmphasisLines.map((line) => (
@@ -938,11 +938,6 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       install the right skill context, and ask your coding agent for production-ready
                       implementation output in small, verifiable steps.
                     </p>
-                    <p>
-                      Use <code>1shot-api</code> for authenticated Dev Platform integration and{" "}
-                      <code>webauthn-prf-wallet</code> for browser-native non-custodial wallet
-                      architecture.
-                    </p>
                   </section>
 
                   <section className="space-y-4">
@@ -951,12 +946,16 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <div className="space-y-3">
                       <CopyCommandRow
-                        label="Dev platform skill"
-                        command="npx skills add 1Shot-API/skills/1shot-api"
+                        label="Public relayer skill"
+                        command="npx skills add 1Shot-API/skills/public-relayer"
                       />
                       <CopyCommandRow
                         label="Passkey wallet skill"
                         command="npx skills add 1Shot-API/skills/webauthn-prf-wallet"
+                      />
+                      <CopyCommandRow
+                        label="Dev platform skill"
+                        command="npx skills add 1Shot-API/skills/1shot-api"
                       />
                     </div>
                   </section>
@@ -965,19 +964,19 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     <h2 className="font-headline text-2xl font-bold text-slate-900">
                       Pick the right skill
                     </h2>
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="rounded-2xl border border-slate-200 bg-white p-5">
                         <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-3">
-                          <Icon name="api" className="text-[20px]" />
+                          <Icon name="local_gas_station" className="text-[20px]" />
                         </div>
                         <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
-                          1shot-api
+                          public-relayer
                         </h3>
                         <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
-                          <li>Server wallets and transaction execution</li>
-                          <li>Smart contract read/write/simulate flows</li>
-                          <li>Webhooks, delegated execution, x402 facilitator</li>
-                          <li>1Shot API MCP setup and account configuration</li>
+                          <li>Permissionless gas-abstracted relay transactions</li>
+                          <li>EIP-7702/7710 delegation bundle examples</li>
+                          <li>Fee quotes, capability discovery, and status tracking</li>
+                          <li>Single-chain and multichain execution patterns</li>
                         </ul>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -994,6 +993,20 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           <li>Recovery architecture and security hardening</li>
                         </ul>
                       </div>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:col-span-2">
+                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-3">
+                          <Icon name="api" className="text-[20px]" />
+                        </div>
+                        <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                          1shot-api
+                        </h3>
+                        <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
+                          <li>Server wallets and transaction execution</li>
+                          <li>Smart contract read/write/simulate flows</li>
+                          <li>Webhooks, delegated execution, x402 facilitator</li>
+                          <li>1Shot API MCP setup and account configuration</li>
+                        </ul>
+                      </div>
                     </div>
                   </section>
 
@@ -1003,16 +1016,28 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <ol className="list-decimal pl-6 space-y-2 marker:text-[#239aaa]">
                       <li>
-                        <strong className="text-slate-900">Phase 1 (wallet boundary):</strong> use{" "}
-                        <code>webauthn-prf-wallet</code> to implement client-side wallet architecture.
+                        <strong className="text-slate-900">Phase 1 (relayer path):</strong> use{" "}
+                        <code>public-relayer</code> to implement capabilities discovery, fee quoting,
+                        single/multichain submission, and status tracking for multi-chain gas abstraction.
                       </li>
                       <li>
-                        <strong className="text-slate-900">Phase 2 (backend flows):</strong> use{" "}
-                        <code>1shot-api</code> for execution APIs, relay/payment flows, and webhooks.
+                        <strong className="text-slate-900">Phase 2 (embedded wallet):</strong> use{" "}
+                        <code>webauthn-prf-wallet</code> when you need a non-custodial embedded wallet 
+                        with no vendor lock-in or signature fees.
                       </li>
                       <li>
-                        <strong className="text-slate-900">Phase 3 (validation):</strong> ask for test
-                        checks that verify client + backend paths together.
+                        <strong className="text-slate-900">Phase 3 (Developer Platform):</strong> use{" "}
+                        <code>1shot-api</code> for building custom onchain solutions that require
+                        onchain reads and writes. You will need to sign up for a{" "}
+                        <a
+                          href="https://app.1shotapi.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                        >
+                          business account
+                        </a>
+                        .
                       </li>
                     </ol>
                   </section>
@@ -1023,6 +1048,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <div className="space-y-3">
                       {[
+                        "Use the public-relayer skill to implement a TypeScript client that discovers capabilities, quotes fees, submits relayer_send7710Transaction (single-chain + multichain), and tracks status via webhooks or relayer_getStatus polling.",
                         "Use the 1shot-api skill to implement server wallet creation plus execution endpoint in TypeScript. Return: Plan, Code, Config, Validation, Risks.",
                         "Use the webauthn-prf-wallet skill to implement a PRF-first embedded wallet in Next.js with iframe isolation, LongBlob fallback, and recovery hooks.",
                         "Apply webauthn-prf-wallet first, then 1shot-api. Keep each phase in separate commits and include integration test checkpoints.",
@@ -1039,26 +1065,6 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
 
                   <section className="space-y-4">
                     <h2 className="font-headline text-2xl font-bold text-slate-900">
-                      Security and reliability checks
-                    </h2>
-                    <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
-                      <li>Never log PRF outputs or derived private keys.</li>
-                      <li>Keep signing key material inside the iframe/client boundary.</li>
-                      <li>
-                        Preserve WebAuthn user-activation requirements across frame boundaries.
-                      </li>
-                      <li>
-                        Implement explicit retry policy by error class (request, validation,
-                        signature).
-                      </li>
-                      <li>
-                        Ship recovery before launch for passkey wallet implementations.
-                      </li>
-                    </ul>
-                  </section>
-
-                  <section className="space-y-4">
-                    <h2 className="font-headline text-2xl font-bold text-slate-900">
                       Machine-readable skill sources
                     </h2>
                     <div className="flex flex-wrap gap-3">
@@ -1070,10 +1076,10 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         <Icon name="open_in_new" className="text-[16px]" />
                       </a>
                       <a
-                        href="/.well-known/skills/1shot-api/SKILL.md"
+                        href="/.well-known/skills/public-relayer/SKILL.md"
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                       >
-                        1shot-api SKILL.md
+                        public-relayer SKILL.md
                         <Icon name="open_in_new" className="text-[16px]" />
                       </a>
                       <a
@@ -1081,6 +1087,13 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                       >
                         webauthn-prf-wallet SKILL.md
+                        <Icon name="open_in_new" className="text-[16px]" />
+                      </a>
+                      <a
+                        href="/.well-known/skills/1shot-api/SKILL.md"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        1shot-api SKILL.md
                         <Icon name="open_in_new" className="text-[16px]" />
                       </a>
                     </div>
@@ -1164,30 +1177,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <Link
-                        href="/docs/quickstarts/passkey-wallet-prf"
-                        className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all"
-                      >
-                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
-                          <Icon name="fingerprint" className="text-[20px]" />
-                        </div>
-                        <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
-                          Build an embedded wallet
-                        </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                          Start with a passkey-native wallet flow using WebAuthn PRF and iframe
-                          isolation patterns.
-                        </p>
-                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
-                          Open path
-                          <Icon
-                            name="arrow_forward"
-                            className="text-base group-hover:translate-x-0.5 transition-transform"
-                          />
-                        </span>
-                      </Link>
-
-                      <Link
-                        href="/docs/relayer/get-started/overview"
+                        href="/docs/quickstarts/gas-sponsorship-eip7702"
                         className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all"
                       >
                         <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
@@ -1210,18 +1200,18 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       </Link>
 
                       <Link
-                        href="/docs/tutorials/agent-permission-execution"
-                        className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all sm:col-span-2"
+                        href="/docs/quickstarts/passkey-wallet-prf"
+                        className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all"
                       >
                         <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
-                          <Icon name="smart_toy" className="text-[20px]" />
+                          <Icon name="fingerprint" className="text-[20px]" />
                         </div>
                         <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
-                          Build an agent wallet with Conduit
+                          Build an embedded wallet
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                          Build bounded agent execution flows with signed permissions and
-                          non-custodial controls.
+                          Start with a passkey-native wallet flow using WebAuthn PRF and iframe
+                          isolation patterns.
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
                           Open path
