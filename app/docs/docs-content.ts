@@ -48,7 +48,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     links: [
       { label: "Supported Networks", href: "/docs/relayer/get-started/overview" },
       {
-        label: "First JSON-RPC Call",
+        label: "First Transaction",
         href: "/docs/relayer/get-started/first-json-rpc-call",
       },
       {

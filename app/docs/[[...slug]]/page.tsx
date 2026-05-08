@@ -7,6 +7,7 @@ import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
 import { CopyCommandRow } from "../components/CopyCommandRow";
+import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
 import { OpenApiRenderer } from "../components/OpenApiRenderer";
 import { OpenRpcRenderer } from "../components/OpenRpcRenderer";
 import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
@@ -379,6 +380,7 @@ export default async function DocsPage({ params }: RouteParams) {
   const isPasskeyQuickstartPage = path === "/docs/quickstarts/passkey-wallet-prf";
   const isGasAbstractionQuickstartPage = path === "/docs/quickstarts/gas-sponsorship-eip7702";
   const isRelayerSupportedNetworksPage = path === "/docs/relayer/get-started/overview";
+  const isRelayerFirstJsonRpcPage = path === "/docs/relayer/get-started/first-json-rpc-call";
   const isDevPlatformOverviewPage = path === "/docs/dev-platform/get-started/overview";
   const isDevPlatformServerWalletsPage = path === "/docs/dev-platform/get-started/server-wallets";
   const isDevPlatformSmartContractsPage = path === "/docs/dev-platform/get-started/smart-contracts";
@@ -574,6 +576,65 @@ export default async function DocsPage({ params }: RouteParams) {
               ) : null}
 
               {isRelayerSupportedNetworksPage ? <PublicRelayerSupportedNetworksTable /> : null}
+
+              {isRelayerFirstJsonRpcPage ? (
+                <section className="space-y-4">
+                  <h2 className="font-headline text-xl font-bold text-slate-900">
+                    Full TypeScript example
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-600">
+                    Below are two complete examples showing how to do end-to-end gas abstracted
+                    transactions on the testnet relayer. You can copy them to a local project. You
+                    will need the <code>@viem</code> and{" "}
+                    <code>@metamask/smart-accounts-kit</code> packages installed. You can get
+                    testnet USDC from the{" "}
+                    <a
+                      href="https://faucet.circle.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                    >
+                      Circle faucet
+                    </a>{" "}
+                    to pay for the transactions.
+                  </p>
+                  <RemoteCodeBlock
+                    files={[
+                      {
+                        id: "main",
+                        label: "SingleChain.ts",
+                        sourceUrl: "/examples/relayer-first-json-rpc-call.ts",
+                      },
+                      {
+                        id: "multichain",
+                        label: "MultiChain.ts",
+                        sourceUrl: "/examples/relayer-first-json-rpc-call-multichain.ts",
+                      },
+                      {
+                        id: "script-log",
+                        label: "scriptLog.ts",
+                        sourceUrl: "/examples/scriptLog.ts",
+                      },
+                      {
+                        id: "load-env",
+                        label: "loadScriptsEnv.ts",
+                        sourceUrl: "/examples/loadScriptsEnv.ts",
+                      },
+                      {
+                        id: "pk-env",
+                        label: "privateKeyEnv.ts",
+                        sourceUrl: "/examples/privateKeyEnv.ts",
+                      },
+                      {
+                        id: "env-example",
+                        label: ".env.example",
+                        sourceUrl: "/examples/relayer-scripts.env.example",
+                        language: "ini",
+                      },
+                    ]}
+                  />
+                </section>
+              ) : null}
 
               {isDevPlatformAuthenticationPage ? (
                 <>
@@ -1568,6 +1629,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                 !isDocsHome &&
                 !isPasskeyQuickstartPage &&
                 !isRelayerSupportedNetworksPage &&
+                !isRelayerFirstJsonRpcPage &&
                 !isDevPlatformAuthenticationPage &&
                 !isDevPlatformApiKeysEnvironmentsPage &&
                 doc.sections.map((section) => (
