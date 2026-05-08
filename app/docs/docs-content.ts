@@ -65,7 +65,6 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
         href: "/docs/dev-platform/get-started/authentication",
       },
       { label: "Webhooks", href: "/docs/dev-platform/get-started/error-handling" },
-      { label: "x402 Facilitator", href: "/docs/dev-platform/get-started/x402-facilitator" },
     ],
   },
   {
@@ -100,10 +99,10 @@ export const DOC_PAGES: Record<string, DocPage> = {
       {
         heading: "How these docs are organized",
         bullets: [
-          "Dev Platform: authenticated API onboarding and core product primitives.",
-          "Public Relayer: permissionless JSON-RPC integration for gas sponsorship.",
           "Skills: implementation-first guidance optimized for coding agents.",
           "Quickstarts: short, executable paths from setup to first successful call.",
+          "Public Relayer: permissionless JSON-RPC integration for gas sponsorship.",
+          "Dev Platform: authenticated API onboarding and core product primitives.",
         ],
       },
     ],
@@ -136,7 +135,6 @@ export const DOC_PAGES: Record<string, DocPage> = {
           "Smart Contracts",
           "Authentication & Requests",
           "Webhooks",
-          "x402 Facilitator",
         ],
       },
     ],
@@ -331,22 +329,30 @@ export const DOC_PAGES: Record<string, DocPage> = {
   },
   "/docs/dev-platform/get-started/error-handling": {
     title: "Dev Platform: Webhooks",
-    description: "Subscribe to transaction lifecycle events and process webhook deliveries reliably.",
+    description:
+      "Optional but recommended: receive a signed POST when transactions confirm on-chain, with replay protection and forward compatibility.",
     category: "Dev Platform",
     sections: [
       {
         heading: "Purpose",
         paragraphs: [
-          "Use webhooks to receive transaction status updates and downstream automation signals in real time.",
+          "Webhooks are an optional configuration for your transaction endpoints but are highly recommended; they provide immediate feedback to your application once a transaction has been confirmed on the blockchain network.",
+          "1Shot API follows webhook best practices discussed at [webhooks.fyi](https://webhooks.fyi/), including replay protection and forward compatibility.",
+          "When you configure a webhook, 1Shot sends a POST request to the URL you provide with a JSON body like the example below.",
         ],
       },
       {
-        heading: "Draft content to add",
-        bullets: [
-          "Webhook endpoint setup and signature verification",
-          "Event taxonomy and payload schema",
-          "Idempotent processing and replay protection",
-          "Retry policy and operational monitoring",
+        heading: "Example payload",
+        paragraphs: [
+          "This sample shows a `TransactionExecutionSuccess` delivery, including decoded event `logs` and a full `transactionReceipt` object.",
+        ],
+      },
+      {
+        heading: "Webhook signatures",
+        paragraphs: [
+          "1Shot API signs the webhook payload using the Ed25519 signature scheme. A unique public-private keypair is generated for each callback URL assigned to a contract method. If two different contract methods use the same callback URL, they share the same signing keypair.",
+          "As in the example above, the signature appears in the JSON body under the `signature` key. Verify it using the public key from the contract method’s details page—a base64-encoded Ed25519 public key.",
+          "Our [client SDK](https://www.npmjs.com/package/@1shotapi/client-sdk) provides helper functions to verify webhook signatures.",
         ],
       },
     ],

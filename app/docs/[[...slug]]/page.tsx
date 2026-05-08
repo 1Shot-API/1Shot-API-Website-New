@@ -12,6 +12,9 @@ import { OpenApiRenderer } from "../components/OpenApiRenderer";
 import { OpenRpcRenderer } from "../components/OpenRpcRenderer";
 import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
 import { DOC_NAV_GROUPS, DOC_PAGES, type DocPage } from "../docs-content";
+import devPlatformWebhookSample from "../data/dev-platform-webhook-sample.json";
+
+const devPlatformWebhookSampleFormatted = JSON.stringify(devPlatformWebhookSample, null, 2);
 
 function toDocPath(slug?: string[]): string {
   if (!slug || !slug.length) return "/docs";
@@ -385,6 +388,7 @@ export default async function DocsPage({ params }: RouteParams) {
   const isDevPlatformServerWalletsPage = path === "/docs/dev-platform/get-started/server-wallets";
   const isDevPlatformSmartContractsPage = path === "/docs/dev-platform/get-started/smart-contracts";
   const isDevPlatformAuthenticationPage = path === "/docs/dev-platform/get-started/authentication";
+  const isDevPlatformWebhooksPage = path === "/docs/dev-platform/get-started/error-handling";
   const isDevPlatformApiKeysEnvironmentsPage =
     path === "/docs/dev-platform/get-started/api-keys-environments";
   const devPlatformOverviewQuickLinks = [
@@ -392,7 +396,6 @@ export default async function DocsPage({ params }: RouteParams) {
     { label: "Smart Contracts", href: "/docs/dev-platform/get-started/smart-contracts" },
     { label: "Authentication & Requests", href: "/docs/dev-platform/get-started/authentication" },
     { label: "Webhooks", href: "/docs/dev-platform/get-started/error-handling" },
-    { label: "x402 Facilitator", href: "/docs/dev-platform/get-started/x402-facilitator" },
   ];
 
   const articleJsonLd = {
@@ -1188,7 +1191,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed mb-3">
                           Pay for transactions with stablecoins. Integrate the permissionless relayer with EIP-7702/7715 permission
-                          contexts.
+                          contexts. No signups or pre-funding needed.
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
                           Open path
@@ -1656,6 +1659,13 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </p>
                     )
                   ))}
+                  {isDevPlatformWebhooksPage && section.heading === "Example payload" ? (
+                    <div className="rounded-xl border border-slate-200 bg-slate-950 p-3 sm:p-4">
+                      <pre className="max-h-[min(70vh,840px)] overflow-auto text-[11px] leading-relaxed text-slate-100 [scrollbar-color:rgba(148,163,184,0.45)_transparent] sm:text-xs md:text-[13px]">
+                        <code>{devPlatformWebhookSampleFormatted}</code>
+                      </pre>
+                    </div>
+                  ) : null}
                   {isDevPlatformOverviewPage &&
                   section.heading === "Fastest way to get started" ? (
                     <div className="pt-1">
