@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
@@ -374,6 +374,9 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
 export default async function DocsPage({ params }: RouteParams) {
   const { slug } = await params;
   const path = toDocPath(slug);
+  if (path === "/docs/quickstarts/gas-sponsorship-eip7702") {
+    redirect("/docs/quickstarts/gas-sponsorship-eip7710");
+  }
   const doc = getDoc(path);
   if (!doc) notFound();
   const isDevPlatformSpecPage = path === "/docs/api-reference/dev-platform";
@@ -381,7 +384,7 @@ export default async function DocsPage({ params }: RouteParams) {
   const isDocsHome = path === "/docs";
   const isSkillsPage = path === "/docs/skills";
   const isPasskeyQuickstartPage = path === "/docs/quickstarts/passkey-wallet-prf";
-  const isGasAbstractionQuickstartPage = path === "/docs/quickstarts/gas-sponsorship-eip7702";
+  const isGasAbstractionQuickstartPage = path === "/docs/quickstarts/gas-sponsorship-eip7710";
   const isRelayerSupportedNetworksPage = path === "/docs/relayer/get-started/overview";
   const isRelayerFirstJsonRpcPage = path === "/docs/relayer/get-started/first-json-rpc-call";
   const isDevPlatformOverviewPage = path === "/docs/dev-platform/get-started/overview";
@@ -1180,7 +1183,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <Link
-                        href="/docs/quickstarts/gas-sponsorship-eip7702"
+                        href="/docs/quickstarts/gas-sponsorship-eip7710"
                         className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all"
                       >
                         <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
@@ -1268,7 +1271,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         },
                         {
                           label: "Quickstarts",
-                          href: "/docs/quickstarts/gas-sponsorship-eip7702",
+                          href: "/docs/quickstarts/gas-sponsorship-eip7710",
                           icon: "rocket_launch",
                         },
                       ].map((quickLink) => (

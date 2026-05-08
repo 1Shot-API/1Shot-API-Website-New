@@ -138,7 +138,7 @@ function HeroSection() {
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
-            href="/docs/quickstarts/gas-sponsorship-eip7702"
+            href="/docs/quickstarts/gas-sponsorship-eip7710"
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
           >
             View documentation
@@ -501,7 +501,7 @@ function CtaSection() {
             <Icon name="arrow_outward" className="text-base" />
           </a>
           <Link
-            href="/docs/quickstarts/gas-sponsorship-eip7702"
+            href="/docs/quickstarts/gas-sponsorship-eip7710"
             className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
           >
             Read the docs

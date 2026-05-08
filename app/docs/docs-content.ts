@@ -38,7 +38,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     links: [
       {
         label: "Gas Abstraction (EIP-7710)",
-        href: "/docs/quickstarts/gas-sponsorship-eip7702",
+        href: "/docs/quickstarts/gas-sponsorship-eip7710",
       },
       { label: "Passkey Wallet (PRF)", href: "/docs/quickstarts/passkey-wallet-prf" },
     ],
@@ -552,7 +552,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
       },
     ],
   },
-  "/docs/quickstarts/gas-sponsorship-eip7702": {
+  "/docs/quickstarts/gas-sponsorship-eip7710": {
     title: "Quickstart: Gas Abstraction (EIP-7710)",
     description: "Run a minimal gas-sponsorship flow through the public relayer.",
     category: "Quickstart",
