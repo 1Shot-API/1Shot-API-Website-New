@@ -222,51 +222,67 @@ function PublicRelayerSupportedNetworksTable() {
 
   const rows: Array<{
     network: string;
+    chainId: number;
     logo: string;
     support: { usdc: boolean; usdt: boolean; usdg: boolean };
   }> = [
     {
       network: "Ethereum",
+      chainId: 1,
       logo: "/images/logos/networks/ethereum-eth-logo.png",
       support: { usdc: true, usdt: true, usdg: true },
     },
     {
       network: "Linea",
+      chainId: 59144,
       logo: "/images/logos/networks/linea-logo.png",
       support: { usdc: true, usdt: true, usdg: false },
     },
     {
       network: "Arbitrum",
+      chainId: 42161,
       logo: "/images/logos/networks/arbitrum-logo.png",
       support: { usdc: true, usdt: true, usdg: true },
     },
     {
       network: "Optimism",
+      chainId: 10,
       logo: "/images/logos/networks/optimism-logo.png",
       support: { usdc: true, usdt: true, usdg: true },
     },
     {
       network: "BSC",
+      chainId: 56,
       logo: "/images/logos/networks/binance-logo.png",
       support: { usdc: true, usdt: true, usdg: false },
     },
     {
       network: "Base",
+      chainId: 8453,
       logo: "/images/logos/networks/coinbase-base-logo.png",
       support: { usdc: true, usdt: true, usdg: false },
     },
     {
+      network: "Polygon",
+      chainId: 137,
+      logo: "/images/logos/networks/polygon-logo.png",
+      support: { usdc: true, usdt: true, usdg: false },
+    },
+    {
       network: "Sonic",
+      chainId: 146,
       logo: "/images/logos/networks/Sonic-logo.jpg",
       support: { usdc: true, usdt: true, usdg: false },
     },
     {
       network: "Unichain",
+      chainId: 130,
       logo: "/images/logos/networks/unichain-logo.png",
       support: { usdc: true, usdt: true, usdg: true },
     },
     {
       network: "Monad",
+      chainId: 143,
       logo: "/images/logos/networks/monad-logo.png",
       support: { usdc: true, usdt: true, usdg: false },
     },
@@ -309,7 +325,9 @@ function PublicRelayerSupportedNetworksTable() {
                         height={20}
                         className="h-5 w-5 rounded-full object-cover"
                       />
-                      <span className="font-medium text-slate-900">{row.network}</span>
+                      <span className="font-medium text-slate-900">
+                        {row.network} ({row.chainId})
+                      </span>
                     </div>
                   </td>
                   {tokens.map((token) => (
@@ -332,7 +350,7 @@ function PublicRelayerSupportedNetworksTable() {
       </p>
       <CopyCommandRow
         label="Query supported networks and tokens"
-        command={`curl -X POST "https://relayer.1shotapi.com/relayers" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getCapabilities","params":["1","10","8453","42161"]}'`}
+        command={`curl -X POST "https://relayer.1shotapi.com/relayers" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getCapabilities","params":["1","10","137","8453","42161"]}'`}
       />
     </section>
   );
