@@ -28,27 +28,38 @@ function docMetaDescription(doc: DocPage): string {
 }
 
 function renderParagraphWithLinks(paragraph: string) {
-  const regex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const regex = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null = regex.exec(paragraph);
 
   while (match) {
-    const [fullMatch, label, href] = match;
+    const [fullMatch, inlineCode, label, href] = match;
     if (match.index > lastIndex) {
       nodes.push(paragraph.slice(lastIndex, match.index));
     }
-    nodes.push(
-      <a
-        key={`${href}-${match.index}`}
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
-      >
-        {label}
-      </a>,
-    );
+    if (inlineCode) {
+      nodes.push(
+        <code
+          key={`code-${match.index}`}
+          className="text-sm bg-slate-100 px-1.5 py-0.5 rounded"
+        >
+          {inlineCode}
+        </code>,
+      );
+    } else if (label && href) {
+      nodes.push(
+        <a
+          key={`${href}-${match.index}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+        >
+          {label}
+        </a>,
+      );
+    }
     lastIndex = match.index + fullMatch.length;
     match = regex.exec(paragraph);
   }
@@ -58,6 +69,269 @@ function renderParagraphWithLinks(paragraph: string) {
   }
 
   return nodes.length ? nodes : paragraph;
+}
+
+function PublicRelayerLifecycleDiagram() {
+  return (
+    <section className="rounded-2xl border border-cyan-200 bg-cyan-50/50 p-4 sm:p-6">
+      <div className="space-y-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
+              1
+            </span>
+            <p className="text-sm font-semibold text-slate-900">
+              Authorize smart-account upgrade if needed
+            </p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-[1fr_auto_1.4fr] sm:items-center">
+            <div className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-sm font-semibold text-slate-900">
+              EVM Account
+            </div>
+            <div className="flex flex-col items-center gap-1 text-slate-500">
+              <Icon name="autorenew" className="text-[18px]" />
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Local
+              </span>
+            </div>
+            <div className="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-sm text-slate-800">
+              Sign EIP-7702 authorization for a stateless delegator smart account.
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
+              2
+            </span>
+            <p className="text-sm font-semibold text-slate-900">Sign delegation and fee scope</p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-[1fr_auto_1.4fr] sm:items-center">
+            <div className="space-y-2">
+              <div className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-sm font-semibold text-slate-900">
+                EVM Account
+              </div>
+              <div className="flex flex-wrap gap-2 justify-center">
+                {[
+                  { label: "USDC", src: "/images/logos/tokens/CircleUSDC.svg" },
+                  { label: "USDT", src: "/images/logos/tokens/tetherUSD.svg" },
+                  { label: "USDG", src: "/images/logos/tokens/GlobalDollarUSDG.svg" },
+                ].map((token) => (
+                  <div
+                    key={token.label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2 py-1"
+                  >
+                    <img
+                      src={token.src}
+                      alt={token.label}
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 rounded-full"
+                    />
+                    <span className="text-[11px] font-semibold text-slate-700">{token.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col items-center gap-1 text-slate-500">
+              <Icon name="autorenew" className="text-[18px]" />
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Local
+              </span>
+            </div>
+            <div className="rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-sm text-slate-800">
+              Sign delegation/caveats for fee payment and the target onchain execution.
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
+              3
+            </span>
+            <p className="text-sm font-semibold text-slate-900">Submit to the public relayer</p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+            <div className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-sm font-semibold text-slate-900">
+              EVM Account
+            </div>
+            <div className="flex justify-center">
+              <Icon name="arrow_forward" className="text-[18px] text-slate-500" />
+            </div>
+            <div className="rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-sm font-bold text-[#1d7f8d]">
+              1Shot Public Relayer
+            </div>
+          </div>
+          <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+            <strong className="text-slate-900">POST payload:</strong> delegation context, encoded
+            transactions, optional: 7702 authorization + <code>destinationUrl</code>.
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
+              4
+            </span>
+            <p className="text-sm font-semibold text-slate-900">Track lifecycle status</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+            <div className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-sm font-semibold text-slate-900">
+              EVM Account / App Backend
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <div className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+                <Icon name="arrow_back" className="text-[16px]" />
+                Webhook
+              </div>
+              <div className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+                Polling
+                <Icon name="arrow_forward" className="text-[16px]" />
+              </div>
+            </div>
+            <div className="rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-sm font-bold text-[#1d7f8d]">
+              1Shot Public Relayer
+            </div>
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 text-xs sm:text-sm">
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+              Webhook status updates to your <code>destinationUrl</code>.
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+              Poll <code>relayer_getStatus</code> until terminal state.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PublicRelayerSupportedNetworksTable() {
+  const tokens = [
+    { key: "usdc", label: "USDC", logo: "/images/logos/tokens/CircleUSDC.svg" },
+    { key: "usdt", label: "USDT", logo: "/images/logos/tokens/tetherUSD.svg" },
+    { key: "usdg", label: "USDG", logo: "/images/logos/tokens/GlobalDollarUSDG.svg" },
+  ] as const;
+
+  const rows: Array<{
+    network: string;
+    logo: string;
+    support: { usdc: boolean; usdt: boolean; usdg: boolean };
+  }> = [
+    {
+      network: "Ethereum",
+      logo: "/images/logos/networks/ethereum-eth-logo.png",
+      support: { usdc: true, usdt: true, usdg: true },
+    },
+    {
+      network: "Linea",
+      logo: "/images/logos/networks/linea-logo.png",
+      support: { usdc: true, usdt: true, usdg: false },
+    },
+    {
+      network: "Arbitrum",
+      logo: "/images/logos/networks/arbitrum-logo.png",
+      support: { usdc: true, usdt: true, usdg: true },
+    },
+    {
+      network: "Optimism",
+      logo: "/images/logos/networks/optimism-logo.png",
+      support: { usdc: true, usdt: true, usdg: true },
+    },
+    {
+      network: "BSC",
+      logo: "/images/logos/networks/binance-logo.png",
+      support: { usdc: true, usdt: true, usdg: false },
+    },
+    {
+      network: "Base",
+      logo: "/images/logos/networks/coinbase-base-logo.png",
+      support: { usdc: true, usdt: true, usdg: false },
+    },
+    {
+      network: "Sonic",
+      logo: "/images/logos/networks/Sonic-logo.jpg",
+      support: { usdc: true, usdt: true, usdg: false },
+    },
+    {
+      network: "Unichain",
+      logo: "/images/logos/networks/unichain-logo.png",
+      support: { usdc: true, usdt: true, usdg: true },
+    },
+    {
+      network: "Monad",
+      logo: "/images/logos/networks/monad-logo.png",
+      support: { usdc: true, usdt: true, usdg: false },
+    },
+  ];
+
+  return (
+    <section className="space-y-4">
+      <h2 className="font-headline text-xl font-bold text-slate-900">Supported networks by token</h2>
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto">
+          <table className="min-w-full border-collapse text-sm">
+            <thead className="bg-slate-50">
+              <tr className="border-b border-slate-200">
+                <th className="px-4 py-3 text-left font-semibold text-slate-700">Network</th>
+                {tokens.map((token) => (
+                  <th key={token.key} className="px-4 py-3 text-center font-semibold text-slate-700">
+                    <div className="inline-flex items-center gap-2">
+                      <img
+                        src={token.logo}
+                        alt={token.label}
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 rounded-full"
+                      />
+                      <span>{token.label}</span>
+                    </div>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.network} className="border-b border-slate-100 last:border-b-0">
+                  <td className="px-4 py-3">
+                    <div className="inline-flex items-center gap-2">
+                      <img
+                        src={row.logo}
+                        alt={row.network}
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 rounded-full object-cover"
+                      />
+                      <span className="font-medium text-slate-900">{row.network}</span>
+                    </div>
+                  </td>
+                  {tokens.map((token) => (
+                    <td key={`${row.network}-${token.key}`} className="px-4 py-3 text-center">
+                      {row.support[token.key] ? (
+                        <Icon name="check_circle" className="text-emerald-600 text-[20px]" />
+                      ) : (
+                        <span className="text-slate-300">-</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p className="text-sm text-slate-600">
+        Source of truth is the live relayer response from <code>relayer_getCapabilities</code>.
+      </p>
+      <CopyCommandRow
+        label="Query supported networks and tokens"
+        command={`curl -X POST "https://relayer.1shotapi.com/relayers" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getCapabilities","params":["1","10","8453","42161"]}'`}
+      />
+    </section>
+  );
 }
 
 type RouteParams = {
@@ -103,6 +377,8 @@ export default async function DocsPage({ params }: RouteParams) {
   const isDocsHome = path === "/docs";
   const isSkillsPage = path === "/docs/skills";
   const isPasskeyQuickstartPage = path === "/docs/quickstarts/passkey-wallet-prf";
+  const isGasAbstractionQuickstartPage = path === "/docs/quickstarts/gas-sponsorship-eip7702";
+  const isRelayerSupportedNetworksPage = path === "/docs/relayer/get-started/overview";
   const isDevPlatformOverviewPage = path === "/docs/dev-platform/get-started/overview";
   const isDevPlatformServerWalletsPage = path === "/docs/dev-platform/get-started/server-wallets";
   const isDevPlatformSmartContractsPage = path === "/docs/dev-platform/get-started/smart-contracts";
@@ -279,6 +555,25 @@ export default async function DocsPage({ params }: RouteParams) {
                   />
                 </section>
               ) : null}
+
+              {isGasAbstractionQuickstartPage ? (
+                <section className="space-y-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5">
+                  <h2 className="font-headline text-2xl font-bold text-slate-900">
+                    Recommended first step: load the skill
+                  </h2>
+                  <p>
+                    For best results, install and use the <code>public-relayer</code> skill before
+                    implementing this quickstart. It includes proven guidance for capability
+                    discovery, fee quote locking, delegation payloads, and status tracking.
+                  </p>
+                  <CopyCommandRow
+                    label="Install skill"
+                    command="npx skills add 1Shot-API/skills/public-relayer"
+                  />
+                </section>
+              ) : null}
+
+              {isRelayerSupportedNetworksPage ? <PublicRelayerSupportedNetworksTable /> : null}
 
               {isDevPlatformAuthenticationPage ? (
                 <>
@@ -1272,6 +1567,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
               {!isSkillsPage &&
                 !isDocsHome &&
                 !isPasskeyQuickstartPage &&
+                !isRelayerSupportedNetworksPage &&
                 !isDevPlatformAuthenticationPage &&
                 !isDevPlatformApiKeysEnvironmentsPage &&
                 doc.sections.map((section) => (
@@ -1388,6 +1684,16 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         ))}
                       </ul>
                     )
+                  ) : null}
+                  {isGasAbstractionQuickstartPage &&
+                  section.heading === "What you need before starting" ? (
+                    <section className="space-y-3 pt-1">
+                      <h2 className="font-headline text-xl font-bold text-slate-900">Lifecycle</h2>
+                      <p className="text-slate-600">
+                        The end-to-end flow from account authorization to confirmed relay status.
+                      </p>
+                      <PublicRelayerLifecycleDiagram />
+                    </section>
                   ) : null}
                 </section>
               ))}

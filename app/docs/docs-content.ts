@@ -46,7 +46,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
   {
     title: "Public Relayer",
     links: [
-      { label: "Get Started: Overview", href: "/docs/relayer/get-started/overview" },
+      { label: "Supported Networks", href: "/docs/relayer/get-started/overview" },
       {
         label: "First JSON-RPC Call",
         href: "/docs/relayer/get-started/first-json-rpc-call",
@@ -378,20 +378,17 @@ export const DOC_PAGES: Record<string, DocPage> = {
     ],
   },
   "/docs/relayer/get-started/overview": {
-    title: "Public Relayer: Get Started",
+    title: "Public Relayer: Supported Networks",
     description:
-      "Onboard to the permissionless public relayer and submit your first transaction flow.",
+      "View supported networks and accepted payment tokens for the 1Shot Public Relayer.",
     category: "Public Relayer",
     sections: [
       {
-        heading: "What this section covers",
+        heading: "How to use this table",
         paragraphs: [
-          "This path is for the public relayer JSON-RPC endpoint, which does not require Dev Platform API auth.",
+          "Use this matrix to choose a chain and payment token pair before building your transaction bundle.",
+          "Always confirm live support with `relayer_getCapabilities`, then choose a token and chain combination that matches your user flow.",
         ],
-      },
-      {
-        heading: "Recommended order",
-        bullets: ["First JSON-RPC call", "Permission context", "Error handling"],
       },
     ],
   },
@@ -449,12 +446,13 @@ export const DOC_PAGES: Record<string, DocPage> = {
         ],
       },
       {
-        heading: "Draft content to add",
+        heading: "Common error handling",
         bullets: [
-          "JSON-RPC error code map",
-          "Retry/backoff guidance",
-          "Permission mismatch handling",
-          "Monitoring and alerting signals",
+          "`4200 Insufficient Payment`: increase fee scope/value and re-sign.",
+          "`4202 Unsupported Payment Token`: choose token from `relayer_getCapabilities`.",
+          "`4204 Quote Expired`: refresh `relayer_getFeeData` and resubmit with fresh `context`.",
+          "`4210 Invalid Authorization List`: provide at most one authorization entry and verify nonce.",
+          "`4211 Simulation Failed`: inspect returned data/revert details and adjust call payload or scope.",
         ],
       },
     ],
@@ -558,10 +556,11 @@ export const DOC_PAGES: Record<string, DocPage> = {
     category: "Quickstart",
     sections: [
       {
-        heading: "Outcome",
+        heading: "Why Use the 1Shot Public Relayer",
         paragraphs: [
-          "Go from permission grant to confirmed sponsored execution using the 1Shot Public Relayer JSON-RPC API.",
-          "This quickstart is for client-side or wallet-side integrations that use EIP-7702/EIP-7710 style delegated execution without requiring users to hold native gas.",
+          "The 1Shot Public Relayer gives you gas abstraction with no signup, no business account, and no tier-management overhead. You can integrate directly over JSON-RPC and ship immediately.",
+          "To pay for execution, include a stablecoin `transfer` in the submitted bundle using one of the relayer's accepted tokens. If the fee token sits on a different network than the work transaction, you can pay gas on one chain and still execute work on the target chain.",
+          "The relayer is built for enterprise-scale traffic, so when usage spikes you don't need to upgrade plans or pre-fund infrastructure like a paymaster. 1Shot handles operational capacity so your team can focus on product growth.",
         ],
       },
       {
@@ -618,16 +617,6 @@ export const DOC_PAGES: Record<string, DocPage> = {
           "Preferred path: receive signed webhook events and verify Ed25519 signatures against relayer JWKS.",
           "Polling fallback: call `relayer_getStatus` every 2-3 seconds and stop on terminal statuses.",
           "Operational status shape: Pending/Submitted are non-terminal; Confirmed/Rejected/Reverted are terminal.",
-        ],
-      },
-      {
-        heading: "Common error handling",
-        bullets: [
-          "`4200 Insufficient Payment`: increase fee scope/value and re-sign.",
-          "`4202 Unsupported Payment Token`: choose token from `relayer_getCapabilities`.",
-          "`4204 Quote Expired`: refresh `relayer_getFeeData` and resubmit with fresh `context`.",
-          "`4210 Invalid Authorization List`: provide at most one authorization entry and verify nonce.",
-          "`4211 Simulation Failed`: inspect returned data/revert details and adjust call payload or scope.",
         ],
       },
       {
