@@ -1268,7 +1268,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         },
                         {
                           label: "Quickstarts",
-                          href: "/docs/quickstarts/passkey-wallet-prf",
+                          href: "/docs/quickstarts/gas-sponsorship-eip7702",
                           icon: "rocket_launch",
                         },
                       ].map((quickLink) => (

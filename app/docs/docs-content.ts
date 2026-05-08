@@ -36,11 +36,11 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
   {
     title: "Quickstarts",
     links: [
-      { label: "Passkey Wallet (PRF)", href: "/docs/quickstarts/passkey-wallet-prf" },
       {
         label: "Gas Abstraction (EIP-7710)",
         href: "/docs/quickstarts/gas-sponsorship-eip7702",
       },
+      { label: "Passkey Wallet (PRF)", href: "/docs/quickstarts/passkey-wallet-prf" },
     ],
   },
   {
