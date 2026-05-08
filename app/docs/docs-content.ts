@@ -38,7 +38,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     links: [
       { label: "Passkey Wallet (PRF)", href: "/docs/quickstarts/passkey-wallet-prf" },
       {
-        label: "Gas Abstraction (EIP-7702)",
+        label: "Gas Abstraction (EIP-7710)",
         href: "/docs/quickstarts/gas-sponsorship-eip7702",
       },
     ],
@@ -553,21 +553,99 @@ export const DOC_PAGES: Record<string, DocPage> = {
     ],
   },
   "/docs/quickstarts/gas-sponsorship-eip7702": {
-    title: "Quickstart: Gas Abstraction (EIP-7702)",
+    title: "Quickstart: Gas Abstraction (EIP-7710)",
     description: "Run a minimal gas-sponsorship flow through the public relayer.",
     category: "Quickstart",
     sections: [
       {
         heading: "Outcome",
-        paragraphs: ["Go from user permission grant to sponsored relay execution in one flow."],
+        paragraphs: [
+          "Go from permission grant to confirmed sponsored execution using the 1Shot Public Relayer JSON-RPC API.",
+          "This quickstart is for client-side or wallet-side integrations that use EIP-7702/EIP-7710 style delegated execution without requiring users to hold native gas.",
+        ],
       },
       {
-        heading: "Draft content to add",
+        heading: "What you need before starting",
         bullets: [
-          "Relayer prerequisites",
-          "Permission payload",
-          "Relay call + status checks",
-          "Failure recovery steps",
+          "A target chain supported by the relayer and an accepted ERC-20 payment token for that chain.",
+          "A signer that can produce EIP-7702 authorization and delegation signatures (commonly via `@metamask/smart-accounts-kit`).",
+          "A transaction intent to execute (token transfer, app action, or contract call) and a rough gas estimate.",
+          "A webhook endpoint (`destinationUrl`) if you want near real-time status updates without polling.",
+        ],
+      },
+      {
+        heading: "Step 1: Discover relayer capabilities",
+        paragraphs: [
+          "Call `relayer_getCapabilities` first. Use this response as source-of-truth for chain support, accepted payment tokens, `feeCollector`, and `targetAddress`.",
+        ],
+        bullets: [
+          "Do not hardcode payment tokens; pick from the returned token list for the selected chain.",
+          "Use the returned `targetAddress` as the delegation `to` address. If this does not match, redemption will fail.",
+          "Cache capabilities for the session and refresh periodically.",
+        ],
+      },
+      {
+        heading: "Step 2: Quote fee and lock context",
+        paragraphs: [
+          "Right before submission, call `relayer_getFeeData` with `(chainId, paymentToken)`.",
+          "This returns `gasPrice`, `rate`, `minFee`, `expiry`, and `context`. Pass the exact `context` into your send call to lock the quote during its validity window.",
+        ],
+        bullets: [
+          "Estimate execution gas and convert native gas cost to payment-token amount using `rate`.",
+          "Apply the floor: `feeAmount = max(convertedFee, minFee)`.",
+          "Treat quotes past `expiry` as stale and fetch a fresh quote before signing/submitting.",
+        ],
+      },
+      {
+        heading: "Step 3: Build and send the transaction bundle",
+        paragraphs: [
+          "Use `relayer_send7710Transaction` for same-chain fee + execution, or `relayer_send7710TransactionMultichain` when fee payment and execution happen across chains.",
+        ],
+        bullets: [
+          "Initialize a `7702StatelessDelegator` smart account representation for the signer.",
+          "If this is first use, include one EIP-7702 `authorizationList` entry to upgrade in-flight.",
+          "Create and sign a delegation scoped to required actions and amounts (fee transfer plus work call).",
+          "Submit `transactions` with permission context and encoded executions; include the locked `context` from `relayer_getFeeData`.",
+          "Prefer setting `destinationUrl` so relayer status is pushed to you instead of polled.",
+        ],
+      },
+      {
+        heading: "Step 4: Track execution to terminal state",
+        paragraphs: [
+          "Submission returns `TaskId` (or `TaskId[]` for multichain). Track each task until terminal success/failure.",
+        ],
+        bullets: [
+          "Preferred path: receive signed webhook events and verify Ed25519 signatures against relayer JWKS.",
+          "Polling fallback: call `relayer_getStatus` every 2-3 seconds and stop on terminal statuses.",
+          "Operational status shape: Pending/Submitted are non-terminal; Confirmed/Rejected/Reverted are terminal.",
+        ],
+      },
+      {
+        heading: "Common error handling",
+        bullets: [
+          "`4200 Insufficient Payment`: increase fee scope/value and re-sign.",
+          "`4202 Unsupported Payment Token`: choose token from `relayer_getCapabilities`.",
+          "`4204 Quote Expired`: refresh `relayer_getFeeData` and resubmit with fresh `context`.",
+          "`4210 Invalid Authorization List`: provide at most one authorization entry and verify nonce.",
+          "`4211 Simulation Failed`: inspect returned data/revert details and adjust call payload or scope.",
+        ],
+      },
+      {
+        heading: "Implementation checklist",
+        bullets: [
+          "Always use fresh delegation salt values to avoid replay collisions.",
+          "Serialize bigint/byte values to JSON-safe hex before sending JSON-RPC payloads.",
+          "Scope permissions narrowly (amount, token, target function) and avoid overbroad allowances.",
+          "Use webhooks in production for scale, and verify each event signature before accepting state transitions.",
+          "Log task IDs and terminal outcomes with enough context for support/debugging.",
+        ],
+      },
+      {
+        heading: "Use the skill to accelerate implementation",
+        bullets: [
+          "Install: `npx skills add 1Shot-API/skills/public-relayer`",
+          "Prompt your coding agent with concrete outcomes: capabilities fetch, fee lock flow, signed send call, and webhook verification.",
+          "For non-custodial client wallets, combine with `webauthn-prf-wallet` and keep key material isolated in an iframe boundary.",
         ],
       },
     ],

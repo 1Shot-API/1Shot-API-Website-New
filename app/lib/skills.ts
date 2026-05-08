@@ -14,16 +14,22 @@ type FallbackSkill = {
 
 const FALLBACK_SKILLS: FallbackSkill[] = [
   {
-    slug: "1shot-api",
-    name: "1shot-api",
+    slug: "public-relayer",
+    name: "public-relayer",
     description:
-      "Guides coding agents in building TypeScript projects with the 1Shot API SDK for wallets, contracts, delegations, execution, and payments.",
+      "Guides coding agents in buliding gas abstraction applications using 1Shot API's public relayer.",
   },
   {
     slug: "webauthn-prf-wallet",
     name: "webauthn-prf-wallet",
     description:
       "Build an iframe-isolated, passkey-derived Ethereum wallet using WebAuthn PRF with compatibility and recovery guidance.",
+  },
+  {
+    slug: "1shot-api",
+    name: "1shot-api",
+    description:
+      "Guides coding agents in building TypeScript projects with the 1Shot API SDK for wallets, contracts, delegations, execution, and payments.",
   },
 ];
 
