@@ -169,13 +169,8 @@ export default function RootLayout({
             lets iOS home-screen shortcuts use the same artwork. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
-        {/* Material Symbols is used only for UI icons (no LCP impact). Load
-            it non-render-blocking via the print-media swap trick: the
-            stylesheet is fetched during idle but only applied once JS
-            rewrites `media` to "all". A <noscript> fallback covers users
-            without JS. The bootstrap string below intentionally uses
-            dangerouslySetInnerHTML because React does not accept the
-            string-form `onload` attribute that this pattern relies on. */}
+        {/* Material Symbols stylesheet for icon rendering. Keep attributes
+            identical between SSR and hydration to avoid mismatch warnings. */}
         <link
           rel="preload"
           as="style"
@@ -184,20 +179,8 @@ export default function RootLayout({
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          media="print"
+          media="all"
           data-font="material-symbols"
-        />
-        <noscript>
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          />
-        </noscript>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "var l=document.querySelector('link[data-font=\"material-symbols\"]');if(l){l.addEventListener('load',function(){l.media='all';});if(l.sheet){l.media='all';}}",
-          }}
         />
         <JsonLd data={[ORGANIZATION_JSONLD, WEBSITE_JSONLD]} />
         <Analytics ga4Id="G-EDEV8QK0H0" />

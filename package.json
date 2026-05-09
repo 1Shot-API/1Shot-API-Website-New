@@ -17,10 +17,12 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@metamask/smart-accounts-kit": "^1.4.0",
     "prismjs": "^1.30.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "swagger-ui-react": "^5.32.5",
+    "viem": "^2.48.11",
     "vinext": "latest"
   },
   "devDependencies": {

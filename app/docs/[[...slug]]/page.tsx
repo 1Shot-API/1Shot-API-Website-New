@@ -8,6 +8,8 @@ import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
 import { CopyCommandRow } from "../components/CopyCommandRow";
 import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
+import { RelayerDelegationBuilder } from "../components/RelayerDelegationBuilder";
+import { RelayerStatusLookup } from "../components/RelayerStatusLookup";
 import { OpenApiRenderer } from "../components/OpenApiRenderer";
 import { OpenRpcRenderer } from "../components/OpenRpcRenderer";
 import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
@@ -1808,6 +1810,18 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         </a>
                         .
                       </p>
+                    </div>
+                  ) : null}
+                  {isGasAbstractionQuickstartPage &&
+                  section.heading === "Step 3: Build and send the transaction bundle" ? (
+                    <div className="pt-2">
+                      <RelayerDelegationBuilder />
+                    </div>
+                  ) : null}
+                  {isGasAbstractionQuickstartPage &&
+                  section.heading === "Step 4: Track execution to terminal state" ? (
+                    <div className="pt-2">
+                      <RelayerStatusLookup />
                     </div>
                   ) : null}
                   {isGasAbstractionQuickstartPage &&
