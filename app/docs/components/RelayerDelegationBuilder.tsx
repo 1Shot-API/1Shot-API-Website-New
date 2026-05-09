@@ -384,7 +384,17 @@ export function RelayerDelegationBuilder() {
       setCurlCommand(buildCurl(relayerUrl, sendBody));
       setStatus(`Delegation signed from ${walletAddress}.`);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Signing failed.");
+      const message = error instanceof Error ? error.message : "Signing failed.";
+      if (
+        message.includes("wallet_requestExecutionPermissions") &&
+        (message.includes("does not exist") || message.includes("not available"))
+      ) {
+        setStatus(
+          "This wallet does not support EIP-7715 permissions. Please use a wallet with EIP-7715 capabilities.",
+        );
+      } else {
+        setStatus(message);
+      }
     } finally {
       setWorking(false);
     }

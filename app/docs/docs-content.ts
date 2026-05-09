@@ -766,13 +766,13 @@ export const DOC_PAGES: Record<string, DocPage> = {
     descriptionEmphasisLines: [
       {
         label: "Mainnet",
-        text: "https://relayer.1shotapi.com/relayer",
-        href: "https://relayer.1shotapi.com/relayer",
+        text: "https://relayer.1shotapi.com/relayers",
+        href: "https://relayer.1shotapi.com/relayers",
       },
       {
         label: "Testnet",
-        text: "https://relayer.1shotapi.dev/relayer",
-        href: "https://relayer.1shotapi.dev/relayer",
+        text: "https://relayer.1shotapi.dev/relayers",
+        href: "https://relayer.1shotapi.dev/relayers",
       },
     ],
   },
