@@ -242,13 +242,13 @@ function PublicRelayerSupportedNetworksTable() {
       network: "Arbitrum",
       chainId: 42161,
       logo: "/images/logos/networks/arbitrum-logo.png",
-      support: { usdc: true, usdt: true, usdg: true },
+      support: { usdc: true, usdt: true, usdg: false },
     },
     {
       network: "Optimism",
       chainId: 10,
       logo: "/images/logos/networks/optimism-logo.png",
-      support: { usdc: true, usdt: true, usdg: true },
+      support: { usdc: true, usdt: true, usdg: false },
     },
     {
       network: "BSC",
@@ -272,19 +272,25 @@ function PublicRelayerSupportedNetworksTable() {
       network: "Sonic",
       chainId: 146,
       logo: "/images/logos/networks/Sonic-logo.jpg",
-      support: { usdc: true, usdt: true, usdg: false },
+      support: { usdc: true, usdt: false, usdg: false },
     },
     {
       network: "Unichain",
       chainId: 130,
       logo: "/images/logos/networks/unichain-logo.png",
-      support: { usdc: true, usdt: true, usdg: true },
+      support: { usdc: false, usdt: false, usdg: false },
     },
     {
       network: "Monad",
       chainId: 143,
       logo: "/images/logos/networks/monad-logo.png",
       support: { usdc: true, usdt: true, usdg: false },
+    },
+    {
+      network: "Celo",
+      chainId: 42220,
+      logo: "/images/logos/networks/celo-logo.png",
+      support: { usdc: false, usdt: false, usdg: false },
     },
   ];
 
@@ -350,7 +356,7 @@ function PublicRelayerSupportedNetworksTable() {
       </p>
       <CopyCommandRow
         label="Query supported networks and tokens"
-        command={`curl -X POST "https://relayer.1shotapi.com/relayers" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getCapabilities","params":["1","10","137","8453","42161"]}'`}
+        command={`curl -X POST "https://relayer.1shotapi.com/relayers" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getCapabilities","params":["1","10","137","8453","42161","42220"]}' | jq`}
       />
     </section>
   );
