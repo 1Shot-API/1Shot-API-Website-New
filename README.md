@@ -144,11 +144,12 @@ If none of the analytics variables are set, no tracking script is emitted.
 
 ### Post-deploy checklist
 
-1. Hit `/robots.txt` and `/sitemap.xml` on the live domain and confirm they render correctly.
-2. Submit the sitemap in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters).
-3. Run a fresh Lighthouse audit on `/`, a solution page, and the blog post; the SEO score should be 100.
-4. Validate rich results with the [Rich Results Test](https://search.google.com/test/rich-results) (expect `Organization`, `WebSite`, and `Article` on the blog post).
-5. Re-check social cards with the [Twitter Card Validator](https://cards-dev.twitter.com/validator) and the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
+1. In Cloudflare, disable or relax managed robots/content-signal bot blocking so AI crawlers are not injected as `Disallow` in `robots.txt`.
+2. Hit `/robots.txt`, `/sitemap.xml`, and `/sitemap-ai.xml` on the live domain and confirm they render correctly.
+3. Submit the sitemap in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters).
+4. Run a fresh Lighthouse audit on `/`, a solution page, and the blog post; the SEO score should be 100.
+5. Validate rich results with the [Rich Results Test](https://search.google.com/test/rich-results) (expect `Organization`, `WebSite`, and `Article` on the blog post).
+6. Re-check social cards with the [Twitter Card Validator](https://cards-dev.twitter.com/validator) and the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Notes on vinext
 

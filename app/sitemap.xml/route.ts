@@ -40,6 +40,11 @@ const STATIC_ROUTES: Array<{
     priority: 0.9,
   },
   { path: "/1shotprompts", changeFrequency: "daily", priority: 0.8 },
+  {
+    path: "/.well-known/skills/index.json",
+    changeFrequency: "daily",
+    priority: 0.8,
+  },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.3 },
