@@ -1,12 +1,39 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CopyCommandRow } from "./CopyCommandRow";
 
-const RELAYER_STATUS_URL = "https://relayer.1shotapi.com/relayers";
+const RELAYER_STATUS_URL_DEFAULT = "https://relayer.1shotapi.com/relayers";
+const RELAYER_STATUS_URL_STORAGE_KEY = "relayerStatusLookup:lastUrl";
+const RELAYER_STATUS_URL_EVENT = "relayer-status-url-updated";
 
 export function RelayerStatusLookup() {
   const [taskId, setTaskId] = useState("");
+  const [relayerUrl, setRelayerUrl] = useState(RELAYER_STATUS_URL_DEFAULT);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const raw = window.localStorage.getItem(RELAYER_STATUS_URL_STORAGE_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw) as { url?: string };
+        if (parsed.url) setRelayerUrl(parsed.url);
+      } catch {
+        // ignore malformed storage payload
+      }
+    }
+
+    const onUrlUpdate = (event: Event) => {
+      const detail = (event as CustomEvent<{ url?: string }>).detail;
+      if (detail?.url) setRelayerUrl(detail.url);
+    };
+
+    window.addEventListener(RELAYER_STATUS_URL_EVENT, onUrlUpdate);
+    return () => {
+      window.removeEventListener(RELAYER_STATUS_URL_EVENT, onUrlUpdate);
+    };
+  }, []);
 
   const command = useMemo(() => {
     const trimmed = taskId.trim();
@@ -21,8 +48,8 @@ export function RelayerStatusLookup() {
       },
     }).replace(/'/g, "'\\''");
 
-    return `curl -X POST "${RELAYER_STATUS_URL}" -H "Content-Type: application/json" -d '${payload}' | jq`;
-  }, [taskId]);
+    return `curl -X POST "${relayerUrl}" -H "Content-Type: application/json" -d '${payload}' | jq`;
+  }, [taskId, relayerUrl]);
 
   return (
     <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4">
@@ -35,6 +62,9 @@ export function RelayerStatusLookup() {
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-900"
         />
       </label>
+      <p className="text-xs text-slate-500">
+        Relayer endpoint: <code>{relayerUrl}</code>
+      </p>
 
       {command ? (
         <CopyCommandRow label="Query relay status" command={command} />

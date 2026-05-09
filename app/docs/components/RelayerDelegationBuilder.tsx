@@ -17,6 +17,8 @@ import { CopyCommandRow } from "./CopyCommandRow";
 const RELAYER_URL_PROD = "https://relayer.1shotapi.com/relayers";
 const RELAYER_URL_DEV = "https://relayer.1shotapi.dev/relayers";
 const TESTNET_CHAIN_IDS = new Set(["11155111", "84532"]);
+const RELAYER_STATUS_URL_STORAGE_KEY = "relayerStatusLookup:lastUrl";
+const RELAYER_STATUS_URL_EVENT = "relayer-status-url-updated";
 
 type ChainOption = {
   id: string;
@@ -382,6 +384,15 @@ export function RelayerDelegationBuilder() {
       };
 
       setCurlCommand(buildCurl(relayerUrl, sendBody));
+      if (typeof window !== "undefined") {
+        const payload = JSON.stringify({ url: relayerUrl, chainId });
+        window.localStorage.setItem(RELAYER_STATUS_URL_STORAGE_KEY, payload);
+        window.dispatchEvent(
+          new CustomEvent(RELAYER_STATUS_URL_EVENT, {
+            detail: { url: relayerUrl, chainId },
+          }),
+        );
+      }
       setStatus(`Delegation signed from ${walletAddress}.`);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Signing failed.";
