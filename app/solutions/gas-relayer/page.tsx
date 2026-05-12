@@ -21,13 +21,23 @@ import {
 import { InstallCommand } from "../webauthn-prf-wallet/InstallCommand";
 
 const PATH = "/solutions/gas-relayer";
-const TITLE = "1Shot API | Gas-Abstraction Relayer";
+const TITLE = "1Shot API | Permissionless Gas Abstraction Relayer";
 const DESCRIPTION =
-  "Permissionless gas-abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet — no business account, no SDK integration.";
+  "Permissionless gas abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet with no business account and no SDK integration.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  keywords: [
+    "permissionless gas abstraction",
+    "gas abstraction relayer",
+    "EIP-7702 relayer",
+    "EIP-7710",
+    "EIP-7715 permissions",
+    "smart account gas sponsorship",
+    "sponsored transactions",
+    "stablecoin gas payments",
+  ],
   alternates: { canonical: PATH },
   openGraph: {
     title: TITLE,
@@ -53,8 +63,8 @@ export const metadata: Metadata = {
 
 const SERVICE_JSONLD = {
   "@type": "Service",
-  name: "1Shot Gas-Abstraction Relayer",
-  serviceType: "Transaction relayer",
+  name: "1Shot Permissionless Gas Abstraction Relayer",
+  serviceType: "Permissionless gas abstraction transaction relayer",
   description: DESCRIPTION,
   url: absoluteUrl(PATH),
   provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
@@ -67,7 +77,7 @@ const BREADCRUMB_JSONLD = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
     { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
-    { "@type": "ListItem", position: 3, name: "Gas-Abstraction Relayer", item: absoluteUrl(PATH) },
+    { "@type": "ListItem", position: 3, name: "Permissionless Gas Abstraction Relayer", item: absoluteUrl(PATH) },
   ],
 };
 
@@ -112,10 +122,10 @@ function HeroSection() {
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
           <Icon name="local_gas_station" className="text-sm" />
-          Gas-Abstraction Relayer
+          Permissionless Gas Abstraction
         </div>
         <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-4xl [overflow-wrap:anywhere]">
-          Sponsor gas for any{" "}
+          Permissionless gas abstraction for any{" "}
           <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
             smart-account wallet
           </span>
@@ -126,8 +136,8 @@ function HeroSection() {
           <code className="font-mono text-[0.95em] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-[#1d7f8d]">
             relayer.1shotapi.com
           </code>
-          , grant an EIP-7715 permission, and we&rsquo;ll cover gas on behalf
-          of your users — in a single action. Fully permissionless, fully
+          , grant an EIP-7715 permission, and we&rsquo;ll sponsor gas on behalf
+          of your users in a single action. Fully permissionless and fully
           non-custodial.
         </p>
         <div className="flex w-full min-w-0 mb-8 max-w-3xl">
@@ -167,7 +177,7 @@ function PillarsSection() {
     {
       icon: "payments",
       title: "Sponsor exactly what matters",
-      body: "Perform 7702 upgrades, token transfers or DeFi trades — sponsor your users or lets them pay in stablecoins they already have.",
+      body: "Perform 7702 upgrades, token transfers, or DeFi trades — sponsor your users or let them pay in stablecoins they already hold.",
     },
     {
       icon: "verified_user",
@@ -188,9 +198,9 @@ function PillarsSection() {
             &ldquo;transaction confirmed&rdquo;
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            A relayer built around the wallet standards that are actually
-            shipping — EIP-7702, EIP-7710, and EIP-7715 — with the operational
-            rigor to run in production.
+            Permissionless gas abstraction built around wallet standards that
+            are already shipping — EIP-7702, EIP-7710, and EIP-7715 — with the
+            operational rigor to run in production.
           </p>
         </div>
 
@@ -226,19 +236,19 @@ function VisualSection() {
             How a sponsored transaction flows
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
-          Building on MetaMask Smart Accounts?
+            Permissionless gas abstraction for MetaMask Smart Accounts
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
-            Save you and your customers money by upgrading to a smart account 
-            with EIP-7702. Your user grants an EIP-7715 permission scoped to your app. From
-            that point on, you can submit transactions on their behalf — we
-            provide the gas and get the transaction confirmed.
+            Save your team and your users money by upgrading to a smart account
+            with EIP-7702. Your user grants an EIP-7715 permission scoped to
+            your app. From that point on, you can submit transactions on their
+            behalf while we provide gas and confirm execution.
           </p>
           <ul className="grid gap-3">
             {[
-              "Save up to 50% on gas costs compated to EIP-4337",
+              "Save up to 50% on gas costs compared to EIP-4337",
               "Pay your gas tab in USDC, USDT, or any popular stablecoin",
-              "Works with canonical EIP-7710 smart contract deployments"
+              "Works with canonical EIP-7710 smart contract deployments",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">

@@ -34,7 +34,7 @@ export function ProblemSolution() {
               href="/solutions/gas-relayer"
               className="text-[#239aaa] font-semibold hover:underline"
             >
-              gas-abstraction relayer
+              permissionless gas abstraction relayer
             </Link>{" "}
             and{" "}
             <Link
