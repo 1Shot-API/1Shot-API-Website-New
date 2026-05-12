@@ -1006,8 +1006,8 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           public-relayer
                         </h3>
                         <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
-                          <li>Permissionless gas-abstracted relay transactions</li>
-                          <li>EIP-7702/7710 delegation bundle examples</li>
+                          <li>Permissionless gas abstraction</li>
+                          <li>EIP-7701/7710 delegation examples</li>
                           <li>Fee quotes, capability discovery, and status tracking</li>
                           <li>Single-chain and multichain execution patterns</li>
                         </ul>
