@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
@@ -312,6 +313,15 @@ function SkillInstallDemoSection() {
             iframe isolation, platform gating, and the stablecoin checkout
             wiring your product needs.
           </p>
+          <div className="mt-6">
+            <Link
+              href="/docs/quickstarts/passkey-wallet-prf"
+              className="inline-flex items-center gap-2 rounded-lg bg-cyan-400/15 border border-cyan-300/30 px-5 py-2.5 text-cyan-100 font-semibold hover:bg-cyan-400/25 transition-colors"
+            >
+              View Docs
+              <Icon name="open_in_new" className="text-base" />
+            </Link>
+          </div>
         </div>
 
         <div className="order-2 relative min-w-0 lg:order-1">
