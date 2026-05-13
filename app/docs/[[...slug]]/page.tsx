@@ -8,6 +8,7 @@ import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
 import { CopyCommandRow } from "../components/CopyCommandRow";
 import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
+import { HighlightedCodeBlock } from "../components/HighlightedCodeBlock";
 import { RelayerDelegationBuilder } from "../components/RelayerDelegationBuilder";
 import { RelayerStatusLookup } from "../components/RelayerStatusLookup";
 import { OpenApiRenderer } from "../components/OpenApiRenderer";
@@ -32,9 +33,26 @@ function getDoc(path: string): DocPage | undefined {
 }
 
 function docMetaDescription(doc: DocPage): string {
-  if (!doc.descriptionEmphasisLines?.length) return doc.description;
-  const tail = doc.descriptionEmphasisLines.map((l) => `${l.label}: ${l.text}`).join(" ");
-  return `${doc.description} ${tail}`;
+  if (doc.descriptionEmphasisLines?.length) {
+    const tail = doc.descriptionEmphasisLines.map((l) => `${l.label}: ${l.text}`).join(" ");
+    const combined = doc.description ? `${doc.description} ${tail}` : tail;
+    if (combined.trim()) return combined;
+  } else if (doc.description.trim()) {
+    return doc.description;
+  }
+
+  const flattened = doc.sections
+    .flatMap((s) => [...(s.paragraphs ?? []), ...(s.bullets ?? [])])
+    .join(" ")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (flattened) {
+    return flattened.length > 160 ? `${flattened.slice(0, 157)}…` : flattened;
+  }
+
+  return doc.title;
 }
 
 function renderParagraphWithLinks(paragraph: string) {
@@ -79,6 +97,31 @@ function renderParagraphWithLinks(paragraph: string) {
   }
 
   return nodes.length ? nodes : paragraph;
+}
+
+function renderDocCodeBlocks(
+  blocks:
+    | Array<{
+        label?: string;
+        code: string;
+        language?: "bash" | "typescript" | "javascript";
+      }>
+    | undefined,
+  keyPrefix: string,
+) {
+  if (!blocks?.length) return null;
+  return (
+    <div className="space-y-4">
+      {blocks.map((block, idx) => (
+        <div key={`${keyPrefix}-${idx}`} className="space-y-2">
+          {block.label ? (
+            <p className="text-sm font-semibold text-slate-700">{block.label}</p>
+          ) : null}
+          <HighlightedCodeBlock code={block.code} language={block.language} />
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function PublicRelayerLifecycleDiagram() {
@@ -422,6 +465,7 @@ export default async function DocsPage({ params }: RouteParams) {
   const isDevPlatformWebhooksPage = path === "/docs/dev-platform/get-started/error-handling";
   const isDevPlatformApiKeysEnvironmentsPage =
     path === "/docs/dev-platform/get-started/api-keys-environments";
+  const is1ShotPayOverviewPage = path === "/docs/1shotpay/overview";
   const devPlatformOverviewQuickLinks = [
     { label: "Server Wallets", href: "/docs/dev-platform/get-started/server-wallets" },
     { label: "Smart Contracts", href: "/docs/dev-platform/get-started/smart-contracts" },
@@ -541,39 +585,71 @@ export default async function DocsPage({ params }: RouteParams) {
 
           <article className="max-w-3xl min-w-0">
             <header className="mb-9 border-b border-slate-200 pb-7">
+              {doc.heroImage ? (
+                <div className="mb-6 w-full">
+                  <img
+                    src={doc.heroImage.src}
+                    alt={doc.heroImage.alt}
+                    width={216}
+                    height={72}
+                    className={doc.heroImage.className ?? "h-10 w-auto sm:h-11"}
+                  />
+                </div>
+              ) : null}
               <p className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
                 {doc.category}
               </p>
               <h1 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3 leading-tight">
                 {doc.title}
               </h1>
-              <div className="space-y-3 text-slate-600 text-lg leading-relaxed">
-                <p>{renderParagraphWithLinks(doc.description)}</p>
-                {doc.descriptionEmphasisLines?.length ? (
-                  <div className="space-y-3 pt-1">
-                    {doc.descriptionEmphasisLines.map((line) => (
-                      <p key={line.label} className="space-y-1">
-                        <strong className="block font-semibold text-slate-900">{line.label}</strong>
-                        {line.href ? (
-                          <a
-                            href={line.href}
-                            className="block font-mono text-base text-[#1d7f8d] underline-offset-2 hover:underline break-all"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {line.text}
-                          </a>
-                        ) : (
-                          <span className="block font-mono text-base break-all">{line.text}</span>
-                        )}
-                      </p>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
+              {doc.description || doc.descriptionEmphasisLines?.length ? (
+                <div className="space-y-3 text-slate-600 text-lg leading-relaxed">
+                  {doc.description ? (
+                    <p>{renderParagraphWithLinks(doc.description)}</p>
+                  ) : null}
+                  {doc.descriptionEmphasisLines?.length ? (
+                    <div className="space-y-3 pt-1">
+                      {doc.descriptionEmphasisLines.map((line) => (
+                        <p key={line.label} className="space-y-1">
+                          <strong className="block font-semibold text-slate-900">{line.label}</strong>
+                          {line.href ? (
+                            <a
+                              href={line.href}
+                              className="block font-mono text-base text-[#1d7f8d] underline-offset-2 hover:underline break-all"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {line.text}
+                            </a>
+                          ) : (
+                            <span className="block font-mono text-base break-all">{line.text}</span>
+                          )}
+                        </p>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
             </header>
 
             <div className="space-y-8 text-slate-700 leading-relaxed">
+              {is1ShotPayOverviewPage ? (
+                <section className="space-y-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5">
+                  <h2 className="font-headline text-2xl font-bold text-slate-900">
+                    Building with a coding agent?
+                  </h2>
+                  <p>
+                    Install the <code className="text-sm bg-cyan-100/80 px-1.5 py-0.5 rounded">1shot-api</code>{" "}
+                    skill so your agent gets step-by-step TypeScript guidance for 1ShotPay — including
+                    client iframe integration, server pay links, and related 1Shot API patterns.
+                  </p>
+                  <CopyCommandRow
+                    label="Install 1shot-api skill"
+                    command="npx skills add 1Shot-API/skills/1shot-api -y"
+                  />
+                </section>
+              ) : null}
+
               {isPasskeyQuickstartPage ? (
                 <section className="space-y-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5">
                   <h2 className="font-headline text-2xl font-bold text-slate-900">
@@ -1142,8 +1218,34 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     <h2 className="font-headline text-xl font-bold text-slate-900">
                       {section.heading}
                     </h2>
+                    {section.figures?.length ? (
+                      <div className="space-y-3">
+                        {section.figures.map((fig, figIdx) => (
+                          <img
+                            key={`${section.heading}-figure-${figIdx}`}
+                            src={fig.src}
+                            alt={fig.alt}
+                            className={
+                              fig.className ?? "w-full rounded-lg border border-slate-200"
+                            }
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ))}
+                      </div>
+                    ) : null}
+                    {renderDocCodeBlocks(
+                      section.leadingCodeBlocks,
+                      `${section.heading}-lead`,
+                    )}
                     {section.paragraphs?.map((paragraph, idx) => (
                       <p key={`${section.heading}-paragraph-${idx}`}>
+                        {renderParagraphWithLinks(paragraph)}
+                      </p>
+                    ))}
+                    {renderDocCodeBlocks(section.codeBlocks, `${section.heading}-code`)}
+                    {section.trailParagraphs?.map((paragraph, idx) => (
+                      <p key={`${section.heading}-trail-${idx}`}>
                         {renderParagraphWithLinks(paragraph)}
                       </p>
                     ))}
@@ -1153,6 +1255,39 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           <li key={bullet}>{renderParagraphWithLinks(bullet)}</li>
                         ))}
                       </ul>
+                    ) : null}
+                    {section.orderedBullets?.length ? (
+                      <ol className="list-decimal pl-6 space-y-2 marker:text-[#239aaa]">
+                        {section.orderedBullets.map((item, ordIdx) => (
+                          <li key={`${section.heading}-ord-${ordIdx}`}>
+                            {renderParagraphWithLinks(item)}
+                          </li>
+                        ))}
+                      </ol>
+                    ) : null}
+                    {section.cards?.length ? (
+                      <div className="grid gap-3 sm:grid-cols-2 pt-1">
+                        {section.cards.map((card) => (
+                          <Link
+                            key={card.href}
+                            href={card.href}
+                            className="group rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-4 hover:bg-white hover:border-cyan-200 transition-colors flex flex-col gap-2"
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <span className="font-headline text-base font-bold text-slate-900">
+                                {card.title}
+                              </span>
+                              <Icon
+                                name="arrow_forward"
+                                className="text-[18px] text-[#239aaa] shrink-0 group-hover:translate-x-0.5 transition-transform"
+                              />
+                            </div>
+                            <p className="text-sm text-slate-600 leading-relaxed">
+                              {card.description}
+                            </p>
+                          </Link>
+                        ))}
+                      </div>
                     ) : null}
                   </section>
                 ))}
@@ -1661,6 +1796,26 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                   <h2 className="font-headline text-xl font-bold text-slate-900">
                     {section.heading}
                   </h2>
+                  {section.figures?.length ? (
+                    <div className="space-y-3">
+                      {section.figures.map((fig, figIdx) => (
+                        <img
+                          key={`${section.heading}-figure-${figIdx}`}
+                          src={fig.src}
+                          alt={fig.alt}
+                          className={
+                            fig.className ?? "w-full rounded-lg border border-slate-200"
+                          }
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ))}
+                    </div>
+                  ) : null}
+                  {renderDocCodeBlocks(
+                    section.leadingCodeBlocks,
+                    `${section.heading}-lead`,
+                  )}
                   {isDevPlatformOverviewPage &&
                   section.heading === "Fastest way to get started" ? (
                     <CopyCommandRow
@@ -1689,6 +1844,12 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       {renderParagraphWithLinks(paragraph)}
                     </p>
                     )
+                  ))}
+                  {renderDocCodeBlocks(section.codeBlocks, `${section.heading}-code`)}
+                  {section.trailParagraphs?.map((paragraph, idx) => (
+                    <p key={`${section.heading}-trail-${idx}`}>
+                      {renderParagraphWithLinks(paragraph)}
+                    </p>
                   ))}
                   {isDevPlatformWebhooksPage && section.heading === "Example payload" ? (
                     <div className="rounded-xl border border-slate-200 bg-slate-950 p-3 sm:p-4">
@@ -1777,6 +1938,39 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         ))}
                       </ul>
                     )
+                  ) : null}
+                  {section.orderedBullets?.length ? (
+                    <ol className="list-decimal pl-6 space-y-2 marker:text-[#239aaa]">
+                      {section.orderedBullets.map((item, ordIdx) => (
+                        <li key={`${section.heading}-ord-${ordIdx}`}>
+                          {renderParagraphWithLinks(item)}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                  {section.cards?.length ? (
+                    <div className="grid gap-3 sm:grid-cols-2 pt-1">
+                      {section.cards.map((card) => (
+                        <Link
+                          key={card.href}
+                          href={card.href}
+                          className="group rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-4 hover:bg-white hover:border-cyan-200 transition-colors flex flex-col gap-2"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <span className="font-headline text-base font-bold text-slate-900">
+                              {card.title}
+                            </span>
+                            <Icon
+                              name="arrow_forward"
+                              className="text-[18px] text-[#239aaa] shrink-0 group-hover:translate-x-0.5 transition-transform"
+                            />
+                          </div>
+                          <p className="text-sm text-slate-600 leading-relaxed">
+                            {card.description}
+                          </p>
+                        </Link>
+                      ))}
+                    </div>
                   ) : null}
                   {isGasAbstractionQuickstartPage &&
                   section.heading === "Step 1: Discover relayer capabilities" ? (
