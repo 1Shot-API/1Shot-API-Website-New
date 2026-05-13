@@ -108,6 +108,7 @@ function tokenLogoForSymbol(symbol?: string): string | null {
   if (normalized === "USDC") return "/images/logos/tokens/CircleUSDC.svg";
   if (normalized === "USDT") return "/images/logos/tokens/tetherUSD.svg";
   if (normalized === "USDG") return "/images/logos/tokens/GlobalDollarUSDG.svg";
+  if (normalized === "MUSD") return "/images/logos/tokens/mUSD-icon.svg";
   return null;
 }
 

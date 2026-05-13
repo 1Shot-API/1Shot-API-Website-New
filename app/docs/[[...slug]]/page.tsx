@@ -224,79 +224,80 @@ function PublicRelayerSupportedNetworksTable() {
     { key: "usdc", label: "USDC", logo: "/images/logos/tokens/CircleUSDC.svg" },
     { key: "usdt", label: "USDT", logo: "/images/logos/tokens/tetherUSD.svg" },
     { key: "usdg", label: "USDG", logo: "/images/logos/tokens/GlobalDollarUSDG.svg" },
+    { key: "musd", label: "mUSD", logo: "/images/logos/tokens/mUSD-icon.svg" },
   ] as const;
 
   const rows: Array<{
     network: string;
     chainId: number;
     logo: string;
-    support: { usdc: boolean; usdt: boolean; usdg: boolean };
+    support: { usdc: boolean; usdt: boolean; usdg: boolean; musd: boolean };
   }> = [
     {
       network: "Ethereum",
       chainId: 1,
       logo: "/images/logos/networks/ethereum-eth-logo.png",
-      support: { usdc: true, usdt: true, usdg: true },
+      support: { usdc: true, usdt: true, usdg: true, musd: true },
     },
     {
       network: "Linea",
       chainId: 59144,
       logo: "/images/logos/networks/linea-logo.png",
-      support: { usdc: true, usdt: true, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: true },
     },
     {
       network: "Arbitrum",
       chainId: 42161,
       logo: "/images/logos/networks/arbitrum-logo.png",
-      support: { usdc: true, usdt: true, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Optimism",
       chainId: 10,
       logo: "/images/logos/networks/optimism-logo.png",
-      support: { usdc: true, usdt: true, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "BSC",
       chainId: 56,
       logo: "/images/logos/networks/binance-logo.png",
-      support: { usdc: true, usdt: true, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Base",
       chainId: 8453,
       logo: "/images/logos/networks/coinbase-base-logo.png",
-      support: { usdc: true, usdt: true, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Polygon",
       chainId: 137,
       logo: "/images/logos/networks/polygon-logo.png",
-      support: { usdc: true, usdt: true, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Sonic",
       chainId: 146,
       logo: "/images/logos/networks/Sonic-logo.jpg",
-      support: { usdc: true, usdt: false, usdg: false },
+      support: { usdc: true, usdt: false, usdg: false, musd: false },
     },
     {
       network: "Unichain",
       chainId: 130,
       logo: "/images/logos/networks/unichain-logo.png",
-      support: { usdc: false, usdt: false, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Monad",
       chainId: 143,
       logo: "/images/logos/networks/monad-logo.png",
-      support: { usdc: true, usdt: true, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Celo",
       chainId: 42220,
       logo: "/images/logos/networks/celo-logo.png",
-      support: { usdc: false, usdt: false, usdg: false },
+      support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
   ];
 
