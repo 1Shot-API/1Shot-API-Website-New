@@ -16,12 +16,14 @@ type AnalyticsProps = {
   plausibleDomain?: string;
   plausibleSrc?: string;
   ga4Id?: string;
+  ga4AnalyticsStorageDefault?: "granted" | "denied";
 };
 
 export function Analytics({
   plausibleDomain,
   plausibleSrc,
   ga4Id,
+  ga4AnalyticsStorageDefault,
 }: AnalyticsProps) {
   const resolvedPlausibleDomain =
     plausibleDomain ?? process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
@@ -30,6 +32,10 @@ export function Analytics({
     process.env.NEXT_PUBLIC_PLAUSIBLE_SRC ??
     "https://plausible.io/js/script.js";
   const resolvedGa4Id = ga4Id ?? process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
+  const resolvedGa4AnalyticsStorageDefault =
+    ga4AnalyticsStorageDefault ??
+    process.env.NEXT_PUBLIC_GA4_ANALYTICS_STORAGE_DEFAULT ??
+    "granted";
 
   const hasPlausible = Boolean(resolvedPlausibleDomain);
   const hasGa4 = Boolean(resolvedGa4Id);
@@ -54,7 +60,7 @@ export function Analytics({
           />
           <script
             dangerouslySetInnerHTML={{
-              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${resolvedGa4Id}',{anonymize_ip:true});`,
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'${resolvedGa4AnalyticsStorageDefault}'});gtag('js',new Date());gtag('config','${resolvedGa4Id}',{anonymize_ip:true});`,
             }}
           />
         </>

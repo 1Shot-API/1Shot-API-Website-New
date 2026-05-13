@@ -6,6 +6,12 @@ export type DocSection = {
   orderedBullets?: string[];
   /** Images or GIFs after the heading (e.g. diagrams); shown before body text. */
   figures?: Array<{ src: string; alt: string; className?: string }>;
+  /** Embedded videos shown before body text. */
+  videoEmbeds?: Array<{
+    src: string;
+    title: string;
+    className?: string;
+  }>;
   /** Code samples shown after figures and before paragraphs (e.g. install command before prose). */
   leadingCodeBlocks?: Array<{
     label?: string;
@@ -114,6 +120,10 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     title: "Tutorials",
     links: [
       { label: "Tutorials Overview", href: "/docs/tutorials" },
+      {
+        label: "Gas Abstraction Walkthrough",
+        href: "/docs/tutorials/gas-abstraction-walkthrough",
+      },
     ],
   },
 ];
@@ -1228,9 +1238,46 @@ server.waitForPayLinkPayment(payLinkId).match(
     category: "Tutorial",
     sections: [
       {
-        heading: "Tutorials coming soon",
+        heading: "Featured tutorials",
         paragraphs: [
-          "End-to-end tutorials are in progress. Check back shortly.",
+          "Use these walkthroughs for guided, end-to-end implementations that combine multiple docs surfaces.",
+        ],
+        cards: [
+          {
+            title: "Gas Abstraction Walkthrough",
+            description:
+              "Watch a full walkthrough of relayer-based gas abstraction and follow implementation guidance.",
+            href: "/docs/tutorials/gas-abstraction-walkthrough",
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/tutorials/gas-abstraction-walkthrough": {
+    title: "Tutorial: Gas Abstraction Walkthrough",
+    description:
+      "Video walkthrough for implementing gas abstraction with the 1Shot Public Relayer.",
+    category: "Tutorial",
+    sections: [
+      {
+        heading: "Watch the walkthrough",
+        paragraphs: [
+          "This tutorial video walks through the end-to-end gas abstraction flow and how to structure your integration.",
+        ],
+        videoEmbeds: [
+          {
+            src: "https://www.youtube.com/embed/tAiN76jsGR8",
+            title: "Gas Abstraction Walkthrough",
+            className: "w-full aspect-video rounded-xl border border-slate-200",
+          },
+        ],
+      },
+      {
+        heading: "Next steps",
+        bullets: [
+          "Use the [Gas Abstraction Quickstart](/docs/quickstarts/gas-sponsorship-eip7710) for a written implementation path.",
+          "Validate supported chains and accepted fee tokens before building transaction bundles.",
+          "Wire webhook status handling for production-ready transaction lifecycle tracking.",
         ],
       },
     ],

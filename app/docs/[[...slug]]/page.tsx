@@ -1234,6 +1234,25 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         ))}
                       </div>
                     ) : null}
+                    {section.videoEmbeds?.length ? (
+                      <div className="space-y-3">
+                        {section.videoEmbeds.map((video, videoIdx) => (
+                          <iframe
+                            key={`${section.heading}-video-${videoIdx}`}
+                            src={video.src}
+                            title={video.title}
+                            className={
+                              video.className ??
+                              "w-full aspect-video rounded-lg border border-slate-200"
+                            }
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allowFullScreen
+                          />
+                        ))}
+                      </div>
+                    ) : null}
                     {renderDocCodeBlocks(
                       section.leadingCodeBlocks,
                       `${section.heading}-lead`,
@@ -1808,6 +1827,25 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           }
                           loading="lazy"
                           decoding="async"
+                        />
+                      ))}
+                    </div>
+                  ) : null}
+                  {section.videoEmbeds?.length ? (
+                    <div className="space-y-3">
+                      {section.videoEmbeds.map((video, videoIdx) => (
+                        <iframe
+                          key={`${section.heading}-video-${videoIdx}`}
+                          src={video.src}
+                          title={video.title}
+                          className={
+                            video.className ??
+                            "w-full aspect-video rounded-lg border border-slate-200"
+                          }
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          allowFullScreen
                         />
                       ))}
                     </div>
