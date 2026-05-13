@@ -125,19 +125,18 @@ function HeroSection() {
           Permissionless Gas Abstraction
         </div>
         <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-4xl [overflow-wrap:anywhere]">
-          Permissionless gas abstraction for any{" "}
+          Permissionless gas abstraction for{" "}
           <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-            smart-account wallet
+            smart accounts
           </span>
-          . No SDK. No business account.
+          . No SDK. No business signup.
         </h1>
         <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl">
           Point your app at{" "}
           <code className="font-mono text-[0.95em] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-[#1d7f8d]">
-            relayer.1shotapi.com
+            relayer.1shotapi.com/relayers
           </code>
-          , grant an EIP-7715 permission, and we&rsquo;ll sponsor gas on behalf
-          of your users in a single action. Fully permissionless and fully
+          , grant an EIP-7710 permission, and include a stablecoin payment for gas. Fully permissionless and fully
           non-custodial.
         </p>
         <div className="flex w-full min-w-0 mb-8 max-w-3xl">
@@ -182,7 +181,7 @@ function PillarsSection() {
     {
       icon: "verified_user",
       title: "Non-custodial by design",
-      body: "EIP-7715 grants bound by scope, amount, and expiry. Users stay in full control of their keys; you only ever see what they explicitly delegate.",
+      body: "EIP-7710 grants bound by scope, amount, and expiry. Users stay in full control of their keys; you only ever see what they explicitly delegate.",
     },
   ];
 
@@ -240,9 +239,9 @@ function VisualSection() {
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
             Save your team and your users money by upgrading to a smart account
-            with EIP-7702. Your user grants an EIP-7715 permission scoped to
-            your app. From that point on, you can submit transactions on their
-            behalf while we provide gas and confirm execution.
+            with EIP-7702. Your user grants an EIP-7710 permission scoped to
+            your app from an EIP-7715 enabled wallet. From that point on, you 
+            can submit transactions on their behalf while we provide gas and confirm execution.
           </p>
           <ul className="grid gap-3">
             {[
