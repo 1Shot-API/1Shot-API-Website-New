@@ -382,8 +382,9 @@ function PricingSection() {
             Transparent relayer pricing with no surprises
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-            Flat $0.01 gas fee for any transaction payload under $0.01. 20% gas premium for transactions where the gas
-            fee is over $0.01. No other charges or hidden fees.
+            Many providers tax growth with MAU-based pricing, charging you for users even when they do not transact.
+            1Shot only charges when a transaction is confirmed: flat $0.01 gas fee for any transaction payload under
+            $0.01, and a 20% gas premium when the gas fee is over $0.01. No other charges or hidden fees.
           </p>
         </div>
 
