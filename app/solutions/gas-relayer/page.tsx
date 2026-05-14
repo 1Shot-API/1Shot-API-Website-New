@@ -541,15 +541,6 @@ function CtaSection() {
           required.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a
-            href="https://app.1shotapi.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors inline-flex items-center justify-center gap-2"
-          >
-            Launch the dashboard
-            <Icon name="arrow_outward" className="text-base" />
-          </a>
           <Link
             href="/docs/quickstarts/gas-sponsorship-eip7710"
             className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"

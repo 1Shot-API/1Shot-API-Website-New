@@ -1370,11 +1370,11 @@ function CtaSection() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center sm:items-end">
           <InstallCommand variant="dark" />
           <a
-            href="/"
+            href="/docs/quickstarts/passkey-wallet-prf"
             className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2 h-fit"
           >
-            Back to home
-            <Icon name="arrow_back" className="text-base" />
+            Read the quickstart
+            <Icon name="open_in_new" className="text-base" />
           </a>
         </div>
       </div>
