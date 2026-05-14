@@ -92,6 +92,7 @@ export default function GasRelayerPage() {
         <VisualSection />
         <CrossNetworkStablecoinSection />
         <PrfComboSection />
+        <PricingSection />
         <CompatibilitySection />
         <CtaSection />
       </main>
@@ -368,6 +369,45 @@ function PrfComboSection() {
 }
 
 /* ------------------------- Compatibility ------------------------- */
+
+function PricingSection() {
+  return (
+    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-200/70">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-3xl">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Pricing
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Transparent relayer pricing with no surprises
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+            Flat $0.01 gas fee for any transaction payload under $0.01. 20% gas premium for transactions where the gas
+            fee is over $0.01. No other charges or hidden fees.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          <div className="rounded-2xl border border-cyan-100 bg-white p-6">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-50 text-[#1d7f8d] text-xs font-bold uppercase tracking-wider mb-4">
+              Under $0.01 gas
+            </div>
+            <div className="font-headline text-3xl font-extrabold tracking-tight text-slate-900 mb-2">$0.01</div>
+            <p className="text-slate-600">Flat fee per sponsored transaction.</p>
+          </div>
+
+          <div className="rounded-2xl border border-cyan-100 bg-white p-6">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-50 text-[#1d7f8d] text-xs font-bold uppercase tracking-wider mb-4">
+              Over $0.01 gas
+            </div>
+            <div className="font-headline text-3xl font-extrabold tracking-tight text-slate-900 mb-2">20%</div>
+            <p className="text-slate-600">Premium applied to the network gas cost.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function CompatibilitySection() {
   const wallets: {
