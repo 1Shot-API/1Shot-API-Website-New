@@ -394,7 +394,7 @@ function PricingSection() {
               Under $0.01 gas
             </div>
             <div className="font-headline text-3xl font-extrabold tracking-tight text-slate-900 mb-2">$0.01</div>
-            <p className="text-slate-600">Flat fee per sponsored transaction.</p>
+            <p className="text-slate-600">Flat fee per transaction. Great for batching.</p>
           </div>
 
           <div className="rounded-2xl border border-cyan-100 bg-white p-6">
