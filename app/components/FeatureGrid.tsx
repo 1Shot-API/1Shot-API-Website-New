@@ -13,7 +13,7 @@ const features: Feature[] = [
   {
     icon: "token",
     title: "Account Abstraction",
-    body: "Native ERC-7702 and EIP-7710 support for gasless transactions and delegated transaction execution. Built-in permission context storage.",
+    body: "Native EIP-7702 and EIP-7710 support for gasless transactions and delegated transaction execution. Built-in permission context storage.",
     span: "md:col-span-3",
     size: "lg",
   },
