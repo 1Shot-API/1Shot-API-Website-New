@@ -1272,14 +1272,6 @@ server.waitForPayLinkPayment(payLinkId).match(
           },
         ],
       },
-      {
-        heading: "Next steps",
-        bullets: [
-          "Use the [Gas Abstraction Quickstart](/docs/quickstarts/gas-sponsorship-eip7710) for a written implementation path.",
-          "Validate supported chains and accepted fee tokens before building transaction bundles.",
-          "Wire webhook status handling for production-ready transaction lifecycle tracking.",
-        ],
-      },
     ],
   },
   "/docs/tutorials/passkey-wallet-with-gas-sponsorship": {

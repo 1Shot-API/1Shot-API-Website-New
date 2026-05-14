@@ -56,7 +56,7 @@ function docMetaDescription(doc: DocPage): string {
 }
 
 function renderParagraphWithLinks(paragraph: string) {
-  const regex = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const regex = /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null = regex.exec(paragraph);
@@ -76,16 +76,27 @@ function renderParagraphWithLinks(paragraph: string) {
         </code>,
       );
     } else if (label && href) {
+      const isExternalHref = /^https?:\/\//.test(href);
       nodes.push(
-        <a
-          key={`${href}-${match.index}`}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
-        >
-          {label}
-        </a>,
+        isExternalHref ? (
+          <a
+            key={`${href}-${match.index}`}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+          >
+            {label}
+          </a>
+        ) : (
+          <Link
+            key={`${href}-${match.index}`}
+            href={href}
+            className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+          >
+            {label}
+          </Link>
+        ),
       );
     }
     lastIndex = match.index + fullMatch.length;
