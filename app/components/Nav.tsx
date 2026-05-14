@@ -25,16 +25,16 @@ const solutions: SolutionItem[] = [
     icon: "local_gas_station",
   },
   {
-    label: "1Shot Conduit",
-    description: "Agentic Web3 for any wallet, built on EIP-7710 / 7715.",
-    href: "/solutions/conduit",
-    icon: "smart_toy",
-  },
-  {
     label: "WebAuthn PRF Wallet",
     description: "Browser-native self-custody with no 3rd party dependencies.",
     href: "/solutions/webauthn-prf-wallet",
     icon: "fingerprint",
+  },
+  {
+    label: "1Shot Conduit",
+    description: "Agentic Web3 for any wallet, built on EIP-7710 / 7715.",
+    href: "/solutions/conduit",
+    icon: "smart_toy",
   },
   {
     label: "1ShotPay",
