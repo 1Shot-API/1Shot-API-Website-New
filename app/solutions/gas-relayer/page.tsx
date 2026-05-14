@@ -166,7 +166,7 @@ function PillarsSection() {
     {
       icon: "api",
       title: "No business account, no SDK",
-      body: "Just point your app at relayer.1shotapi.com. No special integration code on the wallet side, no vendor sign-up required from your users.",
+      body: "Just point your app at relayer.1shotapi.com. No sdks, no paymasters, and no vendor sign-up - just enterprise-grade gas abstraction.",
     },
     {
       icon: "bolt",
@@ -235,7 +235,7 @@ function VisualSection() {
             How a sponsored transaction flows
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
-            Permissionless gas abstraction for MetaMask Smart Accounts
+            Permissionless gas abstraction for Smart Accounts
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
             Save your team and your users money by upgrading to a smart account
