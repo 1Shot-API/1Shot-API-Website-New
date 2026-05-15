@@ -11,28 +11,66 @@ const SLUG = "metamask-1shot-api-dev-cook-off";
 const PATH = `/blog/${SLUG}`;
 const PREVIEW_IMAGE = "/images/blog/Dev%20Cookoff%20Announcement.png";
 const HERO_IMAGE_ALT =
-  "MetaMask Smart Accounts Kit x 1Shot API Dev Cook Off — hackathon announcement";
+  "MetaMask Smart Accounts Kit x 1Shot API Dev Cook Off — $11,000 prize pool, co-hosted by 1Shot API with MetaMask and Venice AI";
 
-const RELAYER_DOCS = "https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710";
+const RELAYER_DOCS_PATH = "/docs/quickstarts/gas-sponsorship-eip7710";
 const HACKQUEST_REGISTER =
   "https://www.hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-Dev-Cook-Off";
 const VENICE_AI = "https://venice.ai";
 
+const SEO_DESCRIPTION =
+  "$11,000 MetaMask x 1Shot x Venice AI hackathon. Smart Accounts Kit, ERC-7710/EIP-7710, x402 & relayer tracks. Kickoff May 19; submit by June 15, 2026.";
+
+const SEO_KEYWORDS = [
+  "MetaMask Smart Accounts Kit",
+  "ERC-7715",
+  "EIP-7710",
+  "ERC-7710",
+  "x402",
+  "Venice AI",
+  "HackQuest",
+  "Web3 hackathon",
+  "1Shot API",
+  "permissionless relayer",
+  "gas abstraction",
+  "redelegation",
+  "agent-to-agent",
+  "EIP-7702",
+  "autonomous agents",
+  "delegated execution",
+] as const;
+
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
-      title: `${postMeta.title} | 1Shot API Blog`,
-      description: postMeta.description,
+      title: {
+        absolute: "MetaMask x 1Shot Dev Cook Off Hackathon | 1Shot API Blog",
+      },
+      description: SEO_DESCRIPTION,
+      keywords: [...SEO_KEYWORDS],
+      category: "Announcement",
       alternates: { canonical: PATH },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-snippet": -1,
+          "max-image-preview": "large",
+          "max-video-preview": -1,
+        },
+      },
       openGraph: {
         title: postMeta.title,
-        description: postMeta.description,
+        description: SEO_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
         modifiedTime: postMeta.date,
         authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
         section: postMeta.category,
+        tags: [...SEO_KEYWORDS],
         images: [
           { url: PREVIEW_IMAGE, width: 1280, height: 720, alt: postMeta.title },
         ],
@@ -40,7 +78,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: postMeta.title,
-        description: postMeta.description,
+        description: SEO_DESCRIPTION,
         images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
       },
     }
@@ -54,13 +92,16 @@ export default function Metamask1shotApiDevCookOffPostPage() {
   const post = getPostBySlug(SLUG);
   if (!post) notFound();
 
+  const seoKeywordsJoined = SEO_KEYWORDS.join(", ");
+
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.description,
+    description: SEO_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,
+    keywords: seoKeywordsJoined,
     author: post.author
       ? { "@type": "Person", name: post.author.name, url: post.author.url }
       : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
@@ -73,6 +114,19 @@ export default function Metamask1shotApiDevCookOffPostPage() {
     image: [absoluteUrl(PREVIEW_IMAGE)],
     mainEntityOfPage: absoluteUrl(PATH),
     articleSection: post.category,
+    about: [
+      { "@type": "Thing", name: "MetaMask Smart Accounts Kit" },
+      { "@type": "Thing", name: "ERC-7710" },
+      { "@type": "Thing", name: "EIP-7710" },
+      { "@type": "Thing", name: "ERC-7715" },
+      { "@type": "Thing", name: "x402" },
+      { "@type": "Thing", name: "Venice AI" },
+      { "@type": "Thing", name: "1Shot Permissionless Relayer" },
+      {
+        "@type": "Thing",
+        name: "MetaMask Smart Accounts Kit x 1Shot API Dev Cook Off",
+      },
+    ],
     inLanguage: "en-US",
   };
 
@@ -85,9 +139,39 @@ export default function Metamask1shotApiDevCookOffPostPage() {
     ],
   };
 
+  const eventJsonLd = {
+    "@type": "Event",
+    name: "MetaMask Smart Accounts Kit x 1Shot API Dev Cook Off",
+    description: SEO_DESCRIPTION,
+    startDate: "2026-05-19",
+    endDate: "2026-06-15",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+    location: {
+      "@type": "VirtualLocation",
+      url: HACKQUEST_REGISTER,
+    },
+    image: [absoluteUrl(PREVIEW_IMAGE)],
+    organizer: [
+      { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      { "@type": "Organization", name: "MetaMask", url: "https://metamask.io" },
+      { "@type": "Organization", name: "Venice AI", url: VENICE_AI },
+    ],
+    offers: {
+      "@type": "Offer",
+      price: 0,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: HACKQUEST_REGISTER,
+      name: "Hackathon registration",
+    },
+    url: absoluteUrl(PATH),
+    sameAs: [HACKQUEST_REGISTER],
+  };
+
   return (
     <>
-      <JsonLd data={[articleJsonLd, breadcrumbJsonLd]} />
+      <JsonLd data={[articleJsonLd, eventJsonLd, breadcrumbJsonLd]} />
       <Nav />
       <main className="pt-20">
         <article className="max-w-3xl mx-auto px-5 sm:px-8 py-12 md:py-20">
@@ -171,7 +255,14 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                 </li>
                 <li>
                   <strong className="text-slate-900">Gas abstraction is no longer a pain.</strong>{" "}
-                  1Shot&apos;s Permissionless Relayer lets you execute
+                  1Shot&apos;s{" "}
+                  <Link
+                    href={RELAYER_DOCS_PATH}
+                    className="font-semibold text-[#239aaa] hover:underline"
+                  >
+                    Permissionless Relayer
+                  </Link>{" "}
+                  lets you execute
                   EIP-7710 transactions and pay gas in stablecoins (USDC,
                   USDT, USDG, MUSD) with zero signup, zero tier management, and
                   zero pre-funded paymaster infrastructure.
@@ -399,14 +490,12 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                 product.
               </p>
               <p>
-                <a
-                  href={RELAYER_DOCS}
+                <Link
+                  href={RELAYER_DOCS_PATH}
                   className="font-semibold text-[#239aaa] hover:underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   Relayer docs, quickstarts, and skills
-                </a>
+                </Link>
               </p>
             </section>
 
@@ -481,14 +570,12 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                 </li>
                 <li>
                   <strong className="text-slate-900">1Shot API docs:</strong>{" "}
-                  <a
-                    href={RELAYER_DOCS}
+                  <Link
+                    href={RELAYER_DOCS_PATH}
                     className="text-[#239aaa] font-semibold hover:underline break-all"
-                    target="_blank"
-                    rel="noopener noreferrer"
                   >
-                    1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
-                  </a>
+                    Read the gas sponsorship (EIP-7710) quickstart →
+                  </Link>
                 </li>
                 <li>
                   <strong className="text-slate-900">Venice AI:</strong>{" "}
