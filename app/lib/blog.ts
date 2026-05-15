@@ -22,6 +22,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
+    slug: "metamask-1shot-api-dev-cook-off",
+    title:
+      "We're Co-Hosting a Hackathon with MetaMask — Here's What You Need to Know",
+    description:
+      "$11,000 in prizes across four technical tracks. Co-hosted with MetaMask and Venice AI. Ship the most capable Web3 agents — submissions close June 15, 2026.",
+    date: "2026-05-15",
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
+  {
     slug: "rip-embedded-wallets-stop-paying-privy",
     title:
       "RIP Embedded Wallets: Stop Paying Privy - Your Browser Does This for Free.",
