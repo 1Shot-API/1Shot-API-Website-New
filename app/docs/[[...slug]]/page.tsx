@@ -1386,7 +1386,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           Gas abstraction (public relayer)
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                          Pay for transactions with stablecoins. Integrate the permissionless relayer with EIP-7702/7715 permission
+                          Pay for transactions with stablecoins. Integrate the permissionless relayer with EIP-7702/7710 permission
                           contexts. No signups or pre-funding needed.
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
