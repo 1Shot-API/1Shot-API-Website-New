@@ -326,15 +326,3 @@ export function SendMoneyCard() {
   );
 }
 
-export function CardShuffle() {
-  return (
-    <div className="shuffle-group relative grid place-items-center w-full [perspective:1200px]">
-      <div className="shuffle-card-back col-start-1 row-start-1 w-full flex justify-center">
-        <NetworkFeeCard />
-      </div>
-      <div className="shuffle-card-front col-start-1 row-start-1 w-full flex justify-center">
-        <PermissionsCard />
-      </div>
-    </div>
-  );
-}

@@ -1,4 +1,5 @@
-import { CardShuffle } from "./HeroCards";
+import { CardShuffle } from "./CardShuffle";
+import { NetworkFeeCard, PermissionsCard } from "./HeroCards";
 import Link from "next/link";
 
 export function Hero() {
@@ -33,7 +34,7 @@ export function Hero() {
         </div>
 
         <div className="relative flex items-center justify-center">
-          <CardShuffle />
+          <CardShuffle back={<NetworkFeeCard />} front={<PermissionsCard />} />
         </div>
       </div>
     </section>

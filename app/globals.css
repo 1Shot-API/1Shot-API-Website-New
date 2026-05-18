@@ -149,11 +149,11 @@
   will-change: transform;
 }
 
-.shuffle-group:hover .shuffle-card-front {
+.shuffle-group[data-shuffle="on"] .shuffle-card-front {
   animation: shuffle-to-back 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.shuffle-group:hover .shuffle-card-back {
+.shuffle-group[data-shuffle="on"] .shuffle-card-back {
   animation: shuffle-to-front 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
