@@ -11,7 +11,7 @@ export function Hero() {
             <span className="text-gradient">Smart Money</span>
           </h1>
           <p className="text-lg text-slate-600 max-w-lg mb-12 leading-relaxed font-body">
-          Gas abstraction is table stakes. 1Shot provides the contextual execution 
+          Gas abstraction is table stakes. 1Shot provides the intent execution 
           infrastructure to build solutions that act, not apps that wait.
           </p>
           <div className="flex flex-wrap gap-5">
