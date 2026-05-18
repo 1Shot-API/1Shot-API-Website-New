@@ -11,15 +11,15 @@ const SLUG = "metamask-1shot-api-dev-cook-off";
 const PATH = `/blog/${SLUG}`;
 const PREVIEW_IMAGE = "/images/blog/Dev%20Cookoff%20Announcement.png";
 const HERO_IMAGE_ALT =
-  "MetaMask Smart Accounts Kit x 1Shot API Dev Cook Off — $11,000 prize pool, co-hosted by 1Shot API with MetaMask and Venice AI";
+  "MetaMask Smart Accounts Kit x 1Shot API Dev Cook Off — $16,000 prize pool, co-hosted by 1Shot API with MetaMask and Venice AI";
 
 const RELAYER_DOCS_PATH = "/docs/quickstarts/gas-sponsorship-eip7710";
 const HACKQUEST_REGISTER =
-  "https://www.hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-Dev-Cook-Off";
+  "https://www.hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-Dev-Cook-Off-x-Venice-AI";
 const VENICE_AI = "https://venice.ai";
 
 const SEO_DESCRIPTION =
-  "$11,000 MetaMask x 1Shot x Venice AI hackathon. Smart Accounts Kit, ERC-7710/EIP-7710, x402 & relayer tracks. Kickoff May 19; submit by June 15, 2026.";
+  "$16,000 MetaMask x 1Shot x Venice AI hackathon. Smart Accounts Kit, ERC-7710/EIP-7710, x402 & relayer tracks. Kickoff May 19; submit by June 15, 2026.";
 
 const SEO_KEYWORDS = [
   "MetaMask Smart Accounts Kit",
@@ -184,7 +184,7 @@ export default function Metamask1shotApiDevCookOffPostPage() {
               You Need to Know
             </h1>
             <p className="text-lg font-semibold text-slate-800 leading-relaxed mb-4">
-              $11,000 in prizes. Four technical tracks. One goal: ship the most
+              $16,000 in prizes. Four technical tracks. One goal: ship the most
               capable Web3 agents ever built.
             </p>
             <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -565,7 +565,7 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-Dev-Cook-Off
+                    hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-Dev-Cook-Off-x-Venice-AI
                   </a>
                 </li>
                 <li>
@@ -576,17 +576,6 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                   >
                     Read the gas sponsorship (EIP-7710) quickstart →
                   </Link>
-                </li>
-                <li>
-                  <strong className="text-slate-900">Venice AI:</strong>{" "}
-                  <a
-                    href={VENICE_AI}
-                    className="text-[#239aaa] font-semibold hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    venice.ai
-                  </a>
                 </li>
                 <li>
                   <strong className="text-slate-900">MetaMask Smart Accounts Kit:</strong> See

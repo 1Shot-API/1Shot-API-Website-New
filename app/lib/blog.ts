@@ -26,7 +26,7 @@ export const BLOG_POSTS: BlogListItem[] = [
     title:
       "We're Co-Hosting a Hackathon with MetaMask — Here's What You Need to Know",
     description:
-      "$11,000 MetaMask x 1Shot x Venice AI hackathon. Smart Accounts Kit, ERC-7710/EIP-7710, x402 & relayer tracks. Kickoff May 19; submit by June 15, 2026.",
+      "$16,000 MetaMask x 1Shot x Venice AI hackathon. Smart Accounts Kit, ERC-7710/EIP-7710, x402 & relayer tracks. Kickoff May 19; submit by June 15, 2026.",
     date: "2026-05-15",
     category: "Announcement",
     author: DEFAULT_AUTHOR,
