@@ -15,7 +15,7 @@ const HERO_IMAGE_ALT =
 
 const RELAYER_DOCS_PATH = "/docs/quickstarts/gas-sponsorship-eip7710";
 const HACKQUEST_REGISTER =
-  "https://www.hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-Dev-Cook-Off-x-Venice-AI";
+  "https://www.hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-x-Venice-AI-Dev-Cook-Off";
 const VENICE_AI = "https://venice.ai";
 
 const SEO_DESCRIPTION =
@@ -565,7 +565,7 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-Dev-Cook-Off-x-Venice-AI
+                    hackquest.io/hackathons/MetaMask-Smart-Accounts-Kit-x-1Shot-API-x-Venice-AI-Dev-Cook-Off
                   </a>
                 </li>
                 <li>
