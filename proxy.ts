@@ -1,16 +1,8 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-const HOMEPAGE_LINK_HEADERS = [
-  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
-  '</openrpc/openrpc.json>; rel="service-desc"; type="application/openrpc+json"',
-  '</openapi/m2mGatewaySpec.yaml>; rel="service-desc"; type="application/yaml"',
-  '</docs/api-reference/public-relayer>; rel="service-doc"; type="text/html"',
-  '</docs/api-reference/dev-platform>; rel="service-doc"; type="text/html"',
-  '</llms.txt>; rel="describedby"; type="text/plain"',
-];
-
 const INTERNAL_MARKDOWN_BYPASS_HEADER = "x-agent-markdown-internal";
+const INTERNAL_MARKDOWN_BYPASS_QUERY = "__agent_md_internal";
 
 function shouldReturnMarkdown(request: NextRequest): boolean {
   const accept = request.headers.get("accept")?.toLowerCase() ?? "";
@@ -66,26 +58,24 @@ function htmlToMarkdown(html: string): string {
   return parts.join("\n").trim() + "\n";
 }
 
-function attachHomepageLinkHeaders(headers: Headers): void {
-  headers.delete("Link");
-  for (const linkValue of HOMEPAGE_LINK_HEADERS) {
-    headers.append("Link", linkValue);
-  }
-}
-
 export async function proxy(request: NextRequest): Promise<Response> {
   if (request.nextUrl.pathname !== "/") {
     return NextResponse.next();
   }
 
-  const bypass = request.headers.get(INTERNAL_MARKDOWN_BYPASS_HEADER) === "1";
+  const bypass =
+    request.headers.get(INTERNAL_MARKDOWN_BYPASS_HEADER) === "1" ||
+    request.nextUrl.searchParams.get(INTERNAL_MARKDOWN_BYPASS_QUERY) === "1";
   const wantsMarkdown = shouldReturnMarkdown(request);
 
   if (!bypass && wantsMarkdown && request.method === "GET") {
+    const internalUrl = new URL(request.url);
+    internalUrl.searchParams.set(INTERNAL_MARKDOWN_BYPASS_QUERY, "1");
+
     const upstreamHeaders = new Headers(request.headers);
     upstreamHeaders.set("accept", "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8");
     upstreamHeaders.set(INTERNAL_MARKDOWN_BYPASS_HEADER, "1");
-    const upstreamRequest = new Request(request.url, {
+    const upstreamRequest = new Request(internalUrl.toString(), {
       method: "GET",
       headers: upstreamHeaders,
       redirect: "follow",
@@ -105,9 +95,7 @@ export async function proxy(request: NextRequest): Promise<Response> {
     });
   }
 
-  const response = NextResponse.next();
-  attachHomepageLinkHeaders(response.headers);
-  return response;
+  return NextResponse.next();
 }
 
 export const config = {
