@@ -5,7 +5,10 @@
 
 import { BLOG_POSTS } from "../lib/blog";
 import { fetchPromptList } from "../lib/prompts";
-import { fetchPublishedSkills } from "../lib/skills";
+import {
+  fetchPublishedSkills,
+  WELL_KNOWN_AGENT_SKILLS_PREFIX,
+} from "../lib/skills";
 import { SITE_URL } from "../lib/site";
 import { DOC_PATHS } from "../docs/docs-content";
 
@@ -41,7 +44,7 @@ const STATIC_ROUTES: Array<{
   },
   { path: "/1shotprompts", changeFrequency: "daily", priority: 0.8 },
   {
-    path: "/.well-known/skills/index.json",
+    path: "/.well-known/agent-skills/index.json",
     changeFrequency: "daily",
     priority: 0.8,
   },
@@ -128,7 +131,7 @@ export async function GET(): Promise<Response> {
   try {
     const skills = await fetchPublishedSkills();
     skillEntries = skills.map((skill) => ({
-      url: `${SITE_URL}${skill.path}`,
+      url: `${SITE_URL}${WELL_KNOWN_AGENT_SKILLS_PREFIX}/${skill.slug}/SKILL.md`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.5,

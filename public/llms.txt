@@ -22,9 +22,9 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 
 ## Agent-readable skill index
 
-- Skills index: https://www.1shotapi.com/.well-known/skills/index.json
-- Skills base path: https://www.1shotapi.com/.well-known/skills/
-- Public relayer skill: https://www.1shotapi.com/.well-known/skills/public-relayer/SKILL.md
+- Skills index: https://www.1shotapi.com/.well-known/agent-skills/index.json
+- Skills base path: https://www.1shotapi.com/.well-known/agent-skills/
+- Public relayer skill: https://www.1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
 - Install public relayer skill: `npx skills add 1Shot-API/skills/public-relayer`
 
 ## Public relayer (EIP-7710 delegation → transaction)

@@ -59,15 +59,15 @@ Primary themes:
 
 ## Machine-readable skill resources
 
-The site exposes a skill index and individual skill files under `/.well-known/skills/`.
+The site exposes a skill index and individual skill files under `/.well-known/agent-skills/`.
 
 - Skills index:
-  - https://www.1shotapi.com/.well-known/skills/index.json
+  - https://www.1shotapi.com/.well-known/agent-skills/index.json
 
 - Skill documents:
-  - https://www.1shotapi.com/.well-known/skills/public-relayer/SKILL.md
-  - https://www.1shotapi.com/.well-known/skills/webauthn-prf-wallet/SKILL.md
-  - https://www.1shotapi.com/.well-known/skills/1shot-api/SKILL.md
+  - https://www.1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
+  - https://www.1shotapi.com/.well-known/agent-skills/webauthn-prf-wallet/SKILL.md
+  - https://www.1shotapi.com/.well-known/agent-skills/1shot-api/SKILL.md
 
 - Install commands for coding agents:
   - `npx skills add 1Shot-API/skills/public-relayer`
@@ -250,7 +250,7 @@ For non-custodial browser wallets, combine with the `webauthn-prf-wallet` skill:
 
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation"
   - Start at: https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
-  - Then: https://www.1shotapi.com/.well-known/skills/public-relayer/SKILL.md
+  - Then: https://www.1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
   - Spec: https://www.1shotapi.com/openrpc/openrpc.json
   - Endpoint: https://relayer.1shotapi.com/relayers
 

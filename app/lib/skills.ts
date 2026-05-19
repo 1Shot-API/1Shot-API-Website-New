@@ -3,6 +3,7 @@ const SKILLS_REPO = "skills";
 const SKILLS_REF = "main";
 
 export const WELL_KNOWN_SKILLS_PREFIX = "/.well-known/skills";
+export const WELL_KNOWN_AGENT_SKILLS_PREFIX = "/.well-known/agent-skills";
 export const SKILLS_RAW_BASE = `https://raw.githubusercontent.com/${SKILLS_OWNER}/${SKILLS_REPO}/refs/heads/${SKILLS_REF}`;
 const SKILLS_CONTENTS_API = `https://api.github.com/repos/${SKILLS_OWNER}/${SKILLS_REPO}/contents`;
 

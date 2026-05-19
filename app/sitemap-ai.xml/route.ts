@@ -1,5 +1,8 @@
 import { DOC_PATHS } from "../docs/docs-content";
-import { fetchPublishedSkills } from "../lib/skills";
+import {
+  fetchPublishedSkills,
+  WELL_KNOWN_AGENT_SKILLS_PREFIX,
+} from "../lib/skills";
 import { SITE_URL } from "../lib/site";
 
 type ChangeFrequency =
@@ -60,7 +63,7 @@ export async function GET(): Promise<Response> {
 
   let skillEntries: SitemapEntry[] = [
     {
-      url: `${SITE_URL}/.well-known/skills/index.json`,
+      url: `${SITE_URL}/.well-known/agent-skills/index.json`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
@@ -72,7 +75,7 @@ export async function GET(): Promise<Response> {
     skillEntries = [
       ...skillEntries,
       ...skills.map((skill) => ({
-        url: `${SITE_URL}${skill.path}`,
+        url: `${SITE_URL}${WELL_KNOWN_AGENT_SKILLS_PREFIX}/${skill.slug}/SKILL.md`,
         lastModified: now,
         changeFrequency: "daily" as const,
         priority: 0.9,
