@@ -1,27 +1,65 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+const MARKDOWN_REWRITES: Record<string, string> = {
+  "/": "/api/markdown/home",
+  "/solutions/devplatform": "/api/markdown/solutions/devplatform",
+  "/solutions/gas-relayer": "/api/markdown/solutions/gas-relayer",
+  "/solutions/webauthn-prf-wallet":
+    "/api/markdown/solutions/webauthn-prf-wallet",
+};
+
+// RFC 8288 Link headers for agent discovery on the homepage.
+// vinext does not apply next.config `headers()` at runtime on Cloudflare,
+// so we inject these here instead.
+const HOMEPAGE_DISCOVERY_LINKS: ReadonlyArray<string> = [
+  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+  '</openrpc/openrpc.json>; rel="service-desc"; type="application/openrpc+json"',
+  '</openapi/m2mGatewaySpec.yaml>; rel="service-desc"; type="application/yaml"',
+  '</docs/api-reference/public-relayer>; rel="service-doc"; type="text/html"',
+  '</docs/api-reference/dev-platform>; rel="service-doc"; type="text/html"',
+  '</llms.txt>; rel="describedby"; type="text/plain"',
+  '</llms-full.txt>; rel="describedby"; type="text/plain"',
+];
+
 function shouldReturnMarkdown(request: NextRequest): boolean {
   const accept = request.headers.get("accept")?.toLowerCase() ?? "";
   return accept.includes("text/markdown");
 }
 
+function attachHomepageDiscoveryLinks(response: NextResponse): void {
+  for (const value of HOMEPAGE_DISCOVERY_LINKS) {
+    response.headers.append("Link", value);
+  }
+}
+
 export function proxy(request: NextRequest): NextResponse {
-  if (request.nextUrl.pathname !== "/") {
+  const pathname = request.nextUrl.pathname;
+  const target = MARKDOWN_REWRITES[pathname];
+  if (!target) {
     return NextResponse.next();
   }
 
-  if (
+  const wantsMarkdown =
     (request.method === "GET" || request.method === "HEAD") &&
-    shouldReturnMarkdown(request)
-  ) {
-    const target = new URL("/api/markdown/home", request.url);
-    return NextResponse.rewrite(target);
+    shouldReturnMarkdown(request);
+
+  const response = wantsMarkdown
+    ? NextResponse.rewrite(new URL(target, request.url))
+    : NextResponse.next();
+
+  if (pathname === "/") {
+    attachHomepageDiscoveryLinks(response);
   }
 
-  return NextResponse.next();
+  return response;
 }
 
 export const config = {
-  matcher: "/",
+  matcher: [
+    "/",
+    "/solutions/devplatform",
+    "/solutions/gas-relayer",
+    "/solutions/webauthn-prf-wallet",
+  ],
 };
