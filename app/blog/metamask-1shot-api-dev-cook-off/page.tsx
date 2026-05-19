@@ -10,8 +10,6 @@ import { getPostBySlug } from "../../lib/blog";
 const SLUG = "metamask-1shot-api-dev-cook-off";
 const PATH = `/blog/${SLUG}`;
 const PREVIEW_IMAGE = "/images/blog/Dev%20Cookoff%20Announcement.png";
-const HERO_IMAGE_ALT =
-  "MetaMask Smart Accounts Kit x 1Shot API Dev Cook Off — $16,000 prize pool, co-hosted by 1Shot API with MetaMask and Venice AI";
 
 const RELAYER_DOCS_PATH = "/docs/quickstarts/gas-sponsorship-eip7710";
 const HACKQUEST_REGISTER =
@@ -210,15 +208,17 @@ export default function Metamask1shotApiDevCookOffPostPage() {
           </header>
 
           <div className="mb-10 md:mb-12 w-full min-w-0 max-w-full">
-            <img
-              src={PREVIEW_IMAGE}
-              alt={HERO_IMAGE_ALT}
-              className="w-full h-auto rounded-2xl border border-slate-200 shadow-sm"
-              width={1280}
-              height={720}
-              loading="eager"
-              fetchPriority="high"
-            />
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900/5 shadow-sm">
+              <iframe
+                title="MetaMask Smart Accounts Kit x 1Shot API x Venice AI Dev Cook Off kickoff (YouTube)"
+                className="absolute inset-0 h-full w-full"
+                src="https://www.youtube.com/embed/wrtzlw0zFKA"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                loading="eager"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
           </div>
 
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
