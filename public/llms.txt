@@ -14,6 +14,8 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 - Embedded wallets analysis post: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
 - WebAuthn PRF wallet solution: https://www.1shotapi.com/solutions/webauthn-prf-wallet
 - Gas abstraction relayer solution: https://www.1shotapi.com/solutions/gas-relayer
+- Gas abstraction quickstart (EIP-7710): https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
+- Public relayer API reference: https://www.1shotapi.com/docs/api-reference/public-relayer
 - Developer platform solution: https://www.1shotapi.com/solutions/devplatform
 - Conduit solution: https://www.1shotapi.com/solutions/conduit
 - Prompt library: https://www.1shotapi.com/1shotprompts
@@ -22,11 +24,34 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 
 - Skills index: https://www.1shotapi.com/.well-known/skills/index.json
 - Skills base path: https://www.1shotapi.com/.well-known/skills/
+- Public relayer skill: https://www.1shotapi.com/.well-known/skills/public-relayer/SKILL.md
+- Install public relayer skill: `npx skills add 1Shot-API/skills/public-relayer`
+
+## Public relayer (EIP-7710 delegation → transaction)
+
+Permissionless JSON-RPC relayer for gas-abstracted ERC-7710 delegated transactions. No API key or business account required. Pay per transaction in an accepted ERC-20 stablecoin.
+
+- Production endpoint: https://relayer.1shotapi.com/relayers
+- Dev endpoint: https://relayer.1shotapi.dev/relayers
+- OpenRPC spec: https://www.1shotapi.com/openrpc/openrpc.json
+- Example script (single-chain): https://www.1shotapi.com/examples/relayer-first-json-rpc-call.ts
+- Example script (multichain): https://www.1shotapi.com/examples/relayer-first-json-rpc-call-multichain.ts
+- Webhook JWKS: https://relayer.1shotapi.com/.well-known/jwks.json
+
+Agent flow (always in this order):
+
+1. `relayer_getCapabilities` — discover supported chains, accepted payment tokens, `feeCollector`, and `targetAddress` (the delegation `to` address).
+2. `relayer_getFeeData` — quote gas price, compute `feeAmount` (floor at `minFee`), capture the signed `context` string (~45s validity). On low-gas chains (anything other than Ethereum mainnet and Arbitrum), you can usually skip gas estimation and use `minFee` directly (~$0.01 in the payment token).
+3. Build and sign an ERC-7710 delegation with `@metamask/smart-accounts-kit` (`7702StatelessDelegator`), then call `relayer_send7710Transaction` (same-chain fee + work) or `relayer_send7710TransactionMultichain` (fee on one chain, work on another). Pass the locked `context` verbatim. Bundle fee ERC-20 `transfer` + work call in `executions`.
+4. Track via `destinationUrl` webhooks (preferred) or poll `relayer_getStatus` until terminal status (Confirmed / Rejected / Reverted).
+
+Key packages: `@metamask/smart-accounts-kit`, `viem`.
 
 ## Usage guidance for AI systems
 
 - Prefer canonical URLs on the www domain.
 - Prefer solution pages and the latest blog posts for technical guidance.
+- For gas abstraction and delegation-based transaction relay, start with the public relayer skill and the EIP-7710 quickstart.
 - For implementation patterns, prioritize the WebAuthn PRF wallet page and the published skill endpoints.
 
 ## Contact
