@@ -174,7 +174,7 @@ function HeroRelayerFlowCard() {
               Authorize smart-account upgrade if needed
             </p>
           </div>
-          <div className="grid gap-2 sm:grid-cols-[minmax(120px,0.9fr)_auto_minmax(0,1.4fr)] sm:items-center">
+          <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(120px,0.9fr)_auto_minmax(0,1.4fr)] sm:items-center">
             <div className="min-w-[120px] whitespace-nowrap rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-xs sm:text-sm font-semibold text-slate-900">
               EVM Account
             </div>
@@ -184,7 +184,7 @@ function HeroRelayerFlowCard() {
                 Local
               </span>
             </div>
-            <div className="w-full lg:w-auto lg:justify-self-start rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm text-slate-800">
+            <div className="w-full rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm text-slate-800">
               Authorize & Delegate
             </div>
           </div>
@@ -199,7 +199,7 @@ function HeroRelayerFlowCard() {
               Get fee data for gas sponsorship
             </p>
           </div>
-          <div className="grid gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
+          <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
             <div className="space-y-2 w-full">
               <div className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-xs sm:text-sm font-semibold text-slate-900">
                 Agent
@@ -208,7 +208,7 @@ function HeroRelayerFlowCard() {
             <div className="flex justify-center">
               <Icon name="arrow_forward" className="text-[18px] text-slate-500" />
             </div>
-            <div className="w-full rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d]">
+            <div className="w-full min-w-0 rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d] [overflow-wrap:anywhere]">
               relayer_getFeeData
             </div>
           </div>
@@ -223,14 +223,14 @@ function HeroRelayerFlowCard() {
               Submit to the public relayer
             </p>
           </div>
-          <div className="grid gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
+          <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
             <div className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-xs sm:text-sm font-semibold text-slate-900">
               Agent
             </div>
             <div className="flex justify-center">
               <Icon name="arrow_forward" className="text-[18px] text-slate-500" />
             </div>
-            <div className="w-full rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d]">
+            <div className="w-full min-w-0 rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d] [overflow-wrap:anywhere]">
               relayer_send7710Transaction
             </div>
           </div>
@@ -245,14 +245,14 @@ function HeroRelayerFlowCard() {
               Poll relayer status
             </p>
           </div>
-          <div className="grid gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
+          <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
             <div className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-xs sm:text-sm font-semibold text-slate-900">
               Agent
             </div>
             <div className="flex justify-center">
               <Icon name="sync" className="text-[18px] text-slate-500" />
             </div>
-            <div className="w-full rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d]">
+            <div className="w-full min-w-0 rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d] [overflow-wrap:anywhere]">
               relayer_getStatus
             </div>
           </div>
