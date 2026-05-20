@@ -130,15 +130,11 @@ function HeroSection() {
           <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
             smart accounts
           </span>
-          . No SDK. No business signup.
+          .
         </h1>
         <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl">
-          Point your app at{" "}
-          <code className="font-mono text-[0.95em] bg-white border border-slate-200 rounded px-1.5 py-0.5 text-[#1d7f8d]">
-            relayer.1shotapi.com/relayers
-          </code>
-          , grant an EIP-7710 permission, and include a stablecoin payment for gas. Fully permissionless and fully
-          non-custodial.
+          No sdk, no paymasters, no business signup. Fully permissionless and
+          100% non-custodial. Agent ready out-of-the-box.
         </p>
         <div className="flex w-full min-w-0 mb-8 max-w-3xl">
           <InstallCommand
