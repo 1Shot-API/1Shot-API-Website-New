@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "./components/Analytics";
 import { JsonLd } from "./components/JsonLd";
@@ -14,31 +13,6 @@ import {
 } from "./lib/site";
 
 const TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`;
-
-// Fonts — `next/font/google` eliminates the render-blocking stylesheet link
-// we used to ship in <head>, and emits proper preload hints so the fonts
-// swap in quickly without layout shift. `display: "swap"` avoids invisible
-// text during the swap period.
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-inter",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -153,15 +127,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const fontClasses = [
-    inter.variable,
-    manrope.variable,
-    spaceGrotesk.variable,
-    "light",
-  ].join(" ");
-
   return (
-    <html lang="en" className={fontClasses}>
+    <html lang="en" className="light">
       <head>
         {/* Favicon — vinext does not yet process `metadata.icons`, so emit
             the <link> explicitly. The SVG scales from 16px up to the full
@@ -169,6 +136,16 @@ export default function RootLayout({
             lets iOS home-screen shortcuts use the same artwork. */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        />
         {/* Material Symbols stylesheet for icon rendering. Keep attributes
             identical between SSR and hydration to avoid mismatch warnings. */}
         <link
