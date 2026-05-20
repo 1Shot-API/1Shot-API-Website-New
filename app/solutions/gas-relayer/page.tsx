@@ -121,35 +121,141 @@ function HeroSection() {
       />
 
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
-          <Icon name="local_gas_station" className="text-sm" />
-          Permissionless Gas Abstraction
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,460px)] lg:items-start">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
+              <Icon name="local_gas_station" className="text-sm" />
+              Permissionless Gas Abstraction
+            </div>
+            <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-4xl [overflow-wrap:anywhere]">
+              Permissionless gas abstraction for{" "}
+              <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
+                smart accounts
+              </span>
+              .
+            </h1>
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl">
+              No sdk, no paymasters, no business signup. Fully permissionless and
+              100% non-custodial. Agent ready out-of-the-box.
+            </p>
+            <div className="flex w-full min-w-0 mb-8 max-w-3xl">
+              <InstallCommand
+                variant="light"
+                command="npx skills add 1Shot-API/skills/public-relayer"
+              />
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/docs/quickstarts/gas-sponsorship-eip7710"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+              >
+                View documentation
+                <Icon name="open_in_new" className="text-base" />
+              </Link>
+            </div>
+          </div>
+          <HeroRelayerFlowCard />
         </div>
-        <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-4xl [overflow-wrap:anywhere]">
-          Permissionless gas abstraction for{" "}
-          <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-            smart accounts
-          </span>
-          .
-        </h1>
-        <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl">
-          No sdk, no paymasters, no business signup. Fully permissionless and
-          100% non-custodial. Agent ready out-of-the-box.
-        </p>
-        <div className="flex w-full min-w-0 mb-8 max-w-3xl">
-          <InstallCommand
-            variant="light"
-            command="npx skills add 1Shot-API/skills/public-relayer"
-          />
+      </div>
+    </section>
+  );
+}
+
+function HeroRelayerFlowCard() {
+  return (
+    <section className="rounded-2xl border border-cyan-200 bg-cyan-50/50 p-4 sm:p-6">
+      <div className="space-y-3">
+        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+          <div className="flex items-center gap-2 mb-2.5">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
+              1
+            </span>
+            <p className="text-xs sm:text-sm font-semibold text-slate-900">
+              Authorize smart-account upgrade if needed
+            </p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-[minmax(120px,0.9fr)_auto_minmax(0,1.4fr)] sm:items-center">
+            <div className="min-w-[120px] whitespace-nowrap rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-xs sm:text-sm font-semibold text-slate-900">
+              EVM Account
+            </div>
+            <div className="flex flex-col items-center gap-1 text-slate-500">
+              <Icon name="autorenew" className="text-[18px]" />
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                Local
+              </span>
+            </div>
+            <div className="w-full lg:w-auto lg:justify-self-start rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm text-slate-800">
+              Authorize & Delegate
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/docs/quickstarts/gas-sponsorship-eip7710"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
-          >
-            View documentation
-            <Icon name="open_in_new" className="text-base" />
-          </Link>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+          <div className="flex items-center gap-2 mb-2.5">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
+              2
+            </span>
+            <p className="text-xs sm:text-sm font-semibold text-slate-900">
+              Get fee data for gas sponsorship
+            </p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
+            <div className="space-y-2 w-full">
+              <div className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-xs sm:text-sm font-semibold text-slate-900">
+                Agent
+              </div>
+            </div>
+            <div className="flex justify-center">
+              <Icon name="arrow_forward" className="text-[18px] text-slate-500" />
+            </div>
+            <div className="w-full rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d]">
+              relayer_getFeeData
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+          <div className="flex items-center gap-2 mb-2.5">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
+              3
+            </span>
+            <p className="text-xs sm:text-sm font-semibold text-slate-900">
+              Submit to the public relayer
+            </p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
+            <div className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-xs sm:text-sm font-semibold text-slate-900">
+              Agent
+            </div>
+            <div className="flex justify-center">
+              <Icon name="arrow_forward" className="text-[18px] text-slate-500" />
+            </div>
+            <div className="w-full rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d]">
+              relayer_send7710Transaction
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+          <div className="flex items-center gap-2 mb-2.5">
+            <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
+              4
+            </span>
+            <p className="text-xs sm:text-sm font-semibold text-slate-900">
+              Poll relayer status
+            </p>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,0.72fr)_auto_minmax(0,1.7fr)] sm:items-center">
+            <div className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-center text-xs sm:text-sm font-semibold text-slate-900">
+              Agent
+            </div>
+            <div className="flex justify-center">
+              <Icon name="sync" className="text-[18px] text-slate-500" />
+            </div>
+            <div className="w-full rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d]">
+              relayer_getStatus
+            </div>
+          </div>
         </div>
       </div>
     </section>
