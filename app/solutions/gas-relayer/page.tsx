@@ -269,7 +269,7 @@ function PillarsSection() {
     {
       icon: "api",
       title: "No business account, no SDK",
-      body: "Just point your app at relayer.1shotapi.com. No sdks, no paymasters, and no vendor sign-up - just enterprise-grade gas abstraction.",
+      body: "Just point your app at relayer.1shotapi.com/relayers. No sdks, no paymasters, and no vendor sign-up - just enterprise-grade gas abstraction.",
     },
     {
       icon: "bolt",
@@ -338,19 +338,19 @@ function VisualSection() {
             How a sponsored transaction flows
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
-            Permissionless gas abstraction for Smart Accounts
+            The account abstraction endgame.
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
             Save your team and your users money by upgrading to a smart account
             with EIP-7702. Your user grants an EIP-7710 permission scoped to
-            your app from an EIP-7715 enabled wallet. From that point on, you 
-            can submit transactions on their behalf while we provide gas and confirm execution.
+            your app from an EIP-7715 enabled wallet. Give the signed permission
+            context to an agent and it can execute transactions on behalf of the user.
           </p>
           <ul className="grid gap-3">
             {[
               "Save up to 50% on gas costs compared to EIP-4337",
-              "Pay your gas tab in USDC, USDT, or any popular stablecoin",
-              "Works with canonical EIP-7710 smart contract deployments",
+              "No prefunding - pay only with a transaction is confirmed",
+              "Callable from any agentic environment with a simple POST request",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
@@ -390,16 +390,16 @@ function CrossNetworkStablecoinSection() {
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
             Your users pick the token they want to pay with — USDC, USDT, USDG,
-            or the native asset. We bridge, swap, and settle the gas fee under
-            the hood, even when the transaction is executing on a different
-            network than the token sits on.
+            etc. We bridge, swap, and settle the gas fee under the hood,
+            even when the transaction is executing on a different
+            network than the payment token sits on.
           </p>
           <ul className="grid gap-3">
             {[
               "Users never need native gas on the destination chain",
               "Transparent fee quote shown in the currency they\u2019re paying with",
-              "Speed tiers map to priority fees — slow, average, or fast",
-              "Works across every EVM chain the relayer supports",
+              "Sub 200ms response time for fee quotes and transaction sumbission",
+              "SLAs available for high-volume integrations",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
@@ -433,15 +433,15 @@ function PrfComboSection() {
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
             Combine the relayer with our passkey-derived, XSS-hardened wallet
-            to ship reliable stablecoin payments from day one — no seed
+            pattern to ship reliable stablecoin payments from day one — no seed
             phrases, no browser extensions, no custodian in the middle. Users
             sign in with a passkey; you sponsor the gas.
           </p>
           <ul className="grid gap-3 mb-8">
             {[
-              "Passkey-derived Ethereum key, generated in an isolated iframe",
+              "Passkey-derived Ethereum key (secp256k1), generated in an isolated iframe",
               "Pay gas in stablecoins — ETH balances optional",
-              "Zero custodial exposure on either side of the stack",
+              "100% non-custodial - 0 per-signature fees",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
@@ -546,9 +546,7 @@ function CompatibilitySection() {
             Compatible with industry tested smart account wallets
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Built on open standards. If a wallet implements the smart account
-            specs, the relayer works with it — no special integration code
-            on your side.
+            Built on open standards. Contact us at info@1shotapi.com about adding your wallet standard to the relayer.
           </p>
         </div>
 
@@ -638,8 +636,8 @@ function CtaSection() {
           Your users shouldn&rsquo;t need ETH to use your app.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
-          Point at <span className="font-mono text-cyan-300">relayer.1shotapi.com</span>,
-          grant a permission, and start sponsoring. No business contract
+          Point at <span className="font-mono text-cyan-300">relayer.1shotapi.com/relayers</span>,
+          provide a delegation, and start sponsoring. No business contract
           required.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
