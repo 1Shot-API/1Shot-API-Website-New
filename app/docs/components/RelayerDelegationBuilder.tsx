@@ -13,6 +13,7 @@ import {
 } from "viem";
 import type { Address } from "viem";
 import { CopyCommandRow } from "./CopyCommandRow";
+import { ChainSelector, type ChainSelectorOption } from "./ChainSelector";
 
 const RELAYER_URL_PROD = "https://relayer.1shotapi.com/relayers";
 const RELAYER_URL_DEV = "https://relayer.1shotapi.dev/relayers";
@@ -20,13 +21,7 @@ const TESTNET_CHAIN_IDS = new Set(["11155111", "84532"]);
 const RELAYER_STATUS_URL_STORAGE_KEY = "relayerStatusLookup:lastUrl";
 const RELAYER_STATUS_URL_EVENT = "relayer-status-url-updated";
 
-type ChainOption = {
-  id: string;
-  label: string;
-  logo: string;
-};
-
-const CHAIN_OPTIONS: ChainOption[] = [
+const CHAIN_OPTIONS: ChainSelectorOption[] = [
   { id: "1", label: "Ethereum", logo: "/images/logos/networks/ethereum-eth-logo.png" },
   { id: "59144", label: "Linea", logo: "/images/logos/networks/linea-logo.png" },
   { id: "42161", label: "Arbitrum", logo: "/images/logos/networks/arbitrum-logo.png" },
@@ -126,9 +121,7 @@ export function RelayerDelegationBuilder() {
   const [status, setStatus] = useState("Select a chain to load supported tokens.");
   const [curlCommand, setCurlCommand] = useState("");
   const [working, setWorking] = useState(false);
-  const [networkOpen, setNetworkOpen] = useState(false);
   const [tokenOpen, setTokenOpen] = useState(false);
-  const networkMenuRef = useRef<HTMLDivElement | null>(null);
   const tokenMenuRef = useRef<HTMLDivElement | null>(null);
 
   const relayerUrl = useMemo(() => relayerUrlForChain(chainId), [chainId]);
@@ -141,9 +134,6 @@ export function RelayerDelegationBuilder() {
   useEffect(() => {
     const onPointerDown = (event: MouseEvent) => {
       const target = event.target as Node;
-      if (networkMenuRef.current && !networkMenuRef.current.contains(target)) {
-        setNetworkOpen(false);
-      }
       if (tokenMenuRef.current && !tokenMenuRef.current.contains(target)) {
         setTokenOpen(false);
       }
@@ -414,6 +404,9 @@ export function RelayerDelegationBuilder() {
 
   return (
     <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4">
+      <h3 className="font-headline text-base font-bold text-slate-900">
+        Example: One-time Gas Abstracted Token Send
+      </h3>
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
@@ -441,56 +434,7 @@ export function RelayerDelegationBuilder() {
       ) : null}
 
       <div className="grid gap-3 md:grid-cols-[1fr_1fr_180px]">
-        <label className="space-y-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-          Chain Selector
-          <div className="relative" ref={networkMenuRef}>
-            <button
-              type="button"
-              onClick={() => setNetworkOpen((open) => !open)}
-              className="flex w-full items-center justify-between rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900"
-            >
-              <span className="inline-flex items-center gap-2 min-w-0">
-                <img
-                  src={selectedChain.logo}
-                  alt={selectedChain.label}
-                  width={18}
-                  height={18}
-                  className="h-[18px] w-[18px] rounded-full object-cover"
-                />
-                <span className="truncate">
-                  {selectedChain.label} ({selectedChain.id})
-                </span>
-              </span>
-              <span className="text-slate-500">▾</span>
-            </button>
-            {networkOpen ? (
-              <div className="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
-                {CHAIN_OPTIONS.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => {
-                      setChainId(option.id);
-                      setNetworkOpen(false);
-                    }}
-                    className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-slate-800 hover:bg-slate-100"
-                  >
-                    <img
-                      src={option.logo}
-                      alt={option.label}
-                      width={18}
-                      height={18}
-                      className="h-[18px] w-[18px] rounded-full object-cover"
-                    />
-                    <span>
-                      {option.label} ({option.id})
-                    </span>
-                  </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </label>
+        <ChainSelector value={chainId} options={CHAIN_OPTIONS} onChange={setChainId} />
         <label className="space-y-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
           Token Selector
           <div className="relative" ref={tokenMenuRef}>

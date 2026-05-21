@@ -7,6 +7,8 @@ import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
 import { CopyCommandRow } from "../components/CopyCommandRow";
+import { RelayerCapabilitiesCommandRow } from "../components/RelayerCapabilitiesCommandRow";
+import { RelayerFeeDataCommandRow } from "../components/RelayerFeeDataCommandRow";
 import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
 import { HighlightedCodeBlock } from "../components/HighlightedCodeBlock";
 import { RelayerDelegationBuilder } from "../components/RelayerDelegationBuilder";
@@ -18,10 +20,6 @@ import { DOC_NAV_GROUPS, DOC_PAGES, type DocPage } from "../docs-content";
 import devPlatformWebhookSample from "../data/dev-platform-webhook-sample.json";
 
 const devPlatformWebhookSampleFormatted = JSON.stringify(devPlatformWebhookSample, null, 2);
-
-const RELAYER_GET_CAPABILITIES_CURL = `curl -X POST "https://relayer.1shotapi.com/relayers" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getCapabilities","params":["1","10","137","8453","42161","42220"]}' | jq`;
-
-const RELAYER_GET_FEE_DATA_CURL = `curl -X POST "https://relayer.1shotapi.com/relayers" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getFeeData","params":{"chainId":"8453","token":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}}' | jq`;
 
 function toDocPath(slug?: string[]): string {
   if (!slug || !slug.length) return "/docs";
@@ -415,7 +413,7 @@ function PublicRelayerSupportedNetworksTable() {
       <p className="text-sm text-slate-600">
         Source of truth is the live relayer response from <code>relayer_getCapabilities</code>.
       </p>
-      <CopyCommandRow label="Query supported networks and tokens" command={RELAYER_GET_CAPABILITIES_CURL} />
+      <RelayerCapabilitiesCommandRow />
     </section>
   );
 }
@@ -2024,36 +2022,13 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                   {isGasAbstractionQuickstartPage &&
                   section.heading === "Step 1: Discover relayer capabilities" ? (
                     <div className="pt-2">
-                      <CopyCommandRow
-                        label="Query supported networks and tokens"
-                        command={RELAYER_GET_CAPABILITIES_CURL}
-                      />
+                      <RelayerCapabilitiesCommandRow />
                     </div>
                   ) : null}
                   {isGasAbstractionQuickstartPage &&
                   section.heading === "Step 2: Quote fee and lock context" ? (
                     <div className="space-y-2 pt-2">
-                      <CopyCommandRow
-                        label="Quote network fee (price lock)"
-                        command={RELAYER_GET_FEE_DATA_CURL}
-                      />
-                      <p className="text-sm text-slate-600">
-                        Example uses Base (<code>8453</code>) and canonical USDC; replace{" "}
-                        <code>token</code> with any address from{" "}
-                        <code>relayer_getCapabilities</code> for your chain. For structuring params,
-                        computing <code>feeAmount</code> from <code>rate</code> and{" "}
-                        <code>minFee</code>, and using the returned <code>context</code> on submit, see
-                        the{" "}
-                        <a
-                          href="/.well-known/skills/public-relayer/SKILL.md"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
-                        >
-                          public-relayer skill
-                        </a>
-                        .
-                      </p>
+                      <RelayerFeeDataCommandRow />
                     </div>
                   ) : null}
                   {isGasAbstractionQuickstartPage &&
