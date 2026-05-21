@@ -349,7 +349,7 @@ function VisualSection() {
           <ul className="grid gap-3">
             {[
               "Save up to 50% on gas costs compared to EIP-4337",
-              "No prefunding - pay only with a transaction is confirmed",
+              "No prefunding - pay only when a transaction is confirmed",
               "Callable from any agentic environment with a simple POST request",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
