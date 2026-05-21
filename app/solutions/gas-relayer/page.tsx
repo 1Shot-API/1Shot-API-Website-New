@@ -633,12 +633,11 @@ function CtaSection() {
           Start sponsoring
         </div>
         <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
-          Your users shouldn&rsquo;t need ETH to use your app.
+          Give agents an intent, not your keys.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
           Point at <span className="font-mono text-cyan-300">relayer.1shotapi.com/relayers</span>,
-          provide a delegation, and start sponsoring. No business contract
-          required.
+          provide a delegation, and start executing.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
