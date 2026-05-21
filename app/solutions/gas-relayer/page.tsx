@@ -135,7 +135,7 @@ function HeroSection() {
               .
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl min-w-0 [overflow-wrap:anywhere]">
-              No sdk, no paymasters, no business signup. Fully permissionless and
+              No API keys, no sdk, no paymasters, and no business signup. Fully permissionless and
               100% non-custodial. Agent ready out-of-the-box.
             </p>
             <div className="flex w-full min-w-0 mb-8 max-w-full">
@@ -268,7 +268,7 @@ function PillarsSection() {
   const pillars: { icon: string; title: string; body: string }[] = [
     {
       icon: "api",
-      title: "No business account, no SDK",
+      title: "No API keys, no SDK",
       body: "Just point your app at relayer.1shotapi.com/relayers. No sdks, no paymasters, and no vendor sign-up - just enterprise-grade gas abstraction.",
     },
     {
@@ -300,7 +300,7 @@ function PillarsSection() {
             &ldquo;transaction confirmed&rdquo;
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Permissionless gas abstraction built around wallet standards that
+            Permissionless gas abstraction and intent execution built around wallet standards that
             are already shipping — EIP-7702, EIP-7710, and EIP-7715 — with the
             operational rigor to run in production.
           </p>
