@@ -440,7 +440,7 @@ function PrfComboSection() {
           <ul className="grid gap-3 mb-8">
             {[
               "Passkey-derived Ethereum key (secp256k1), generated in an isolated iframe",
-              "Pay gas in stablecoins — ETH balances optional",
+              "Total source code ownership - no vendor lock-in",
               "100% non-custodial - 0 per-signature fees",
             ].map((t) => (
               <li key={t} className="flex items-start gap-3">
