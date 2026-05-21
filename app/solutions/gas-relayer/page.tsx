@@ -274,7 +274,7 @@ function PillarsSection() {
     {
       icon: "bolt",
       title: "Upgrade + transact in one action",
-      body: "Upgrade any EOA into an EIP-7702 smart account and execute a gas-abstracted transaction in the same call. One user signature, one atomic action.",
+      body: "Upgrade any EOA into an EIP-7702 smart account and execute a gas-abstracted transaction in the same atomic call.",
     },
     {
       icon: "payments",
@@ -284,7 +284,7 @@ function PillarsSection() {
     {
       icon: "verified_user",
       title: "Non-custodial by design",
-      body: "EIP-7710 grants bound by scope, amount, and expiry. Users stay in full control of their keys; you only ever see what they explicitly delegate.",
+      body: "EIP-7710 delegations are sophistcated user intents bound by scope, amount, expiry and outcome conditions. Users stay in full control of their keys and assets; you only ever see what they explicitly delegate.",
     },
   ];
 
