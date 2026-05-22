@@ -8,7 +8,7 @@ export function GET(): Response {
     "# Priority machine-readable content lives under /docs/ and /.well-known/agent-skills/.",
     "",
     "User-agent: *",
-    "# Content-Signal: search=yes,ai-input=yes,ai-train=yes",
+    "Content-Signal: search=yes,ai-input=yes,ai-train=yes",
     "Allow: /",
     "Allow: /docs/",
     "Allow: /.well-known/agent-skills/",
