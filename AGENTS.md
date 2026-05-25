@@ -90,7 +90,7 @@ Routes under `app/[wellKnown]/` map to `/.well-known/`:
 | `/.well-known/api-catalog` | RFC 9727 linkset — API discovery (`api-catalog/route.ts`) |
 | `/.well-known/mcp/server-card.json` | MCP Server Card (SEP-1649); card body in `app/lib/mcp-server-card.ts` |
 | `/.well-known/openid-configuration` | OIDC discovery for Auth0/MCP auth; body in `app/lib/oauth-discovery.ts` |
-| `/.well-known/oauth-protected-resource` | RFC 9728 protected resource metadata; body in `app/lib/oauth-discovery.ts` |
+| `/.well-known/oauth-protected-resource` | RFC 9728 metadata for this public marketing site (`resource` = request origin; empty auth servers/scopes) |
 | `/.well-known/agent-skills/index.json` | Published agent skills index |
 | `/.well-known/agent-skills/{slug}/SKILL.md` | Proxied from `1Shot-API/skills` on GitHub |
 | `/.well-known/skills/…` | Legacy alias (same upstream) |
