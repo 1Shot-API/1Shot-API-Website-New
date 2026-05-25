@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Analytics } from "./components/Analytics";
 import { JsonLd } from "./components/JsonLd";
+import { WebMcp } from "./components/WebMcp";
 import {
   DEFAULT_OG_IMAGE,
   DEFAULT_OG_IMAGE_ALT,
@@ -162,7 +163,10 @@ export default function RootLayout({
         <JsonLd data={[ORGANIZATION_JSONLD, WEBSITE_JSONLD]} />
         <Analytics ga4Id="G-EDEV8QK0H0" />
       </head>
-      <body>{children}</body>
+      <body>
+        <WebMcp />
+        {children}
+      </body>
     </html>
   );
 }

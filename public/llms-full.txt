@@ -76,6 +76,12 @@ The site exposes a skill index and individual skill files under `/.well-known/ag
 
 Use these endpoints when looking for implementation patterns intended for coding agents.
 
+## MCP server (SEP-1649)
+
+- Server card: https://www.1shotapi.com/.well-known/mcp/server-card.json
+- Streamable HTTP endpoint: https://mcp.1shotapi.com/mcp
+- Capabilities: dynamic tools and prompts; OAuth2 and bearer authentication required.
+
 ## Public relayer: agent playbook (EIP-7710 delegation → onchain transaction)
 
 The 1Shot public relayer is a permissionless JSON-RPC service. An agent submits a signed ERC-7710 delegation; the relayer redeems it on-chain, pays native gas, and collects an ERC-20 fee from the bundle. No API key, Bearer token, or business account is required.
