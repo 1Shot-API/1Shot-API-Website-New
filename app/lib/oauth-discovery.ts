@@ -22,15 +22,26 @@ export const OPENID_CONFIGURATION = {
   subject_types_supported: ["public"],
 } as const;
 
-// OAuth Protected Resource Metadata (RFC 9728).
-// Mirrors the document published by the MCP gateway:
-// https://mcp.1shotapi.com/.well-known/oauth-protected-resource
+// OAuth Protected Resource Metadata (RFC 9728) for the marketing site.
+// This site is public static content — no protected APIs, no scopes, no auth servers.
+// The `resource` origin must match the request origin (isitagentready / RFC 9728).
 
 export const OAUTH_PROTECTED_RESOURCE_PATH =
   "/.well-known/oauth-protected-resource";
 
-export const OAUTH_PROTECTED_RESOURCE = {
-  resource: `${MCP_SERVER_ORIGIN}/mcp`,
-  authorization_servers: [MCP_SERVER_ORIGIN],
-  scopes_supported: ["openid", "profile", "email", "offline_access"],
-} as const;
+export type OAuthProtectedResourceMetadata = {
+  resource: string;
+  authorization_servers: string[];
+  scopes_supported: string[];
+};
+
+export function buildMarketingOAuthProtectedResource(
+  requestUrl: string,
+): OAuthProtectedResourceMetadata {
+  const origin = new URL(requestUrl).origin;
+  return {
+    resource: origin,
+    authorization_servers: [],
+    scopes_supported: [],
+  };
+}

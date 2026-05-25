@@ -84,12 +84,12 @@ Use these endpoints when looking for implementation patterns intended for coding
 
 ## OAuth / OpenID Connect discovery
 
-Protected 1Shot API surfaces (MCP gateway, business API) authenticate via Auth0. Discovery metadata is republished on the marketing site for agent scanners.
+Protected 1Shot API surfaces (MCP gateway, business API) authenticate via Auth0. OIDC discovery is republished on the marketing site so agents can find auth endpoints for those services.
 
 - OpenID configuration: https://www.1shotapi.com/.well-known/openid-configuration
-- OAuth protected resource metadata: https://www.1shotapi.com/.well-known/oauth-protected-resource
-- Protected resource: https://mcp.1shotapi.com/mcp
-- Authorization server: https://mcp.1shotapi.com
+- Marketing site protected-resource metadata: https://www.1shotapi.com/.well-known/oauth-protected-resource (public site; empty authorization_servers and scopes_supported)
+- MCP protected resource: https://mcp.1shotapi.com/.well-known/oauth-protected-resource
+- MCP authorization server: https://mcp.1shotapi.com
 - Authorization endpoint: https://uxly.us.auth0.com/authorize?audience=oneshot-business-gateway
 - Token endpoint: https://uxly.us.auth0.com/oauth/token
 - JWKS: https://uxly.us.auth0.com/.well-known/jwks.json
