@@ -48,6 +48,11 @@ const STATIC_ROUTES: Array<{
     changeFrequency: "daily",
     priority: 0.8,
   },
+  {
+    path: "/.well-known/mcp/server-card.json",
+    changeFrequency: "weekly",
+    priority: 0.8,
+  },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.3 },

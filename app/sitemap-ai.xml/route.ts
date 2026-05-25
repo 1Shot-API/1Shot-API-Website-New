@@ -68,6 +68,12 @@ export async function GET(): Promise<Response> {
       changeFrequency: "daily",
       priority: 1.0,
     },
+    {
+      url: `${SITE_URL}/.well-known/mcp/server-card.json`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
   ];
 
   try {
