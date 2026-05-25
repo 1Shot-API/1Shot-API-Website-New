@@ -109,8 +109,13 @@ Skill slugs are discovered from GitHub; keep `FALLBACK_SKILLS` in `app/lib/skill
 | `public/llms.txt` | High-priority pages for LLM crawlers (short index) |
 | `public/llms-full.txt` | Expanded LLM-oriented site map |
 | `app/api/markdown/` | Markdown bodies for pages in `MARKDOWN_REWRITES` |
+| `app/components/WebMcp.tsx` + `app/lib/webmcp-prompts.ts` | WebMCP tools (`navigator.modelContext.registerTool`) for 1Shot Prompts search/retrieval |
 
 `proxy.ts` rewrites GET/HEAD requests with `Accept: text/markdown` to `/api/markdown/*` and attaches RFC 8288 `Link` headers on `/`.
+
+### WebMCP (browser agent tools)
+
+On page load, `WebMcp` registers read-only prompt search tools plus a navigation tool via the [WebMCP API](https://webmachinelearning.github.io/webmcp/) (`registerTool`, not `provideContext`). Requires a secure context and a browser with `navigator.modelContext`. Tool definitions live in `app/lib/webmcp-prompts.ts`; add new tools there and mount remains in root layout.
 
 ### 6. Navigation & cross-links
 
