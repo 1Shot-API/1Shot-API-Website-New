@@ -28,6 +28,7 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 ## OAuth / OIDC discovery (protected APIs)
 
 - OpenID configuration: https://www.1shotapi.com/.well-known/openid-configuration
+- OAuth protected resource metadata: https://www.1shotapi.com/.well-known/oauth-protected-resource
 - Dynamic client registration: https://mcp.1shotapi.com/oidc/register
 
 ## Agent-readable skill index

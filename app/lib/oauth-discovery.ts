@@ -21,3 +21,16 @@ export const OPENID_CONFIGURATION = {
   id_token_signing_alg_values_supported: ["RS256"],
   subject_types_supported: ["public"],
 } as const;
+
+// OAuth Protected Resource Metadata (RFC 9728).
+// Mirrors the document published by the MCP gateway:
+// https://mcp.1shotapi.com/.well-known/oauth-protected-resource
+
+export const OAUTH_PROTECTED_RESOURCE_PATH =
+  "/.well-known/oauth-protected-resource";
+
+export const OAUTH_PROTECTED_RESOURCE = {
+  resource: `${MCP_SERVER_ORIGIN}/mcp`,
+  authorization_servers: [MCP_SERVER_ORIGIN],
+  scopes_supported: ["openid", "profile", "email", "offline_access"],
+} as const;

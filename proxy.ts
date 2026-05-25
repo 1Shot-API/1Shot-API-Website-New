@@ -13,6 +13,7 @@ const MARKDOWN_REWRITES: Record<string, string> = {
 // vinext does not apply next.config `headers()` at runtime on Cloudflare,
 // so we inject these here instead.
 const HOMEPAGE_DISCOVERY_LINKS: ReadonlyArray<string> = [
+  '</.well-known/oauth-protected-resource>; rel="oauth-protected-resource"; type="application/json"',
   '</.well-known/openid-configuration>; rel="openid-configuration"; type="application/json"',
   '</.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"',
   '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
