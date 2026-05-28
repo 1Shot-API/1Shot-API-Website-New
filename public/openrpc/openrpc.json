@@ -462,6 +462,54 @@
       ]
     },
     {
+      "name": "relayer_estimate7710Transaction",
+      "summary": "Estimate 7710 delegated bundle fee (synchronous)",
+      "description": "Same params as relayer_send7710Transaction; runs validation and 1Shot gas estimate without persisting a task or relayer row. Returns combined fee in the first mock payment token plus signed price quote `context` / `contextByChainId` (same signing as relayer_getFeeData) for params.context on send.",
+      "params": [
+        {
+          "$ref": "#/components/contentDescriptors/RelayerEstimate7710TransactionParams"
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/RelayerEstimate7710TransactionResult"
+      },
+      "errors": [
+        {
+          "$ref": "#/components/errors/MethodNotFound"
+        },
+        {
+          "$ref": "#/components/errors/InvalidParams"
+        },
+        {
+          "$ref": "#/components/errors/ServerError"
+        }
+      ]
+    },
+    {
+      "name": "relayer_estimate7710TransactionMultichain",
+      "summary": "Estimate multichain 7710 bundle fee (synchronous)",
+      "description": "Same params as relayer_send7710TransactionMultichain; returns a single combined quote in the first mock payment token with per-chain gas unit sums, plus signed `context` / `contextByChainId` for each chain.",
+      "params": [
+        {
+          "$ref": "#/components/contentDescriptors/RelayerEstimate7710TransactionMultichainParams"
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/RelayerEstimate7710TransactionResult"
+      },
+      "errors": [
+        {
+          "$ref": "#/components/errors/MethodNotFound"
+        },
+        {
+          "$ref": "#/components/errors/InvalidParams"
+        },
+        {
+          "$ref": "#/components/errors/ServerError"
+        }
+      ]
+    },
+    {
       "name": "relayer_getStatus",
       "summary": "Get relayed transaction status",
       "description": "Fetches status for a previously submitted task id.",
@@ -856,6 +904,53 @@
           "destinationUrl": {
             "type": "string",
             "maxLength": 256
+          },
+          "memo": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Optional opaque memo (7710 send); echoed in relayer_getStatus when set."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Estimate7710TransactionResult": {
+        "type": "object",
+        "required": ["success", "gasUsed"],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "paymentTokenAddress": {
+            "type": "string"
+          },
+          "paymentChain": {
+            "type": "integer"
+          },
+          "gasUsed": {
+            "type": "object",
+            "description": "Map of chain id string to summed gas units (decimal string) from 1Shot estimate.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "requiredPaymentAmount": {
+            "type": "string",
+            "description": "Required fee in paymentTokenAddress smallest units (decimal string); floored to chain/token minFee."
+          },
+          "context": {
+            "type": "string",
+            "description": "Serialized signed price quote for the first payment chain; pass as params.context on send7710."
+          },
+          "contextByChainId": {
+            "type": "object",
+            "description": "Per-chain serialized signed quotes keyed by chain id string.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "error": {
+            "type": "string",
+            "description": "Present when success is false."
           }
         },
         "additionalProperties": false
@@ -1036,6 +1131,11 @@
           },
           "status": {
             "type": "integer"
+          },
+          "memo": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Present when the intent included a 7710 send memo; omitted otherwise."
           }
         }
       },
@@ -1277,6 +1377,30 @@
           "items": {
             "$ref": "#/components/schemas/TaskId"
           }
+        }
+      },
+      "RelayerEstimate7710TransactionParams": {
+        "name": "params",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Send7710TransactionParams"
+        }
+      },
+      "RelayerEstimate7710TransactionMultichainParams": {
+        "name": "params",
+        "required": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Send7710TransactionParams"
+          }
+        }
+      },
+      "RelayerEstimate7710TransactionResult": {
+        "name": "result",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Estimate7710TransactionResult"
         }
       },
       "RelayerGetStatusParams": {
