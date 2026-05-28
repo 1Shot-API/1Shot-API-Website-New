@@ -76,6 +76,27 @@ The site exposes a skill index and individual skill files under `/.well-known/ag
 
 Use these endpoints when looking for implementation patterns intended for coding agents.
 
+## MCP server (SEP-1649)
+
+- Server card: https://www.1shotapi.com/.well-known/mcp/server-card.json
+- Streamable HTTP endpoint: https://mcp.1shotapi.com/mcp
+- Capabilities: dynamic tools and prompts; OAuth2 and bearer authentication required.
+
+## OAuth / OpenID Connect discovery
+
+Protected 1Shot API surfaces (MCP gateway, business API) authenticate via Auth0. OIDC discovery is republished on the marketing site so agents can find auth endpoints for those services.
+
+- OpenID configuration: https://www.1shotapi.com/.well-known/openid-configuration
+- Marketing site protected-resource metadata: https://www.1shotapi.com/.well-known/oauth-protected-resource (public site; empty authorization_servers and scopes_supported)
+- MCP protected resource: https://mcp.1shotapi.com/.well-known/oauth-protected-resource
+- MCP authorization server: https://mcp.1shotapi.com
+- Authorization endpoint: https://uxly.us.auth0.com/authorize?audience=oneshot-business-gateway
+- Token endpoint: https://uxly.us.auth0.com/oauth/token
+- JWKS: https://uxly.us.auth0.com/.well-known/jwks.json
+- Dynamic client registration: https://mcp.1shotapi.com/oidc/register
+- Grant types: authorization_code, refresh_token
+- Response types: code
+
 ## Public relayer: agent playbook (EIP-7710 delegation → onchain transaction)
 
 The 1Shot public relayer is a permissionless JSON-RPC service. An agent submits a signed ERC-7710 delegation; the relayer redeems it on-chain, pays native gas, and collects an ERC-20 fee from the bundle. No API key, Bearer token, or business account is required.
