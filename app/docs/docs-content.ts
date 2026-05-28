@@ -1042,7 +1042,7 @@ server.waitForPayLinkPayment(payLinkId).match(
         ],
       },
       {
-        heading: "Step 2a: Quote fee and lock context",
+        heading: "Step 2 (Option A): Quote fee and lock context",
         paragraphs: [
           "Use `relayer_getFeeData` when the delegation bundle is **not built yet** — for example, to show a rough fee in browser permission UX before the user signs.",
           "Call `relayer_getFeeData` with `(chainId, paymentToken)`.",
@@ -1055,7 +1055,7 @@ server.waitForPayLinkPayment(payLinkId).match(
         ],
       },
       {
-        heading: "Step 2b: Estimate fee from a signed bundle",
+        heading: "Step 2 (Option B): Estimate fee from a signed bundle",
         paragraphs: [
           "Once the send bundle is assembled (Step 3), call the matching estimate method **immediately before submission**. Use the same `params` shape as send; omit `context`. Optional `taskId`, `destinationUrl`, and `memo` are ignored for pricing.",
         ],
@@ -1075,7 +1075,7 @@ server.waitForPayLinkPayment(payLinkId).match(
           "Send immediately with the returned `context` / `contextByChainId` to lock the quote (~45 seconds).",
         ],
         trailParagraphs: [
-          "Prefer the estimate `context` over Step 2a `relayer_getFeeData` when the signed bundle exists. Reserve Step 2a for pre-bundle rough quotes only.",
+          "Prefer the estimate `context` over Step 2 (Option A) `relayer_getFeeData` when the signed bundle exists. Reserve Step 2 (Option A) for pre-bundle rough quotes only.",
         ],
       },
       {
@@ -1087,7 +1087,7 @@ server.waitForPayLinkPayment(payLinkId).match(
           "Initialize a `7702StatelessDelegator` smart account representation for the signer.",
           "Browser EIP-7715 flow: the wallet handles EIP-7702 upgrade and authorization; do not add `authorizationList` to the relayer payload. Local/script signers may include one `authorizationList` entry on first use.",
           "Create and sign a delegation scoped to required actions and amounts (fee transfer plus work call).",
-          "Submit `transactions` with permission context and encoded executions; include the signed `context` from Step 2b estimate when available (`result.context` or `result.contextByChainId[chainId]`). Fall back to Step 2a `relayer_getFeeData` only for pre-bundle rough quotes.",
+          "Submit `transactions` with permission context and encoded executions; include the signed `context` from Step 2 (Option B) estimate when available (`result.context` or `result.contextByChainId[chainId]`). Fall back to Step 2 (Option A) `relayer_getFeeData` only for pre-bundle rough quotes.",
           "Prefer setting `destinationUrl` so relayer status is pushed to you instead of polled.",
         ],
       },

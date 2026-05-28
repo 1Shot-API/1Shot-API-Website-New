@@ -2027,13 +2027,13 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </div>
                   ) : null}
                   {isGasAbstractionQuickstartPage &&
-                  section.heading === "Step 2a: Quote fee and lock context" ? (
+                  section.heading === "Step 2 (Option A): Quote fee and lock context" ? (
                     <div className="space-y-2 pt-2">
                       <RelayerFeeDataCommandRow />
                     </div>
                   ) : null}
                   {isGasAbstractionQuickstartPage &&
-                  section.heading === "Step 2b: Estimate fee from a signed bundle" ? (
+                  section.heading === "Step 2 (Option B): Estimate fee from a signed bundle" ? (
                     <div className="space-y-2 pt-2">
                       <RelayerEstimateCommandRow />
                     </div>
