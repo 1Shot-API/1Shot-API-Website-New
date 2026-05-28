@@ -108,6 +108,42 @@ export function buildFeeAndWorkExecutions(args: {
   ];
 }
 
+/** Multichain fee chain: single ERC-20 transfer to feeCollector. */
+export function buildFeeOnlyExecutions(args: {
+  tokenAddress: Address;
+  feeCollector: Address;
+  feeAmount: bigint;
+}): RelayerExecution[] {
+  if (args.feeAmount <= 0n) {
+    throw new Error("Fee amount must be greater than zero (use relayer minFee).");
+  }
+  return [
+    {
+      target: getAddress(args.tokenAddress),
+      value: "0x0",
+      data: buildErc20TransferCalldata(args.feeCollector, args.feeAmount),
+    },
+  ];
+}
+
+/** Multichain work chain: single ERC-20 transfer to user destination. */
+export function buildWorkOnlyExecutions(args: {
+  tokenAddress: Address;
+  workRecipient: Address;
+  workAmount: bigint;
+}): RelayerExecution[] {
+  if (args.workAmount < 0n) {
+    throw new Error("Work amount cannot be negative.");
+  }
+  return [
+    {
+      target: getAddress(args.tokenAddress),
+      value: "0x0",
+      data: buildErc20TransferCalldata(args.workRecipient, args.workAmount),
+    },
+  ];
+}
+
 export type ExecutionPlanPreview = {
   delegationTo: Address;
   feeRecipient: Address;
