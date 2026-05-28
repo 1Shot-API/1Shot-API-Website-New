@@ -1042,9 +1042,10 @@ server.waitForPayLinkPayment(payLinkId).match(
         ],
       },
       {
-        heading: "Step 2: Quote fee and lock context",
+        heading: "Step 2a: Quote fee and lock context",
         paragraphs: [
-          "Right before submission, call `relayer_getFeeData` with `(chainId, paymentToken)`.",
+          "Use `relayer_getFeeData` when the delegation bundle is **not built yet** — for example, to show a rough fee in browser permission UX before the user signs.",
+          "Call `relayer_getFeeData` with `(chainId, paymentToken)`.",
           "This returns `gasPrice`, `rate`, `minFee`, `expiry`, and `context`. Pass the exact `context` into your send call to lock the quote during its validity window.",
         ],
         bullets: [
@@ -1054,15 +1055,39 @@ server.waitForPayLinkPayment(payLinkId).match(
         ],
       },
       {
+        heading: "Step 2b: Estimate fee from a signed bundle",
+        paragraphs: [
+          "Once the send bundle is assembled (Step 3), call the matching estimate method **immediately before submission**. Use the same `params` shape as send; omit `context`. Optional `taskId`, `destinationUrl`, and `memo` are ignored for pricing.",
+        ],
+        bullets: [
+          "Same chain fee + work execution → `relayer_estimate7710Transaction`.",
+          "Fee on chain A and work on chain B (or atomic multi-chain batch) → `relayer_estimate7710TransactionMultichain`.",
+          "`success` — check before send; validation and simulation failures return `error` in the result body (not always a JSON-RPC error).",
+          "`requiredPaymentAmount` — fee in payment-token atoms, floored at chain/token `minFee`.",
+          "`gasUsed` — map of chain id → summed gas units (decimal strings).",
+          "`context` — signed price-lock quote for single-chain send; pass as `params.context` on send.",
+          "`contextByChainId` — per-chain signed quotes for multichain send; set `params[i].context = contextByChainId[params[i].chainId]`.",
+        ],
+        orderedBullets: [
+          "POST estimate with the current bundle (mock fee execution ≥ `minFee`).",
+          "If `success === false`, fix the bundle from `error` (missing payment, below minFee, simulation revert, invalid delegation).",
+          "If `requiredPaymentAmount` differs from your mock fee, update the fee execution amount and delegation scope, then re-sign and re-estimate.",
+          "Send immediately with the returned `context` / `contextByChainId` to lock the quote (~45 seconds).",
+        ],
+        trailParagraphs: [
+          "Prefer the estimate `context` over Step 2a `relayer_getFeeData` when the signed bundle exists. Reserve Step 2a for pre-bundle rough quotes only.",
+        ],
+      },
+      {
         heading: "Step 3: Build and send the transaction bundle",
         paragraphs: [
           "Use `relayer_send7710Transaction` for same-chain fee + execution, or `relayer_send7710TransactionMultichain` when fee payment and execution happen across chains.",
         ],
         bullets: [
           "Initialize a `7702StatelessDelegator` smart account representation for the signer.",
-          "If this is first use, include one EIP-7702 `authorizationList` entry to upgrade in-flight.",
+          "Browser EIP-7715 flow: the wallet handles EIP-7702 upgrade and authorization; do not add `authorizationList` to the relayer payload. Local/script signers may include one `authorizationList` entry on first use.",
           "Create and sign a delegation scoped to required actions and amounts (fee transfer plus work call).",
-          "Submit `transactions` with permission context and encoded executions; include the locked `context` from `relayer_getFeeData`.",
+          "Submit `transactions` with permission context and encoded executions; include the signed `context` from Step 2b estimate when available (`result.context` or `result.contextByChainId[chainId]`). Fall back to Step 2a `relayer_getFeeData` only for pre-bundle rough quotes.",
           "Prefer setting `destinationUrl` so relayer status is pushed to you instead of polled.",
         ],
       },

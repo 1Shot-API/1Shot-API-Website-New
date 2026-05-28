@@ -9,6 +9,7 @@ import { JsonLd } from "../../components/JsonLd";
 import { CopyCommandRow } from "../components/CopyCommandRow";
 import { RelayerCapabilitiesCommandRow } from "../components/RelayerCapabilitiesCommandRow";
 import { RelayerFeeDataCommandRow } from "../components/RelayerFeeDataCommandRow";
+import { RelayerEstimateCommandRow } from "../components/RelayerEstimateCommandRow";
 import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
 import { HighlightedCodeBlock } from "../components/HighlightedCodeBlock";
 import { RelayerDelegationBuilder } from "../components/RelayerDelegationBuilder";
@@ -2026,9 +2027,15 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </div>
                   ) : null}
                   {isGasAbstractionQuickstartPage &&
-                  section.heading === "Step 2: Quote fee and lock context" ? (
+                  section.heading === "Step 2a: Quote fee and lock context" ? (
                     <div className="space-y-2 pt-2">
                       <RelayerFeeDataCommandRow />
+                    </div>
+                  ) : null}
+                  {isGasAbstractionQuickstartPage &&
+                  section.heading === "Step 2b: Estimate fee from a signed bundle" ? (
+                    <div className="space-y-2 pt-2">
+                      <RelayerEstimateCommandRow />
                     </div>
                   ) : null}
                   {isGasAbstractionQuickstartPage &&

@@ -127,8 +127,9 @@ function HeroSection() {
               <Icon name="local_gas_station" className="text-sm" />
               Permissionless Gas Abstraction
             </div>
-            <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-4xl [overflow-wrap:anywhere] [hyphens:auto]">
-              Permissionless gas abstraction for{" "}
+            <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-4xl">
+              Permissionless gas{" "}
+              <span className="whitespace-nowrap">abstraction</span> for{" "}
               <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
                 smart accounts
               </span>

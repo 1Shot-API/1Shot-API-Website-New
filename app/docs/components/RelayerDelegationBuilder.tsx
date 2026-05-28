@@ -6,14 +6,34 @@ import { decodeDelegations } from "@metamask/smart-accounts-kit/utils";
 import {
   createWalletClient,
   custom,
-  encodeFunctionData,
-  erc20Abi,
   getAddress,
-  parseUnits,
 } from "viem";
 import type { Address } from "viem";
 import { CopyCommandRow } from "./CopyCommandRow";
 import { ChainSelector, type ChainSelectorOption } from "./ChainSelector";
+import { RelayerBundlePlanNote } from "./RelayerBundlePlanNote";
+import {
+  buildEstimateBodyFromSend,
+  RELAYER_ESTIMATE_BODY_EVENT,
+  RELAYER_ESTIMATE_BODY_STORAGE_KEY,
+} from "./RelayerEstimateCommandRow";
+import {
+  buildFeeAndWorkExecutions,
+  parseRelayerMinFee,
+  parseUserTokenAmount,
+  resolveFeeCollector,
+  toRelayerJson,
+  tokenDecimals,
+  type ChainCapabilities,
+  type CapabilityToken,
+  type FeeData,
+} from "./relayerBundleUtils";
+import {
+  assertActiveAccountMatches,
+  assertDelegationDelegator,
+  formatShortAddress,
+} from "./relayerWalletUtils";
+import { useRelayerMetaMaskWallet } from "./useRelayerMetaMaskWallet";
 
 const RELAYER_URL_PROD = "https://relayer.1shotapi.com/relayers";
 const RELAYER_URL_DEV = "https://relayer.1shotapi.dev/relayers";
@@ -34,39 +54,6 @@ const CHAIN_OPTIONS: ChainSelectorOption[] = [
   { id: "11155111", label: "Sepolia", logo: "/images/logos/networks/ethereum-eth-logo.png" },
   { id: "84532", label: "Base Sepolia", logo: "/images/logos/networks/coinbase-base-logo.png" },
 ];
-
-type CapabilityToken = {
-  address: Address;
-  symbol?: string;
-  decimals: number | string;
-};
-
-type ChainCapabilities = {
-  feeCollector: Address;
-  targetAddress: Address;
-  tokens: CapabilityToken[];
-};
-
-type FeeData = {
-  minFee: string;
-  gasPrice: `0x${string}`;
-  targetAddress?: Address;
-  context?: string;
-  token: { address: Address; decimals: number | string };
-};
-
-function toRelayerJson(value: unknown): unknown {
-  if (value === null || value === undefined) return value;
-  if (typeof value === "bigint") return `0x${value.toString(16)}`;
-  if (value instanceof Uint8Array) return bytesToHex(value);
-  if (Array.isArray(value)) return value.map(toRelayerJson);
-  if (typeof value === "object") {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) out[k] = toRelayerJson(v);
-    return out;
-  }
-  return value;
-}
 
 function relayerUrlForChain(chainId: string): string {
   return TESTNET_CHAIN_IDS.has(chainId) ? RELAYER_URL_DEV : RELAYER_URL_PROD;
@@ -90,14 +77,6 @@ function buildCurl(url: string, body: unknown): string {
   return `curl -X POST "${url}" -H "Content-Type: application/json" -d '${payload}' | jq`;
 }
 
-function toTokenAtoms(value: string, decimals: number): bigint {
-  const normalized = value.trim();
-  if (!normalized) return 0n;
-  if (normalized.startsWith("0x")) return BigInt(normalized);
-  if (normalized.includes(".")) return parseUnits(normalized, decimals);
-  return BigInt(normalized);
-}
-
 function tokenLogoForSymbol(symbol?: string): string | null {
   const normalized = symbol?.toUpperCase();
   if (normalized === "USDC") return "/images/logos/tokens/CircleUSDC.svg";
@@ -109,8 +88,6 @@ function tokenLogoForSymbol(symbol?: string): string | null {
 
 export function RelayerDelegationBuilder() {
   const [chainId, setChainId] = useState("1");
-  const [walletAddress, setWalletAddress] = useState<Address | null>(null);
-  const [isConnected, setIsConnected] = useState(false);
   const [tokens, setTokens] = useState<CapabilityToken[]>([]);
   const [capabilities, setCapabilities] = useState<ChainCapabilities | null>(null);
   const [tokenAddress, setTokenAddress] = useState("");
@@ -120,9 +97,23 @@ export function RelayerDelegationBuilder() {
   const [destination, setDestination] = useState("");
   const [status, setStatus] = useState("Select a chain to load supported tokens.");
   const [curlCommand, setCurlCommand] = useState("");
-  const [working, setWorking] = useState(false);
+  const [signWorking, setSignWorking] = useState(false);
   const [tokenOpen, setTokenOpen] = useState(false);
   const tokenMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const {
+    walletAddress,
+    accountMismatch,
+    isConnected,
+    working: connectWorking,
+    onConnect,
+    getProvider,
+  } = useRelayerMetaMaskWallet({
+    chainId,
+    onStatus: setStatus,
+  });
+
+  const working = connectWorking || signWorking;
 
   const relayerUrl = useMemo(() => relayerUrlForChain(chainId), [chainId]);
   const selectedChain =
@@ -215,52 +206,13 @@ export function RelayerDelegationBuilder() {
     };
   }, [chainId, tokenAddress, relayerUrl, capabilities?.targetAddress]);
 
-  const onConnect = async () => {
-    if (typeof window === "undefined" || !(window as Window & { ethereum?: unknown }).ethereum) {
-      setStatus("MetaMask extension not detected.");
-      return;
-    }
-
-    setWorking(true);
-    try {
-      const provider = (window as Window & {
-        ethereum?: { request: (args: { method: string; params?: unknown[] }) => Promise<unknown> };
-      }).ethereum;
-      if (!provider) throw new Error("MetaMask provider unavailable.");
-
-      const requested = await provider.request({ method: "eth_requestAccounts" });
-      const requestedAccounts = Array.isArray(requested) ? requested : [];
-      if (!requestedAccounts.length) throw new Error("No MetaMask account authorized.");
-      const connectedAddress = getAddress(String(requestedAccounts[0]));
-      setWalletAddress(connectedAddress);
-      setIsConnected(true);
-
-      try {
-        await provider.request({
-          method: "wallet_switchEthereumChain",
-          params: [{ chainId: `0x${Number(chainId).toString(16)}` }],
-        });
-      } catch {
-        // Non-fatal: user may stay on a different chain while still signing locally.
-      }
-
-      if (!targetAddress) {
-        setStatus(
-          `Wallet connected (${connectedAddress}). Waiting for relayer targetAddress/capabilities.`,
-        );
-      } else {
-        setStatus(`Wallet connected (${connectedAddress}). Ready to sign delegation.`);
-      }
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Wallet connection failed.");
-    } finally {
-      setWorking(false);
-    }
-  };
-
   const onSignDelegation = async () => {
     if (!isConnected || !walletAddress) {
       setStatus("Connect wallet first.");
+      return;
+    }
+    if (accountMismatch) {
+      setStatus("MetaMask active account differs from connected account. Reconnect or switch accounts.");
       return;
     }
     if (!destination) {
@@ -279,17 +231,11 @@ export function RelayerDelegationBuilder() {
       setStatus("targetAddress not available yet. Re-check network/token.");
       return;
     }
-    if (typeof window === "undefined" || !(window as Window & { ethereum?: unknown }).ethereum) {
-      setStatus("MetaMask extension not detected.");
-      return;
-    }
 
-    setWorking(true);
+    setSignWorking(true);
     try {
-      const provider = (window as Window & {
-        ethereum?: { request: (args: { method: string; params?: unknown[] }) => Promise<unknown> };
-      }).ethereum;
-      if (!provider) throw new Error("MetaMask provider unavailable.");
+      const provider = getProvider();
+      await assertActiveAccountMatches(walletAddress, provider);
 
       const walletClient = createWalletClient({
         account: walletAddress,
@@ -304,11 +250,12 @@ export function RelayerDelegationBuilder() {
       );
       if (!token) throw new Error("Selected token not found in capabilities.");
 
-      const tokenDecimals =
-        typeof token.decimals === "string" ? Number.parseInt(token.decimals, 10) : token.decimals;
-      const transferAmount = toTokenAtoms(amount || "0", tokenDecimals);
-      const feeAmount = toTokenAtoms(feeData.minFee, tokenDecimals);
-      const maxTransferAmount = transferAmount + feeAmount;
+      const decimals = tokenDecimals(feeData.token.decimals ?? token.decimals);
+      const workAmount = parseUserTokenAmount(amount || "0", decimals);
+      const feeAmount = parseRelayerMinFee(feeData.minFee, decimals);
+      const feeCollector = resolveFeeCollector(feeData, capabilities);
+      const workRecipient = getAddress(destination);
+      const maxTransferAmount = workAmount + feeAmount;
 
       // Mirror the working MetaMask extension flow from the 7715 testbed:
       // request execution permissions from the extension, then decode to delegations.
@@ -328,7 +275,7 @@ export function RelayerDelegationBuilder() {
               tokenAddress: token.address,
               periodAmount: maxTransferAmount,
               periodDuration: 86400,
-              justification: "Allow fee transfer and user-selected transfer amount.",
+              justification: "Allow relayer fee payment and user-selected transfer amount.",
             },
             isAdjustmentAllowed: true,
           },
@@ -343,16 +290,14 @@ export function RelayerDelegationBuilder() {
       if (!Array.isArray(decoded) || decoded.length === 0) {
         throw new Error("No delegations decoded from permission context.");
       }
+      assertDelegationDelegator(decoded, walletAddress);
 
-      const feeCallData = encodeFunctionData({
-        abi: erc20Abi,
-        functionName: "transfer",
-        args: [capabilities.feeCollector, feeAmount],
-      });
-      const workCallData = encodeFunctionData({
-        abi: erc20Abi,
-        functionName: "transfer",
-        args: [getAddress(destination), transferAmount],
+      const executions = buildFeeAndWorkExecutions({
+        tokenAddress: token.address,
+        feeCollector,
+        feeAmount,
+        workRecipient,
+        workAmount,
       });
 
       const sendBody = {
@@ -365,24 +310,34 @@ export function RelayerDelegationBuilder() {
           transactions: [
             {
               permissionContext: decoded.map((delegation) => toRelayerJson(delegation)),
-              executions: [
-                { target: token.address, value: "0", data: feeCallData },
-                { target: token.address, value: "0", data: workCallData },
-              ],
+              executions,
             },
           ],
         },
       };
 
+      const { method, params } = buildEstimateBodyFromSend(sendBody);
+      const estimateBody = {
+        jsonrpc: "2.0" as const,
+        id: 1,
+        method,
+        params,
+      };
+
       setCurlCommand(buildCurl(relayerUrl, sendBody));
       if (typeof window !== "undefined") {
-        const payload = JSON.stringify({ url: relayerUrl, chainId });
-        window.localStorage.setItem(RELAYER_STATUS_URL_STORAGE_KEY, payload);
+        const statusPayload = JSON.stringify({ url: relayerUrl, chainId });
+        window.localStorage.setItem(RELAYER_STATUS_URL_STORAGE_KEY, statusPayload);
         window.dispatchEvent(
           new CustomEvent(RELAYER_STATUS_URL_EVENT, {
             detail: { url: relayerUrl, chainId },
           }),
         );
+        window.localStorage.setItem(
+          RELAYER_ESTIMATE_BODY_STORAGE_KEY,
+          JSON.stringify({ url: relayerUrl, body: estimateBody }),
+        );
+        window.dispatchEvent(new CustomEvent(RELAYER_ESTIMATE_BODY_EVENT));
       }
       setStatus(`Delegation signed from ${walletAddress}.`);
     } catch (error) {
@@ -398,12 +353,12 @@ export function RelayerDelegationBuilder() {
         setStatus(message);
       }
     } finally {
-      setWorking(false);
+      setSignWorking(false);
     }
   };
 
   return (
-    <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4">
+    <section className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-4">
       <h3 className="font-headline text-base font-bold text-slate-900">
         Example: One-time Gas Abstracted Token Send
       </h3>
@@ -414,20 +369,32 @@ export function RelayerDelegationBuilder() {
           disabled={working}
           className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50 disabled:opacity-60"
         >
-          {working ? "Working..." : isConnected ? "Connected" : "Connect"}
+          {connectWorking
+            ? "Working..."
+            : isConnected
+              ? accountMismatch
+                ? "Reconnect"
+                : `Connected · ${formatShortAddress(walletAddress!)}`
+              : "Connect"}
         </button>
         {isConnected && targetAddress ? (
           <button
             type="button"
             onClick={onSignDelegation}
-            disabled={working || !destination.trim()}
+            disabled={working || accountMismatch || !destination.trim()}
             className="rounded-lg bg-[#239aaa] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1d7f8d] disabled:opacity-60"
           >
-            {working ? "Signing..." : "Sign Delegation"}
+            {signWorking ? "Signing..." : "Sign Delegation"}
           </button>
         ) : null}
       </div>
-      {isConnected && targetAddress && !destination.trim() ? (
+      {accountMismatch && walletAddress ? (
+        <p className="text-xs text-amber-700">
+          MetaMask active account differs from connected account ({formatShortAddress(walletAddress)}).
+          Switch accounts in MetaMask or click Reconnect.
+        </p>
+      ) : null}
+      {isConnected && targetAddress && !destination.trim() && !accountMismatch ? (
         <p className="text-xs text-amber-700">
           Enter a destination address to enable signing.
         </p>
@@ -516,8 +483,18 @@ export function RelayerDelegationBuilder() {
         />
       </label>
 
-      <p className="text-sm text-slate-600">{status}</p>
-      <p className="text-xs text-slate-500">
+      <RelayerBundlePlanNote
+        targetAddress={targetAddress}
+        feeData={feeData}
+        capabilities={capabilities}
+        tokenAddress={tokenAddress}
+        tokenDecimalsRaw={selectedToken?.decimals}
+        amount={amount}
+        destination={destination}
+      />
+
+      <p className="min-w-0 max-w-full break-all text-sm text-slate-600">{status}</p>
+      <p className="min-w-0 max-w-full break-all text-xs text-slate-500">
         Relayer endpoint: <code>{relayerUrl}</code>
         {feeData?.gasPrice ? (
           <>
@@ -529,6 +506,12 @@ export function RelayerDelegationBuilder() {
           <>
             {" "}
             · Delegation <code>to</code>: <code>{targetAddress}</code>
+          </>
+        ) : null}
+        {feeData?.feeCollector ? (
+          <>
+            {" "}
+            · Fee payment <code>to</code>: <code>{feeData.feeCollector}</code>
           </>
         ) : null}
       </p>
