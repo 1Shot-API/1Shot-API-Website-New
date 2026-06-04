@@ -11,7 +11,7 @@ const POST = {
   slug: SLUG,
   title: "The Future of Embedded Wallets: Webauthn PRF",
   description:
-    "Proprietary embedded wallets are obsolete in 2026. WebAuthn PRF is now supported in every major browser and mobile operatring.",
+    "Proprietary embedded wallets are obsolete in 2026. WebAuthn PRF is now supported in every major browser and mobile operating system.",
   date: "2026-05-03",
   category: "Technical",
   author: {
