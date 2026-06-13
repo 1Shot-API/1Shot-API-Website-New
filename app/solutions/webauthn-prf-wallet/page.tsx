@@ -121,11 +121,9 @@ function HeroSection() {
             you own.
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Stop renting your user-layer from middlemen. Ship a passkey-powered 
+            Stop renting your user layer from middlemen. Ship a passkey-powered 
             Ethereum wallet experience that is secure by
-            design, easy for users, and entirely under your control. Your app
-            derives wallet keys from WebAuthn PRF, runs signing in an isolated
-            iframe, and keeps private keys out of your backend forever.
+            design, magical for users, agent ready, and entirely under your control and ownership.
           </p>
 
           <ul className="grid sm:grid-cols-3 gap-3 mb-10 min-w-0">
