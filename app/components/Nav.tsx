@@ -31,12 +31,6 @@ const solutions: SolutionItem[] = [
     icon: "fingerprint",
   },
   {
-    label: "1Shot Conduit",
-    description: "Agentic Web3 for any wallet, built on EIP-7710 / 7715.",
-    href: "/solutions/conduit",
-    icon: "smart_toy",
-  },
-  {
     label: "1ShotPay",
     description: "Turn-key merchant stablecoin wallet for accepting online or in-person payments.",
     href: "https://1shotpay.com",
