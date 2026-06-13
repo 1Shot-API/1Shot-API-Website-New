@@ -113,15 +113,16 @@ function HeroSection() {
             <Icon name="fingerprint" className="text-sm shrink-0" />
             <span className="leading-tight">Passkey-native wallet pattern</span>
           </div>
-          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] [overflow-wrap:anywhere] [hyphens:auto]">
+          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] text-balance [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
             The embedded,{" "}
             <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               non-custodial wallet
             </span>{" "}
-            you fully own.
+            you own.
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Ship a passkey-powered Ethereum wallet experience that is secure by
+            Stop renting your user-layer from middlemen. Ship a passkey-powered 
+            Ethereum wallet experience that is secure by
             design, easy for users, and entirely under your control. Your app
             derives wallet keys from WebAuthn PRF, runs signing in an isolated
             iframe, and keeps private keys out of your backend forever.
