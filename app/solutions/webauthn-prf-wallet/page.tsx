@@ -134,12 +134,14 @@ function HeroSection() {
             ].map((t) => (
               <li
                 key={t}
-                className="flex min-w-0 items-start gap-2 bg-white rounded-xl border border-slate-100 px-3 py-2.5 text-sm font-semibold text-slate-800"
+                className="flex min-w-0 items-center gap-2 bg-white rounded-xl border border-slate-100 px-3 py-2.5 text-sm font-semibold leading-snug text-slate-800"
               >
-                <Icon
-                  name="block"
-                  className="text-[#239aaa] text-[18px] shrink-0 mt-0.5"
-                />
+                <span className="flex size-5 shrink-0 items-center justify-center">
+                  <Icon
+                    name="block"
+                    className="text-[#239aaa] text-[18px] leading-none"
+                  />
+                </span>
                 <span className="min-w-0 [overflow-wrap:anywhere]">{t}</span>
               </li>
             ))}
