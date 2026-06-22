@@ -77,10 +77,13 @@ const AGD_JSON_EXAMPLE = `{
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
-      title: `${postMeta.title} | 1Shot API Blog`,
+      title: {
+        absolute:
+          "Introducing Agent Governance Discovery (AGD) | 1Shot API Blog",
+      },
       description: SEO_DESCRIPTION,
       keywords: [...SEO_KEYWORDS],
-      category: "Technical",
+      category: postMeta.category,
       alternates: { canonical: PATH },
       robots: {
         index: true,
@@ -94,8 +97,9 @@ export const metadata: Metadata = postMeta
         },
       },
       openGraph: {
-        title: postMeta.title,
-        description: SEO_DESCRIPTION,
+        title:
+          "Introducing Agent Governance Discovery (AGD): Machine-Readable Policy Discovery",
+        description: postMeta.description,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -114,8 +118,9 @@ export const metadata: Metadata = postMeta
       },
       twitter: {
         ...TWITTER_CARD_BASE,
-        title: postMeta.title,
-        description: SEO_DESCRIPTION,
+        title:
+          "Introducing Agent Governance Discovery (AGD): Machine-Readable Policy Discovery",
+        description: postMeta.description,
         images: [{ url: absoluteUrl(PREVIEW_IMAGE), alt: postMeta.title }],
       },
     }
@@ -169,7 +174,7 @@ export default function IntroducingAgdBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: SEO_DESCRIPTION,
+    description: post.description,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,

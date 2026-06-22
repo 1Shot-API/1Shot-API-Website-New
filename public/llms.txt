@@ -11,6 +11,7 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 
 - Home: https://www.1shotapi.com/
 - Blog index: https://www.1shotapi.com/blog
+- Agent Governance Discovery (AGD) announcement: https://www.1shotapi.com/blog/introducing-agent-governance-discovery
 - Embedded wallets analysis post: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
 - WebAuthn PRF wallet solution: https://www.1shotapi.com/solutions/webauthn-prf-wallet
 - Gas abstraction relayer solution: https://www.1shotapi.com/solutions/gas-relayer

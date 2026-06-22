@@ -48,7 +48,7 @@ Production domain: `https://www.1shotapi.com` (override with `NEXT_PUBLIC_SITE_U
 - Keep changes **focused** — mostly static marketing pages; match existing component and metadata patterns.
 - Page metadata: use `app/lib/site.ts` helpers (`absoluteUrl`, `TWITTER_CARD_BASE`, `SOCIAL_LINK_PREVIEW`, etc.).
 - New docs pages: add to `DOC_PAGES` in `app/docs/docs-content.ts` — they auto-appear in both sitemaps via `DOC_PATHS`.
-- New blog posts: add `app/blog/<slug>/page.tsx` **and** an entry in `app/lib/blog.ts`.
+- New blog posts: add `app/blog/<slug>/page.tsx` **and** an entry in `app/lib/blog.ts`. The blog index, `/sitemap.xml` blog URLs, and index JSON-LD all derive from `BLOG_POSTS` automatically — no manual sitemap edit. For major technical launches, also add the post to `public/llms.txt` and `public/llms-full.txt`.
 - New solution/marketing routes: add `app/.../page.tsx` with proper `metadata` / JSON-LD where siblings do.
 - Cloudflare bindings: `import { env } from "cloudflare:workers"` in server code only.
 
@@ -71,7 +71,7 @@ vinext does not support Next.js magic `app/sitemap.ts`; sitemaps are route handl
 
 **Static marketing routes** live in `STATIC_ROUTES` inside `app/sitemap.xml/route.ts`. Add new solution pages, legal pages, and other top-level routes there.
 
-Blog slugs come from `app/lib/blog.ts`. Doc paths come from `DOC_PATHS`. Prompt and skill URLs are fetched at request time.
+Blog slugs come from `app/lib/blog.ts` (auto-included in `/sitemap.xml`). Doc paths come from `DOC_PATHS`. Prompt and skill URLs are fetched at request time. `/sitemap-ai.xml` does not list blog posts — only docs and agent skills.
 
 After changes, verify live output: `/sitemap.xml`, `/sitemap-ai.xml`.
 
