@@ -22,6 +22,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
+    slug: "introducing-agent-governance-discovery",
+    title:
+      "Introducing Agent Governance Discovery (AGD): Machine-Readable Policy Discovery for the Agentic Web",
+    description:
+      "We are publishing Agent Governance Discovery (AGD), an open specification for machine-readable governance metadata, so APIs, relayers, and MCP servers can tell agents where their policies live, without assuming anyone ever opens a browser.",
+    date: "2026-05-25",
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
     slug: "metamask-1shot-api-dev-cook-off",
     title:
       "We're Co-Hosting a Hackathon with MetaMask — Here's What You Need to Know",

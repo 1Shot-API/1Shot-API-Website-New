@@ -44,6 +44,9 @@ Primary themes:
 - https://www.1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://www.1shotapi.com/blog/introducing-agent-governance-discovery
+  - Announcement of Agent Governance Discovery (AGD): machine-readable governance metadata at /.well-known/api-governance and HTTP Link relations for APIs, relayers, and MCP servers.
+
 - https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Technical and economic argument about embedded wallet vendor tradeoffs.
   - Focuses on WebAuthn PRF, passkey-derived wallet keys, and non-custodial alternatives.
