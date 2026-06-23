@@ -1,5 +1,5 @@
 /**
- * Dev script: build a Sepolia ERC-7710 bundle (delegation + USDC transfers) and POST it to
+ * Dev script: build a Base Sepolia ERC-7710 bundle (delegation + USDC transfers) and POST it to
  * relayer_send7710Transaction, then poll relayer_getStatus.
  *
  * Loads variables from `scripts/.env`.
@@ -7,6 +7,7 @@
  * Env: DELEGATOR_PRIVATE_KEY — EOA that owns the delegator address (defaults to inline dev key).
  *      RELAYER_URL — default https://relayer.1shotapi.dev/relayers
  *      RELAYER_7710_AUTHORIZE — if "true", include EIP-7702 authorizationList
+ *      DELEGATION_SECRET — optional; default sample secret reused on every send
  *
  * Flow follows MetaMask's guide:
  * https://docs.metamask.io/smart-accounts-kit/guides/delegation/execute-on-smart-accounts-behalf/
@@ -39,7 +40,7 @@ import {
   erc20Abi,
   getAddress,
 } from "viem";
-import { sepolia as chain } from "viem/chains";
+import { baseSepolia as chain } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
 import { bytesToHex } from "viem/utils";
 
@@ -47,6 +48,9 @@ const RELAYER_URL =
   process.env.RELAYER_URL ?? "https://relayer.1shotapi.dev/relayers";
 const RELAYER_7710_AUTHORIZE =
   process.env.RELAYER_7710_AUTHORIZE?.toLowerCase() === "true";
+const DELEGATION_SECRET =
+  process.env.DELEGATION_SECRET ??
+  "ChooseYourOwnSecretValueAndReuseItButDon'tRevealIt";
 
 /** Recursively make delegation / caveat structs JSON-serializable for JSON-RPC. */
 function toRelayerJson(value: unknown): unknown {
@@ -73,7 +77,7 @@ function toRelayerJson(value: unknown): unknown {
 }
 
 // Setup some constants for the script.
-const targetWalletAddress = "0x02c9979a75fbdbc3a77485024ab8b6474308591e";
+const targetWalletAddress = "0xf1ef956eff4181Ce913b664713515996858B9Ca9";
 const feeCollectorAddress = "0xE936e8FAf4A5655469182A49a505055B71C17604";
 const destinationWalletAddress = "0x3e6a2f0CBA03d293B54c9fCF354948903007a798";
 
@@ -84,7 +88,7 @@ const workAmount = 20_000n; // 0.02 USDC
 const statelessDelegatorImplementationAddress =
   "0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B";
 
-const usdcAddress = "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238" as const;
+const usdcAddress = "0x036CbD53842c5426634e7929541eC2318f3dCF7e" as const;
 
 const delegatorPk =
   privateKeyHexFromEnv(process.env.DELEGATOR_PRIVATE_KEY) ??
@@ -99,10 +103,10 @@ if (delegatorAddress.toLowerCase() !== delegatorAccount.address.toLowerCase()) {
   throw new Error("Delegator address does not match DELEGATOR_PRIVATE_KEY");
 }
 
-section("Relay7710 self-sponsored · Sepolia (single-chain)");
+section("Relay7710 self-sponsored · Base Sepolia (single-chain)");
 subBanner("Configuration");
 labeledLine("RELAYER_URL", RELAYER_URL);
-labeledLine("Chain", `Sepolia (chain ID ${String(chain.id)})`);
+labeledLine("Chain", `Base Sepolia (chain ID ${String(chain.id)})`);
 labeledLine("RELAYER_7710_AUTHORIZE", String(RELAYER_7710_AUTHORIZE));
 labeledLine(
   "Fee payment (atoms)",
@@ -208,6 +212,7 @@ const sendBody = {
   params: {
     chainId: String(chain.id),
     ...(authorizationList ? { authorizationList } : {}),
+    delegationSecret: DELEGATION_SECRET,
     transactions: [
       {
         permissionContext: [toRelayerJson(signedDelegation)],

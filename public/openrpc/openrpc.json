@@ -331,6 +331,9 @@
           "$ref": "#/components/errors/DuplicateTaskId"
         },
         {
+          "$ref": "#/components/errors/DelegationSecretMismatch"
+        },
+        {
           "$ref": "#/components/errors/ServerError"
         }
       ],
@@ -342,6 +345,7 @@
               "name": "params",
               "value": {
                 "chainId": "84532",
+                "delegationSecret": "example-delegation-secret-01",
                 "transactions": [
                   {
                     "permissionContext": [
@@ -406,6 +410,9 @@
         },
         {
           "$ref": "#/components/errors/DuplicateTaskId"
+        },
+        {
+          "$ref": "#/components/errors/DelegationSecretMismatch"
         },
         {
           "$ref": "#/components/errors/ServerError"
@@ -909,6 +916,12 @@
             "type": "string",
             "maxLength": 256,
             "description": "Optional opaque memo (7710 send); echoed in relayer_getStatus when set."
+          },
+          "delegationSecret": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1024,
+            "description": "Optional on send (recommended). One app-level secret (10–1024 chars), decoupled from delegation fields, reused on all submissions from the same client — not per delegation. Never stored on-chain. On first use the relayer binds delegation and secret hashes; later sends with the same delegation require the matching secret or are rejected (4216). Omit on estimate. Unbound delegations without a secret are accepted; bound delegations require the matching secret."
           }
         },
         "additionalProperties": false
@@ -1506,6 +1519,10 @@
       "DuplicateTaskId": {
         "code": 4214,
         "message": "Duplicate Task ID"
+      },
+      "DelegationSecretMismatch": {
+        "code": 4216,
+        "message": "Delegation Secret Mismatch"
       }
     }
   }

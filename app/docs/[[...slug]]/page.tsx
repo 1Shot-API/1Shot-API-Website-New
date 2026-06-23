@@ -280,12 +280,14 @@ function PublicRelayerSupportedNetworksTable() {
     { key: "musd", label: "mUSD", logo: "/images/logos/tokens/mUSD-icon.svg" },
   ] as const;
 
-  const rows: Array<{
+  type NetworkRow = {
     network: string;
     chainId: number;
     logo: string;
     support: { usdc: boolean; usdt: boolean; usdg: boolean; musd: boolean };
-  }> = [
+  };
+
+  const mainnetRows: NetworkRow[] = [
     {
       network: "Ethereum",
       chainId: 1,
@@ -354,9 +356,23 @@ function PublicRelayerSupportedNetworksTable() {
     },
   ];
 
-  return (
-    <section className="space-y-4">
-      <h2 className="font-headline text-xl font-bold text-slate-900">Supported networks by token</h2>
+  const testnetRows: NetworkRow[] = [
+    {
+      network: "Base Sepolia",
+      chainId: 84532,
+      logo: "/images/logos/networks/coinbase-base-logo.png",
+      support: { usdc: true, usdt: false, usdg: false, musd: false },
+    },
+    {
+      network: "Ethereum Sepolia",
+      chainId: 11155111,
+      logo: "/images/logos/networks/ethereum-eth-logo.png",
+      support: { usdc: true, usdt: false, usdg: false, musd: false },
+    },
+  ];
+
+  function renderNetworkTable(rows: NetworkRow[]) {
+    return (
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div className="overflow-x-auto">
           <table className="min-w-full border-collapse text-sm">
@@ -411,8 +427,50 @@ function PublicRelayerSupportedNetworksTable() {
           </table>
         </div>
       </div>
+    );
+  }
+
+  return (
+    <section className="space-y-8">
+      <section className="space-y-4">
+        <h2 className="font-headline text-xl font-bold text-slate-900">Production (mainnet)</h2>
+        <p className="text-sm text-slate-600">
+          JSON-RPC endpoint:{" "}
+          <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">https://relayer.1shotapi.com/relayers</code>
+          . Pass the chain id in <code>relayer_getCapabilities</code> params — there is no network switch on the URL path.
+        </p>
+        {renderNetworkTable(mainnetRows)}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-headline text-xl font-bold text-slate-900">Testnet (development)</h2>
+        <p className="text-sm text-slate-600">
+          JSON-RPC endpoint:{" "}
+          <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">https://relayer.1shotapi.dev/relayers</code>
+          . Use Base Sepolia (recommended) or Ethereum Sepolia for iteration before moving to mainnet. Get testnet USDC from the{" "}
+          <a
+            href="https://faucet.circle.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+          >
+            Circle faucet
+          </a>
+          . See{" "}
+          <a
+            href="/docs/relayer/get-started/first-json-rpc-call"
+            className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+          >
+            First JSON-RPC Call
+          </a>{" "}
+          for a runnable Base Sepolia example.
+        </p>
+        {renderNetworkTable(testnetRows)}
+      </section>
+
       <p className="text-sm text-slate-600">
-        Source of truth is the live relayer response from <code>relayer_getCapabilities</code>.
+        Source of truth is the live relayer response from <code>relayer_getCapabilities</code>. Token
+        checkmarks above are indicative — always confirm addresses and support at runtime.
       </p>
       <RelayerCapabilitiesCommandRow />
     </section>
@@ -1607,10 +1665,18 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       Passkeys solve who controls the key. The Public Relayer solves who pays
                       for gas. They&apos;re naturally complementary: the wallet iframe
                       produces a signed transaction or EIP-7715 permission payload, and your
-                      app submits it to{" "}
+                      app submits it to the production relayer at{" "}
                       <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.com</code>{" "}
-                      which covers the gas and broadcasts on-chain. Your user never needs
-                      native ETH in their wallet to complete a transaction.
+                      (or the{" "}
+                      <a
+                        href="/docs/relayer/get-started/overview"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        dev relayer
+                      </a>{" "}
+                      for Sepolia and Base Sepolia testnets), which covers the gas and broadcasts
+                      on-chain. Your user never needs native ETH in their wallet to complete a
+                      transaction.
                     </p>
                     <p>
                       This separation keeps the architecture clean. The wallet layer stays
@@ -1651,9 +1717,18 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         or equivalent for cross-frame RPC
                       </li>
                       <li>
-                        Public Relayer access at{" "}
+                        Public Relayer access — production at{" "}
                         <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.com</code>{" "}
-                        (permissionless — no account required)
+                        or testnet at{" "}
+                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.dev</code>{" "}
+                        (see{" "}
+                        <a
+                          href="/docs/relayer/get-started/overview"
+                          className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                        >
+                          Supported Networks
+                        </a>
+                        ; permissionless — no account required)
                       </li>
                     </ul>
                   </section>
@@ -1730,16 +1805,21 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       </li>
                       <li>
                         <strong className="text-slate-900">Wire the relayer.</strong>{" "}
-                        Once the wallet iframe can sign transactions, pipe the signed payload to{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">POST relayer.1shotapi.com/relayer</code>{" "}
+                        Once the wallet iframe can sign delegations, pipe the signed bundle to{" "}
+                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">POST …/relayers</code>{" "}
                         as a{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_sendTransaction</code>{" "}
-                        JSON-RPC call. Call{" "}
+                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_send7710Transaction</code>{" "}
+                        JSON-RPC call (production:{" "}
+                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.com</code>
+                        ; testnet:{" "}
+                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.dev</code>
+                        ). Call{" "}
+                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_getCapabilities</code>{" "}
+                        and{" "}
                         <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_getFeeData</code>{" "}
-                        first to get a quote, include the signed payment approval in the payload,
-                        and poll{" "}
+                        first, include the fee transfer as the first execution, and poll{" "}
                         <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_getStatus</code>{" "}
-                        for confirmation.
+                        (or use webhooks) for confirmation.
                       </li>
                     </ol>
                   </section>

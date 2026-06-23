@@ -44,8 +44,9 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 
 Permissionless JSON-RPC relayer for gas-abstracted ERC-7710 delegated transactions. No API key or business account required. Pay per transaction in an accepted ERC-20 stablecoin.
 
-- Production endpoint: https://relayer.1shotapi.com/relayers
-- Dev endpoint: https://relayer.1shotapi.dev/relayers
+- Production endpoint: https://relayer.1shotapi.com/relayers (mainnet chains)
+- Dev endpoint: https://relayer.1shotapi.dev/relayers (Base Sepolia 84532 recommended, Ethereum Sepolia 11155111)
+- Supported networks: https://www.1shotapi.com/docs/relayer/get-started/overview
 - OpenRPC spec: https://www.1shotapi.com/openrpc/openrpc.json
 - Example script (single-chain): https://www.1shotapi.com/examples/relayer-first-json-rpc-call.ts
 - Example script (multichain): https://www.1shotapi.com/examples/relayer-first-json-rpc-call-multichain.ts
@@ -56,7 +57,7 @@ Agent flow (always in this order):
 1. `relayer_getCapabilities` — discover supported chains, accepted payment tokens, `feeCollector`, and `targetAddress` (the delegation `to` address).
 2. `relayer_getFeeData` — quote gas price, compute `feeAmount` (floor at `minFee`), capture the signed `context` string (~45s validity). On low-gas chains (anything other than Ethereum mainnet and Arbitrum), you can usually skip gas estimation and use `minFee` directly (~$0.01 in the payment token).
 3. Build and sign an ERC-7710 delegation with `@metamask/smart-accounts-kit` (`7702StatelessDelegator`), then call `relayer_send7710Transaction` (same-chain fee + work) or `relayer_send7710TransactionMultichain` (fee on one chain, work on another). Pass the locked `context` verbatim. Bundle fee ERC-20 `transfer` + work call in `executions`.
-4. Track via `destinationUrl` webhooks (preferred) or poll `relayer_getStatus` until terminal status (Confirmed / Rejected / Reverted).
+4. Track via `destinationUrl` webhooks (preferred) or poll `relayer_getStatus` until terminal status (200 Confirmed, 400 Rejected, or 500 Reverted). Use `receipt.transactionHash` on Confirmed.
 
 Key packages: `@metamask/smart-accounts-kit`, `viem`.
 
