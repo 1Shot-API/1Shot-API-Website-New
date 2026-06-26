@@ -36,9 +36,16 @@ function attachHomepageDiscoveryLinks(response: NextResponse): void {
   }
 }
 
+function resolveMarkdownTarget(pathname: string): string | null {
+  if (pathname === "/1shotprompts" || pathname.startsWith("/1shotprompts/")) {
+    return `/api/markdown${pathname}`;
+  }
+  return MARKDOWN_REWRITES[pathname] ?? null;
+}
+
 export function proxy(request: NextRequest): NextResponse {
   const pathname = request.nextUrl.pathname;
-  const target = MARKDOWN_REWRITES[pathname];
+  const target = resolveMarkdownTarget(pathname);
   if (!target) {
     return NextResponse.next();
   }
@@ -64,5 +71,7 @@ export const config = {
     "/solutions/devplatform",
     "/solutions/gas-relayer",
     "/solutions/webauthn-prf-wallet",
+    "/1shotprompts",
+    "/1shotprompts/:path*",
   ],
 };
