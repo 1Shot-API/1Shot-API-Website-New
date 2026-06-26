@@ -59,6 +59,10 @@ Primary themes:
 
 - https://www.1shotapi.com/1shotprompts
   - Prompt library for smart contract and onchain workflows.
+  - Agent markdown: send `Accept: text/markdown` on `/1shotprompts`, `/1shotprompts/{id}`, or `/1shotprompts/{id}/{functionName}`.
+  - Search: `/1shotprompts?search={query}` (optional `page`, `chainId`, `tag`).
+  - Write functions: pass input param names as URL query params to get ABI-encoded calldata in the markdown response.
+  - Browser WebMCP tools (`search_1shot_prompts`, `get_1shot_prompt`) offer an alternative JSON interface.
 
 ## Machine-readable skill resources
 

@@ -110,10 +110,10 @@ Skill slugs are discovered from GitHub; keep `FALLBACK_SKILLS` in `app/lib/skill
 | `proxy.ts` | New markdown agent pages; new homepage discovery `Link` headers |
 | `public/llms.txt` | High-priority pages for LLM crawlers (short index) |
 | `public/llms-full.txt` | Expanded LLM-oriented site map |
-| `app/api/markdown/` | Markdown bodies for pages in `MARKDOWN_REWRITES` |
+| `app/api/markdown/` | Markdown bodies for pages in `MARKDOWN_REWRITES` and dynamic `/1shotprompts/*` routes |
 | `app/components/WebMcp.tsx` + `app/lib/webmcp-prompts.ts` | WebMCP tools (`navigator.modelContext.registerTool`) for 1Shot Prompts search/retrieval |
 
-`proxy.ts` rewrites GET/HEAD requests with `Accept: text/markdown` to `/api/markdown/*` and attaches RFC 8288 `Link` headers on `/`.
+`proxy.ts` rewrites GET/HEAD requests with `Accept: text/markdown` to `/api/markdown/*` (static marketing paths plus `/1shotprompts` prefix) and attaches RFC 8288 `Link` headers on `/`.
 
 ### WebMCP (browser agent tools)
 

@@ -158,7 +158,7 @@ export function isReadFunction(mutability: string | undefined): boolean {
 // derives a best-effort mutability from those signals so classification works
 // even when the ABI lookup is missing or partial (proxy contracts, overloads,
 // internal helpers, etc.).
-function classifyFromPrompt(
+export function classifyFunctionMutability(
   fn: ContractFunctionDescription,
 ): "view" | "nonpayable" | null {
   const tags = (fn.tags ?? []).map((t) => t.toLowerCase());
@@ -171,9 +171,34 @@ function classifyFromPrompt(
   return null;
 }
 
+export function resolveFunctionMutability(
+  fn: ContractFunctionDescription,
+  abiMatch?: AbiFunction | null,
+): string {
+  return (
+    classifyFunctionMutability(fn) ??
+    abiMatch?.stateMutability ??
+    fn.stateMutability ??
+    "nonpayable"
+  );
+}
+
+export function countReadWriteFunctions(
+  functions: ContractFunctionDescription[] = [],
+): { reads: number; writes: number } {
+  let reads = 0;
+  let writes = 0;
+  for (const fn of functions) {
+    if (isReadFunction(fn.stateMutability)) reads++;
+    else writes++;
+  }
+  return { reads, writes };
+}
+
 type AbiInput = {
   name: string;
   type: string;
+  indexed?: boolean;
   components?: AbiInput[];
 };
 
@@ -185,6 +210,29 @@ type AbiFunction = {
   outputs: AbiInput[];
 };
 
+export type AbiEvent = {
+  name: string;
+  type: "event";
+  anonymous?: boolean;
+  inputs: AbiInput[];
+};
+
+function paramNamesMatch(
+  a: ContractFunctionParam[] = [],
+  b: AbiInput[] = [],
+): boolean {
+  if (a.length !== b.length) return false;
+  const aNames = a
+    .map((i) => i.name)
+    .sort()
+    .join(",");
+  const bNames = b
+    .map((i) => i.name)
+    .sort()
+    .join(",");
+  return aNames === bNames;
+}
+
 export function extractAbiFunctions(abi: unknown): AbiFunction[] {
   if (!Array.isArray(abi)) return [];
   return abi.filter(
@@ -195,27 +243,59 @@ export function extractAbiFunctions(abi: unknown): AbiFunction[] {
   );
 }
 
+export function extractAbiEvents(abi: unknown): AbiEvent[] {
+  if (!Array.isArray(abi)) return [];
+  return abi.filter(
+    (entry): entry is AbiEvent =>
+      !!entry &&
+      typeof entry === "object" &&
+      (entry as { type?: string }).type === "event",
+  );
+}
+
+export function findAbiFunction(
+  abi: unknown,
+  functionName: string,
+  promptFn?: ContractFunctionDescription,
+): AbiFunction | null {
+  const abiFns = extractAbiFunctions(abi).filter((f) => f.name === functionName);
+  if (abiFns.length === 0) return null;
+  if (promptFn?.inputs?.length) {
+    const match = abiFns.find((abiFn) =>
+      paramNamesMatch(promptFn.inputs, abiFn.inputs),
+    );
+    if (match) return match;
+  }
+  return abiFns[0];
+}
+
+export function findFunction(
+  functions: ContractFunctionDescription[],
+  functionName: string,
+  searchParams?: URLSearchParams,
+): ContractFunctionDescription | null {
+  const decoded = decodeURIComponent(functionName);
+  const matches = functions.filter((f) => f.name === decoded);
+  if (matches.length === 0) return null;
+  if (matches.length === 1) return matches[0];
+
+  if (searchParams) {
+    const paramKeys = [...searchParams.keys()].map((k) => k.toLowerCase());
+    const byParams = matches.find((fn) => {
+      const inputNames = (fn.inputs ?? []).map((i) => i.name.toLowerCase());
+      return inputNames.some((n) => paramKeys.includes(n));
+    });
+    if (byParams) return byParams;
+  }
+
+  return matches[0];
+}
+
 export function enrichFunctions(
   promptFunctions: ContractFunctionDescription[] = [],
   abi: unknown,
 ): ContractFunctionDescription[] {
   const abiFns = extractAbiFunctions(abi);
-
-  const namesMatch = (
-    a: ContractFunctionParam[] = [],
-    b: AbiInput[] = [],
-  ): boolean => {
-    if (a.length !== b.length) return false;
-    const aNames = a
-      .map((i) => i.name)
-      .sort()
-      .join(",");
-    const bNames = b
-      .map((i) => i.name)
-      .sort()
-      .join(",");
-    return aNames === bNames;
-  };
 
   const byIndex = (
     a: ContractFunctionParam,
@@ -225,7 +305,7 @@ export function enrichFunctions(
   return promptFunctions.map((fn) => {
     const sameName = abiFns.filter((abiFn) => abiFn.name === fn.name);
     const match =
-      sameName.find((abiFn) => namesMatch(fn.inputs, abiFn.inputs)) ??
+      sameName.find((abiFn) => paramNamesMatch(fn.inputs, abiFn.inputs)) ??
       sameName[0];
 
     // The upstream returns inputs/outputs with scrambled order; sort by `index`
@@ -250,12 +330,7 @@ export function enrichFunctions(
     // Prefer the prompt's own tag/description classification — it's the
     // authoritative signal from upstream. Fall back to the ABI match, and
     // only then to "nonpayable" as a last resort.
-    const promptClassification = classifyFromPrompt(fn);
-    const stateMutability =
-      promptClassification ??
-      match?.stateMutability ??
-      fn.stateMutability ??
-      "nonpayable";
+    const stateMutability = resolveFunctionMutability(fn, match);
 
     return {
       ...fn,

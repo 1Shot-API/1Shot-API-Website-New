@@ -19,7 +19,26 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 - Public relayer API reference: https://www.1shotapi.com/docs/api-reference/public-relayer
 - Developer platform solution: https://www.1shotapi.com/solutions/devplatform
 - Conduit solution: https://www.1shotapi.com/solutions/conduit
-- Prompt library: https://www.1shotapi.com/1shotprompts
+- Prompt library: https://www.1shotapi.com/1shotprompts (send `Accept: text/markdown` for agent-readable search/detail/function docs)
+
+## 1Shot Prompts (markdown content negotiation)
+
+Request markdown with header `Accept: text/markdown` on `/1shotprompts` routes. HTML remains the default without that header.
+
+- Gallery search: `GET /1shotprompts?search={query}` (optional `page`, `chainId`, `tag`)
+- Prompt detail: `GET /1shotprompts/{id}`
+- Function detail: `GET /1shotprompts/{id}/{functionName}`
+- Write calldata encoding: append input param names as query params on write function URLs; response includes ABI-encoded `calldata`
+
+Examples:
+
+```bash
+curl -H "Accept: text/markdown" "https://www.1shotapi.com/1shotprompts?search=uniswap"
+curl -H "Accept: text/markdown" "https://www.1shotapi.com/1shotprompts/{id}"
+curl -H "Accept: text/markdown" "https://www.1shotapi.com/1shotprompts/{id}/transfer?to=0x...&amount=1000000"
+```
+
+Alternative JSON interface: WebMCP tools `search_1shot_prompts` and `get_1shot_prompt` (registered in the browser on page load).
 
 ## MCP server (agent tool discovery)
 
