@@ -79,6 +79,10 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
         label: "First Transaction",
         href: "/docs/relayer/get-started/first-json-rpc-call",
       },
+      {
+        label: "Permission Context",
+        href: "/docs/relayer/get-started/permission-context",
+      },
       { label: "Error Handling", href: "/docs/relayer/get-started/error-handling" },
     ],
   },
@@ -838,56 +842,185 @@ server.waitForPayLinkPayment(payLinkId).match(
   "/docs/relayer/get-started/overview": {
     title: "Public Relayer: Supported Networks",
     description:
-      "View supported networks and accepted payment tokens for the 1Shot Public Relayer.",
+      "View supported mainnet and testnet networks and accepted payment tokens for the 1Shot Public Relayer.",
     category: "Public Relayer",
+    descriptionEmphasisLines: [
+      {
+        label: "Mainnet",
+        text: "https://relayer.1shotapi.com/relayers",
+        href: "https://relayer.1shotapi.com/relayers",
+      },
+      {
+        label: "Testnet",
+        text: "https://relayer.1shotapi.dev/relayers",
+        href: "https://relayer.1shotapi.dev/relayers",
+      },
+    ],
     sections: [
       {
         heading: "How to use this table",
         paragraphs: [
           "Use this matrix to choose a chain and payment token pair before building your transaction bundle.",
           "Always confirm live support with `relayer_getCapabilities`, then choose a token and chain combination that matches your user flow.",
+          "For development, use the **testnet relayer** (`relayer.1shotapi.dev`) with **Base Sepolia (84532)** (recommended — lower gas) or **Ethereum Sepolia (11155111)**. Production flows use `relayer.1shotapi.com` with mainnet chain ids.",
+          "The chain is selected via `relayer_getCapabilities` params — there is no network switch on the URL path. Using the wrong endpoint for your chain id causes silent failures or empty responses.",
+        ],
+        cards: [
+          {
+            title: "First JSON-RPC Call",
+            description:
+              "Runnable Base Sepolia example against the dev relayer with full TypeScript source.",
+            href: "/docs/relayer/get-started/first-json-rpc-call",
+          },
+          {
+            title: "Gas Abstraction Quickstart",
+            description: "End-to-end EIP-7710 flow with environment matrix and integration rules.",
+            href: "/docs/quickstarts/gas-sponsorship-eip7710",
+          },
         ],
       },
     ],
   },
   "/docs/relayer/get-started/first-json-rpc-call": {
     title: "Public Relayer: First JSON-RPC Call",
-    description: "Submit a baseline call against the public relayer endpoint.",
+    description:
+      "Verify connectivity and run an end-to-end gas-abstracted transaction on the testnet relayer.",
     category: "Public Relayer",
+    descriptionEmphasisLines: [
+      {
+        label: "Testnet",
+        text: "https://relayer.1shotapi.dev/relayers",
+        href: "https://relayer.1shotapi.dev/relayers",
+      },
+    ],
     sections: [
       {
         heading: "Purpose",
         paragraphs: [
-          "Verify endpoint connectivity and payload shape with a minimal JSON-RPC request.",
+          "Confirm endpoint connectivity and JSON-RPC payload shape before building your own integration. The embedded TypeScript examples below default to the **dev relayer** and **Base Sepolia (84532)**.",
         ],
       },
       {
-        heading: "Draft content to add",
+        heading: "Verify connectivity",
+        paragraphs: [
+          "Start with `relayer_getCapabilities` on the dev endpoint. Base Sepolia chain id is `84532`.",
+        ],
+        codeBlocks: [
+          {
+            label: "Capabilities check (Base Sepolia, dev relayer)",
+            language: "bash",
+            code: `curl -X POST "https://relayer.1shotapi.dev/relayers" \\
+  -H "Content-Type: application/json" \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getCapabilities","params":["84532"]}' | jq`,
+          },
+        ],
+      },
+      {
+        heading: "Common mistakes",
         bullets: [
-          "Endpoint URL and method",
-          "Sample request payload",
-          "Sample response payload",
-          "Common schema mistakes",
+          "Using `relayer.1shotapi.com` for Sepolia or Base Sepolia — testnet chains require `relayer.1shotapi.dev`.",
+          "Using `relayer.1shotapi.dev` for mainnet chain ids — production chains require `relayer.1shotapi.com`.",
+          "Including `delegationSecret` on estimate calls — omit it on estimate; include the same app-level secret on send only.",
+          "Passing chain id in the URL path instead of in `relayer_getCapabilities` params.",
+          "Mixing positional and object parameter shapes across methods — check the OpenRPC spec for each method.",
+        ],
+      },
+      {
+        heading: "Next steps",
+        paragraphs: [
+          "After a successful capabilities call, follow the Gas Abstraction quickstart for the full capabilities → fee → sign → send → track flow.",
+        ],
+        cards: [
+          {
+            title: "Gas Abstraction Quickstart",
+            description: "Full EIP-7710 integration guide with critical rules and interactive widgets.",
+            href: "/docs/quickstarts/gas-sponsorship-eip7710",
+          },
         ],
       },
     ],
   },
   "/docs/relayer/get-started/permission-context": {
     title: "Public Relayer: Permission Context",
-    description: "Understand and validate EIP-7715/EIP-7710 permission context payloads.",
+    description:
+      "Format signed EIP-7710 delegations for the relayer `permissionContext` field.",
     category: "Public Relayer",
     sections: [
       {
-        heading: "Purpose",
-        paragraphs: ["Define required permission-bound fields before relay execution."],
+        heading: "What permissionContext is",
+        paragraphs: [
+          "Each entry in `transactions[].permissionContext` is a signed delegation object in the relayer's JSON format. The relayer uses this to redeem your user's permission on-chain.",
+          "This is the most common first-integration mistake: the relayer expects **structured JSON delegation objects**, not ABI-encoded hex from `encodeDelegations()`.",
+        ],
       },
       {
-        heading: "Draft content to add",
+        heading: "Use toRelayerJson(), not encodeDelegations()",
         bullets: [
-          "Scope, expiry, and amount controls",
-          "User-signature requirements",
-          "Validation pipeline",
-          "Failure modes and rejection reasons",
+          "`encodeDelegations()` produces ABI hex for on-chain redemption contracts — do **not** pass this to the relayer.",
+          "Use a `toRelayerJson()` helper that converts `bigint` values to `0x`-prefixed hex and `Uint8Array` values with `bytesToHex`.",
+          "See `/examples/relayer-first-json-rpc-call.ts` for a working implementation.",
+        ],
+      },
+      {
+        heading: "Required delegation fields",
+        bullets: [
+          "`delegate` — must equal `targetAddress` from `relayer_getCapabilities` for the chain. Mismatch causes silent redemption failure.",
+          "`delegator` — the smart account address (typically the user's EIP-7702 upgraded EOA).",
+          "`authority` — parent delegation hash, or `0x000…000` for a root delegation.",
+          "`caveats` — scope enforcers (amount limits, function selectors, expiry).",
+          "`salt` — fresh random 32-byte hex per delegation (never reuse).",
+          "`signature` — hex signature from `smartAccount.signDelegation()`.",
+        ],
+      },
+      {
+        heading: "Minimal permissionContext shape",
+        codeBlocks: [
+          {
+            label: "Single delegation in send payload",
+            language: "javascript",
+            code: `"permissionContext": [{
+  "delegate": "<targetAddress from relayer_getCapabilities>",
+  "delegator": "<smart account address>",
+  "authority": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "caveats": [],
+  "salt": "<fresh 32-byte hex>",
+  "signature": "<hex>"
+}]`,
+          },
+        ],
+        trailParagraphs: [
+          "When creating the delegation with `@metamask/smart-accounts-kit`, set `to: targetAddress` in `createDelegation()`. The leaf `delegate` field in the signed output must match that address.",
+        ],
+      },
+      {
+        heading: "Protect reusable delegations with delegationSecret",
+        paragraphs: [
+          "Delegations are designed to be reusable on-chain. After a transaction is mined, the signed delegation remains visible in chain data. Without protection, a third party could copy that delegation and submit a new relayer request that spends the same permission maliciously — especially when caveats are broad.",
+          "Pass an optional top-level `delegationSecret` on `relayer_send7710Transaction` and `relayer_send7710TransactionMultichain` send params (omit on estimate). It is **not** part of the delegation signature and never appears on-chain.",
+        ],
+        bullets: [
+          "Pick one app-level secret (10–1024 characters), unrelated to delegation fields. Reuse the same value for every submission from your integration — not one secret per delegation.",
+          "On the first send with a given delegation + secret, the relayer stores both hashes. Later sends with the same delegation succeed only when the secret matches.",
+          "If the delegation is already bound and the secret does not match, the relayer rejects the request (`4216` Delegation Secret Mismatch).",
+          "If you omit `delegationSecret`, unbound delegations are accepted; delegations already bound to a secret are rejected until you supply the matching secret.",
+          "Tightly scoped delegations (narrow caveats, short expiry) reduce replay risk, but `delegationSecret` is still recommended for open or long-lived permissions.",
+        ],
+        codeBlocks: [
+          {
+            label: "Send param (same secret on every submission)",
+            language: "javascript",
+            code: `"delegationSecret": "ChooseYourOwnSecretValueAndReuseItButDon'tRevealIt"`,
+          },
+        ],
+      },
+      {
+        heading: "Related docs",
+        cards: [
+          {
+            title: "Gas Abstraction Quickstart",
+            description: "Full send bundle with fee-first executions and permission context.",
+            href: "/docs/quickstarts/gas-sponsorship-eip7710",
+          },
         ],
       },
     ],
@@ -900,17 +1033,65 @@ server.waitForPayLinkPayment(payLinkId).match(
       {
         heading: "Purpose",
         paragraphs: [
-          "Map JSON-RPC errors and execution outcomes to retry, abort, or user-action flows.",
+          "Map JSON-RPC errors and execution outcomes to retry, abort, or user-action flows. Relayer business errors return numeric codes in the JSON-RPC error object; execution status uses numeric status codes in `relayer_getStatus` results.",
         ],
       },
       {
-        heading: "Common error handling",
+        heading: "Relayer error codes",
         bullets: [
-          "`4200 Insufficient Payment`: increase fee scope/value and re-sign.",
-          "`4202 Unsupported Payment Token`: choose token from `relayer_getCapabilities`.",
-          "`4204 Quote Expired`: refresh `relayer_getFeeData` and resubmit with fresh `context`.",
-          "`4210 Invalid Authorization List`: provide at most one authorization entry and verify nonce.",
-          "`4211 Simulation Failed`: inspect returned data/revert details and adjust call payload or scope.",
+          "`4200` Insufficient Payment — increase `feeAmount`; never go below `minFee` from capabilities/fee data.",
+          "`4201` Invalid Signature — re-sign with fresh `salt`; ensure signer matches `delegator`.",
+          "`4202` Unsupported Payment Token — pick a token from `relayer_getCapabilities`.",
+          "`4204` Quote Expired — re-fetch `relayer_getFeeData` or re-estimate, re-sign, and resubmit within the ~45s validity window.",
+          "`4206` Unsupported Chain — confirm chain appears in capabilities for the correct endpoint (mainnet vs dev).",
+          "`4209` Unsupported Capability — adjust delegation scope/caveats.",
+          "`4210` Invalid Authorization List — at most one `authorizationList` entry; verify EIP-7702 `nonce` is current.",
+          "`4211` Simulation Failed — relayer pre-simulates; inspect revert `data` and fix call payload or scope.",
+          "`4216` Delegation Secret Mismatch — delegation was previously bound to a different `delegationSecret`; resubmit with the original secret or sign a fresh delegation.",
+        ],
+      },
+      {
+        heading: "Operational retry guidance",
+        bullets: [
+          "**Quote expiry loop:** if signing takes longer than ~45 seconds, fetch a fresh `context` from estimate or `relayer_getFeeData`, update the fee execution amount if needed, re-sign the delegation, and send immediately.",
+          "**Intermittent HTTP 404 on send:** the relayer may occasionally return 404 with no body under load. Retry the same payload with exponential backoff before assuming a client bug.",
+          "**In-flight transaction limit:** submitting multiple delegated actions in quick succession may hit an in-flight limit. Serialize submissions or add backoff between sends from the same delegator.",
+          "**Rate limits:** JSON-RPC may return `Rate Limit Exceeded`. Back off and retry; exact limits are not published — design for at-most-once send with idempotent task tracking.",
+          "**destinationUrl validation:** an invalid `destinationUrl` (for example trailing-slash mismatch) rejects the entire bundle. Validate URL format before send.",
+        ],
+      },
+      {
+        heading: "Webhook verification",
+        paragraphs: [
+          "The permissionless relayer signs webhook events with Ed25519. Fetch JWKS from `https://relayer.1shotapi.com/.well-known/jwks.json` (mainnet) or `https://relayer.1shotapi.dev/.well-known/jwks.json` (testnet).",
+          "To verify: remove the `signature` field from the event, serialize the remainder with stable sorted-key JSON, and verify Ed25519 over UTF-8 bytes using the public key matching `keyId`.",
+        ],
+        bullets: [
+          "Live webhook payload shape: `{ type, data: { id, chainId, receipt, hash, ... }, signature, keyId }`. `type: 0` indicates confirmed; `type: 4` indicates pending.",
+          "Do not use Dev Platform webhook samples for the permissionless relayer — payload shape and signing differ.",
+          "Treat Confirmed (`relayer_getStatus` status `200` or webhook confirmed type) as the public boundary for success/paid wording.",
+        ],
+        codeBlocks: [
+          {
+            label: "Node.js verification sketch",
+            language: "javascript",
+            code: `import { createPublicKey, verify } from "node:crypto";
+
+function verifyRelayerWebhook(event, publicKeyJwk) {
+  const { signature, ...payload } = event;
+  const message = Buffer.from(JSON.stringify(payload), "utf8");
+  const key = createPublicKey({ key: publicKeyJwk, format: "jwk" });
+  return verify(null, message, key, Buffer.from(signature, "base64url"));
+}`,
+          },
+        ],
+      },
+      {
+        heading: "Status polling errors",
+        bullets: [
+          "Use `result.receipt.transactionHash` for confirmed transactions — top-level `result.hash` is often empty on Confirmed (200).",
+          "On Confirmed, `receipt.blockHash` and `receipt.blockNumber` may be unset; `receipt.transactionHash` is authoritative.",
+          "Status codes are numeric: 100 Pending, 110 Submitted, 200 Confirmed, 400 Rejected, 500 Reverted.",
         ],
       },
     ],
@@ -1012,7 +1193,80 @@ server.waitForPayLinkPayment(payLinkId).match(
     title: "Quickstart: Gas Abstraction (EIP-7710)",
     description: "Run a minimal gas-sponsorship flow through the public relayer.",
     category: "Quickstart",
+    descriptionEmphasisLines: [
+      {
+        label: "Mainnet",
+        text: "https://relayer.1shotapi.com/relayers",
+        href: "https://relayer.1shotapi.com/relayers",
+      },
+      {
+        label: "Testnet",
+        text: "https://relayer.1shotapi.dev/relayers",
+        href: "https://relayer.1shotapi.dev/relayers",
+      },
+    ],
     sections: [
+      {
+        heading: "Environments and endpoints",
+        paragraphs: [
+          "The Public Relayer has two JSON-RPC endpoints. Chain selection happens via `relayer_getCapabilities` params — not via a path on the URL.",
+          "ERC-7710 gas abstraction uses the **permissionless Public Relayer JSON-RPC** (`relayer_*` methods). The authenticated **Dev Platform REST API** is a separate surface with different method names — do not mix them. See [Dev Platform: Get Started](/docs/dev-platform/get-started/overview) for REST integration.",
+        ],
+        bullets: [
+          "**Production** — `https://relayer.1shotapi.com/relayers` — mainnet chains (Ethereum 1, Base 8453, …). Use for production mainnet flows.",
+          "**Development** — `https://relayer.1shotapi.dev/relayers` — testnet chains: Base Sepolia (84532, recommended), Ethereum Sepolia (11155111). Use for development and CI scripts.",
+          "See [Supported Networks](/docs/relayer/get-started/overview) for the full chain matrix.",
+        ],
+      },
+      {
+        heading: "Critical integration rules",
+        orderedBullets: [
+          "**`targetAddress` is the delegation `to`** — fetch from `relayer_getCapabilities`; the leaf delegation `delegate` must equal `targetAddress`. Any mismatch causes silent redemption failure.",
+          "**`permissionContext` is relayer JSON, not ABI hex** — pass signed delegation objects via `toRelayerJson()`; do **not** use `encodeDelegations()` output. See [Permission Context](/docs/relayer/get-started/permission-context).",
+          "**Fee execution must be in `executions`** — include an in-band ERC-20 `transfer` to `feeCollector` as `executions[0]`, then your work call as `executions[1]`, both in one redemption bundle.",
+          "**`authorizationList`** — optional top-level param on send; at most **one** entry; required for first-use EIP-7702 upgrade; omit for browser EIP-7715 wallet flows.",
+          "**Quote expiry (~45s)** — if signing takes too long, re-fetch fee/estimate `context`, update fee amount if needed, re-sign, and send immediately.",
+          "**Fee slippage buffer** — when using pre-bundle `relayer_getFeeData`, use `feeAmount = max(estimated, minFee) + buffer`, or prefer Step 2 Option B estimate immediately before send. Both estimate and relayer_getFeeData return a `context` value. This serves as a lock for the quoted price, good for about 30 seconds. Return the context value verbatim to relayer_send7710Transaction to assure the fee is locked.",
+          "**`delegationSecret` (recommended)** — pass the same app-level secret (10–1024 chars) on every send to bind delegations to your integration. Omit on estimate. See [Permission Context: delegationSecret](/docs/relayer/get-started/permission-context).",
+        ],
+      },
+      {
+        heading: "Complete runnable example",
+        paragraphs: [
+          "The [First JSON-RPC Call](/docs/relayer/get-started/first-json-rpc-call) page embeds full TypeScript examples that default to the dev relayer and Base Sepolia. Source: `/examples/relayer-first-json-rpc-call.ts`.",
+        ],
+        codeBlocks: [
+          {
+            label: "Minimal send shape (fee transfer first, then work)",
+            language: "javascript",
+            code: `{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "relayer_send7710Transaction",
+  "params": {
+    "chainId": "8453",
+    "context": "<context from relayer_getFeeData or estimate>",
+    "destinationUrl": "https://my-app.example.com/relayer-webhook",
+    "delegationSecret": "ChooseYourOwnSecretValueAndReuseItButDon'tRevealIt",
+    "transactions": [{
+      "permissionContext": [{
+        "delegate": "<targetAddress>",
+        "delegator": "<smart account>",
+        "authority": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "caveats": [],
+        "salt": "<fresh 32-byte hex>",
+        "signature": "<hex>"
+      }],
+      "executions": [
+        { "target": "<erc20>", "value": "0", "data": "<fee transfer to feeCollector>" },
+        { "target": "<work contract>", "value": "0", "data": "<work calldata>" }
+      ]
+    }]
+  }
+}`,
+          },
+        ],
+      },
       {
         heading: "Why Use the 1Shot Public Relayer",
         paragraphs: [
@@ -1025,6 +1279,7 @@ server.waitForPayLinkPayment(payLinkId).match(
         heading: "What you need before starting",
         bullets: [
           "A target chain supported by the relayer and an accepted ERC-20 payment token for that chain.",
+          "The correct relayer endpoint for your environment (mainnet → `.com`, testnet → `.dev`).",
           "A signer that can produce EIP-7702 authorization and delegation signatures (commonly via `@metamask/smart-accounts-kit`).",
           "A transaction intent to execute (token transfer, app action, or contract call) and a rough gas estimate.",
           "A webhook endpoint (`destinationUrl`) if you want near real-time status updates without polling.",
@@ -1037,8 +1292,9 @@ server.waitForPayLinkPayment(payLinkId).match(
         ],
         bullets: [
           "Do not hardcode payment tokens; pick from the returned token list for the selected chain.",
-          "Use the returned `targetAddress` as the delegation `to` address. If this does not match, redemption will fail.",
+          "Use the returned `targetAddress` as the delegation `to` address and as the leaf `delegate` in `permissionContext`. If this does not match, redemption will fail silently.",
           "Cache capabilities for the session and refresh periodically.",
+          "If capabilities return empty `{}` for a chain (reported on Base mainnet), verify endpoint/chain pairing or fall back to `relayer_getFeeData` to confirm support.",
         ],
       },
       {
@@ -1050,8 +1306,9 @@ server.waitForPayLinkPayment(payLinkId).match(
         ],
         bullets: [
           "Estimate execution gas and convert native gas cost to payment-token amount using `rate`.",
-          "Apply the floor: `feeAmount = max(convertedFee, minFee)`.",
+          "Apply the floor: `feeAmount = max(convertedFee, minFee)`. Add a slippage buffer if signing may take more than a few seconds.",
           "Treat quotes past `expiry` as stale and fetch a fresh quote before signing/submitting.",
+          "The `decimals` field in token data may arrive as a number or string — normalize defensively before arithmetic.",
         ],
       },
       {
@@ -1064,7 +1321,7 @@ server.waitForPayLinkPayment(payLinkId).match(
           "Fee on chain A and work on chain B (or atomic multi-chain batch) → `relayer_estimate7710TransactionMultichain`.",
           "`success` — check before send; validation and simulation failures return `error` in the result body (not always a JSON-RPC error).",
           "`requiredPaymentAmount` — fee in payment-token atoms, floored at chain/token `minFee`.",
-          "`gasUsed` — map of chain id → summed gas units (decimal strings).",
+          "`gasUsed` — map of chain id → summed gas units (decimal strings). Do not call `.toString()` on the object — iterate keys.",
           "`context` — signed price-lock quote for single-chain send; pass as `params.context` on send.",
           "`contextByChainId` — per-chain signed quotes for multichain send; set `params[i].context = contextByChainId[params[i].chainId]`.",
         ],
@@ -1082,12 +1339,15 @@ server.waitForPayLinkPayment(payLinkId).match(
         heading: "Step 3: Build and send the transaction bundle",
         paragraphs: [
           "Use `relayer_send7710Transaction` for same-chain fee + execution, or `relayer_send7710TransactionMultichain` when fee payment and execution happen across chains.",
+          "The send payload nests signed delegations and encoded calls under `transactions[{ permissionContext, executions }]`.",
         ],
         bullets: [
           "Initialize a `7702StatelessDelegator` smart account representation for the signer.",
           "Browser EIP-7715 flow: the wallet handles EIP-7702 upgrade and authorization; do not add `authorizationList` to the relayer payload. Local/script signers may include one `authorizationList` entry on first use.",
-          "Create and sign a delegation scoped to required actions and amounts (fee transfer plus work call).",
-          "Submit `transactions` with permission context and encoded executions; include the signed `context` from Step 2 (Option B) estimate when available (`result.context` or `result.contextByChainId[chainId]`). Fall back to Step 2 (Option A) `relayer_getFeeData` only for pre-bundle rough quotes.",
+          "Create and sign a delegation scoped to required actions and amounts (fee transfer plus work call). Set `to: targetAddress` in `createDelegation()`.",
+          "Build `executions` with fee transfer to `feeCollector` **first**, then the work call. See [Permission Context](/docs/relayer/get-started/permission-context).",
+          "Submit `transactions` with `permissionContext` (relayer JSON delegations) and encoded `executions`; include the signed `context` from Step 2 (Option B) estimate when available (`result.context` or `result.contextByChainId[chainId]`). Fall back to Step 2 (Option A) `relayer_getFeeData` only for pre-bundle rough quotes.",
+          "Include `delegationSecret` on send (same value for all submissions from your app; omit on estimate) to prevent third parties from replaying delegations copied from chain data. See [Permission Context](/docs/relayer/get-started/permission-context).",
           "Prefer setting `destinationUrl` so relayer status is pushed to you instead of polled.",
         ],
       },
@@ -1095,20 +1355,24 @@ server.waitForPayLinkPayment(payLinkId).match(
         heading: "Step 4: Track execution to terminal state",
         paragraphs: [
           "Submission returns `TaskId` (or `TaskId[]` for multichain). Track each task until terminal success/failure.",
+          "Treat **Confirmed (status 200)** via webhook or `relayer_getStatus` as the public boundary for success/paid wording.",
         ],
         bullets: [
-          "Preferred path: receive signed webhook events and verify Ed25519 signatures against relayer JWKS.",
-          "Polling fallback: call `relayer_getStatus` every 2-3 seconds and stop on terminal statuses.",
-          "Operational status shape: Pending/Submitted are non-terminal; Confirmed/Rejected/Reverted are terminal.",
+          "Preferred path: receive signed webhook events at `destinationUrl` and verify Ed25519 signatures against relayer JWKS. See [Error Handling: Webhook verification](/docs/relayer/get-started/error-handling).",
+          "Polling fallback: call `relayer_getStatus` with `{ id, logs }` every 2–3 seconds until terminal.",
+          "Status codes are numeric: **100** Pending (non-terminal), **110** Submitted (non-terminal, may include top-level `hash`), **200** Confirmed (terminal — use `receipt.transactionHash`), **400** Rejected (terminal, `message`), **500** Reverted (terminal, `data`).",
+          "On Confirmed, `receipt.blockHash` and `receipt.blockNumber` may be unset; **`receipt.transactionHash` is authoritative**.",
         ],
       },
       {
         heading: "Implementation checklist",
         bullets: [
+          "Match relayer endpoint to environment: `.com` for mainnet, `.dev` for Sepolia/Base Sepolia.",
           "Always use fresh delegation salt values to avoid replay collisions.",
           "Serialize bigint/byte values to JSON-safe hex before sending JSON-RPC payloads.",
           "Scope permissions narrowly (amount, token, target function) and avoid overbroad allowances.",
           "Use webhooks in production for scale, and verify each event signature before accepting state transitions.",
+          "Reuse one `delegationSecret` per integration on every send; store it server-side, never in client-visible code or on-chain.",
           "Log task IDs and terminal outcomes with enough context for support/debugging.",
         ],
       },
@@ -1241,9 +1505,28 @@ server.waitForPayLinkPayment(payLinkId).match(
   "/docs/api-reference/public-relayer": {
     title: "Public Relayer API Reference",
     description:
-      "OpenRPC-based reference for the permissionless public relayer JSON-RPC surface (POST /relayers on the spec’s server entry).",
+      "OpenRPC-based reference for the permissionless public relayer JSON-RPC surface (POST /relayers on the spec’s server entry). See Supported Networks for the mainnet vs testnet endpoint matrix and the Gas Abstraction quickstart for integration rules.",
     category: "API Reference",
-    sections: [],
+    sections: [
+      {
+        heading: "Before you integrate",
+        paragraphs: [
+          "The Public Relayer has two endpoints: production mainnet chains use `https://relayer.1shotapi.com/relayers`; testnet chains (Base Sepolia, Ethereum Sepolia) use `https://relayer.1shotapi.dev/relayers`. Chain selection is via method params, not the URL path.",
+        ],
+        cards: [
+          {
+            title: "Supported Networks",
+            description: "Mainnet and testnet chain matrix with relayer URLs.",
+            href: "/docs/relayer/get-started/overview",
+          },
+          {
+            title: "Gas Abstraction Quickstart",
+            description: "End-to-end EIP-7710 flow with critical integration rules.",
+            href: "/docs/quickstarts/gas-sponsorship-eip7710",
+          },
+        ],
+      },
+    ],
     descriptionEmphasisLines: [
       {
         label: "Mainnet",

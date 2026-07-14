@@ -10,7 +10,12 @@ import {
 } from "viem";
 import type { Address } from "viem";
 import { CopyCommandRow } from "./CopyCommandRow";
-import { ChainSelector, type ChainSelectorOption } from "./ChainSelector";
+import { ChainSelector } from "./ChainSelector";
+import {
+  RELAYER_CHAIN_OPTIONS,
+  RELAYER_DELEGATION_SECRET_EXAMPLE,
+  relayerUrlForChain,
+} from "../lib/relayer-env";
 import { RelayerBundlePlanNote } from "./RelayerBundlePlanNote";
 import {
   buildEstimateBodyFromSend,
@@ -35,29 +40,8 @@ import {
 } from "./relayerWalletUtils";
 import { useRelayerMetaMaskWallet } from "./useRelayerMetaMaskWallet";
 
-const RELAYER_URL_PROD = "https://relayer.1shotapi.com/relayers";
-const RELAYER_URL_DEV = "https://relayer.1shotapi.dev/relayers";
-const TESTNET_CHAIN_IDS = new Set(["11155111", "84532"]);
 const RELAYER_STATUS_URL_STORAGE_KEY = "relayerStatusLookup:lastUrl";
 const RELAYER_STATUS_URL_EVENT = "relayer-status-url-updated";
-
-const CHAIN_OPTIONS: ChainSelectorOption[] = [
-  { id: "1", label: "Ethereum", logo: "/images/logos/networks/ethereum-eth-logo.png" },
-  { id: "59144", label: "Linea", logo: "/images/logos/networks/linea-logo.png" },
-  { id: "42161", label: "Arbitrum", logo: "/images/logos/networks/arbitrum-logo.png" },
-  { id: "10", label: "Optimism", logo: "/images/logos/networks/optimism-logo.png" },
-  { id: "56", label: "BSC", logo: "/images/logos/networks/binance-logo.png" },
-  { id: "8453", label: "Base", logo: "/images/logos/networks/coinbase-base-logo.png" },
-  { id: "137", label: "Polygon", logo: "/images/logos/networks/polygon-logo.png" },
-  { id: "146", label: "Sonic", logo: "/images/logos/networks/Sonic-logo.jpg" },
-  { id: "143", label: "Monad", logo: "/images/logos/networks/monad-logo.png" },
-  { id: "11155111", label: "Sepolia", logo: "/images/logos/networks/ethereum-eth-logo.png" },
-  { id: "84532", label: "Base Sepolia", logo: "/images/logos/networks/coinbase-base-logo.png" },
-];
-
-function relayerUrlForChain(chainId: string): string {
-  return TESTNET_CHAIN_IDS.has(chainId) ? RELAYER_URL_DEV : RELAYER_URL_PROD;
-}
 
 async function rpc<T>(url: string, method: string, params: unknown): Promise<T> {
   const res = await fetch(url, {
@@ -117,7 +101,7 @@ export function RelayerDelegationBuilder() {
 
   const relayerUrl = useMemo(() => relayerUrlForChain(chainId), [chainId]);
   const selectedChain =
-    CHAIN_OPTIONS.find((option) => option.id === chainId) ?? CHAIN_OPTIONS[0];
+    RELAYER_CHAIN_OPTIONS.find((option) => option.id === chainId) ?? RELAYER_CHAIN_OPTIONS[0];
   const selectedToken = tokens.find(
     (token) => token.address.toLowerCase() === tokenAddress.toLowerCase(),
   );
@@ -307,6 +291,7 @@ export function RelayerDelegationBuilder() {
         params: {
           chainId,
           ...(feeData.context ? { context: feeData.context } : {}),
+          delegationSecret: RELAYER_DELEGATION_SECRET_EXAMPLE,
           transactions: [
             {
               permissionContext: decoded.map((delegation) => toRelayerJson(delegation)),
@@ -401,7 +386,7 @@ export function RelayerDelegationBuilder() {
       ) : null}
 
       <div className="grid gap-3 md:grid-cols-[1fr_1fr_180px]">
-        <ChainSelector value={chainId} options={CHAIN_OPTIONS} onChange={setChainId} />
+        <ChainSelector value={chainId} options={RELAYER_CHAIN_OPTIONS} onChange={setChainId} />
         <label className="space-y-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
           Token Selector
           <div className="relative" ref={tokenMenuRef}>

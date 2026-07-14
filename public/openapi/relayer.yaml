@@ -18,6 +18,12 @@ servers:
 tags:
   - name: Health
     description: Health and info
+  - name: Well-known
+    description: |
+      RFC 7517 JWKS (webhook signing public keys) and
+      [AGD Core 1.0](https://github.com/1Shot-API/Agent-Governance-Discovery) governance discovery.
+      All relayer responses also include AGD Link Relations 1.0 `Link` headers
+      (`terms-of-service`, `privacy-policy`, `api-governance`).
   - name: Wallets
     description: Pool wallet addresses
   - name: Auth
@@ -58,6 +64,49 @@ paths:
               schema:
                 $ref: "#/components/schemas/RootResponse"
 
+  /.well-known/api-governance:
+    get:
+      tags: [Well-known]
+      summary: Agent Governance Discovery (AGD Core 1.0)
+      description: |
+        Machine-readable governance discovery document per
+        [AGD Core 1.0](https://github.com/1Shot-API/Agent-Governance-Discovery).
+        Returns the operator, Terms of Service, and Privacy Policy URLs so autonomous
+        clients (agents, MCP servers, wallets) can discover governance even when no
+        human visits the website. Every relayer response also carries AGD Link Relations
+        1.0 `Link` headers pointing at the same documents.
+      operationId: getApiGovernance
+      responses:
+        "200":
+          description: AGD Core governance document
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                example: "public, max-age=3600"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgdGovernanceDocument"
+
+  /.well-known/jwks.json:
+    get:
+      tags: [Well-known]
+      summary: JWKS for outbound webhook signatures
+      description: |
+        JSON Web Key Set ([RFC 7517](https://datatracker.ietf.org/doc/html/rfc7517)) for verifying Ed25519 signatures
+        on callback POSTs to `destinationUrl` (same keys as `WEBHOOK_SIGNING_KEYS` in deployment config). Each key
+        uses `kty` **OKP**, `crv` **Ed25519**, `kid` matching the configured key id, and `x` as the base64url-encoded
+        public key (32 raw bytes).
+      operationId: getJwks
+      responses:
+        "200":
+          description: JWKS document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JwksResponse"
+
   /token:
     post:
       tags: [Auth]
@@ -89,6 +138,8 @@ paths:
         - `relayer_sendTransactionMultichain`
         - `relayer_send7710Transaction`
         - `relayer_send7710TransactionMultichain`
+        - `relayer_estimate7710Transaction`
+        - `relayer_estimate7710TransactionMultichain`
         - `relayer_getStatus`
 
         **`relayer_sendTransaction`** validates the execution target `to` for OKX / EIP-7702:
@@ -114,6 +165,8 @@ paths:
                 - $ref: "#/components/schemas/RelayerSendTransactionMultichainRequest"
                 - $ref: "#/components/schemas/RelayerSend7710TransactionRequest"
                 - $ref: "#/components/schemas/RelayerSend7710TransactionMultichainRequest"
+                - $ref: "#/components/schemas/RelayerEstimate7710TransactionRequest"
+                - $ref: "#/components/schemas/RelayerEstimate7710TransactionMultichainRequest"
                 - $ref: "#/components/schemas/RelayerGetStatusRequest"
       responses:
         "200":
@@ -271,6 +324,64 @@ components:
           type: string
           format: uri
 
+    AgdGovernanceDocument:
+      type: object
+      description: |
+        Subset of AGD Core 1.0 fields published by the relayer.
+        See [AGD Core](https://github.com/1Shot-API/Agent-Governance-Discovery/blob/main/docs/agd-core.md).
+      required: [version, operator]
+      properties:
+        version:
+          type: string
+          enum: ["1.0"]
+        operator:
+          type: object
+          required: [name]
+          properties:
+            name:
+              type: string
+              example: "1Shot API"
+            website:
+              type: string
+              format: uri
+              example: "https://1shotapi.com"
+        termsOfService:
+          type: string
+          format: uri
+          example: "https://1shotapi.com/terms-of-service"
+        privacyPolicy:
+          type: string
+          format: uri
+          example: "https://1shotapi.com/privacy-policy"
+
+    JwksResponse:
+      type: object
+      required: [keys]
+      properties:
+        keys:
+          type: array
+          description: Public keys for verifying relayer-issued webhook payloads
+          items:
+            $ref: "#/components/schemas/JwkOkpEd25519"
+
+    JwkOkpEd25519:
+      type: object
+      description: OKP JWK for Ed25519 ([RFC 8037](https://datatracker.ietf.org/doc/html/rfc8037) curve Ed25519)
+      required: [kty, crv, kid, x]
+      properties:
+        kty:
+          type: string
+          enum: [OKP]
+        crv:
+          type: string
+          enum: [Ed25519]
+        kid:
+          type: string
+          description: Key id from relayer configuration (matches webhook signing key id)
+        x:
+          type: string
+          description: Base64url-encoded 32-byte public key (no padding)
+
     # --- Wallets ---
     PoolWalletsResponse:
       type: object
@@ -333,13 +444,14 @@ components:
           type: object
           description: |
             Present on failure. Relayer spec codes include 4209 (UNSUPPORTED_CAPABILITY), 4210
-            (INVALID_AUTHORIZATION_LIST), 4213 (INVALID_TASK_ID), 4214 (DUPLICATE_TASK_ID); see
-            `relayer_sendTransaction` notes on `SendTransactionParam`.
+            (INVALID_AUTHORIZATION_LIST), 4213 (INVALID_TASK_ID), 4214 (DUPLICATE_TASK_ID), 4215
+            (SANCTIONED_ADDRESS), 4216 (DELEGATION_SECRET_MISMATCH); see `relayer_sendTransaction` notes on `SendTransactionParam`.
           properties:
             code:
               type: integer
             message:
               type: string
+            data: {}
 
     # --- Relayer: exchange rate ---
     RelayerExchangeRateRequest:
@@ -544,7 +656,7 @@ components:
       type: object
       description: |
         ERC-7710-style delegated executions for a single chain. At least one execution must pay the relayer
-        (transfer to the chain fee collector address from `relayer_getCapabilities`). `transactions` groups delegation chains with their inner calls.
+        (ERC-20 `transfer`, `transferFrom`, or EIP-3009 `transferWithAuthorization` to the chain fee collector from `relayer_getCapabilities`, or native send to that address). `transactions` groups delegation chains with their inner calls.
       required: [chainId, transactions]
       properties:
         chainId:
@@ -568,12 +680,25 @@ components:
           type: string
           maxLength: 256
           description: Optional webhook URL for status callbacks
+        memo:
+          type: string
+          maxLength: 256
+          description: Optional opaque memo returned by relayer_getStatus when set (7710 send only)
+        delegationSecret:
+          type: string
+          minLength: 10
+          maxLength: 1024
+          description: |
+            Optional on send (recommended for open delegations). One app-level secret reused on
+            all submissions from the same client — not one secret per delegation. When provided,
+            binds delegations against on-chain replay. When omitted, unbound delegations are
+            accepted without binding; bound delegations are rejected. Omitted on estimate.
 
     DelegatedTransaction7710:
       type: object
-      required: [delegation, executions]
+      required: [permissionContext, executions]
       properties:
-        delegation:
+        permissionContext:
           type: array
           description: Delegation chain (permission context); root is conventionally last in the array
           items:
@@ -646,6 +771,74 @@ components:
           items:
             $ref: "#/components/schemas/Send7710TransactionParam"
 
+    RelayerEstimate7710TransactionRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_estimate7710Transaction"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          $ref: "#/components/schemas/Send7710TransactionParam"
+
+    RelayerEstimate7710TransactionMultichainRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_estimate7710TransactionMultichain"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: array
+          items:
+            $ref: "#/components/schemas/Send7710TransactionParam"
+
+    Estimate7710TransactionResult:
+      type: object
+      required: [success, gasUsed]
+      properties:
+        success:
+          type: boolean
+        paymentTokenAddress:
+          type: string
+          description: First parsed relayer payment token (when success).
+        paymentChain:
+          type: integer
+          description: Chain id of paymentTokenAddress (when success).
+        gasUsed:
+          type: object
+          description: Per-chain sum of 1Shot gas units (decimal string values), keyed by chain id string.
+          additionalProperties:
+            type: string
+        requiredPaymentAmount:
+          type: string
+          description: Required fee in paymentTokenAddress smallest units (when success); at least the chain/token minFee.
+        context:
+          type: string
+          description: Serialized signed price quote for the first payment chain; pass as params.context on send7710 to honor this estimate.
+        contextByChainId:
+          type: object
+          description: Map chain id string to serialized signed quote; for multichain send, set each params entry's context from this map.
+          additionalProperties:
+            type: string
+        error:
+          type: string
+          description: Present when success is false.
+
     # --- Relayer: get status (single id + logs; result is one Status variant per spec) ---
     RelayerGetStatusRequest:
       type: object
@@ -698,6 +891,10 @@ components:
         status:
           type: integer
           description: 100=Pending, 110=Submitted, 200=Confirmed, 400=Rejected, 500=Reverted
+        memo:
+          type: string
+          maxLength: 256
+          description: Present when the intent included a relayer_send7710Transaction memo; omitted otherwise (never null)
 
     PendingStatus:
       allOf:
@@ -1073,6 +1270,14 @@ components:
           type: integer
         gasPrice:
           type: string
+        feeCollector:
+          type: string
+          description: |
+            EVM address that receives relayer fees for this chain (same semantics as `Capability.feeCollector`).
+        targetAddress:
+          type: string
+          description: |
+            1Shot Target wallet for this chain when the chain supports ERC-7710 / delegation (`delegationManager` configured); omitted otherwise. First delegation in `relayer_send7710Transaction` must delegate to this address.
         context:
           type: string
 
@@ -1088,7 +1293,11 @@ components:
         feeCollector:
           type: string
           description: |
-            EVM address that receives relayer fees for this chain (native transfers and ERC-20 `transfer` recipients in execute-with-relayer payloads). This need not be the same as the 1Shot Target wallet used for ERC-7710 delegations.
+            EVM address that receives relayer fees for this chain (native transfers and ERC-20 `transfer`, `transferFrom`, or EIP-3009 `transferWithAuthorization` payees in execute-with-relayer payloads). This need not be the same as the 1Shot Target wallet used for ERC-7710 delegations.
+        targetAddress:
+          type: string
+          description: |
+            1Shot Target wallet for this chain (ERC-7710 delegations and sponsored flows delegate to this address; it is not necessarily the same as `feeCollector`).
         tokens:
           type: array
           items:

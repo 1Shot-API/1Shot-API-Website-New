@@ -1,12 +1,16 @@
 /**
- * Dev script: build ERC-7710 bundles on Base Sepolia (fee USDC) + Sepolia (work USDC) and POST to
- * `relayer_send7710TransactionMultichain`, then poll `relayer_getStatus` for each returned task id.
+ * Dev script: build ERC-7710 bundles on Sepolia (fee USDC) + Base Sepolia (work USDC) and POST to
+ * relayer_send7710TransactionMultichain, then poll relayer_getStatus for each task id.
+ *
+ * Work runs on Base Sepolia to keep execution gas low. Sepolia is used only for the fee leg because
+ * multichain demos require two testnet chains on the dev relayer.
  *
  * Loads variables from `scripts/.env`.
  *
  * Env: DELEGATOR_PRIVATE_KEY — EOA that owns the delegator address (defaults to inline dev key).
  *      RELAYER_URL — default https://relayer.1shotapi.dev/relayers
  *      RELAYER_7710_AUTHORIZE — if "true", include EIP-7702 authorizationList per chain param
+ *      DELEGATION_SECRET — optional; default sample secret reused on every send (same value on each chain param)
  *
  * Flow follows MetaMask's guide:
  * https://docs.metamask.io/smart-accounts-kit/guides/delegation/execute-on-smart-accounts-behalf/
@@ -42,6 +46,9 @@ const RELAYER_URL =
   process.env.RELAYER_URL ?? "https://relayer.1shotapi.dev/relayers";
 const RELAYER_7710_AUTHORIZE =
   process.env.RELAYER_7710_AUTHORIZE?.toLowerCase() === "true";
+const DELEGATION_SECRET =
+  process.env.DELEGATION_SECRET ??
+  "ChooseYourOwnSecretValueAndReuseItButDon'tRevealIt";
 
 /** Recursively make delegation / caveat structs JSON-serializable for JSON-RPC. */
 function toRelayerJson(value: unknown): unknown {
@@ -70,12 +77,11 @@ function toRelayerJson(value: unknown): unknown {
 const targetWalletSepoliaAddress = "0x02c9979a75fbdbc3a77485024ab8b6474308591e";
 const targetWalletBaseSepoliaAddress =
   "0xf1ef956eff4181Ce913b664713515996858B9Ca9";
-const feeCollectorBaseSepoliaAddress =
-  "0xE936e8FAf4A5655469182A49a505055B71C17604";
+const feeCollectorSepoliaAddress = "0xE936e8FAf4A5655469182A49a505055B71C17604";
 const destinationWalletAddress = "0x3e6a2f0CBA03d293B54c9fCF354948903007a798";
 
-const feeAmount = 10_000n; // 0.01 USDC (6 decimals) — paid on Base Sepolia
-const workAmount = 20_000n; // 0.02 USDC — paid on Sepolia
+const feeAmount = 10_000n; // 0.01 USDC (6 decimals) — paid on Sepolia
+const workAmount = 20_000n; // 0.02 USDC — paid on Base Sepolia
 
 const statelessDelegatorImplementationAddress =
   "0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B";
@@ -98,21 +104,21 @@ if (delegatorAddress.toLowerCase() !== delegatorAccount.address.toLowerCase()) {
 }
 
 section(
-  "Relay7710 self-sponsored · Base Sepolia (fee) + Sepolia (work) multichain",
+  "Relay7710 self-sponsored · Sepolia (fee) + Base Sepolia (work) multichain",
 );
 subBanner("Configuration");
 labeledLine("RELAYER_URL", RELAYER_URL);
 labeledLine(
   "Chains",
-  `Base Sepolia (${String(baseSepolia.id)}) fee -> Sepolia (${String(sepolia.id)}) work`,
+  `Sepolia (${String(sepolia.id)}) fee -> Base Sepolia (${String(baseSepolia.id)}) work`,
 );
 labeledLine("RELAYER_7710_AUTHORIZE", String(RELAYER_7710_AUTHORIZE));
 labeledLine(
-  "Fee on Base Sepolia (atoms)",
+  "Fee on Sepolia (atoms)",
   `${feeAmount.toString()} (USDC 6 decimals)`,
 );
 labeledLine(
-  "Work on Sepolia (atoms)",
+  "Work on Base Sepolia (atoms)",
   `${workAmount.toString()} (USDC 6 decimals)`,
 );
 
@@ -228,7 +234,7 @@ const delegationBaseSepolia = createDelegation({
   scope: {
     type: ScopeType.Erc20TransferAmount,
     tokenAddress: usdcBaseSepoliaAddress,
-    maxAmount: feeAmount,
+    maxAmount: workAmount,
   },
 });
 
@@ -240,27 +246,21 @@ const delegationSepolia = createDelegation({
   scope: {
     type: ScopeType.Erc20TransferAmount,
     tokenAddress: usdcSepoliaAddress,
-    maxAmount: workAmount,
+    maxAmount: feeAmount,
   },
 });
 
 subBanner("Sign delegations");
 labeledLine(
-  "Base Sepolia delegation",
+  "Sepolia delegation",
   "fee transfer to collector (narrow scope)",
 );
-labeledLine("Sepolia delegation", "USDC transfer to destination (narrow scope)");
+labeledLine(
+  "Base Sepolia delegation",
+  "USDC transfer to destination (narrow scope)",
+);
 console.log("");
-console.log("  Signing Base Sepolia delegation (fee)...");
-const sigBase = await delegatorSmartAccountBaseSepolia.signDelegation({
-  delegation: delegationBaseSepolia,
-});
-const signedDelegationBaseSepolia = {
-  ...delegationBaseSepolia,
-  signature: sigBase,
-};
-
-console.log("  Signing Sepolia delegation (work)...");
+console.log("  Signing Sepolia delegation (fee)...");
 const sigSepolia = await delegatorSmartAccountSepolia.signDelegation({
   delegation: delegationSepolia,
 });
@@ -269,10 +269,19 @@ const signedDelegationSepolia = {
   signature: sigSepolia,
 };
 
+console.log("  Signing Base Sepolia delegation (work)...");
+const sigBase = await delegatorSmartAccountBaseSepolia.signDelegation({
+  delegation: delegationBaseSepolia,
+});
+const signedDelegationBaseSepolia = {
+  ...delegationBaseSepolia,
+  signature: sigBase,
+};
+
 const feeCalldata = encodeFunctionData({
   abi: erc20Abi,
   functionName: "transfer",
-  args: [feeCollectorBaseSepoliaAddress as `0x${string}`, feeAmount],
+  args: [feeCollectorSepoliaAddress as `0x${string}`, feeAmount],
 });
 
 const workCalldata = encodeFunctionData({
@@ -281,32 +290,15 @@ const workCalldata = encodeFunctionData({
   args: [destinationWalletAddress as `0x${string}`, workAmount],
 });
 
-/** Order: Base Sepolia (fee), then Sepolia (work) — matches relayer multichain compound job. */
+/** Order: Sepolia (fee), then Base Sepolia (work) — matches relayer multichain compound job. */
 const sendBody = {
   jsonrpc: "2.0" as const,
   id: 1,
   method: "relayer_send7710TransactionMultichain" as const,
   params: [
     {
-      chainId: String(baseSepolia.id),
-      ...(authorizationListBaseSepolia != null
-        ? { authorizationList: authorizationListBaseSepolia }
-        : {}),
-      transactions: [
-        {
-          permissionContext: [toRelayerJson(signedDelegationBaseSepolia)],
-          executions: [
-            {
-              target: usdcBaseSepoliaAddress,
-              value: "0",
-              data: feeCalldata,
-            },
-          ],
-        },
-      ],
-    },
-    {
       chainId: String(sepolia.id),
+      delegationSecret: DELEGATION_SECRET,
       ...(authorizationListSepolia != null
         ? { authorizationList: authorizationListSepolia }
         : {}),
@@ -316,6 +308,25 @@ const sendBody = {
           executions: [
             {
               target: usdcSepoliaAddress,
+              value: "0",
+              data: feeCalldata,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      chainId: String(baseSepolia.id),
+      delegationSecret: DELEGATION_SECRET,
+      ...(authorizationListBaseSepolia != null
+        ? { authorizationList: authorizationListBaseSepolia }
+        : {}),
+      transactions: [
+        {
+          permissionContext: [toRelayerJson(signedDelegationBaseSepolia)],
+          executions: [
+            {
+              target: usdcBaseSepoliaAddress,
               value: "0",
               data: workCalldata,
             },
@@ -330,7 +341,7 @@ subBanner("Submit · relayer_send7710TransactionMultichain");
 labeledLine("HTTP", `POST ${RELAYER_URL}`);
 labeledLine(
   "Params order",
-  "param[0] Base Sepolia (fee USDC); param[1] Sepolia (work USDC)",
+  "param[0] Sepolia (fee USDC); param[1] Base Sepolia (work USDC)",
 );
 
 const sendRes = await fetch(RELAYER_URL, {
@@ -377,8 +388,8 @@ if (taskIds.length !== rawResult.length || taskIds.length !== 2) {
 const feeTaskId = taskIds[0]!;
 const workTaskId = taskIds[1]!;
 subBanner("Tasks");
-labeledLine("Base Sepolia fee (param 0)", feeTaskId);
-labeledLine("Sepolia work (param 1)", workTaskId);
+labeledLine("Sepolia fee (param 0)", feeTaskId);
+labeledLine("Base Sepolia work (param 1)", workTaskId);
 
 const pollIntervalMs = 3000;
 const deadline = Date.now() + 5 * 60 * 1000;
@@ -417,9 +428,9 @@ while (pending.size > 0 && Date.now() < deadline) {
       const st = statusParsed.result.status;
       const roleTag =
         taskId === feeTaskId
-          ? "Base Sepolia fee"
+          ? "Sepolia fee"
           : taskId === workTaskId
-            ? "Sepolia work"
+            ? "Base Sepolia work"
             : "?";
       logPollLine(taskId, st, statusParsed.result.hash, roleTag);
       if (st === 200) {
@@ -451,7 +462,7 @@ if (pending.size > 0) {
 
 section("Multichain run complete");
 labeledLine(
-  "Base Sepolia fee task",
+  "Sepolia fee task",
   feeTaskId,
 );
-labeledLine("Sepolia work task", workTaskId);
+labeledLine("Base Sepolia work task", workTaskId);

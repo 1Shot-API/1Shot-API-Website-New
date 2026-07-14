@@ -11,7 +11,12 @@ import {
 import type { Address } from "viem";
 import { CopyCommandRow } from "./CopyCommandRow";
 import { CopyableTruncatedText } from "./CopyableTruncatedText";
-import { ChainSelector, type ChainSelectorOption } from "./ChainSelector";
+import { ChainSelector } from "./ChainSelector";
+import {
+  RELAYER_CHAIN_OPTIONS,
+  isTestnetChain,
+  relayerUrlForChain,
+} from "../lib/relayer-env";
 import { TokenSelector, type TokenSelectorOption } from "./TokenSelector";
 import { RelayerBundlePlanNote } from "./RelayerBundlePlanNote";
 import {
@@ -38,24 +43,6 @@ import { useRelayerMetaMaskWallet } from "./useRelayerMetaMaskWallet";
 export const RELAYER_ESTIMATE_BODY_STORAGE_KEY = "relayerEstimateCommand:lastBody";
 export const RELAYER_ESTIMATE_BODY_EVENT = "relayer-estimate-body-updated";
 
-const RELAYER_URL_PROD = "https://relayer.1shotapi.com/relayers";
-const RELAYER_URL_DEV = "https://relayer.1shotapi.dev/relayers";
-const TESTNET_CHAIN_IDS = new Set(["11155111", "84532"]);
-
-const CHAIN_OPTIONS: ChainSelectorOption[] = [
-  { id: "1", label: "Ethereum", logo: "/images/logos/networks/ethereum-eth-logo.png" },
-  { id: "59144", label: "Linea", logo: "/images/logos/networks/linea-logo.png" },
-  { id: "42161", label: "Arbitrum", logo: "/images/logos/networks/arbitrum-logo.png" },
-  { id: "10", label: "Optimism", logo: "/images/logos/networks/optimism-logo.png" },
-  { id: "56", label: "BSC", logo: "/images/logos/networks/binance-logo.png" },
-  { id: "8453", label: "Base", logo: "/images/logos/networks/coinbase-base-logo.png" },
-  { id: "137", label: "Polygon", logo: "/images/logos/networks/polygon-logo.png" },
-  { id: "146", label: "Sonic", logo: "/images/logos/networks/Sonic-logo.jpg" },
-  { id: "143", label: "Monad", logo: "/images/logos/networks/monad-logo.png" },
-  { id: "11155111", label: "Sepolia", logo: "/images/logos/networks/ethereum-eth-logo.png" },
-  { id: "84532", label: "Base Sepolia", logo: "/images/logos/networks/coinbase-base-logo.png" },
-];
-
 type EstimateMode = "single" | "multichain";
 
 type EstimateResult = {
@@ -67,14 +54,6 @@ type EstimateResult = {
   error?: string;
   paymentTokenAddress?: string;
 };
-
-function relayerUrlForChain(chainId: string): string {
-  return TESTNET_CHAIN_IDS.has(chainId) ? RELAYER_URL_DEV : RELAYER_URL_PROD;
-}
-
-function isTestnetChain(chainId: string): boolean {
-  return TESTNET_CHAIN_IDS.has(chainId);
-}
 
 function multichainEnvironmentMismatch(feeChainId: string, workChainId: string): boolean {
   return isTestnetChain(feeChainId) !== isTestnetChain(workChainId);
@@ -190,7 +169,7 @@ function formatEstimateFailureStatus(error: string, workChainId?: string): strin
   if (error.includes("redeemDelegationsContractMethodId is not set")) {
     const chainMatch = error.match(/chain (\d+)/);
     const chainId = chainMatch?.[1] ?? workChainId ?? "unknown";
-    return `Multichain estimate is not configured for work chain ${chainId} on this relayer yet. The bundle was accepted, but gas simulation requires a registered redeemDelegations contract method on that chain. Try Base Sepolia + Sepolia on the dev relayer, or choose a different work chain.`;
+    return `Multichain estimate is not configured for work chain ${chainId} on this relayer yet. The bundle was accepted, but gas simulation requires a registered redeemDelegations contract method on that chain. Try Sepolia (fee) + Base Sepolia (work) on the dev relayer, or choose a different work chain.`;
   }
   return "Estimate failed. See details below.";
 }
@@ -209,7 +188,7 @@ export function buildEstimateBodyFromSend(sendBody: {
   params: Record<string, unknown> | Array<Record<string, unknown>>;
 }): { method: string; params: Record<string, unknown> | Array<Record<string, unknown>> } {
   const stripContext = (param: Record<string, unknown>) => {
-    const { context: _context, ...rest } = param;
+    const { context: _context, delegationSecret: _delegationSecret, ...rest } = param;
     return rest;
   };
 
@@ -229,7 +208,7 @@ export function buildEstimateBodyFromSend(sendBody: {
 export function RelayerEstimateCommandRow() {
   const [mode, setMode] = useState<EstimateMode>("single");
   const [chainId, setChainId] = useState("8453");
-  const [workChainId, setWorkChainId] = useState("11155111");
+  const [workChainId, setWorkChainId] = useState("84532");
   const [tokens, setTokens] = useState<CapabilityToken[]>([]);
   const [capabilities, setCapabilities] = useState<ChainCapabilities | null>(null);
   const [tokenAddress, setTokenAddress] = useState("");
@@ -447,7 +426,7 @@ export function RelayerEstimateCommandRow() {
     }
     if (message.includes("Not Found")) {
       setStatus(
-        "Relayer estimate could not resolve gas pricing for this bundle (1Shot API Not Found). Check chain/token selection and try Base Sepolia + Sepolia on the dev relayer for multichain demos.",
+        "Relayer estimate could not resolve gas pricing for this bundle (1Shot API Not Found). Check chain/token selection and try Sepolia + Base Sepolia on the dev relayer for multichain demos.",
       );
       setEstimateResult({
         success: false,
@@ -752,8 +731,8 @@ export function RelayerEstimateCommandRow() {
             type="button"
             onClick={() => {
               setMode("multichain");
-              setChainId("84532");
-              setWorkChainId("11155111");
+              setChainId("11155111");
+              setWorkChainId("84532");
             }}
             className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
               mode === "multichain"
@@ -783,14 +762,14 @@ export function RelayerEstimateCommandRow() {
 
       {multichainEnvMismatch ? (
         <p className="text-xs text-amber-700">
-          Fee and work chains must both be mainnet or both be testnet. Try Base Sepolia (84532) + Sepolia (11155111).
+          Fee and work chains must both be mainnet or both be testnet. Try Sepolia (11155111, fee) + Base Sepolia (84532, work).
         </p>
       ) : null}
 
       {mode === "multichain" && workChainId === "1" ? (
         <p className="text-xs text-slate-600">
           Ethereum mainnet work-chain multichain estimate may be unavailable until the relayer registers{" "}
-          <code>redeemDelegations</code> gas pricing for chain 1. Use Base Sepolia + Sepolia to demo multichain estimate on dev.
+          <code>redeemDelegations</code> gas pricing for chain 1. Use Sepolia + Base Sepolia to demo multichain estimate on dev.
         </p>
       ) : null}
 
@@ -802,7 +781,7 @@ export function RelayerEstimateCommandRow() {
 
       {mode === "single" ? (
         <div className="grid gap-3 md:grid-cols-[1fr_1fr_180px]">
-          <ChainSelector value={chainId} options={CHAIN_OPTIONS} onChange={setChainId} />
+          <ChainSelector value={chainId} options={RELAYER_CHAIN_OPTIONS} onChange={setChainId} />
           <TokenSelector
             value={tokenAddress}
             options={tokenOptions}
@@ -827,7 +806,7 @@ export function RelayerEstimateCommandRow() {
             <div className="grid gap-3 md:grid-cols-2">
               <ChainSelector
                 value={chainId}
-                options={CHAIN_OPTIONS}
+                options={RELAYER_CHAIN_OPTIONS}
                 onChange={setChainId}
                 label="Fee chain"
               />
@@ -847,7 +826,7 @@ export function RelayerEstimateCommandRow() {
             <div className="grid gap-3 md:grid-cols-[1fr_1fr_180px]">
               <ChainSelector
                 value={workChainId}
-                options={CHAIN_OPTIONS}
+                options={RELAYER_CHAIN_OPTIONS}
                 onChange={setWorkChainId}
                 label="Work chain"
               />
