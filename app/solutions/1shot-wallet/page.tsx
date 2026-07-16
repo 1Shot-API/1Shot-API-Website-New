@@ -122,26 +122,15 @@ function HeroSection() {
             experience with no API keys, custody risk, or MAU fees.
           </p>
 
-          <ul className="grid sm:grid-cols-3 gap-3 mb-10 min-w-0">
-            {[
-              "No extensions",
-              "No vendor lock-in",
-              "No custody risk",
-            ].map((t) => (
-              <li
-                key={t}
-                className="flex min-w-0 items-center gap-2 bg-white rounded-xl border border-slate-100 px-3 py-2.5 text-sm font-semibold leading-snug text-slate-800"
-              >
-                <span className="flex size-5 shrink-0 items-center justify-center">
-                  <Icon
-                    name="block"
-                    className="text-[#239aaa] text-[18px] leading-none"
-                  />
-                </span>
-                <span className="min-w-0 [overflow-wrap:anywhere]">{t}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mb-10">
+            <Link
+              href="/playground"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#239aaa] px-5 py-2.5 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
+            >
+              Open Host Playground
+              <Icon name="arrow_forward" className="text-base" />
+            </Link>
+          </div>
 
           <div className="flex w-full min-w-0">
             <InstallCommand variant="light" />
