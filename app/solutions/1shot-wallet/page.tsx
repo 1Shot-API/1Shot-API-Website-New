@@ -118,8 +118,8 @@ function HeroSection() {
             you own.
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Stop renting your user layer from middlemen. Ship a customized embedded wallet
-            experience with no API keys, custody risk, or MAU fees.
+            Stop renting your user layer from middlemen. Ship a customizable embedded wallet
+            experience with no API keys, MAU overhead or user op fees.
           </p>
 
           <div className="mb-10">
@@ -127,7 +127,7 @@ function HeroSection() {
               href="/playground"
               className="inline-flex items-center gap-2 rounded-lg bg-[#239aaa] px-5 py-2.5 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
             >
-              Open Host Playground
+              Open Wallet Playground
               <Icon name="arrow_forward" className="text-base" />
             </Link>
           </div>

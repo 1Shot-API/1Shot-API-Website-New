@@ -43,6 +43,7 @@ const STATIC_ROUTES: Array<{
     priority: 0.9,
   },
   { path: "/1shotprompts", changeFrequency: "daily", priority: 0.8 },
+  { path: "/playground", changeFrequency: "weekly", priority: 0.8 },
   {
     path: "/.well-known/agent-skills/index.json",
     changeFrequency: "daily",
