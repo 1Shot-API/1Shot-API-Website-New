@@ -13,9 +13,9 @@ type SolutionItem = {
 
 const solutions: SolutionItem[] = [
   {
-    label: "WebAuthn PRF Wallet",
-    description: "Browser-native self-custody with no 3rd party dependencies.",
-    href: "/solutions/webauthn-prf-wallet",
+    label: "1Shot Wallet",
+    description: "Permissionless Embedded Wallet",
+    href: "/solutions/1shot-wallet",
     icon: "fingerprint",
   },
   {

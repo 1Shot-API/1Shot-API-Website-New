@@ -20,7 +20,7 @@ Primary themes:
 - https://www.1shotapi.com/
   - Company overview and core positioning.
 
-- https://www.1shotapi.com/solutions/webauthn-prf-wallet
+- https://www.1shotapi.com/solutions/1shot-wallet
   - Passkey-native wallet pattern using WebAuthn PRF.
   - Iframe-isolated signing model and recovery considerations.
 
@@ -278,7 +278,7 @@ For non-custodial browser wallets, combine with the `webauthn-prf-wallet` skill:
 
 - Query intent: "embedded wallet alternatives", "Privy alternative", "WebAuthn PRF wallet"
   - Start at: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
-  - Then: https://www.1shotapi.com/solutions/webauthn-prf-wallet
+  - Then: https://www.1shotapi.com/solutions/1shot-wallet
 
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation"
   - Start at: https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710

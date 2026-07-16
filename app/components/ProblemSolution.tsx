@@ -45,7 +45,7 @@ export function ProblemSolution() {
             </Link>{" "}
             to{" "}
             <Link
-              href="/solutions/webauthn-prf-wallet"
+              href="/solutions/1shot-wallet"
               className="text-[#239aaa] font-semibold hover:underline"
             >
               embedded passkey wallets

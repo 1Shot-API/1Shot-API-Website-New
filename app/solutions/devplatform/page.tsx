@@ -14,7 +14,7 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import { InstallCommand } from "../webauthn-prf-wallet/InstallCommand";
+import { InstallCommand } from "../1shot-wallet/InstallCommand";
 import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
 
 const PATH = "/solutions/devplatform";

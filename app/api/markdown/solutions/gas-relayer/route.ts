@@ -13,7 +13,7 @@ function buildMarkdown(): string {
   const apiRef = absoluteUrl("/docs/api-reference/public-relayer");
   const openrpc = absoluteUrl("/openrpc/openrpc.json");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
-  const prfWallet = absoluteUrl("/solutions/webauthn-prf-wallet");
+  const prfWallet = absoluteUrl("/solutions/1shot-wallet");
   const home = absoluteUrl("/");
 
   return `---

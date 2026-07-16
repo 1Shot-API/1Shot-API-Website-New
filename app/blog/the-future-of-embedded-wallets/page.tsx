@@ -664,10 +664,10 @@ export default function FutureEmbeddedWalletsBlogPage() {
                 The 1Shot team has packaged this entire implementation pattern
                 into an open-source WebAuthn PRF skill at{" "}
                 <Link
-                  href="/solutions/webauthn-prf-wallet"
+                  href="/solutions/1shot-wallet"
                   className="font-semibold text-[#239aaa] hover:underline"
                 >
-                  1shotapi.com/solutions/webauthn-prf-wallet
+                  1shotapi.com/solutions/1shot-wallet
                 </Link>
                 . It covers credential creation, key derivation, corner-cases and
                 environment detection, the iframe isolation pattern, the recovery
@@ -688,7 +688,7 @@ export default function FutureEmbeddedWalletsBlogPage() {
             <p className="pt-2 border-t border-slate-100 text-slate-800 font-medium">
               Ready to ship a PRF-based wallet without vendor lock-in?{" "}
               <Link
-                href="/solutions/webauthn-prf-wallet"
+                href="/solutions/1shot-wallet"
                 className="text-[#239aaa] font-semibold hover:underline inline-flex items-center gap-0.5"
               >
                 Explore the WebAuthn PRF wallet skill

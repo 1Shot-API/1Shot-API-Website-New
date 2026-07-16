@@ -18,7 +18,7 @@ import {
   NetworkFeeCard,
   SendMoneyCard,
 } from "../../components/HeroCards";
-import { InstallCommand } from "../webauthn-prf-wallet/InstallCommand";
+import { InstallCommand } from "../1shot-wallet/InstallCommand";
 
 const PATH = "/solutions/gas-relayer";
 const TITLE = "1Shot API | Permissionless Gas Abstraction Relayer";
@@ -455,7 +455,7 @@ function PrfComboSection() {
             ))}
           </ul>
           <a
-            href="/solutions/webauthn-prf-wallet"
+            href="/solutions/1shot-wallet"
             className="inline-flex items-center gap-2 text-[#1d7f8d] font-semibold hover:text-[#239aaa] transition-colors"
           >
             Explore the WebAuthn PRF Wallet
