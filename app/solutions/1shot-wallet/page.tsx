@@ -18,7 +18,7 @@ import { InstallCommand } from "./InstallCommand";
 const PATH = "/solutions/1shot-wallet";
 const TITLE = "1Shot API | WebAuthn PRF Wallet";
 const DESCRIPTION =
-  "Ship a passkey-powered Ethereum wallet experience that is secure by design, easy for users, and entirely under your control.";
+  "A permissionless, non-custodial embedded wallet for any application.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
 
 const SERVICE_JSONLD = {
   "@type": "Service",
-  name: "1Shot WebAuthn PRF Wallet",
-  serviceType: "Embedded non-custodial wallet infrastructure",
+  name: "1Shot Wallet",
+  serviceType: "Permissionless embedded wallet infrastructure",
   description: DESCRIPTION,
   url: absoluteUrl(PATH),
   provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
@@ -117,9 +117,8 @@ function HeroSection() {
             you own.
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Stop renting your user layer from middlemen. Ship a passkey-powered 
-            Ethereum wallet experience that is secure by
-            design, magical for users, agent ready, and entirely under your control and ownership.
+            Stop renting your user layer from middlemen. Ship a customized embedded wallet
+            experience with no API keys, custody risk, or MAU fees.
           </p>
 
           <ul className="grid sm:grid-cols-3 gap-3 mb-10 min-w-0">
