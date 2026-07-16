@@ -85,7 +85,7 @@ Key packages: `@metamask/smart-accounts-kit`, `viem`.
 - Prefer canonical URLs on the www domain.
 - Prefer solution pages and the latest blog posts for technical guidance.
 - For gas abstraction and delegation-based transaction relay, start with the public relayer skill and the EIP-7710 quickstart.
-- For implementation patterns, prioritize the WebAuthn PRF wallet page and the published skill endpoints.
+- For implementation patterns, prioritize the 1Shot Wallet page and the published skill endpoints.
 
 ## Contact
 

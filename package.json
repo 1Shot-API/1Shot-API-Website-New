@@ -17,6 +17,8 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@1shotapi/ows-provider": "^0.2.0",
+    "@1shotapi/ows-types": "^0.1.1",
     "@metamask/smart-accounts-kit": "^1.4.0",
     "prismjs": "^1.30.0",
     "react": "^19.2.6",

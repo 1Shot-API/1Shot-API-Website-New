@@ -1,6 +1,6 @@
 import { absoluteUrl } from "../../../../lib/site";
 
-const TITLE = "1Shot API | WebAuthn PRF Wallet";
+const TITLE = "1Shot API | 1Shot Wallet";
 const DESCRIPTION =
   "Ship a passkey-powered Ethereum wallet experience that is secure by design, easy for users, and entirely under your control.";
 

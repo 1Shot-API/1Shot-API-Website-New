@@ -14,9 +14,10 @@ import {
   absoluteUrl,
 } from "../../lib/site";
 import { InstallCommand } from "./InstallCommand";
+import { EmbeddedWalletHero } from "./EmbeddedWalletHero";
 
 const PATH = "/solutions/1shot-wallet";
-const TITLE = "1Shot API | WebAuthn PRF Wallet";
+const TITLE = "1Shot API | 1Shot Wallet";
 const DESCRIPTION =
   "A permissionless, non-custodial embedded wallet for any application.";
 
@@ -62,11 +63,11 @@ const BREADCRUMB_JSONLD = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
     { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
-    { "@type": "ListItem", position: 3, name: "WebAuthn PRF Wallet", item: absoluteUrl(PATH) },
+    { "@type": "ListItem", position: 3, name: "1Shot Wallet", item: absoluteUrl(PATH) },
   ],
 };
 
-export default function WebAuthnPrfWalletPage() {
+export default function OneShotWalletPage() {
   return (
     <>
       <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD]} />
@@ -148,116 +149,12 @@ function HeroSection() {
         </div>
 
         <div className="relative w-full min-w-0 max-w-full">
-          <ArchitectureDiagram />
+          <EmbeddedWalletHero />
         </div>
       </div>
     </section>
   );
 }
-
-function ArchitectureDiagram() {
-  const clientNodes: { icon: string; label: string; sub: string }[] = [
-    { icon: "fingerprint", label: "Passkey", sub: "Face ID · Touch ID · PIN" },
-    { icon: "vpn_key", label: "PRF output", sub: "HMAC-SHA-256 · per credential" },
-    { icon: "key_vertical", label: "secp256k1 key", sub: "HKDF → valid EVM key" },
-    { icon: "shield_lock", label: "Iframe signer", sub: "Isolated · same-origin" },
-  ];
-  return (
-    <div className="relative w-full min-w-0 max-w-full overflow-hidden bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/60 p-4 sm:p-6 md:p-7">
-      <div className="text-[10px] font-label font-bold uppercase tracking-wider sm:tracking-[0.3em] text-[#239aaa] mb-4 [overflow-wrap:anywhere]">
-        Architecture
-      </div>
-
-      {/* Client pipeline */}
-      <div className="min-w-0 rounded-2xl border border-cyan-100 bg-gradient-to-br from-cyan-50/60 to-white p-3 sm:p-4 mb-4">
-        <div className="flex min-w-0 items-center justify-between gap-2 mb-3">
-          <span className="min-w-0 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-widest text-slate-500 [overflow-wrap:anywhere]">
-            Client · secure zone
-          </span>
-          <Icon
-            name="lock"
-            className="shrink-0 text-[#239aaa] text-[16px]"
-          />
-        </div>
-        <ol className="flex min-w-0 flex-col gap-2">
-          {clientNodes.map((n, i) => (
-            <li key={n.label} className="relative min-w-0 group/step">
-              <div
-                className="flex min-w-0 items-center gap-2.5 sm:gap-3 bg-white border border-slate-100 rounded-xl px-2.5 sm:px-3 py-2.5 shadow-sm transition-all duration-200 ease-out group-hover/step:-translate-y-0.5 group-hover/step:border-[#239aaa]/50 group-hover/step:shadow-md group-hover/step:shadow-cyan-100/60"
-              >
-                <span
-                  className="h-8 w-8 overflow-hidden rounded-lg bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 transition-all duration-200 ease-out group-hover/step:bg-[#239aaa] group-hover/step:text-white group-hover/step:scale-110"
-                >
-                  <Icon name={n.icon} className="text-[18px]" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="font-headline font-bold text-slate-900 text-sm leading-tight transition-colors duration-200 group-hover/step:text-[#1d7f8d] [overflow-wrap:anywhere]">
-                    {n.label}
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 min-w-0 [overflow-wrap:anywhere]">
-                    {n.sub}
-                  </div>
-                </div>
-              </div>
-              {i < clientNodes.length - 1 ? (
-                <div className="flex justify-center my-0.5">
-                  <Icon
-                    name="arrow_downward"
-                    className="text-slate-300 text-[16px] transition-all duration-200 group-hover/step:text-[#239aaa] group-hover/step:translate-y-0.5"
-                  />
-                </div>
-              ) : null}
-            </li>
-          ))}
-        </ol>
-        <div className="mt-3 flex min-w-0 items-start gap-2 bg-white/80 border border-cyan-100 rounded-lg px-2.5 sm:px-3 py-2">
-          <Icon
-            name="draw"
-            className="text-[#239aaa] text-[18px] shrink-0 mt-0.5"
-          />
-          <div className="min-w-0 text-[10px] sm:text-[11px] text-slate-700 font-semibold [overflow-wrap:anywhere]">
-            Out: signatures only · keys never leave the iframe
-          </div>
-        </div>
-      </div>
-
-      {/* Server zone */}
-      <div className="min-w-0 rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4">
-        <div className="flex min-w-0 items-center justify-between gap-2 mb-3">
-          <span className="min-w-0 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-widest text-slate-500 [overflow-wrap:anywhere]">
-            Server zone
-          </span>
-          <Icon name="cloud" className="shrink-0 text-slate-400 text-[16px]" />
-        </div>
-        <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-2">
-          <div className="flex min-w-0 items-center gap-2 bg-white border border-slate-100 rounded-lg px-2.5 sm:px-3 py-2">
-            <Icon
-              name="shuffle"
-              className="shrink-0 text-slate-600 text-[16px]"
-            />
-            <span className="min-w-0 text-[10px] sm:text-[11px] font-semibold text-slate-700 [overflow-wrap:anywhere]">
-              Challenge
-            </span>
-          </div>
-          <div className="flex min-w-0 items-center gap-2 bg-white border border-slate-100 rounded-lg px-2.5 sm:px-3 py-2">
-            <Icon
-              name="verified"
-              className="shrink-0 text-slate-600 text-[16px]"
-            />
-            <span className="min-w-0 text-[10px] sm:text-[11px] font-semibold text-slate-700 [overflow-wrap:anywhere]">
-              Verify signature
-            </span>
-          </div>
-        </div>
-        <div className="mt-3 text-[10px] sm:text-[11px] italic text-slate-500 leading-snug [overflow-wrap:anywhere]">
-          No private keys. No PRF output. No derived material. Ever.
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------ Skill Install Demo ------------------------ */
 
 function SkillInstallDemoSection() {
   const cliOutput = [
