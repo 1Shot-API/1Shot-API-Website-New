@@ -13,7 +13,7 @@ function buildMarkdown(): string {
   const apiRef = absoluteUrl("/docs/api-reference/public-relayer");
   const openrpc = absoluteUrl("/openrpc/openrpc.json");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
-  const prfWallet = absoluteUrl("/solutions/webauthn-prf-wallet");
+  const prfWallet = absoluteUrl("/solutions/1shot-wallet");
   const home = absoluteUrl("/");
 
   return `---
@@ -65,7 +65,7 @@ Your users pick the token they want to pay with — USDC, USDT, USDG, or the nat
 - Speed tiers map to priority fees — slow, average, or fast
 - Works across every EVM chain the relayer supports
 
-## Better together — pair with the WebAuthn PRF Wallet
+## Better together — pair with the 1Shot Wallet
 
 Combine the relayer with our passkey-derived, XSS-hardened wallet to ship reliable stablecoin payments from day one — no seed phrases, no browser extensions, no custodian in the middle. Users sign in with a passkey; you sponsor the gas.
 
@@ -73,7 +73,7 @@ Combine the relayer with our passkey-derived, XSS-hardened wallet to ship reliab
 - Pay gas in stablecoins — ETH balances optional
 - Zero custodial exposure on either side of the stack
 
-[Explore the WebAuthn PRF Wallet](${prfWallet})
+[Explore the 1Shot Wallet](${prfWallet})
 
 ## Transparent relayer pricing — no surprises
 
@@ -107,7 +107,7 @@ Point at \`relayer.1shotapi.com\`, grant a permission, and start sponsoring. No 
 - [Public relayer (OpenRPC spec)](${openrpc})
 - [API reference](${apiRef})
 - [API Catalog (Linkset)](${apiCatalog})
-- [WebAuthn PRF Wallet](${prfWallet})
+- [1Shot Wallet](${prfWallet})
 `;
 }
 

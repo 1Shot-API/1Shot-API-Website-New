@@ -1,12 +1,15 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+const PERMANENT_REDIRECTS: Record<string, string> = {
+  "/solutions/webauthn-prf-wallet": "/solutions/1shot-wallet",
+};
+
 const MARKDOWN_REWRITES: Record<string, string> = {
   "/": "/api/markdown/home",
   "/solutions/devplatform": "/api/markdown/solutions/devplatform",
   "/solutions/gas-relayer": "/api/markdown/solutions/gas-relayer",
-  "/solutions/webauthn-prf-wallet":
-    "/api/markdown/solutions/webauthn-prf-wallet",
+  "/solutions/1shot-wallet": "/api/markdown/solutions/1shot-wallet",
 };
 
 // RFC 8288 Link headers for agent discovery on the homepage.
@@ -45,6 +48,13 @@ function resolveMarkdownTarget(pathname: string): string | null {
 
 export function proxy(request: NextRequest): NextResponse {
   const pathname = request.nextUrl.pathname;
+  const redirectTo = PERMANENT_REDIRECTS[pathname];
+  if (redirectTo) {
+    const url = request.nextUrl.clone();
+    url.pathname = redirectTo;
+    return NextResponse.redirect(url, 308);
+  }
+
   const target = resolveMarkdownTarget(pathname);
   if (!target) {
     return NextResponse.next();
@@ -70,6 +80,7 @@ export const config = {
     "/",
     "/solutions/devplatform",
     "/solutions/gas-relayer",
+    "/solutions/1shot-wallet",
     "/solutions/webauthn-prf-wallet",
     "/1shotprompts",
     "/1shotprompts/:path*",

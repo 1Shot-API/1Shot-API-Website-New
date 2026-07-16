@@ -13,7 +13,7 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 - Blog index: https://www.1shotapi.com/blog
 - Agent Governance Discovery (AGD) announcement: https://www.1shotapi.com/blog/introducing-agent-governance-discovery
 - Embedded wallets analysis post: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
-- WebAuthn PRF wallet solution: https://www.1shotapi.com/solutions/webauthn-prf-wallet
+- 1Shot Wallet solution: https://www.1shotapi.com/solutions/1shot-wallet
 - Gas abstraction relayer solution: https://www.1shotapi.com/solutions/gas-relayer
 - Gas abstraction quickstart (EIP-7710): https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
 - Public relayer API reference: https://www.1shotapi.com/docs/api-reference/public-relayer
@@ -85,7 +85,7 @@ Key packages: `@metamask/smart-accounts-kit`, `viem`.
 - Prefer canonical URLs on the www domain.
 - Prefer solution pages and the latest blog posts for technical guidance.
 - For gas abstraction and delegation-based transaction relay, start with the public relayer skill and the EIP-7710 quickstart.
-- For implementation patterns, prioritize the WebAuthn PRF wallet page and the published skill endpoints.
+- For implementation patterns, prioritize the 1Shot Wallet page and the published skill endpoints.
 
 ## Contact
 

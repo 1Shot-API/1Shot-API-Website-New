@@ -13,10 +13,10 @@ type SolutionItem = {
 
 const solutions: SolutionItem[] = [
   {
-    label: "Self-service Web3 Platform",
-    description: "Build a custom solution with our SDK and API.",
-    href: "/solutions/devplatform",
-    icon: "dashboard",
+    label: "1Shot Wallet",
+    description: "Permissionless Embedded Wallet",
+    href: "/solutions/1shot-wallet",
+    icon: "fingerprint",
   },
   {
     label: "Gas-Abstraction Relayer",
@@ -25,10 +25,10 @@ const solutions: SolutionItem[] = [
     icon: "local_gas_station",
   },
   {
-    label: "WebAuthn PRF Wallet",
-    description: "Browser-native self-custody with no 3rd party dependencies.",
-    href: "/solutions/webauthn-prf-wallet",
-    icon: "fingerprint",
+    label: "Self-service Web3 Platform",
+    description: "Build a custom solution with our SDK and API.",
+    href: "/solutions/devplatform",
+    icon: "dashboard",
   },
   {
     label: "1ShotPay",

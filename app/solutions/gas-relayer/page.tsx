@@ -18,7 +18,7 @@ import {
   NetworkFeeCard,
   SendMoneyCard,
 } from "../../components/HeroCards";
-import { InstallCommand } from "../webauthn-prf-wallet/InstallCommand";
+import { InstallCommand } from "../1shot-wallet/InstallCommand";
 
 const PATH = "/solutions/gas-relayer";
 const TITLE = "1Shot API | Permissionless Gas Abstraction Relayer";
@@ -429,7 +429,7 @@ function PrfComboSection() {
             Better together
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
-            Pair with the WebAuthn PRF Wallet for non-custodial stablecoin
+            Pair with the 1Shot Wallet for non-custodial stablecoin
             payments in minutes
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
@@ -455,10 +455,10 @@ function PrfComboSection() {
             ))}
           </ul>
           <a
-            href="/solutions/webauthn-prf-wallet"
+            href="/solutions/1shot-wallet"
             className="inline-flex items-center gap-2 text-[#1d7f8d] font-semibold hover:text-[#239aaa] transition-colors"
           >
-            Explore the WebAuthn PRF Wallet
+            Explore the 1Shot Wallet
             <Icon name="arrow_forward" className="text-base" />
           </a>
         </div>

@@ -8,7 +8,7 @@ function buildHomepageMarkdown(): string {
   const docs = absoluteUrl("/docs");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
   const devPlatform = absoluteUrl("/solutions/devplatform");
-  const passkeyWallet = absoluteUrl("/solutions/webauthn-prf-wallet");
+  const passkeyWallet = absoluteUrl("/solutions/1shot-wallet");
   const okxCase = absoluteUrl("/blog/okx-wallet-gas-station");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
   const openrpc = absoluteUrl("/openrpc/openrpc.json");
