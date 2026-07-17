@@ -69,6 +69,7 @@ export function WalletPlaygroundApp() {
   const [txHash, setTxHash] = useState<string | null>(null);
   const [txExplorerUrl, setTxExplorerUrl] = useState<string | null>(null);
   const [walletVisible, setWalletVisible] = useState(false);
+  const [account, setAccount] = useState<EVMAccountAddress | null>(null);
 
   const reportStatus = useCallback((next: string, isError = false) => {
     setStatus(next);
@@ -108,6 +109,7 @@ export function WalletPlaygroundApp() {
     let cancelled = false;
     setReady(false);
     setWalletVisible(false);
+    setAccount(null);
     reportStatus("Connecting to wallet…");
 
     console.info(
@@ -156,6 +158,16 @@ export function WalletPlaygroundApp() {
             params: [{ chainId: defaultChain }],
           });
           setChainId(DEFAULT_HOST_CHAIN_ID);
+          try {
+            const accounts = await proxy.ethereum.request({
+              method: "eth_accounts",
+            });
+            if (!cancelled && accounts[0]) {
+              setAccount(accounts[0]);
+            }
+          } catch {
+            // eth_accounts is best-effort; keep null until an action resolves it.
+          }
           reportStatus(
             mode === "design"
               ? `Design preview connected on ${defaultChain}. Apply setStyle to refresh.`
@@ -235,6 +247,7 @@ export function WalletPlaygroundApp() {
     if (!account) {
       throw new Error("No account returned from wallet");
     }
+    setAccount(account);
     return account;
   };
 
@@ -506,6 +519,7 @@ export function WalletPlaygroundApp() {
   const walletActionProps = {
     ready,
     busy,
+    account,
     chainId,
     message,
     usdcMode,
