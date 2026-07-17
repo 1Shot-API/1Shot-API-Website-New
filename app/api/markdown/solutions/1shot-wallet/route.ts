@@ -21,7 +21,7 @@ description: ${DESCRIPTION}
 
 ${DESCRIPTION}
 
-## The embedded, non-custodial wallet you fully own
+## The permissionless embedded wallet you own
 
 Your app derives wallet keys from WebAuthn PRF, runs signing in an isolated iframe, and keeps private keys out of your backend forever.
 
