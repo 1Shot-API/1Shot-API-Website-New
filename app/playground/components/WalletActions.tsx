@@ -32,6 +32,10 @@ export const HOST_CHAINS = [
   },
 ] as const;
 
+export const DEFAULT_HOST_CHAIN_ID =
+  HOST_CHAINS.find((chain) => chain.label === "Arc Testnet")?.value ??
+  HOST_CHAINS[0].value;
+
 export type UsdcMode = "balance" | "send";
 
 export function hostChainMeta(chainId: string) {
@@ -89,8 +93,6 @@ export function WalletActions({
   onToggleWallet,
   onUsdcAction,
 }: IWalletActionsProps) {
-  const meta = hostChainMeta(chainId);
-
   return (
     <section className="flex flex-col gap-3" aria-label="Wallet actions">
       <div className="flex flex-wrap items-center gap-2">
@@ -173,7 +175,6 @@ export function WalletActions({
       <hr className="border-border my-1" />
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="usdc-mode-select">USDC</Label>
         <Select
           value={usdcMode}
           disabled={!ready || busy}
@@ -183,17 +184,14 @@ export function WalletActions({
             }
           }}
         >
-          <SelectTrigger id="usdc-mode-select">
+          <SelectTrigger id="usdc-mode-select" aria-label="USDC action">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="balance">Check Balance</SelectItem>
+            <SelectItem value="balance">Check USDC Balance</SelectItem>
             <SelectItem value="send">Send USDC</SelectItem>
           </SelectContent>
         </Select>
-        <p className="text-muted-foreground font-mono text-xs break-all">
-          {meta ? `USDC: ${meta.usdc}` : "USDC: unsupported chain"}
-        </p>
       </div>
 
       {usdcMode === "send" ? (
@@ -236,7 +234,7 @@ export function WalletActions({
           disabled={!ready || busy}
           onClick={onUsdcAction}
         >
-          {usdcMode === "send" ? "Send USDC" : "Check Balance"}
+          {usdcMode === "send" ? "Send USDC" : "Check USDC Balance"}
         </Button>
       </div>
 
