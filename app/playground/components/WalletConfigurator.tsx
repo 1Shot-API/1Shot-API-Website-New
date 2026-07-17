@@ -579,9 +579,10 @@ export function WalletConfigurator({
         </TabsContent>
       </Tabs>
 
-      <div className="flex flex-wrap gap-2 border-t pt-4">
+      <div className="flex flex-col gap-2 border-t pt-4">
         <Button
           type="button"
+          className="w-full"
           disabled={!ready || busy}
           onClick={() => {
             void apply();
@@ -589,26 +590,28 @@ export function WalletConfigurator({
         >
           Apply setStyle
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!ready || busy}
-          onClick={() => {
-            void apply(OCEAN_PRESET);
-          }}
-        >
-          Preset: ocean
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!ready || busy}
-          onClick={() => {
-            void apply(DEFAULTS_PRESET);
-          }}
-        >
-          Preset: defaults
-        </Button>
+        <div className="grid grid-cols-2 gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={() => {
+              void apply(OCEAN_PRESET);
+            }}
+          >
+            Ocean
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={() => {
+              void apply(DEFAULTS_PRESET);
+            }}
+          >
+            Defaults
+          </Button>
+        </div>
       </div>
 
       <p

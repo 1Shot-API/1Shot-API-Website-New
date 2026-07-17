@@ -1,4 +1,6 @@
-import { RefreshCwIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import { RefreshCwIcon, WalletIcon } from "lucide-react";
+import { isAddress } from "viem";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
@@ -32,6 +34,10 @@ export const HOST_CHAINS = [
   },
 ] as const;
 
+export const DEFAULT_HOST_CHAIN_ID =
+  HOST_CHAINS.find((chain) => chain.label === "Arc Testnet")?.value ??
+  HOST_CHAINS[0].value;
+
 export type UsdcMode = "balance" | "send";
 
 export function hostChainMeta(chainId: string) {
@@ -41,6 +47,7 @@ export function hostChainMeta(chainId: string) {
 export interface IWalletActionsProps {
   ready: boolean;
   busy: boolean;
+  account: string | null;
   chainId: string;
   message: string;
   usdcMode: UsdcMode;
@@ -64,9 +71,32 @@ export interface IWalletActionsProps {
   onUsdcAction: () => void;
 }
 
+function SectionLabel({
+  htmlFor,
+  children,
+}: {
+  htmlFor?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Label
+      htmlFor={htmlFor}
+      className="text-muted-foreground text-xs font-semibold tracking-wide uppercase"
+    >
+      {children}
+    </Label>
+  );
+}
+
+function truncateAddress(value: string) {
+  if (value.length <= 13) return value;
+  return `${value.slice(0, 6)}…${value.slice(-4)}`;
+}
+
 export function WalletActions({
   ready,
   busy,
+  account,
   chainId,
   message,
   usdcMode,
@@ -89,51 +119,68 @@ export function WalletActions({
   onToggleWallet,
   onUsdcAction,
 }: IWalletActionsProps) {
-  const meta = hostChainMeta(chainId);
+  const outputText =
+    [signature, usdcOutput].filter(Boolean).join("\n\n") || null;
+  const connectionLabel = account
+    ? truncateAddress(account)
+    : ready
+      ? "Not connected"
+      : "Connecting…";
+
+  const sendInputsValid = (() => {
+    if (!isAddress(usdcDestination.trim())) return false;
+    const amount = Number(usdcAmount.trim());
+    return Number.isFinite(amount) && amount > 0;
+  })();
+
+  const usdcActionDisabled =
+    !ready || busy || (usdcMode === "send" && !sendInputsValid);
 
   return (
-    <section className="flex flex-col gap-3" aria-label="Wallet actions">
-      <div className="flex flex-wrap items-center gap-2">
-        <Label htmlFor="chain-select" className="shrink-0">
-          Chain
-        </Label>
-        <Select
-          value={chainId}
-          disabled={!ready || busy}
-          onValueChange={(value) => {
-            if (value) onChainChange(value);
-          }}
-        >
-          <SelectTrigger id="chain-select" className="min-w-40 flex-1">
-            <SelectValue placeholder="Select chain" />
-          </SelectTrigger>
-          <SelectContent>
-            {HOST_CHAINS.map((chain) => (
-              <SelectItem key={chain.value} value={chain.value}>
-                {chain.label}
-              </SelectItem>
-            ))}
-            {!HOST_CHAINS.some((chain) => chain.value === chainId) &&
-            chainId ? (
-              <SelectItem value={chainId}>{chainId}</SelectItem>
-            ) : null}
-          </SelectContent>
-        </Select>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          aria-label="Refresh chain from wallet"
-          title="Refresh chain from wallet"
-          disabled={!ready || busy}
-          onClick={onRefreshChain}
-        >
-          <RefreshCwIcon />
-        </Button>
+    <section className="flex flex-col gap-5" aria-label="Wallet actions">
+      <div className="flex flex-col gap-1.5">
+        <SectionLabel htmlFor="chain-select">Chain configuration</SectionLabel>
+        <div className="flex items-center gap-2">
+          <Select
+            value={chainId}
+            disabled={!ready || busy}
+            onValueChange={(value) => {
+              if (value) onChainChange(value);
+            }}
+          >
+            <SelectTrigger id="chain-select" className="flex-1">
+              <SelectValue placeholder="Select chain" />
+            </SelectTrigger>
+            <SelectContent>
+              {HOST_CHAINS.map((chain) => (
+                <SelectItem key={chain.value} value={chain.value}>
+                  {chain.label}
+                </SelectItem>
+              ))}
+              {!HOST_CHAINS.some((chain) => chain.value === chainId) &&
+              chainId ? (
+                <SelectItem value={chainId}>{chainId}</SelectItem>
+              ) : null}
+            </SelectContent>
+          </Select>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Refresh chain from wallet"
+            title="Refresh chain from wallet"
+            disabled={!ready || busy}
+            onClick={onRefreshChain}
+          >
+            <RefreshCwIcon />
+          </Button>
+        </div>
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="message-input">Message to sign (EIP-191)</Label>
+        <SectionLabel htmlFor="message-input">
+          Message to sign (EIP-191)
+        </SectionLabel>
         <Textarea
           id="message-input"
           rows={3}
@@ -143,121 +190,149 @@ export function WalletActions({
         />
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" disabled={!ready || busy} onClick={onSign}>
-          Sign
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!ready}
-          onClick={onToggleWallet}
-        >
-          {walletVisible ? "Hide Wallet" : "Show Wallet"}
-        </Button>
+      <div className="border-border bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed p-3">
+        <div className="flex items-center gap-3">
+          <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
+            <WalletIcon className="size-[1.15rem]" />
+          </span>
+          <div className="leading-tight">
+            <p className="text-muted-foreground text-xs font-medium">
+              Connected Address
+            </p>
+            <p className="text-foreground font-mono text-sm">
+              {connectionLabel}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            className="border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
+            disabled={!ready || busy}
+            onClick={onSign}
+          >
+            Sign
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready}
+            onClick={onToggleWallet}
+          >
+            {walletVisible ? "Hide Wallet" : "Show Wallet"}
+          </Button>
+          <Button type="button" variant="outline" asChild>
+            <a
+              href="https://faucet.circle.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get Testnet USDC
+            </a>
+          </Button>
+        </div>
       </div>
 
-      <p
-        className={`min-h-5 text-sm ${statusIsError ? "text-destructive" : "text-muted-foreground"}`}
-        aria-live="polite"
-      >
-        {status}
-      </p>
-
-      {signature ? (
-        <pre className="border-border bg-muted/40 overflow-x-auto rounded-md border p-3 font-mono text-xs break-all whitespace-pre-wrap">
-          {signature}
-        </pre>
-      ) : null}
-
-      <hr className="border-border my-1" />
+      <hr className="border-border" />
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="usdc-mode-select">USDC</Label>
-        <Select
-          value={usdcMode}
-          disabled={!ready || busy}
-          onValueChange={(value) => {
-            if (value === "balance" || value === "send") {
-              onUsdcModeChange(value);
-            }
-          }}
-        >
-          <SelectTrigger id="usdc-mode-select">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="balance">Check Balance</SelectItem>
-            <SelectItem value="send">Send USDC</SelectItem>
-          </SelectContent>
-        </Select>
-        <p className="text-muted-foreground font-mono text-xs break-all">
-          {meta ? `USDC: ${meta.usdc}` : "USDC: unsupported chain"}
-        </p>
-      </div>
-
-      {usdcMode === "send" ? (
-        <>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="usdc-destination-input">Destination</Label>
-            <Input
-              id="usdc-destination-input"
-              className="font-mono text-[0.85rem]"
-              spellCheck={false}
-              autoComplete="off"
-              placeholder="0x…"
-              value={usdcDestination}
-              disabled={!ready}
-              onChange={(event) =>
-                onUsdcDestinationChange(event.target.value)
+        <SectionLabel>Contract state interactions</SectionLabel>
+        <div className="flex flex-wrap items-center gap-2">
+          <Select
+            value={usdcMode}
+            disabled={!ready || busy}
+            onValueChange={(value) => {
+              if (value === "balance" || value === "send") {
+                onUsdcModeChange(value);
               }
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="usdc-amount-input">Amount (USDC)</Label>
-            <Input
-              id="usdc-amount-input"
-              spellCheck={false}
-              autoComplete="off"
-              inputMode="decimal"
-              placeholder="1.0"
-              value={usdcAmount}
-              disabled={!ready}
-              onChange={(event) => onUsdcAmountChange(event.target.value)}
-            />
-          </div>
-        </>
-      ) : null}
+            }}
+          >
+            <SelectTrigger
+              id="usdc-mode-select"
+              aria-label="USDC action"
+              className="min-w-48 flex-1"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="balance">Check USDC Balance</SelectItem>
+              <SelectItem value="send">Send USDC</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button
+            type="button"
+            className="bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
+            disabled={usdcActionDisabled}
+            onClick={onUsdcAction}
+          >
+            {usdcMode === "send" ? "Send USDC" : "Execute Read Call"}
+          </Button>
+        </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!ready || busy}
-          onClick={onUsdcAction}
-        >
-          {usdcMode === "send" ? "Send USDC" : "Check Balance"}
-        </Button>
+        {usdcMode === "send" ? (
+          <div className="mt-1.5 flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="usdc-destination-input">Destination</Label>
+              <Input
+                id="usdc-destination-input"
+                className="font-mono text-[0.85rem]"
+                spellCheck={false}
+                autoComplete="off"
+                placeholder="0x…"
+                value={usdcDestination}
+                disabled={!ready}
+                onChange={(event) =>
+                  onUsdcDestinationChange(event.target.value)
+                }
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="usdc-amount-input">Amount (USDC)</Label>
+              <Input
+                id="usdc-amount-input"
+                spellCheck={false}
+                autoComplete="off"
+                inputMode="decimal"
+                placeholder="1.0"
+                value={usdcAmount}
+                disabled={!ready}
+                onChange={(event) => onUsdcAmountChange(event.target.value)}
+              />
+            </div>
+          </div>
+        ) : null}
       </div>
 
-      {usdcOutput ? (
-        <pre className="border-border bg-muted/40 overflow-x-auto rounded-md border p-3 font-mono text-xs break-all whitespace-pre-wrap">
-          {usdcOutput}
-        </pre>
-      ) : null}
-
-      {txHash && txExplorerUrl ? (
-        <p className="text-muted-foreground text-sm">
-          <a
-            href={txExplorerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2"
+      <div className="bg-muted overflow-hidden rounded-lg p-3">
+        <div className="flex items-center justify-between">
+          <span
+            className={`text-xs ${statusIsError ? "text-destructive" : "text-muted-foreground"}`}
+            aria-live="polite"
           >
-            View on explorer
-          </a>
-        </p>
-      ) : null}
+            Status: {status || "Idle"}
+          </span>
+          <span className="text-primary font-mono text-xs">JSON Response</span>
+        </div>
+        <pre className="text-muted-foreground mt-2 max-h-64 overflow-auto font-mono text-xs break-all whitespace-pre-wrap">
+          {outputText ?? (
+            <span className="text-muted-foreground italic">
+              // Waiting for interaction...
+            </span>
+          )}
+        </pre>
+        {txHash && txExplorerUrl ? (
+          <div className="border-border mt-2 border-t pt-2">
+            <a
+              href={txExplorerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary text-xs underline underline-offset-2"
+            >
+              View on explorer
+            </a>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

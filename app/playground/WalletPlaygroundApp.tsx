@@ -28,6 +28,7 @@ import { AppSidebar, type HostMode } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
 import { TestPanel } from "./components/TestPanel";
 import {
+  DEFAULT_HOST_CHAIN_ID,
   HOST_CHAINS,
   hostChainMeta,
   type UsdcMode,
@@ -56,7 +57,7 @@ export function WalletPlaygroundApp() {
   const [mode, setMode] = useState<HostMode>("test");
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [chainId, setChainId] = useState<string>(HOST_CHAINS[0].value);
+  const [chainId, setChainId] = useState<string>(DEFAULT_HOST_CHAIN_ID);
   const [message, setMessage] = useState("Hello from 1Shot Wallet");
   const [usdcMode, setUsdcMode] = useState<UsdcMode>("balance");
   const [usdcDestination, setUsdcDestination] = useState("");
@@ -68,6 +69,7 @@ export function WalletPlaygroundApp() {
   const [txHash, setTxHash] = useState<string | null>(null);
   const [txExplorerUrl, setTxExplorerUrl] = useState<string | null>(null);
   const [walletVisible, setWalletVisible] = useState(false);
+  const [account, setAccount] = useState<EVMAccountAddress | null>(null);
 
   const reportStatus = useCallback((next: string, isError = false) => {
     setStatus(next);
@@ -107,6 +109,7 @@ export function WalletPlaygroundApp() {
     let cancelled = false;
     setReady(false);
     setWalletVisible(false);
+    setAccount(null);
     reportStatus("Connecting to wallet…");
 
     console.info(
@@ -147,17 +150,47 @@ export function WalletPlaygroundApp() {
 
         setReady(true);
         try {
-          const connectedChain = await refreshChainFromWallet(proxy);
+          const defaultChain = EVMChainId(
+            DEFAULT_HOST_CHAIN_ID as `0x${string}`,
+          );
+          await proxy.ethereum.request({
+            method: "wallet_switchEthereumChain",
+            params: [{ chainId: defaultChain }],
+          });
+          setChainId(DEFAULT_HOST_CHAIN_ID);
+          try {
+            const accounts = await proxy.ethereum.request({
+              method: "eth_accounts",
+            });
+            if (!cancelled && accounts[0]) {
+              setAccount(accounts[0]);
+            }
+          } catch {
+            // eth_accounts is best-effort; keep null until an action resolves it.
+          }
           reportStatus(
             mode === "design"
-              ? `Design preview connected on ${connectedChain}. Apply setStyle to refresh.`
-              : `Wallet connected on ${connectedChain}. Enter a message and click Sign.`,
+              ? `Design preview connected on ${defaultChain}. Apply setStyle to refresh.`
+              : `Wallet connected on ${defaultChain}. Enter a message and click Sign.`,
           );
         } catch (error) {
-          reportStatus(
-            error instanceof Error ? error.message : "Failed to read chain id",
-            true,
-          );
+          try {
+            const connectedChain = await refreshChainFromWallet(proxy);
+            reportStatus(
+              mode === "design"
+                ? `Design preview connected on ${connectedChain}. Apply setStyle to refresh.`
+                : `Wallet connected on ${connectedChain}. Enter a message and click Sign.`,
+            );
+          } catch (refreshError) {
+            reportStatus(
+              refreshError instanceof Error
+                ? refreshError.message
+                : error instanceof Error
+                  ? error.message
+                  : "Failed to read chain id",
+              true,
+            );
+          }
         }
       } catch (error) {
         if (cancelled) return;
@@ -214,6 +247,7 @@ export function WalletPlaygroundApp() {
     if (!account) {
       throw new Error("No account returned from wallet");
     }
+    setAccount(account);
     return account;
   };
 
@@ -485,6 +519,7 @@ export function WalletPlaygroundApp() {
   const walletActionProps = {
     ready,
     busy,
+    account,
     chainId,
     message,
     usdcMode,
