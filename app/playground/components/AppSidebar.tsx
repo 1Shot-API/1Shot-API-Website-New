@@ -1,4 +1,9 @@
-import { FlaskConicalIcon, PaletteIcon } from "lucide-react";
+import {
+  BadgeCheckIcon,
+  FlaskConicalIcon,
+  PaletteIcon,
+  ShieldCheckIcon,
+} from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -12,7 +17,7 @@ import {
   SidebarRail,
 } from "./ui/sidebar";
 
-export type HostMode = "test" | "design";
+export type HostMode = "test" | "design" | "issue" | "verify";
 
 export interface IAppSidebarProps {
   mode: HostMode;
@@ -37,7 +42,26 @@ const NAV_ITEMS: {
     description: "Live setStyle playground",
     icon: PaletteIcon,
   },
+  {
+    mode: "issue",
+    label: "Issue Test Credential",
+    description: "OID4VCI demo credential offer",
+    icon: BadgeCheckIcon,
+  },
+  {
+    mode: "verify",
+    label: "Verify Test Credential",
+    description: "OID4VP presentation + custody check",
+    icon: ShieldCheckIcon,
+  },
 ];
+
+const MODE_HINTS: Record<HostMode, string> = {
+  test: "Wallet stays hidden. Use actions below to exercise EIP-1193.",
+  design: "Configurator on the left; wallet flyout stays open on the right.",
+  issue: "Send a KYC offer to the wallet, then switch to Verify Test Credential to present it.",
+  verify: "Request a presentation of the issued KYC credential and inspect custody.",
+};
 
 export function AppSidebar({ mode, onModeChange }: IAppSidebarProps) {
   return (
@@ -71,9 +95,7 @@ export function AppSidebar({ mode, onModeChange }: IAppSidebarProps) {
           <SidebarGroupLabel>Hint</SidebarGroupLabel>
           <SidebarGroupContent>
             <p className="text-muted-foreground px-2 text-xs leading-relaxed">
-              {mode === "test"
-                ? "Wallet stays hidden. Use actions below to exercise EIP-1193."
-                : "Configurator on the left; wallet flyout stays open on the right."}
+              {MODE_HINTS[mode]}
             </p>
           </SidebarGroupContent>
         </SidebarGroup>

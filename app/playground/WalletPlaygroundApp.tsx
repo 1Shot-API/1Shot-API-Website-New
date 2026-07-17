@@ -6,9 +6,12 @@ import {
   OWSProxy,
 } from "@1shotapi/ows-provider";
 import {
+  CredentialIssuer,
+  CredentialOfferUri,
   EVMAccountAddress,
   EVMChainId,
   HexString,
+  PresentationRequestUri,
   type EVMTransactionHash,
 } from "@1shotapi/ows-types";
 import {
@@ -26,7 +29,9 @@ import {
 import { AppHeader } from "./components/AppHeader";
 import { AppSidebar, type HostMode } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
+import { IssuerPanel } from "./components/IssuerPanel";
 import { TestPanel } from "./components/TestPanel";
+import { VerifierPanel } from "./components/VerifierPanel";
 import {
   DEFAULT_HOST_CHAIN_ID,
   HOST_CHAINS,
@@ -35,6 +40,19 @@ import {
 } from "./components/WalletActions";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { TooltipProvider } from "./components/ui/tooltip";
+import { DEMO_ISSUER_PUBLIC_JWK } from "./oid4/demo-keys";
+import {
+  formatOid4NetworkError,
+  isLoopbackOrigin,
+  oid4ClientOrigin,
+  playgroundIssuerBase,
+  playgroundVerifierBase,
+} from "./oid4/origins";
+import {
+  PLAYGROUND_KYC_POLICY,
+  validateMockPresentation,
+  type MockVerifierResult,
+} from "./oid4/validate";
 import { WALLET_IFRAME_URL } from "./wallet";
 
 const USDC_DECIMALS = 6;
@@ -71,9 +89,21 @@ export function WalletPlaygroundApp() {
   const [walletVisible, setWalletVisible] = useState(false);
   const [account, setAccount] = useState<EVMAccountAddress | null>(null);
 
+  const [offerUri, setOfferUri] = useState("");
+  const [requestUri, setRequestUri] = useState("");
+  const [verifyNonce, setVerifyNonce] = useState("");
+  const [receiptJson, setReceiptJson] = useState<string | null>(null);
+  const [verifyValidation, setVerifyValidation] =
+    useState<MockVerifierResult | null>(null);
+  const [verifyRawJson, setVerifyRawJson] = useState<string | null>(null);
+  const [statusIsOk, setStatusIsOk] = useState(false);
+  const [oid4Origin, setOid4Origin] = useState("");
+  const [loopbackOid4, setLoopbackOid4] = useState(false);
+
   const reportStatus = useCallback((next: string, isError = false) => {
     setStatus(next);
     setStatusIsError(isError);
+    setStatusIsOk(false);
   }, []);
 
   const clearUsdcOutputs = useCallback(() => {
@@ -93,7 +123,24 @@ export function WalletPlaygroundApp() {
     [],
   );
 
-  // Presentation is create-time only. Switching Test ↔ Design destroys and
+  // Credential demo URIs — wallet.1shotapi.dev fetches these cross-origin.
+  // On localhost, prefer NEXT_PUBLIC_OID4_PUBLIC_ORIGIN (ngrok) when set;
+  // otherwise enable allowLocalAccess so Chrome can prompt for loopback fetch.
+  useEffect(() => {
+    const origin = oid4ClientOrigin(window.location.origin);
+    setOid4Origin(origin);
+    setLoopbackOid4(isLoopbackOrigin(origin));
+    const issuerBase = playgroundIssuerBase(origin);
+    const verifierBase = playgroundVerifierBase(origin);
+    setOfferUri(`${issuerBase}/offers/demo`);
+    const nonce = `vp-nonce-${crypto.randomUUID()}`;
+    setVerifyNonce(nonce);
+    setRequestUri(
+      `${verifierBase}/request/demo?nonce=${encodeURIComponent(nonce)}`,
+    );
+  }, []);
+
+  // Presentation is create-time only. Switching modes destroys and
   // recreates the proxy against the right container (reparenting breaks Postmate).
   useEffect(() => {
     if (mode === "design" && !previewMount) {
@@ -131,6 +178,9 @@ export function WalletPlaygroundApp() {
             mode === "design"
               ? EWalletPresentationMode.Inline
               : EWalletPresentationMode.Flyout,
+          // Hosted branding (wallet.1shotapi.dev) fetching localhost OID4 needs
+          // Chrome Local Network Access (prompt on first Issue/Verify).
+          allowLocalAccess: true,
         });
         if (cancelled) {
           proxy.destroy();
@@ -168,19 +218,27 @@ export function WalletPlaygroundApp() {
           } catch {
             // eth_accounts is best-effort; keep null until an action resolves it.
           }
-          reportStatus(
+          const readyMessage =
             mode === "design"
               ? `Design preview connected on ${defaultChain}. Apply setStyle to refresh.`
-              : `Wallet connected on ${defaultChain}. Enter a message and click Sign.`,
-          );
+              : mode === "issue"
+                ? "Ready — send a demo KYC offer to the wallet."
+                : mode === "verify"
+                  ? "Ready — request a presentation (issue a credential first if needed)."
+                  : `Wallet connected on ${defaultChain}. Enter a message and click Sign.`;
+          reportStatus(readyMessage);
         } catch (error) {
           try {
             const connectedChain = await refreshChainFromWallet(proxy);
-            reportStatus(
+            const readyMessage =
               mode === "design"
                 ? `Design preview connected on ${connectedChain}. Apply setStyle to refresh.`
-                : `Wallet connected on ${connectedChain}. Enter a message and click Sign.`,
-            );
+                : mode === "issue"
+                  ? "Ready — send a demo KYC offer to the wallet."
+                  : mode === "verify"
+                    ? "Ready — request a presentation (issue a credential first if needed)."
+                    : `Wallet connected on ${connectedChain}. Enter a message and click Sign.`;
+            reportStatus(readyMessage);
           } catch (refreshError) {
             reportStatus(
               refreshError instanceof Error
@@ -213,7 +271,7 @@ export function WalletPlaygroundApp() {
 
   // Keep the Show/Hide label in sync when the wallet closes itself (× / menu).
   useEffect(() => {
-    if (mode !== "test") {
+    if (mode === "design") {
       return;
     }
     const container = flyoutContainerRef.current;
@@ -516,6 +574,91 @@ export function WalletPlaygroundApp() {
     await proxy.rpc("setStyle", options);
   };
 
+  const handleSendOffer = () => {
+    const proxy = proxyRef.current;
+    if (!proxy || !offerUri) return;
+    setBusy(true);
+    setReceiptJson(null);
+    reportStatus("Sending credential offer to wallet…");
+    void (async () => {
+      try {
+        const receipt = await proxy.credentials.acceptOffer({
+          credentialOfferUri: CredentialOfferUri(offerUri),
+        });
+        setReceiptJson(JSON.stringify(receipt, null, 2));
+        reportStatus("Credential stored in wallet.");
+        setStatusIsOk(true);
+      } catch (error: unknown) {
+        reportStatus(formatOid4NetworkError(error), true);
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  const handleRequestPresentation = () => {
+    const proxy = proxyRef.current;
+    if (!proxy || !requestUri || !verifyNonce || !oid4Origin) return;
+    setBusy(true);
+    setVerifyValidation(null);
+    setVerifyRawJson(null);
+    reportStatus("Requesting credential presentation from wallet…");
+    void (async () => {
+      try {
+        const issuerBase = playgroundIssuerBase(oid4Origin);
+        const verifierBase = playgroundVerifierBase(oid4Origin);
+        const demoIssuer = CredentialIssuer(issuerBase);
+
+        const presentation = await proxy.credentials.present({
+          requestUri: PresentationRequestUri(requestUri),
+          acceptedIssuers: [demoIssuer],
+        });
+
+        const validation = await validateMockPresentation(
+          presentation,
+          {
+            ...PLAYGROUND_KYC_POLICY,
+            allowedIssuers: [demoIssuer],
+          },
+          demoIssuer,
+          {
+            expectedNonce: verifyNonce,
+            expectedAudience: verifierBase,
+            issuerPublicKeyJwk: DEMO_ISSUER_PUBLIC_JWK,
+          },
+        );
+
+        setVerifyValidation(validation);
+        setVerifyRawJson(
+          JSON.stringify({ presentation, validation }, null, 2),
+        );
+
+        if (validation.valid) {
+          reportStatus(
+            "Presentation verified — crypto, policy, and custody checks passed.",
+          );
+          setStatusIsOk(true);
+        } else {
+          reportStatus(
+            `Presentation rejected: ${validation.reasons.join(", ") || "custody check failed"}`,
+            true,
+          );
+        }
+
+        // Rotate nonce/URI for the next presentation attempt.
+        const nextNonce = `vp-nonce-${crypto.randomUUID()}`;
+        setVerifyNonce(nextNonce);
+        setRequestUri(
+          `${verifierBase}/request/demo?nonce=${encodeURIComponent(nextNonce)}`,
+        );
+      } catch (error: unknown) {
+        reportStatus(formatOid4NetworkError(error), true);
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
   const walletActionProps = {
     ready,
     busy,
@@ -551,15 +694,43 @@ export function WalletPlaygroundApp() {
           <AppHeader />
           {mode === "test" ? (
             <TestPanel {...walletActionProps} />
-          ) : (
+          ) : mode === "design" ? (
             <DesignPanel
               ready={ready}
               onApplyStyle={handleApplyStyle}
               previewMountRef={setPreviewMount}
             />
+          ) : mode === "issue" ? (
+            <IssuerPanel
+              ready={ready}
+              busy={busy}
+              offerUri={offerUri}
+              status={status}
+              statusIsError={statusIsError}
+              receiptJson={receiptJson}
+              walletVisible={walletVisible}
+              loopbackOid4={loopbackOid4}
+              onSendOffer={handleSendOffer}
+              onToggleWallet={handleToggleWallet}
+            />
+          ) : (
+            <VerifierPanel
+              ready={ready}
+              busy={busy}
+              requestUri={requestUri}
+              status={status}
+              statusIsError={statusIsError}
+              statusIsOk={statusIsOk}
+              validation={verifyValidation}
+              rawJson={verifyRawJson}
+              walletVisible={walletVisible}
+              loopbackOid4={loopbackOid4}
+              onRequestPresentation={handleRequestPresentation}
+              onToggleWallet={handleToggleWallet}
+            />
           )}
         </SidebarInset>
-        {/* Flyout create() target — never reparented; Test mode only. */}
+        {/* Flyout create() target — never reparented; non-design modes. */}
         <div ref={flyoutContainerRef} aria-hidden="true" />
       </SidebarProvider>
     </TooltipProvider>
