@@ -34,6 +34,8 @@ import { TestPanel } from "./components/TestPanel";
 import { VerifierPanel } from "./components/VerifierPanel";
 import {
   DEFAULT_HOST_CHAIN_ID,
+  FOCUS_USDC_ARC,
+  FOCUS_USDT_BASE,
   HOST_CHAINS,
   hostChainMeta,
   type UsdcMode,
@@ -574,6 +576,78 @@ export function WalletPlaygroundApp() {
     await proxy.rpc("setStyle", options);
   };
 
+  const handleFocusUsdcArc = () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    setBusy(true);
+    reportStatus("Focusing wallet on Arc USDC…");
+    void (async () => {
+      try {
+        await proxy.rpc("focusWallet", {
+          chainId: FOCUS_USDC_ARC.chainId,
+          assetAddress: FOCUS_USDC_ARC.assetAddress,
+        });
+        setChainId(FOCUS_USDC_ARC.chainId);
+        proxy.showWallet();
+        setWalletVisible(true);
+        reportStatus("Wallet focused on USDC (Arc Testnet).");
+      } catch (error) {
+        reportStatus(
+          error instanceof Error ? error.message : "focusWallet failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  const handleFocusUsdtBase = () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    setBusy(true);
+    reportStatus("Focusing wallet on Base USDT…");
+    void (async () => {
+      try {
+        await proxy.rpc("focusWallet", {
+          chainId: FOCUS_USDT_BASE.chainId,
+          assetAddress: FOCUS_USDT_BASE.assetAddress,
+        });
+        setChainId(FOCUS_USDT_BASE.chainId);
+        proxy.showWallet();
+        setWalletVisible(true);
+        reportStatus("Wallet focused on Tether (Base).");
+      } catch (error) {
+        reportStatus(
+          error instanceof Error ? error.message : "focusWallet failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  const handleUnfocusWallet = () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    setBusy(true);
+    reportStatus("Restoring general wallet mode…");
+    void (async () => {
+      try {
+        await proxy.rpc("unfocusWallet");
+        reportStatus("Wallet restored to general mode.");
+      } catch (error) {
+        reportStatus(
+          error instanceof Error ? error.message : "unfocusWallet failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
   const handleSendOffer = () => {
     const proxy = proxyRef.current;
     if (!proxy || !offerUri) return;
@@ -684,6 +758,9 @@ export function WalletPlaygroundApp() {
     walletVisible,
     onToggleWallet: handleToggleWallet,
     onUsdcAction: handleUsdcAction,
+    onFocusUsdcArc: handleFocusUsdcArc,
+    onFocusUsdtBase: handleFocusUsdtBase,
+    onUnfocusWallet: handleUnfocusWallet,
   };
 
   return (

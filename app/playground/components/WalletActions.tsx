@@ -38,6 +38,20 @@ export const DEFAULT_HOST_CHAIN_ID =
   HOST_CHAINS.find((chain) => chain.label === "Arc Testnet")?.value ??
   HOST_CHAINS[0].value;
 
+/** Focus demo: Arc Testnet USDC. */
+export const FOCUS_USDC_ARC = {
+  chainId: "0x4cef52",
+  assetAddress: "0x3600000000000000000000000000000000000000",
+  label: "USDC (Arc)",
+} as const;
+
+/** Focus demo: Base mainnet USDT. */
+export const FOCUS_USDT_BASE = {
+  chainId: "0x2105",
+  assetAddress: "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+  label: "Tether (Base)",
+} as const;
+
 export type UsdcMode = "balance" | "send";
 
 export function hostChainMeta(chainId: string) {
@@ -69,6 +83,9 @@ export interface IWalletActionsProps {
   walletVisible: boolean;
   onToggleWallet: () => void;
   onUsdcAction: () => void;
+  onFocusUsdcArc: () => void;
+  onFocusUsdtBase: () => void;
+  onUnfocusWallet: () => void;
 }
 
 function SectionLabel({
@@ -118,6 +135,9 @@ export function WalletActions({
   walletVisible,
   onToggleWallet,
   onUsdcAction,
+  onFocusUsdcArc,
+  onFocusUsdtBase,
+  onUnfocusWallet,
 }: IWalletActionsProps) {
   const outputText =
     [signature, usdcOutput].filter(Boolean).join("\n\n") || null;
@@ -332,6 +352,40 @@ export function WalletActions({
             </a>
           </div>
         ) : null}
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <SectionLabel>Focus mode</SectionLabel>
+        <p className="text-muted-foreground text-xs">
+          Host-controlled shell: lock the wallet to one chain + asset, or restore
+          general mode.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={onFocusUsdcArc}
+          >
+            Focus USDC (Arc)
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={onFocusUsdtBase}
+          >
+            Focus Tether (Base)
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={onUnfocusWallet}
+          >
+            Unfocus
+          </Button>
+        </div>
       </div>
     </section>
   );
