@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Icon } from "../../components/Icon";
 
 const DEFAULT_COMMAND = "npx skills add 1Shot-API/skills/1shot-wallet";
-const DEFAULT_LABEL = "No dependencies needed, just install the skill";
+const DEFAULT_LABEL = "Install the skill to guide your coding agent";
 
 type Variant = "light" | "dark";
 
