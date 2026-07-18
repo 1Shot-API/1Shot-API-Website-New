@@ -725,13 +725,13 @@ export default async function DocsPage({ params }: RouteParams) {
                   </h2>
                   <p>
                     For best results, install and use the{" "}
-                    <code>webauthn-prf-wallet</code> skill before implementing this quickstart.
-                    It includes proven defaults for PRF derivation, iframe isolation, platform
-                    gating, and fallback/recovery behavior.
+                    <code>1shot-wallet</code> skill before implementing this quickstart.
+                    It includes proven defaults for OWSProxy setup, setStyle theming, EIP-1193
+                    integration, and the Host → Branding → Signing architecture.
                   </p>
                   <CopyCommandRow
                     label="Install skill"
-                    command="npx skills add 1Shot-API/skills/webauthn-prf-wallet -y"
+                    command="npx skills add 1Shot-API/skills/1shot-wallet -y"
                   />
                 </section>
               ) : null}
@@ -1128,8 +1128,8 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         command="npx skills add 1Shot-API/skills/public-relayer"
                       />
                       <CopyCommandRow
-                        label="Passkey wallet skill"
-                        command="npx skills add 1Shot-API/skills/webauthn-prf-wallet"
+                        label="1Shot Wallet skill"
+                        command="npx skills add 1Shot-API/skills/1shot-wallet"
                       />
                       <CopyCommandRow
                         label="Dev platform skill"
@@ -1162,13 +1162,13 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           <Icon name="fingerprint" className="text-[20px]" />
                         </div>
                         <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
-                          webauthn-prf-wallet
+                          1shot-wallet
                         </h3>
                         <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
-                          <li>PRF + HKDF passkey-derived EVM key flow</li>
-                          <li>Iframe-isolated signer architecture</li>
-                          <li>Platform support gating + LongBlob fallback</li>
-                          <li>Recovery architecture and security hardening</li>
+                          <li>Embed wallet.1shotapi.com via OWSProxy</li>
+                          <li>setStyle theming and copy overrides</li>
+                          <li>EIP-1193 accounts, signing, and chain methods</li>
+                          <li>Credentials RPC and Host → Branding → Signing rules</li>
                         </ul>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:col-span-2">
@@ -1200,7 +1200,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       </li>
                       <li>
                         <strong className="text-slate-900">Phase 2 (embedded wallet):</strong> use{" "}
-                        <code>webauthn-prf-wallet</code> when you need a non-custodial embedded wallet 
+                        <code>1shot-wallet</code> when you need a non-custodial embedded wallet
                         with no vendor lock-in or signature fees.
                       </li>
                       <li>
@@ -1228,8 +1228,8 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       {[
                         "Use the public-relayer skill to implement a TypeScript client that discovers capabilities, quotes fees, submits relayer_send7710Transaction (single-chain + multichain), and tracks status via webhooks or relayer_getStatus polling.",
                         "Use the 1shot-api skill to implement server wallet creation plus execution endpoint in TypeScript. Return: Plan, Code, Config, Validation, Risks.",
-                        "Use the webauthn-prf-wallet skill to implement a PRF-first embedded wallet in Next.js with iframe isolation, LongBlob fallback, and recovery hooks.",
-                        "Apply webauthn-prf-wallet first, then 1shot-api. Keep each phase in separate commits and include integration test checkpoints.",
+                        "Use the 1shot-wallet skill to embed wallet.1shotapi.com in my app with OWSProxy, setStyle theming, and eth_requestAccounts.",
+                        "Apply 1shot-wallet first, then 1shot-api. Keep each phase in separate commits and include integration test checkpoints.",
                       ].map((template) => (
                         <div
                           key={template}
@@ -1261,10 +1261,10 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         <Icon name="open_in_new" className="text-[16px]" />
                       </a>
                       <a
-                        href="/.well-known/skills/webauthn-prf-wallet/SKILL.md"
+                        href="/.well-known/skills/1shot-wallet/SKILL.md"
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                       >
-                        webauthn-prf-wallet SKILL.md
+                        1shot-wallet SKILL.md
                         <Icon name="open_in_new" className="text-[16px]" />
                       </a>
                       <a
@@ -1786,14 +1786,12 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       </li>
                       <li>
                         <strong className="text-slate-900">Gate platform support at registration.</strong>{" "}
-                        PRF is not available in every environment — in-app webviews (Facebook,
-                        Instagram, LinkedIn) and some mobile browsers don&apos;t support it even
-                        when the underlying engine does. Check before letting a user register a
-                        passkey that won&apos;t work. The{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">webauthn-prf-wallet</code>{" "}
-                        skill ships a{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">isPlatformSupported()</code>{" "}
-                        helper you can use directly.
+                        Passkeys and WebAuthn PRF are not available in every environment — in-app
+                        webviews (Facebook, Instagram, LinkedIn) and some mobile browsers
+                        don&apos;t support them even when the underlying engine does. Test your
+                        target platforms before launch, or embed the hosted 1Shot Wallet with the{" "}
+                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">1shot-wallet</code>{" "}
+                        skill so your agent follows OWS integration defaults.
                       </li>
                       <li>
                         <strong className="text-slate-900">Add recovery before launch.</strong>{" "}

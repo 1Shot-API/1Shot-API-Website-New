@@ -149,16 +149,16 @@ function SkillInstallDemoSection() {
   const cliOutput = [
     "┌   skills",
     "│",
-    "◇  Source: https://github.com/1Shot-API/skills.git (webauthn-prf-wallet)",
+    "◇  Source: https://github.com/1Shot-API/skills.git (1shot-wallet)",
     "│",
     "◇  Repository cloned",
     "│",
     "◇  Found 1 skill",
-    "●  Skill: webauthn-prf-wallet",
+    "●  Skill: 1shot-wallet",
   ];
 
   const requestLines = [
-    "Add the prf passkey wallet to my store,",
+    "Add the 1Shot wallet to my store,",
     "let the user create a stablecoin wallet",
     "on their profile page and prompt them to add USDT.",
     "Give them a 3% discount if they purchase",
@@ -188,12 +188,10 @@ function SkillInstallDemoSection() {
             Skill-driven integration
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-5">
-            Install the 1Shot PRF skill, then tell the agent what to ship.
+            Install the 1Shot Wallet skill, then tell the agent what to ship.
           </h2>
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-            The skill gives the agent the sharp edges up front: PRF derivation,
-            iframe isolation, platform gating, and the stablecoin checkout
-            wiring your product needs.
+            The skill gives the agent everything it needs to integrate and customize the 1Shot Wallet for your product.
           </p>
           <div className="mt-6">
             <Link
@@ -243,7 +241,7 @@ function SkillInstallDemoSection() {
                 <div className="text-cyan-100">
                   <span className="text-cyan-400">$ </span>
                   <span className="prf-terminal-type prf-type-command">
-                    npx skills add 1Shot-API/skills/webauthn-prf-wallet
+                    npx skills add 1Shot-API/skills/1shot-wallet
                   </span>
                 </div>
               </div>

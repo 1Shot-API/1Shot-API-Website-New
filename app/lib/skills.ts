@@ -21,10 +21,10 @@ const FALLBACK_SKILLS: FallbackSkill[] = [
       "Guides coding agents in buliding gas abstraction applications using 1Shot API's public relayer.",
   },
   {
-    slug: "webauthn-prf-wallet",
-    name: "webauthn-prf-wallet",
+    slug: "1shot-wallet",
+    name: "1shot-wallet",
     description:
-      "Build an iframe-isolated, passkey-derived Ethereum wallet using WebAuthn PRF with compatibility and recovery guidance.",
+      "Integrate the 1Shot embedded wallet (OWS Host Layer) with @1shotapi/ows-provider — OWSProxy, EIP-1193, credentials, and setStyle theming.",
   },
   {
     slug: "1shot-api",

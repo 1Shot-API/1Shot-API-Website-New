@@ -1182,8 +1182,8 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       {
         heading: "Use the skill to accelerate implementation",
         bullets: [
-          "Install: `npx skills add 1Shot-API/skills/webauthn-prf-wallet -y`",
-          "Prompt your coding agent with concrete outcomes: iframe wallet boundary, PRF derivation, platform gating, and relayer handoff.",
+          "Install: `npx skills add 1Shot-API/skills/1shot-wallet -y`",
+          "Prompt your coding agent with concrete outcomes: OWSProxy setup, setStyle theming, EIP-1193 account connection, and relayer handoff.",
           "For end-to-end builds, follow with `1shot-api` skill work for backend execution, webhooks, and relay/payment operations.",
         ],
       },
@@ -1381,7 +1381,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         bullets: [
           "Install: `npx skills add 1Shot-API/skills/public-relayer`",
           "Prompt your coding agent with concrete outcomes: capabilities fetch, fee lock flow, signed send call, and webhook verification.",
-          "For non-custodial client wallets, combine with `webauthn-prf-wallet` and keep key material isolated in an iframe boundary.",
+          "For non-custodial client wallets, combine with `1shot-wallet` and embed the hosted wallet via OWSProxy (Host → Branding → Signing).",
         ],
       },
     ],
@@ -1389,7 +1389,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   "/docs/skills": {
     title: "Skills",
     description:
-      "Agent-first implementation playbook for the installed 1Shot skills: `public-relayer`, `webauthn-prf-wallet`, and `1shot-api`.",
+      "Agent-first implementation playbook for the installed 1Shot skills: `public-relayer`, `1shot-wallet`, and `1shot-api`.",
     category: "Skills",
     sections: [
       {
@@ -1403,7 +1403,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         heading: "Installed skills in this project",
         bullets: [
           "`1shot-api` — TypeScript integrations for server wallets, smart contracts, transaction execution, webhooks, x402 facilitator, and 1ShotPay.",
-          "`webauthn-prf-wallet` — passkey-derived, non-custodial wallet pattern (WebAuthn PRF + iframe isolation + recovery fallback guidance).",
+          "`1shot-wallet` — embed the 1Shot Wallet (`wallet.1shotapi.com`) with `@1shotapi/ows-provider`, OWSProxy, EIP-1193, credentials, and `setStyle` theming.",
         ],
       },
       {
@@ -1413,7 +1413,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         ],
         bullets: [
           "`npx skills add 1Shot-API/skills/1shot-api`",
-          "`npx skills add 1Shot-API/skills/webauthn-prf-wallet`",
+          "`npx skills add 1Shot-API/skills/1shot-wallet`",
           "If both are needed, install both and scope each prompt to one objective at a time.",
         ],
       },
@@ -1432,17 +1432,17 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         ],
       },
       {
-        heading: "When to use `webauthn-prf-wallet`",
+        heading: "When to use `1shot-wallet`",
         paragraphs: [
-          "Use this skill when building a browser-native, non-custodial embedded wallet based on passkeys.",
+          "Use this skill when embedding the hosted 1Shot Wallet in your app without building a wallet from scratch.",
         ],
         bullets: [
-          "Deterministic `passkey => EVM private key` derivation via PRF + HKDF",
-          "Iframe-isolated signer architecture to reduce XSS/supply-chain key exposure",
-          "Platform support gating and webview compatibility checks",
-          "LongBlob fallback strategy for environments without PRF",
-          "Recovery flow design (encrypted backup + phrase-based restoration)",
-          "EIP-1193-style connector and wallet RPC integration patterns",
+          "`OWSProxy.create` and EIP-1193 `eth_requestAccounts` from your Host Layer",
+          "`setStyle` theming and copy overrides for the Branding Layer",
+          "Host-driven flyout via `showWallet` / `hideWallet`",
+          "Credentials RPC (OID4 offer/present) when enabled in the wallet",
+          "Local dev / HTTPS secure-context notes for passkey ceremonies",
+          "Hard rule: never embed the Signing Layer from the Host (Host → Branding → Signing only)",
         ],
       },
       {
@@ -1451,7 +1451,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
           "Many production apps combine browser wallet UX with backend execution/payment systems. In those cases, chain the skills in sequence rather than mixing concerns in one large prompt.",
         ],
         bullets: [
-          "Step 1: use `webauthn-prf-wallet` for wallet architecture and client security boundary.",
+          "Step 1: use `1shot-wallet` for embedded wallet integration and client security boundary.",
           "Step 2: use `1shot-api` for API integration, relay/execution flows, and webhooks.",
           "Step 3: ask for end-to-end validation checks that cross iframe + backend boundaries.",
         ],
@@ -1483,15 +1483,15 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         bullets: [
           "`/.well-known/skills/index.json`",
           "`/.well-known/skills/1shot-api/SKILL.md`",
-          "`/.well-known/skills/webauthn-prf-wallet/SKILL.md`",
+          "`/.well-known/skills/1shot-wallet/SKILL.md`",
         ],
       },
       {
         heading: "Quick prompt templates",
         bullets: [
           "`Use the 1shot-api skill to implement server wallet creation + execute transaction endpoint in TypeScript. Return: Plan, Code, Config, Validation, Risks.`",
-          "`Use the webauthn-prf-wallet skill to implement an iframe-isolated passkey wallet in Next.js with PRF-first and LongBlob fallback, including recovery flow hooks.`",
-          "`First apply webauthn-prf-wallet for client wallet architecture, then apply 1shot-api for backend execution and webhook verification. Keep each phase in separate commits.`",
+          "`Use the 1shot-wallet skill to embed wallet.1shotapi.com in my app with OWSProxy, setStyle theming, and eth_requestAccounts.`",
+          "`First apply 1shot-wallet for embedded wallet integration, then apply 1shot-api for backend execution and webhook verification. Keep each phase in separate commits.`",
         ],
       },
     ],

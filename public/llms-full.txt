@@ -73,12 +73,12 @@ The site exposes a skill index and individual skill files under `/.well-known/ag
 
 - Skill documents:
   - https://www.1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
-  - https://www.1shotapi.com/.well-known/agent-skills/webauthn-prf-wallet/SKILL.md
+  - https://www.1shotapi.com/.well-known/agent-skills/1shot-wallet/SKILL.md
   - https://www.1shotapi.com/.well-known/agent-skills/1shot-api/SKILL.md
 
 - Install commands for coding agents:
   - `npx skills add 1Shot-API/skills/public-relayer`
-  - `npx skills add 1Shot-API/skills/webauthn-prf-wallet`
+  - `npx skills add 1Shot-API/skills/1shot-wallet`
   - `npx skills add 1Shot-API/skills/1shot-api`
 
 Use these endpoints when looking for implementation patterns intended for coding agents.
@@ -263,7 +263,7 @@ Use the public-relayer skill to implement a TypeScript client that:
 Return: Plan, Code, Config/env vars, Validation checks, Risks.
 ```
 
-For non-custodial browser wallets, combine with the `webauthn-prf-wallet` skill: the passkey-derived account signs the EIP-7702 authorization and delegation inside an isolated iframe; the public relayer handles gas payment with no platform API key.
+For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed the hosted 1Shot Wallet via OWSProxy so the passkey-backed account signs EIP-7702 authorization and delegation inside the OWS iframe stack; the public relayer handles gas payment with no platform API key.
 
 ## Citation and retrieval guidance
 

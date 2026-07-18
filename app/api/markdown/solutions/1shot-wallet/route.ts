@@ -32,7 +32,7 @@ Your app derives wallet keys from WebAuthn PRF, runs signing in an isolated ifra
 ### Install the skill
 
 \`\`\`bash
-npx skills add 1Shot-API/skills/webauthn-prf-wallet
+npx skills add 1Shot-API/skills/1shot-wallet
 \`\`\`
 
 - [Read the quickstart](${quickstart})
@@ -150,7 +150,7 @@ PRF is the happy path. For platforms that don't support it yet, we ship a gracef
 
 ## Ship a wallet your users — and your security team — can trust
 
-- [Install the skill](https://github.com/1Shot-API/skills) — \`npx skills add 1Shot-API/skills/webauthn-prf-wallet\`
+- [Install the skill](https://github.com/1Shot-API/skills) — \`npx skills add 1Shot-API/skills/1shot-wallet\`
 - [Read the quickstart](${quickstart})
 - [End-to-end tutorial: passkey wallet with gas sponsorship](${tutorial})
 - [See it live at 1shotpay.com](https://1shotpay.com)
