@@ -86,6 +86,8 @@ export interface IWalletActionsProps {
   onFocusUsdcArc: () => void;
   onFocusUsdtBase: () => void;
   onUnfocusWallet: () => void;
+  onAddUsdcArc: () => void;
+  onAddUsdtBase: () => void;
 }
 
 function SectionLabel({
@@ -138,6 +140,8 @@ export function WalletActions({
   onFocusUsdcArc,
   onFocusUsdtBase,
   onUnfocusWallet,
+  onAddUsdcArc,
+  onAddUsdtBase,
 }: IWalletActionsProps) {
   const outputText =
     [signature, usdcOutput].filter(Boolean).join("\n\n") || null;
@@ -384,6 +388,32 @@ export function WalletActions({
             onClick={onUnfocusWallet}
           >
             Unfocus
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <SectionLabel>Add asset</SectionLabel>
+        <p className="text-muted-foreground text-xs">
+          Propose a tracked asset via <code>addAsset</code> (user must confirm
+          in the wallet).
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={onAddUsdcArc}
+          >
+            Add Arc USDC
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={onAddUsdtBase}
+          >
+            Add Base USDT
           </Button>
         </div>
       </div>
