@@ -110,12 +110,16 @@ function HeroSection() {
       />
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center">
         <div className="min-w-0 w-full max-w-full">
-          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] text-balance [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
+          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
             The{" "}
             <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               permissionless
             </span>{" "}
-            embedded wallet you own.
+            embedded{"\u00A0"}wallet{" "}
+            <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
+              you own
+            </span>
+            .
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
             Stop renting your user layer from middlemen. Ship a customizable embedded wallet
