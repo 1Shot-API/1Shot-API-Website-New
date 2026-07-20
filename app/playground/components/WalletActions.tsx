@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
+import { Separator } from "./ui/separator";
 import { Textarea } from "./ui/textarea";
 
 export const HOST_CHAINS = [
@@ -257,7 +258,7 @@ export function WalletActions({
         </div>
       </div>
 
-      <hr className="border-border" />
+      <Separator />
 
       <div className="flex flex-col gap-1.5">
         <SectionLabel>Contract state interactions</SectionLabel>
