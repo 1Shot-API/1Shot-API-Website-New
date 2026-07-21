@@ -154,7 +154,7 @@ export function PermissionsCard() {
             EIP-7715 Permission
           </div>
           <h3 className="text-base font-extrabold text-slate-900 font-headline truncate">
-            relayer.1shotapi.com
+            wallet.1shotapi.com
           </h3>
         </div>
         <button
