@@ -116,7 +116,7 @@ function HeroSection() {
             .
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Stop renting your user layer from middlemen. Ship a customizable embedded wallet
+            Stop renting your user layer from middlemen. Ship a customizable, fully non-custodial embedded wallet
             experience with no API keys, MAU overhead or user op fees.
           </p>
 

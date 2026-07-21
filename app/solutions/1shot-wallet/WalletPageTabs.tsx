@@ -22,7 +22,7 @@ export function WalletPageTabs() {
           <div
             role="tablist"
             aria-label="1Shot Wallet topics"
-            className="flex gap-1 overflow-x-auto py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            className="flex justify-center gap-1 overflow-x-auto py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -93,14 +93,14 @@ function FeaturesPanel() {
     {
       eyebrow: "Permissionless Integration",
       icon: "lock_open",
-      title: "Embed without a developer account.",
-      body: "Ship a wallet experience across domains with no API keys, no MAU metering, and no per-user-op fees — using the Web3 libraries you already know.",
+      title: "Go onchain immediately — no purchase necessary.",
+      body: "Ship a seamless native wallet experience with no API keys, no MAU fees and no per-user op metering.",
       bullets: [
         "No developer account — embeddable across domains",
         "Compatible with all blockchain networks",
-        "No API keys",
-        "No MAU or user op fees",
+        "No API keys, MAU tiers or wallet signature fees",
         "Works with standard Web3 libraries like viem and ethers",
+        "User can access the same onchain account between apps, increasing network effects.",
       ],
       bg: "bg-white",
       accent: "terminal",
