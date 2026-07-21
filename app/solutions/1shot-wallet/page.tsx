@@ -7,75 +7,110 @@ import { JsonLd } from "../../components/JsonLd";
 import {
   SITE_NAME,
   SITE_URL,
-  SOCIAL_LINK_PREVIEW,
-  SOCIAL_LINK_PREVIEW_HEIGHT,
-  SOCIAL_LINK_PREVIEW_WIDTH,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
 import { InstallCommand } from "./InstallCommand";
 import { EmbeddedWalletHero } from "./EmbeddedWalletHero";
 import { WalletPageTabs } from "./WalletPageTabs";
-
-const PATH = "/solutions/1shot-wallet";
-const TITLE = "1Shot API | 1Shot Wallet";
-const DESCRIPTION =
-  "A permissionless, non-custodial embedded wallet for any application.";
+import {
+  WALLET_DESCRIPTION,
+  WALLET_FAQ,
+  WALLET_KEYWORDS,
+  WALLET_OG_IMAGE,
+  WALLET_PATH,
+  WALLET_TITLE,
+  WALLET_USE_CASES,
+} from "./wallet-page-seo";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
+  title: WALLET_TITLE,
+  description: WALLET_DESCRIPTION,
+  keywords: WALLET_KEYWORDS,
+  alternates: { canonical: WALLET_PATH },
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: absoluteUrl(PATH),
+    title: WALLET_TITLE,
+    description: WALLET_DESCRIPTION,
+    url: absoluteUrl(WALLET_PATH),
     type: "website",
     images: [
       {
-        url: absoluteUrl(SOCIAL_LINK_PREVIEW),
-        width: SOCIAL_LINK_PREVIEW_WIDTH,
-        height: SOCIAL_LINK_PREVIEW_HEIGHT,
-        alt: TITLE,
+        url: absoluteUrl(WALLET_OG_IMAGE),
+        width: 1200,
+        height: 630,
+        alt: WALLET_TITLE,
       },
     ],
   },
   twitter: {
     ...TWITTER_CARD_BASE,
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [{ url: absoluteUrl(SOCIAL_LINK_PREVIEW), alt: TITLE }],
+    title: WALLET_TITLE,
+    description: WALLET_DESCRIPTION,
+    images: [{ url: absoluteUrl(WALLET_OG_IMAGE), alt: WALLET_TITLE }],
   },
 };
 
 const SERVICE_JSONLD = {
   "@type": "Service",
   name: "1Shot Wallet",
-  serviceType: "Permissionless embedded wallet infrastructure",
-  description: DESCRIPTION,
-  url: absoluteUrl(PATH),
+  serviceType: "Enterprise embedded wallet infrastructure",
+  description: WALLET_DESCRIPTION,
+  url: absoluteUrl(WALLET_PATH),
   provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   areaServed: "Global",
   category: "Web3 Infrastructure",
+  audience: {
+    "@type": "BusinessAudience",
+    audienceType: "Fintech, neobank, and Web3 product teams",
+  },
+  offers: {
+    "@type": "Offer",
+    description:
+      "Permissionless embed with no MAU tiers, no per-signature metering, and no vendor API key required.",
+  },
 };
 
 const BREADCRUMB_JSONLD = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
-    { "@type": "ListItem", position: 3, name: "1Shot Wallet", item: absoluteUrl(PATH) },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Solutions",
+      item: `${SITE_URL}/#solutions`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "1Shot Wallet",
+      item: absoluteUrl(WALLET_PATH),
+    },
   ],
+};
+
+const FAQ_JSONLD = {
+  "@type": "FAQPage",
+  mainEntity: WALLET_FAQ.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
 };
 
 export default function OneShotWalletPage() {
   return (
     <>
-      <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD]} />
+      <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD, FAQ_JSONLD]} />
       <Nav />
       <main className="pt-20">
         <HeroSection />
+        <EnterpriseUseCasesSection />
         <WalletPageTabs />
+        <FaqSection />
         {/* SkillInstallDemoSection — hidden for now */}
         <CtaSection />
       </main>
@@ -116,8 +151,10 @@ function HeroSection() {
             .
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Stop renting your user layer from middlemen. Ship a customizable, fully non-custodial embedded wallet
-            experience with no API keys, MAU overhead or user op fees.
+            Stop renting your user layer from middlemen. Ship a customizable, fully
+            non-custodial embedded wallet experience with no API keys, MAU
+            overhead or user op fees — built for fintech, neobank, and Web3
+            product teams.
           </p>
 
           <div className="mb-10">
@@ -138,6 +175,104 @@ function HeroSection() {
         <div className="relative w-full min-w-0 max-w-full">
           <EmbeddedWalletHero />
         </div>
+      </div>
+    </section>
+  );
+}
+
+function EnterpriseUseCasesSection() {
+  return (
+    <section className="py-16 md:py-20 px-5 sm:px-8 bg-white border-b border-slate-100">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-10 md:mb-12">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            Enterprise use cases
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Embedded wallet infrastructure for product teams
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Ship passkey-native accounts, stablecoin balances, and agent
+            permissions without renting a closed user layer from a wallet vendor.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-5">
+          {WALLET_USE_CASES.map((item) => (
+            <article
+              key={item.title}
+              className="rounded-2xl border border-slate-100 bg-slate-50/50 p-6 shadow-sm"
+            >
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
+                <Icon name={item.icon} className="text-[22px]" />
+              </div>
+              <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                {item.title}
+              </h3>
+              <p className="text-slate-600 text-sm md:text-base leading-relaxed">
+                {item.body}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FaqSection() {
+  return (
+    <section
+      id="faq"
+      className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-t border-slate-100"
+    >
+      <div className="max-w-3xl mx-auto">
+        <div className="mb-10 md:mb-12">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            FAQ
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            Embedded wallet questions from enterprise teams
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Evaluating a{" "}
+            <Link
+              href="/blog/rip-embedded-wallets-stop-paying-privy"
+              className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+            >
+              Privy alternative
+            </Link>{" "}
+            or planning a security review? Start here — then explore{" "}
+            <Link
+              href="#architecture"
+              className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+            >
+              Architecture
+            </Link>{" "}
+            and the{" "}
+            <Link
+              href="/docs/quickstarts/passkey-wallet-prf"
+              className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+            >
+              passkey wallet quickstart
+            </Link>
+            .
+          </p>
+        </div>
+        <dl className="space-y-6">
+          {WALLET_FAQ.map((item) => (
+            <div
+              key={item.question}
+              className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+            >
+              <dt className="font-headline text-base md:text-lg font-bold text-slate-900 mb-3">
+                {item.question}
+              </dt>
+              <dd className="text-slate-600 text-sm md:text-base leading-relaxed">
+                {item.answer}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -341,15 +476,30 @@ function CtaSection() {
           The first and only permissionless embedded wallet. Never pay for MAUs
           or user ops again.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center sm:items-end">
-          <InstallCommand variant="dark" />
-          <a
-            href="/docs/quickstarts/passkey-wallet-prf"
-            className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2 h-fit"
-          >
-            Read the quickstart
-            <Icon name="open_in_new" className="text-base" />
-          </a>
+        <div className="flex flex-col items-center gap-8">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
+            <Link
+              href="/docs/quickstarts/passkey-wallet-prf"
+              className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors inline-flex items-center justify-center gap-2"
+            >
+              Read the quickstart
+              <Icon name="open_in_new" className="text-base" />
+            </Link>
+            <Link
+              href="/blog/rip-embedded-wallets-stop-paying-privy"
+              className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
+            >
+              Privy alternative analysis
+              <Icon name="arrow_forward" className="text-base" />
+            </Link>
+          </div>
+          <div className="flex w-full flex-col items-center">
+            <InstallCommand
+              variant="dark"
+              label="Install the 1Shot Wallet skill"
+              centered
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -12,10 +12,12 @@ export function InstallCommand({
   variant = "light",
   command = DEFAULT_COMMAND,
   label = DEFAULT_LABEL,
+  centered = false,
 }: {
   variant?: Variant;
   command?: string;
   label?: string;
+  centered?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -32,11 +34,15 @@ export function InstallCommand({
   const isDark = variant === "dark";
 
   return (
-    <div className="flex w-full min-w-0 max-w-full flex-col gap-2 sm:w-auto sm:inline-flex">
+    <div
+      className={`flex w-full min-w-0 max-w-full flex-col gap-2 sm:w-auto ${
+        centered ? "items-center sm:inline-flex" : "sm:inline-flex"
+      }`}
+    >
       <div
         className={`max-w-full text-[10px] font-label font-bold uppercase tracking-wide sm:tracking-widest md:tracking-[0.3em] leading-snug [overflow-wrap:anywhere] ${
-          isDark ? "text-slate-400" : "text-slate-500"
-        }`}
+          centered ? "text-center" : ""
+        } ${isDark ? "text-slate-400" : "text-slate-500"}`}
       >
         {label}
       </div>
