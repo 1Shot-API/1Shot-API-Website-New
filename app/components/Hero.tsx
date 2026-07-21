@@ -1,6 +1,9 @@
+"use client";
+
 import { CardShuffle } from "./CardShuffle";
 import { NetworkFeeCard, PermissionsCard } from "./HeroCards";
 import Link from "next/link";
+import { openSolutionsMenu } from "../lib/solutions-menu";
 
 export function Hero() {
   return (
@@ -16,14 +19,13 @@ export function Hero() {
           infrastructure to build onchain solutions that act, not apps that wait.
           </p>
           <div className="flex flex-wrap gap-5">
-            <a
-              href="https://app.1shotapi.com"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={openSolutionsMenu}
               className="bg-[#239aaa] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-cyan-200 hover:bg-[#1d7f8d] hover:-translate-y-0.5 transition-all inline-block"
             >
               Get Started
-            </a>
+            </button>
             <Link
               href="/docs"
               className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all inline-block"

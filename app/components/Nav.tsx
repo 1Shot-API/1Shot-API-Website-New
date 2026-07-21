@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { OPEN_SOLUTIONS_MENU_EVENT, openSolutionsMenu } from "../lib/solutions-menu";
 
 type SolutionItem = {
   label: string;
@@ -100,6 +101,23 @@ export function Nav() {
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
   }, [solutionsOpen]);
+
+  useEffect(() => {
+    const onOpenSolutionsMenu = () => {
+      if (window.innerWidth >= 768) {
+        setMobileOpen(false);
+        setMobileSolutionsOpen(false);
+        setSolutionsOpen(true);
+      } else {
+        setSolutionsOpen(false);
+        setMobileOpen(true);
+        setMobileSolutionsOpen(true);
+      }
+    };
+    window.addEventListener(OPEN_SOLUTIONS_MENU_EVENT, onOpenSolutionsMenu);
+    return () =>
+      window.removeEventListener(OPEN_SOLUTIONS_MENU_EVENT, onOpenSolutionsMenu);
+  }, []);
 
   const closeAll = () => {
     setMobileOpen(false);
@@ -231,14 +249,13 @@ export function Nav() {
           >
             Log In
           </a>
-          <a
-            href="https://app.1shotapi.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={openSolutionsMenu}
             className="bg-[#239aaa] text-white font-semibold tracking-tight font-headline px-6 py-2 rounded-lg hover:bg-[#1d7f8d] transition-all active:scale-95 inline-block"
           >
             Get Started
-          </a>
+          </button>
         </div>
 
         <button
@@ -373,15 +390,13 @@ export function Nav() {
                 >
                   Log In
                 </a>
-                <a
-                  href="https://app.1shotapi.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={closeAll}
+                <button
+                  type="button"
+                  onClick={openSolutionsMenu}
                   className="text-center bg-[#239aaa] text-white font-semibold tracking-tight font-headline py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors"
                 >
                   Get Started
-                </a>
+                </button>
               </div>
             </div>
           </div>

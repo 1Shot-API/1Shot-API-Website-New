@@ -135,14 +135,14 @@ function HeroSection() {
                 rel="noopener noreferrer"
                 className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#239aaa] px-5 py-3 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
               >
-                Launch the dashboard
+                Login
                 <Icon name="arrow_outward" className="text-base" />
               </a>
               <Link
                 href="/docs/dev-platform/get-started/overview"
                 className="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-5 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
               >
-                View documentation
+                View Docs
                 <Icon name="open_in_new" className="text-base" />
               </Link>
             </div>
