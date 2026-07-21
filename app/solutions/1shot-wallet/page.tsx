@@ -476,22 +476,30 @@ function CtaSection() {
           The first and only permissionless embedded wallet. Never pay for MAUs
           or user ops again.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center sm:items-end">
-          <InstallCommand variant="dark" />
-          <Link
-            href="/docs/quickstarts/passkey-wallet-prf"
-            className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2 h-fit"
-          >
-            Read the quickstart
-            <Icon name="open_in_new" className="text-base" />
-          </Link>
-          <Link
-            href="/blog/rip-embedded-wallets-stop-paying-privy"
-            className="text-cyan-300 font-semibold px-2 py-3 hover:text-cyan-200 transition-colors inline-flex items-center justify-center gap-1 h-fit"
-          >
-            Privy alternative analysis
-            <Icon name="arrow_forward" className="text-base" />
-          </Link>
+        <div className="flex flex-col items-center gap-8">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
+            <Link
+              href="/docs/quickstarts/passkey-wallet-prf"
+              className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors inline-flex items-center justify-center gap-2"
+            >
+              Read the quickstart
+              <Icon name="open_in_new" className="text-base" />
+            </Link>
+            <Link
+              href="/blog/rip-embedded-wallets-stop-paying-privy"
+              className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
+            >
+              Privy alternative analysis
+              <Icon name="arrow_forward" className="text-base" />
+            </Link>
+          </div>
+          <div className="flex w-full flex-col items-center">
+            <InstallCommand
+              variant="dark"
+              label="Install the 1Shot Wallet skill"
+              centered
+            />
+          </div>
         </div>
       </div>
     </section>
