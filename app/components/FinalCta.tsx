@@ -1,3 +1,7 @@
+"use client";
+
+import { openSolutionsMenu } from "../lib/solutions-menu";
+
 export function FinalCta() {
   return (
     <section className="py-32 text-center px-8 relative overflow-hidden">
@@ -9,14 +13,13 @@ export function FinalCta() {
         Join thousands of developers building the future of autonomous finance.
       </p>
       <div className="flex flex-col md:flex-row justify-center gap-5">
-        <a
-          href="https://app.1shotapi.com"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={openSolutionsMenu}
           className="bg-[#239aaa] text-white px-12 py-5 rounded-xl font-bold text-xl shadow-xl shadow-cyan-200 hover:bg-[#1d7f8d] hover:-translate-y-1 transition-all inline-block"
         >
-          Get Started for Free
-        </a>
+          Get Started
+        </button>
         <a
           href="mailto:info@1shotapi.com"
           className="bg-white text-slate-900 border border-slate-200 px-12 py-5 rounded-xl font-bold text-xl hover:bg-slate-50 transition-all inline-block"
