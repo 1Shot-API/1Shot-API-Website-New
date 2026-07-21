@@ -76,7 +76,7 @@ export default function OneShotWalletPage() {
       <main className="pt-20">
         <HeroSection />
         <WalletPageTabs />
-        <SkillInstallDemoSection />
+        {/* SkillInstallDemoSection — hidden for now */}
         <CtaSection />
       </main>
       <Footer />
@@ -327,22 +327,19 @@ function CtaSection() {
   return (
     <section className="py-16 md:py-28 px-5 sm:px-8 bg-slate-900 text-white">
       <div className="max-w-4xl mx-auto text-center">
-        <a
-          href="https://1shotpay.com"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/playground"
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 text-cyan-300 font-bold text-xs tracking-wide sm:tracking-widest mb-6 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
         >
-          <Icon name="open_in_new" className="text-sm" />
+          <Icon name="arrow_forward" className="text-sm" />
           See it in action
-        </a>
+        </Link>
         <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
-          Ship a wallet your users — and your security team — can trust.
+          Stop renting your user layer.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
-          We&apos;re pairing with a small set of launch partners building consumer
-          apps, white-labeled wallets, and delegated-access portals. Let&apos;s
-          talk.
+          The first and only permissionless embedded wallet. Never pay for MAUs
+          or user ops again.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center sm:items-end">
           <InstallCommand variant="dark" />

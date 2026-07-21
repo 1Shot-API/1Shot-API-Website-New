@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Icon } from "../../components/Icon";
-import { PermissionsCard } from "../../components/HeroCards";
+import { NetworkFeeCard, PermissionsCard } from "../../components/HeroCards";
 
 type TabId = "features" | "architecture" | "compare";
 
@@ -88,7 +88,7 @@ function FeaturesPanel() {
     bullets: string[];
     reverse?: boolean;
     bg: string;
-    accent?: "terminal" | "credentials" | "permissions" | "card";
+    accent?: "terminal" | "credentials" | "permissions" | "networkFee" | "card";
   }[] = [
     {
       eyebrow: "Permissionless Integration",
@@ -141,6 +141,7 @@ function FeaturesPanel() {
       ],
       reverse: true,
       bg: "bg-slate-50",
+      accent: "networkFee",
     },
   ];
 
@@ -183,6 +184,10 @@ function FeaturesPanel() {
               ) : f.accent === "permissions" ? (
                 <div className="flex justify-center lg:justify-start">
                   <PermissionsCard />
+                </div>
+              ) : f.accent === "networkFee" ? (
+                <div className="flex justify-center lg:justify-start">
+                  <NetworkFeeCard />
                 </div>
               ) : (
                 <div
@@ -312,22 +317,22 @@ function CredentialsWalletMockup() {
                   Share credential?
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                  <span className="font-semibold text-slate-800">
-                    1Shot Playground Verifier
-                  </span>{" "}
-                  <span className="text-slate-500">
-                    (https://1shotapi.com/playground/verifier)
-                  </span>{" "}
-                  is requesting proof.
+                    <span className="font-semibold text-slate-800">
+                      My App&apos;s Verifier
+                    </span>{" "}
+                    <span className="text-slate-500">
+                      (https://myapp.com/verifier)
+                    </span>{" "}
+                    is requesting proof.
                 </p>
-                <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                  Credential:{" "}
-                  <span className="font-medium text-slate-800">KycCredential</span>{" "}
-                  from{" "}
-                  <span className="text-slate-500">
-                    https://1shotapi.com/playground/issuer
-                  </span>
-                </p>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                    Credential:{" "}
+                    <span className="font-medium text-slate-800">KycCredential</span>{" "}
+                    from{" "}
+                    <span className="text-slate-500">
+                      https://examplekyc.com/issuer
+                    </span>
+                  </p>
                 <div className="text-sm font-semibold text-slate-800 mb-2">
                   Claims to disclose:
                 </div>
