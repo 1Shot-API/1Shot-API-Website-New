@@ -20,7 +20,7 @@ import {
 
 const HOME_TITLE = "1Shot API — Web3 Infrastructure for Wallets and Agents";
 const HOME_DESCRIPTION =
-  "Ship gas-abstracted transactions, smart-wallet infrastructure, and institutional-grade server wallets in a single shot.";
+  "Ship embedded wallet experiences and gas abstraction with no API keys, no MAU fees and no per-user op metering.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },

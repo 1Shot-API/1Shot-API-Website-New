@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Icon } from "../../components/Icon";
 import { NetworkFeeCard, PermissionsCard } from "../../components/HeroCards";
 
@@ -12,8 +12,29 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "compare", label: "Compare" },
 ];
 
+function tabFromHash(): TabId {
+  if (typeof window === "undefined") return "features";
+  const hash = window.location.hash.slice(1);
+  if (hash === "architecture" || hash === "compare" || hash === "features") {
+    return hash;
+  }
+  return "features";
+}
+
 export function WalletPageTabs() {
   const [activeTab, setActiveTab] = useState<TabId>("features");
+
+  useEffect(() => {
+    const syncFromHash = () => setActiveTab(tabFromHash());
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  const selectTab = useCallback((id: TabId) => {
+    setActiveTab(id);
+    window.history.replaceState(null, "", `#${id}`);
+  }, []);
 
   return (
     <div className="bg-white">
@@ -34,7 +55,7 @@ export function WalletPageTabs() {
                   aria-selected={isActive}
                   id={`wallet-tab-${tab.id}`}
                   aria-controls={`wallet-panel-${tab.id}`}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => selectTab(tab.id)}
                   className={`shrink-0 rounded-lg px-4 py-2 text-[11px] font-label font-bold uppercase tracking-[0.18em] transition-colors ${
                     isActive
                       ? "bg-[#239aaa] text-white shadow-sm"
@@ -55,7 +76,7 @@ export function WalletPageTabs() {
         aria-labelledby="wallet-tab-features"
         hidden={activeTab !== "features"}
       >
-        {activeTab === "features" ? <FeaturesPanel /> : null}
+        <FeaturesPanel />
       </div>
       <div
         role="tabpanel"
@@ -63,7 +84,7 @@ export function WalletPageTabs() {
         aria-labelledby="wallet-tab-architecture"
         hidden={activeTab !== "architecture"}
       >
-        {activeTab === "architecture" ? <ArchitecturePanel /> : null}
+        <ArchitecturePanel />
       </div>
       <div
         role="tabpanel"
@@ -71,7 +92,7 @@ export function WalletPageTabs() {
         aria-labelledby="wallet-tab-compare"
         hidden={activeTab !== "compare"}
       >
-        {activeTab === "compare" ? <ComparePanel /> : null}
+        <ComparePanel />
       </div>
     </div>
   );
@@ -94,13 +115,12 @@ function FeaturesPanel() {
       eyebrow: "Permissionless Integration",
       icon: "lock_open",
       title: "Go onchain immediately — no purchase necessary.",
-      body: "Ship a seamless native wallet experience with no API keys, no MAU fees and no per-user op metering.",
+      body: "Ship a seamless native wallet experience in your product with no API keys, no MAU fees and no per-user op metering.",
       bullets: [
-        "No developer account — embeddable across domains",
-        "Compatible with all blockchain networks",
         "No API keys, MAU tiers or wallet signature fees",
+        "Users can access the same onchain account between apps, increasing network effects",
+        "Compatible with all blockchain networks",
         "Works with standard Web3 libraries like viem and ethers",
-        "User can access the same onchain account between apps, increasing network effects.",
       ],
       bg: "bg-white",
       accent: "terminal",
@@ -111,8 +131,8 @@ function FeaturesPanel() {
       title: "Issue OpenID-compliant credentials to the wallet.",
       body: "Credentials live with the user. Progressive disclosure means they only reveal what a verifier actually needs.",
       bullets: [
-        "Issue credentials to a user’s wallet, OpenID compliant",
-        "Progressive disclosure — users only reveal what’s necessary",
+        "Issue verifiable credentials to a user’s wallet they can take to any verifier",
+        "Progressive disclosure — users have control to only reveal what’s necessary",
       ],
       reverse: true,
       bg: "bg-slate-50",
@@ -122,9 +142,9 @@ function FeaturesPanel() {
       eyebrow: "Agent Ready",
       icon: "smart_toy",
       title: "Outcome-scoped permissions for agents.",
-      body: "EIP-7710 delegations let agents execute strategies when users are offline — still bounded by onchain enforcers.",
+      body: "EIP-7710 delegations let agents execute strategies when users are offline — bounded by onchain enforcers.",
       bullets: [
-        "EIP-7710 delegations enable outcome-scoped permissions",
+        "EIP-7710 delegations enable modular, outcome-scoped permissioning",
         "Execute strategies when users are offline, protected by onchain enforcers",
       ],
       bg: "bg-white",
@@ -221,7 +241,7 @@ function CredentialsWalletMockup() {
       <div
         role="tablist"
         aria-label="Credential wallet views"
-        className="mb-4 inline-flex w-full sm:w-auto rounded-lg border border-slate-200 bg-white p-1 shadow-sm"
+        className="mb-4 mx-auto flex w-fit rounded-lg border border-slate-200 bg-white p-1 shadow-sm"
       >
         {(
           [
@@ -237,7 +257,7 @@ function CredentialsWalletMockup() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setMode(tab.id)}
-              className={`flex-1 sm:flex-none rounded-md px-4 py-2 text-[11px] font-label font-bold uppercase tracking-[0.16em] transition-colors ${
+              className={`rounded-md px-4 py-2 text-[11px] font-label font-bold uppercase tracking-[0.16em] transition-colors ${
                 isActive
                   ? "bg-[#239aaa] text-white shadow-sm"
                   : "text-slate-500 hover:text-slate-800"
@@ -495,7 +515,7 @@ function ArchitecturePanel() {
   const trustPoints = [
     "Signing Layer: PRF → HKDF → secp256k1 (and ed25519); signDigest; WebAuthn challenges via crypto.getRandomValues.",
     "Branding Layer: consent UI, address/credential-id cache, encrypted backup ciphertext in Branding localStorage — no private keys.",
-    "Host Layer: addresses and signatures only. XSS in the Host cannot reach Signing postMessage.",
+    "Host Layer: addresses and signatures only. XSS in the Host cannot reach Signing postMessage — iframe isolation via the OWS three-layer stack.",
     "Relayer may store encrypted OID4 credential blobs — not wallet private keys.",
   ];
 
@@ -874,35 +894,102 @@ function OwsTrustBoundaryDiagram() {
 
 /* ------------------------------ Compare ------------------------------ */
 
+function CompareCell({
+  value,
+  highlight,
+}: {
+  value: string;
+  highlight?: boolean;
+}) {
+  if (value === "yes" || value === "no") {
+    return (
+      <>
+        <Icon
+          name={value === "yes" ? "check_circle" : "cancel"}
+          className={`text-[18px] ${
+            value === "yes"
+              ? highlight
+                ? "text-[#239aaa]"
+                : "text-slate-400"
+              : highlight
+                ? "text-[#239aaa]"
+                : "text-slate-300"
+          }`}
+        />
+        <span className="capitalize">{value}</span>
+      </>
+    );
+  }
+
+  if (value === "When approved") {
+    return (
+      <a
+        href="https://docs.privy.io/wallets/global-wallets/overview"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+      >
+        When approved
+      </a>
+    );
+  }
+
+  return <span>{value}</span>;
+}
+
 function ComparePanel() {
   const columns = [
     "Charges per MAU",
     "Charges per user op",
-    "Portable",
+    "Account portability",
+    "Passkey / non-custodial",
+    "White-label UX",
+    "No API key required",
   ] as const;
 
   const rows: {
     name: string;
-    values: [string, string, string];
+    values: [string, string, string, string, string, string];
     highlight?: boolean;
   }[] = [
-    { name: "Privy", values: ["yes", "yes", "When approved"] },
-    { name: "Thirdweb", values: ["yes", "yes", "no"] },
-    { name: "Web3Auth", values: ["yes", "yes", "no"] },
-    { name: "ZeroDev", values: ["yes", "yes", "no"] },
-    { name: "Turnkey", values: ["yes", "yes", "no"] },
-    { name: "1Shot", values: ["no", "no", "yes"], highlight: true },
+    {
+      name: "Privy",
+      values: ["yes", "yes", "When approved", "yes", "yes", "no"],
+    },
+    {
+      name: "Thirdweb",
+      values: ["yes", "yes", "no", "Varies", "yes", "no"],
+    },
+    {
+      name: "Web3Auth",
+      values: ["yes", "yes", "no", "MPC / social", "Limited", "no"],
+    },
+    {
+      name: "ZeroDev",
+      values: ["yes", "yes", "no", "Smart account", "Limited", "no"],
+    },
+    {
+      name: "Turnkey",
+      values: ["yes", "yes", "no", "yes", "API-driven", "no"],
+    },
+    {
+      name: "1Shot",
+      values: ["no", "no", "yes", "yes", "yes", "yes"],
+      highlight: true,
+    },
   ];
+
+  const columnCount = columns.length;
 
   return (
     <section className="py-16 md:py-28 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Compare
+            Comparison at a glance
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
-            How 1Shot compares to common embedded-wallet vendors
+            1Shotting the competition
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             No MAU fees. No user-op fees. Portable credentials by default.
@@ -910,8 +997,18 @@ function ComparePanel() {
         </div>
 
         <div className="overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <div className="min-w-[720px] bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
-            <div className="grid grid-cols-[1.1fr_repeat(3,1fr)] border-b border-slate-100">
+          <div
+            className="min-w-[960px] bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden"
+            style={{
+              gridTemplateColumns: `1.1fr repeat(${columnCount}, minmax(0, 1fr))`,
+            }}
+          >
+            <div
+              className="grid border-b border-slate-100"
+              style={{
+                gridTemplateColumns: `1.1fr repeat(${columnCount}, minmax(0, 1fr))`,
+              }}
+            >
               <div className="p-5 bg-slate-50/60" />
               {columns.map((c) => (
                 <div
@@ -928,9 +1025,12 @@ function ComparePanel() {
             {rows.map((row, idx) => (
               <div
                 key={row.name}
-                className={`grid grid-cols-[1.1fr_repeat(3,1fr)] ${
+                className={`grid ${
                   idx < rows.length - 1 ? "border-b border-slate-100" : ""
                 } ${row.highlight ? "bg-cyan-50/40" : ""}`}
+                style={{
+                  gridTemplateColumns: `1.1fr repeat(${columnCount}, minmax(0, 1fr))`,
+                }}
               >
                 <div
                   className={`p-4 md:p-5 flex items-center text-sm font-semibold ${
@@ -950,31 +1050,34 @@ function ComparePanel() {
                         : "text-slate-600"
                     }`}
                   >
-                    {v === "yes" || v === "no" ? (
-                      <>
-                        <Icon
-                          name={v === "yes" ? "check_circle" : "cancel"}
-                          className={`text-[18px] ${
-                            v === "yes"
-                              ? row.highlight
-                                ? "text-[#239aaa]"
-                                : "text-slate-400"
-                              : row.highlight
-                                ? "text-[#239aaa]"
-                                : "text-slate-300"
-                          }`}
-                        />
-                        <span className="capitalize">{v}</span>
-                      </>
-                    ) : (
-                      <span>{v}</span>
-                    )}
+                    <CompareCell value={v} highlight={row.highlight} />
                   </div>
                 ))}
               </div>
             ))}
           </div>
         </div>
+
+        <p className="mt-8 text-sm md:text-base text-slate-600 leading-relaxed max-w-3xl">
+          Privy account portability requires provider approval and user consent
+          per their{" "}
+          <a
+            href="https://docs.privy.io/wallets/global-wallets/overview"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+          >
+            global wallets program
+          </a>
+          . For a deeper vendor and economics breakdown, see our{" "}
+          <a
+            href="/blog/rip-embedded-wallets-stop-paying-privy"
+            className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+          >
+            embedded wallet alternatives analysis
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
