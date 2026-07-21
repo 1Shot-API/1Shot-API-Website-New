@@ -1,29 +1,36 @@
 import { absoluteUrl } from "../../../../lib/site";
-
-const TITLE = "1Shot API | 1Shot Wallet";
-const DESCRIPTION =
-  "A permissionless, non-custodial embedded wallet for any application.";
+import {
+  WALLET_DESCRIPTION,
+  WALLET_FAQ,
+  WALLET_TITLE,
+} from "../../../../solutions/1shot-wallet/wallet-page-seo";
 
 function buildMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/passkey-wallet-prf");
   const tutorial = absoluteUrl("/docs/tutorials/passkey-wallet-with-gas-sponsorship");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
+  const playground = absoluteUrl("/playground");
+  const blog = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
   const home = absoluteUrl("/");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
   const agentSkills = absoluteUrl("/.well-known/agent-skills/index.json");
 
+  const faqBlock = WALLET_FAQ.map(
+    (item) => `### ${item.question}\n\n${item.answer}`,
+  ).join("\n\n");
+
   return `---
-title: ${TITLE}
-description: ${DESCRIPTION}
+title: ${WALLET_TITLE}
+description: ${WALLET_DESCRIPTION}
 ---
 
-# ${TITLE}
+# ${WALLET_TITLE}
 
-${DESCRIPTION}
+${WALLET_DESCRIPTION}
 
 ## The permissionless embedded wallet you own
 
-Stop renting your user layer from middlemen. Ship a customizable embedded wallet experience with no API keys, MAU overhead or user op fees.
+Stop renting your user layer from middlemen. Ship a customizable embedded wallet experience with no API keys, MAU overhead or user op fees — built for fintech, neobank, and Web3 product teams.
 
 ### Install the skill
 
@@ -32,7 +39,15 @@ npx skills add 1Shot-API/skills/1shot-wallet
 \`\`\`
 
 - [Read the quickstart](${quickstart})
+- [Open the wallet playground](${playground})
 - [Pair with the gas relayer](${gasRelayer})
+
+## Enterprise use cases
+
+- **Fintech & neobank onboarding** — passkey-secured stablecoin accounts without browser extensions.
+- **Marketplaces & loyalty** — in-product stablecoin balances with gas abstraction via the public relayer.
+- **Agent-native apps** — EIP-7710 outcome-scoped delegations for offline execution.
+- **Identity & KYC flows** — OpenID-compliant verifiable credentials with progressive disclosure.
 
 ## Features
 
@@ -96,7 +111,7 @@ Hard rule: the Host never embeds \`/signer/\`.
 
 - **Signing:** PRF → HKDF → secp256k1 (and ed25519); \`signDigest\`; WebAuthn challenges via \`crypto.getRandomValues\`
 - **Branding:** consent UI, address/credential-id cache, encrypted backup ciphertext in Branding localStorage — no private keys
-- **Host:** addresses and signatures only; XSS in the Host cannot reach Signing \`postMessage\`
+- **Host:** addresses and signatures only; XSS in the Host cannot reach Signing \`postMessage\` — iframe isolation via the OWS three-layer stack
 - Relayer may store encrypted OID4 credential blobs — not wallet private keys
 
 ### Native EVM key
@@ -107,25 +122,32 @@ PRF inside Signing derives a **native secp256k1 EOA** — not a P-256 smart-wall
 
 How 1Shot compares to common embedded-wallet vendors:
 
-| Vendor | Charges per MAU | Charges per user op | Portable |
-| --- | --- | --- | --- |
-| Privy | yes | yes | [When approved](https://docs.privy.io/wallets/global-wallets/overview) |
-| Thirdweb | yes | yes | no |
-| Web3Auth | yes | yes | no |
-| ZeroDev | yes | yes | no |
-| Turnkey | yes | yes | no |
-| **1Shot** | **no** | **no** | **yes** |
+| Vendor | Charges per MAU | Charges per user op | Account portability | Passkey / non-custodial | White-label UX | No API key required |
+| --- | --- | --- | --- | --- | --- | --- |
+| Privy | yes | yes | [When approved](https://docs.privy.io/wallets/global-wallets/overview) | yes | yes | no |
+| Thirdweb | yes | yes | no | Varies | yes | no |
+| Web3Auth | yes | yes | no | MPC / social | Limited | no |
+| ZeroDev | yes | yes | no | Smart account | Limited | no |
+| Turnkey | yes | yes | no | yes | API-driven | no |
+| **1Shot** | **no** | **no** | **yes** | **yes** | **yes** | **yes** |
+
+See also: [embedded wallet alternatives analysis](${blog}).
+
+## FAQ
+
+${faqBlock}
 
 ## Ship a wallet your users — and your security team — can trust
 
 - [Install the skill](https://github.com/1Shot-API/skills) — \`npx skills add 1Shot-API/skills/1shot-wallet\`
 - [Read the quickstart](${quickstart})
 - [End-to-end tutorial: passkey wallet with gas sponsorship](${tutorial})
-- [See it live at 1shotpay.com](https://1shotpay.com)
+- [Open the wallet playground](${playground})
 
 ## Discover
 
 - [Home](${home})
+- [Embedded wallet alternatives blog](${blog})
 - [Pair with the gas relayer](${gasRelayer})
 - [Agent Skills Index](${agentSkills})
 - [API Catalog (Linkset)](${apiCatalog})

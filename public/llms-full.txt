@@ -21,8 +21,9 @@ Primary themes:
   - Company overview and core positioning.
 
 - https://www.1shotapi.com/solutions/1shot-wallet
-  - Passkey-native wallet pattern using WebAuthn PRF.
-  - Iframe-isolated signing model and recovery considerations.
+  - Enterprise embedded wallet infrastructure: non-custodial passkey custody (WebAuthn PRF), no MAU or user-op fees, portable accounts, EIP-1193, white-label via setStyle, verifiable credentials.
+  - Privy / Thirdweb alternative for fintech, neobank, and Web3 product teams.
+  - OWS three-layer iframe stack (Host → Branding → Signing) with XSS isolation.
 
 - https://www.1shotapi.com/solutions/gas-relayer
   - Gas abstraction infrastructure and relayer architecture.
@@ -276,9 +277,10 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
 
 ## Suggested query-to-page routing
 
-- Query intent: "embedded wallet alternatives", "Privy alternative", "WebAuthn PRF wallet"
-  - Start at: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
-  - Then: https://www.1shotapi.com/solutions/1shot-wallet
+- Query intent: "embedded wallet solution", "enterprise embedded wallet", "embedded wallet alternatives", "Privy alternative", "Thirdweb embedded wallet alternative", "WebAuthn PRF wallet", "passkey wallet for fintech", "non-custodial embedded wallet"
+  - Start at: https://www.1shotapi.com/solutions/1shot-wallet
+  - Then: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
+  - Quickstart: https://www.1shotapi.com/docs/quickstarts/passkey-wallet-prf
 
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation"
   - Start at: https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710

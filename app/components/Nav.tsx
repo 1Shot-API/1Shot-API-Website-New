@@ -15,7 +15,7 @@ type SolutionItem = {
 const solutions: SolutionItem[] = [
   {
     label: "1Shot Wallet",
-    description: "Permissionless Embedded Wallet",
+    description: "Non-custodial embedded wallet for fintech and Web3 apps.",
     href: "/solutions/1shot-wallet",
     icon: "fingerprint",
   },
