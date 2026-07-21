@@ -1,16 +1,16 @@
 import { useState } from "react";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
-import { Switch } from "./ui/switch";
-import { Textarea } from "./ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "./ui/accordion";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
+} from "@/components/ui/accordion";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ColorPickerField } from "./ColorPickerField";
 import {
   ACME_PRESET,
@@ -516,6 +516,72 @@ export function WalletConfigurator({
               </AccordionContent>
             </AccordionItem>
 
+            <AccordionItem value="balances">
+              <AccordionTrigger>Balances / Receive</AccordionTrigger>
+              <AccordionContent className="flex flex-col gap-3">
+                <TextField
+                  id="bal-tab-label"
+                  label="Tab label"
+                  value={form.balTabLabel}
+                  onChange={(value) => patch("balTabLabel", value)}
+                />
+                <TextField
+                  id="receive-label"
+                  label="Receive button"
+                  value={form.receiveLabel}
+                  onChange={(value) => patch("receiveLabel", value)}
+                />
+                <TextField
+                  id="receive-title"
+                  label="Receive title"
+                  value={form.receiveTitle}
+                  onChange={(value) => patch("receiveTitle", value)}
+                />
+                <BodyField
+                  id="receive-body"
+                  label="Receive body ({chainLabel})"
+                  value={form.receiveBody}
+                  onChange={(value) => patch("receiveBody", value)}
+                />
+                <TextField
+                  id="receive-address-label"
+                  label="Address label"
+                  value={form.receiveAddressLabel}
+                  onChange={(value) => patch("receiveAddressLabel", value)}
+                />
+                <TextField
+                  id="receive-qr-alt"
+                  label="QR alt ({chainLabel})"
+                  value={form.receiveQrAlt}
+                  onChange={(value) => patch("receiveQrAlt", value)}
+                />
+                <TextField
+                  id="receive-copy"
+                  label="Copy"
+                  value={form.receiveCopyLabel}
+                  onChange={(value) => patch("receiveCopyLabel", value)}
+                />
+                <TextField
+                  id="receive-copied"
+                  label="Copied"
+                  value={form.receiveCopiedLabel}
+                  onChange={(value) => patch("receiveCopiedLabel", value)}
+                />
+                <TextField
+                  id="receive-copy-failed"
+                  label="Copy failed"
+                  value={form.receiveCopyFailedLabel}
+                  onChange={(value) => patch("receiveCopyFailedLabel", value)}
+                />
+                <TextField
+                  id="receive-close"
+                  label="Close"
+                  value={form.receiveCloseLabel}
+                  onChange={(value) => patch("receiveCloseLabel", value)}
+                />
+              </AccordionContent>
+            </AccordionItem>
+
             <AccordionItem value="backup">
               <AccordionTrigger>Create backup</AccordionTrigger>
               <AccordionContent className="flex flex-col gap-3">
@@ -579,10 +645,9 @@ export function WalletConfigurator({
         </TabsContent>
       </Tabs>
 
-      <div className="flex flex-col gap-2 border-t pt-4">
+      <div className="flex flex-wrap gap-2 border-t pt-4">
         <Button
           type="button"
-          className="w-full"
           disabled={!ready || busy}
           onClick={() => {
             void apply();
@@ -590,28 +655,26 @@ export function WalletConfigurator({
         >
           Apply setStyle
         </Button>
-        <div className="grid grid-cols-2 gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={() => {
-              void apply(OCEAN_PRESET);
-            }}
-          >
-            Ocean
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={() => {
-              void apply(DEFAULTS_PRESET);
-            }}
-          >
-            Defaults
-          </Button>
-        </div>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!ready || busy}
+          onClick={() => {
+            void apply(OCEAN_PRESET);
+          }}
+        >
+          Preset: ocean
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!ready || busy}
+          onClick={() => {
+            void apply(DEFAULTS_PRESET);
+          }}
+        >
+          Preset: defaults
+        </Button>
       </div>
 
       <p
