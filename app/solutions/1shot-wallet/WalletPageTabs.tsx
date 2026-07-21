@@ -94,13 +94,12 @@ function FeaturesPanel() {
       eyebrow: "Permissionless Integration",
       icon: "lock_open",
       title: "Go onchain immediately — no purchase necessary.",
-      body: "Ship a seamless native wallet experience with no API keys, no MAU fees and no per-user op metering.",
+      body: "Ship a seamless native wallet experience in your product with no API keys, no MAU fees and no per-user op metering.",
       bullets: [
-        "No developer account — embeddable across domains",
-        "Compatible with all blockchain networks",
         "No API keys, MAU tiers or wallet signature fees",
+        "Users can access the same onchain account between apps, increasing network effects",
+        "Compatible with all blockchain networks",
         "Works with standard Web3 libraries like viem and ethers",
-        "User can access the same onchain account between apps, increasing network effects.",
       ],
       bg: "bg-white",
       accent: "terminal",
@@ -111,8 +110,8 @@ function FeaturesPanel() {
       title: "Issue OpenID-compliant credentials to the wallet.",
       body: "Credentials live with the user. Progressive disclosure means they only reveal what a verifier actually needs.",
       bullets: [
-        "Issue credentials to a user’s wallet, OpenID compliant",
-        "Progressive disclosure — users only reveal what’s necessary",
+        "Issue verifiable credentials to a user’s wallet they can take to any verifier",
+        "Progressive disclosure — users have control to only reveal what’s necessary",
       ],
       reverse: true,
       bg: "bg-slate-50",
@@ -122,9 +121,9 @@ function FeaturesPanel() {
       eyebrow: "Agent Ready",
       icon: "smart_toy",
       title: "Outcome-scoped permissions for agents.",
-      body: "EIP-7710 delegations let agents execute strategies when users are offline — still bounded by onchain enforcers.",
+      body: "EIP-7710 delegations let agents execute strategies when users are offline — bounded by onchain enforcers.",
       bullets: [
-        "EIP-7710 delegations enable outcome-scoped permissions",
+        "EIP-7710 delegations enable modular, outcome-scoped permissioning",
         "Execute strategies when users are offline, protected by onchain enforcers",
       ],
       bg: "bg-white",
@@ -221,7 +220,7 @@ function CredentialsWalletMockup() {
       <div
         role="tablist"
         aria-label="Credential wallet views"
-        className="mb-4 inline-flex w-full sm:w-auto rounded-lg border border-slate-200 bg-white p-1 shadow-sm"
+        className="mb-4 mx-auto flex w-fit rounded-lg border border-slate-200 bg-white p-1 shadow-sm"
       >
         {(
           [
@@ -237,7 +236,7 @@ function CredentialsWalletMockup() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setMode(tab.id)}
-              className={`flex-1 sm:flex-none rounded-md px-4 py-2 text-[11px] font-label font-bold uppercase tracking-[0.16em] transition-colors ${
+              className={`rounded-md px-4 py-2 text-[11px] font-label font-bold uppercase tracking-[0.16em] transition-colors ${
                 isActive
                   ? "bg-[#239aaa] text-white shadow-sm"
                   : "text-slate-500 hover:text-slate-800"
@@ -878,7 +877,7 @@ function ComparePanel() {
   const columns = [
     "Charges per MAU",
     "Charges per user op",
-    "Portable",
+    "Account portability",
   ] as const;
 
   const rows: {
@@ -899,10 +898,10 @@ function ComparePanel() {
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Compare
+            Comparison at a glance
           </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
-            How 1Shot compares to common embedded-wallet vendors
+            1Shotting the competition
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             No MAU fees. No user-op fees. Portable credentials by default.
@@ -966,6 +965,15 @@ function ComparePanel() {
                         />
                         <span className="capitalize">{v}</span>
                       </>
+                    ) : v === "When approved" ? (
+                      <a
+                        href="https://docs.privy.io/wallets/global-wallets/overview"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                      >
+                        When approved
+                      </a>
                     ) : (
                       <span>{v}</span>
                     )}

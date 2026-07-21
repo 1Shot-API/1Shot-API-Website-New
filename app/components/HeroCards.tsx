@@ -8,9 +8,9 @@ type Token = {
 
 const tokens: Token[] = [
   { symbol: "ETH", logo: "/images/logos/networks/ethereum-eth-logo.png", balance: "0.000346 ETH" },
-  { symbol: "USDT", logo: "/images/logos/tokens/tetherUSD.svg", balance: "20.65 USDT" },
-  { symbol: "USDG", logo: "/images/logos/tokens/GlobalDollarUSDG.svg", balance: "47.30 USDG" },
   { symbol: "USDC", logo: "/images/logos/tokens/CircleUSDC.svg", balance: "67.42 USDC" },
+  { symbol: "USDG", logo: "/images/logos/tokens/GlobalDollarUSDG.svg", balance: "47.30 USDG" },
+  { symbol: "USDT", logo: "/images/logos/tokens/tetherUSD.svg", balance: "20.65 USDT" },
 ];
 
 type Speed = {
@@ -23,13 +23,13 @@ type Speed = {
 };
 
 const speeds: Speed[] = [
-  { name: "Slow", icon: "electric_scooter", duration: "1 min", gwei: "0.90 Gwei", cost: "0.000031 ETH", usd: "0.07 USDT" },
-  { name: "Average", icon: "directions_car", duration: "30 sec", gwei: "1.49 Gwei", cost: "0.000051 ETH", usd: "0.12 USDT" },
-  { name: "Fast", icon: "rocket_launch", duration: "15 sec", gwei: "2.69 Gwei", cost: "0.000093 ETH", usd: "0.21 USDT" },
+  { name: "Slow", icon: "electric_scooter", duration: "1 min", gwei: "0.90 Gwei", cost: "0.000031 ETH", usd: "0.07 USDC" },
+  { name: "Average", icon: "directions_car", duration: "30 sec", gwei: "1.49 Gwei", cost: "0.000051 ETH", usd: "0.12 USDC" },
+  { name: "Fast", icon: "rocket_launch", duration: "15 sec", gwei: "2.69 Gwei", cost: "0.000093 ETH", usd: "0.21 USDC" },
 ];
 
 export function NetworkFeeCard() {
-  const selectedToken = "USDT";
+  const selectedToken = "USDC";
   const selectedSpeed = "Average";
 
   return (
@@ -222,16 +222,16 @@ export function PermissionsCard() {
             <div className="flex items-center gap-1.5">
               <div className="w-5 h-5 rounded-full bg-slate-50 flex items-center justify-center overflow-hidden">
                 <img
-                  alt="BSC logo"
-                  src="/images/logos/networks/binance-logo.png"
+                  alt="Arc logo"
+                  src="/images/logos/networks/arc-network.jpg"
                   width={20}
                   height={20}
                   loading="lazy"
                   decoding="async"
-                  className="w-5 h-5 object-contain"
+                  className="w-5 h-5 object-cover"
                 />
               </div>
-              <span className="font-bold text-slate-900">BSC</span>
+              <span className="font-bold text-slate-900">Arc</span>
             </div>
           </div>
         </div>

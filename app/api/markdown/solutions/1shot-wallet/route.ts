@@ -109,7 +109,7 @@ How 1Shot compares to common embedded-wallet vendors:
 
 | Vendor | Charges per MAU | Charges per user op | Portable |
 | --- | --- | --- | --- |
-| Privy | yes | yes | When approved |
+| Privy | yes | yes | [When approved](https://docs.privy.io/wallets/global-wallets/overview) |
 | Thirdweb | yes | yes | no |
 | Web3Auth | yes | yes | no |
 | ZeroDev | yes | yes | no |
