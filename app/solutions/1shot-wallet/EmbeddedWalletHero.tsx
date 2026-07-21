@@ -6,7 +6,7 @@ import {
   OWSProxy,
 } from "@1shotapi/ows-provider";
 
-const WALLET_URL = "https://wallet.1shotapi.dev/";
+const WALLET_URL = "https://wallet.1shotapi.com/";
 const WALLET_SIZE_X = 360;
 const WALLET_SIZE_Y = 600;
 
