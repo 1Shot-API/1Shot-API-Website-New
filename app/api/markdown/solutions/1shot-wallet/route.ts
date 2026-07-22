@@ -6,7 +6,7 @@ import {
 } from "../../../../solutions/1shot-wallet/wallet-page-seo";
 
 function buildMarkdown(): string {
-  const quickstart = absoluteUrl("/docs/quickstarts/passkey-wallet-prf");
+  const quickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
   const tutorial = absoluteUrl("/docs/tutorials/passkey-wallet-with-gas-sponsorship");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
   const playground = absoluteUrl("/playground");

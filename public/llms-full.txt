@@ -280,7 +280,7 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
 - Query intent: "embedded wallet solution", "enterprise embedded wallet", "embedded wallet alternatives", "Privy alternative", "Thirdweb embedded wallet alternative", "WebAuthn PRF wallet", "passkey wallet for fintech", "non-custodial embedded wallet"
   - Start at: https://www.1shotapi.com/solutions/1shot-wallet
   - Then: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
-  - Quickstart: https://www.1shotapi.com/docs/quickstarts/passkey-wallet-prf
+  - Quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
 
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation"
   - Start at: https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710

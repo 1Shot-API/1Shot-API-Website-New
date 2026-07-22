@@ -516,13 +516,16 @@ export default async function DocsPage({ params }: RouteParams) {
   if (path === "/docs/quickstarts/gas-sponsorship-eip7702") {
     redirect("/docs/quickstarts/gas-sponsorship-eip7710");
   }
+  if (path === "/docs/quickstarts/passkey-wallet-prf") {
+    redirect("/docs/quickstarts/1shot-wallet");
+  }
   const doc = getDoc(path);
   if (!doc) notFound();
   const isDevPlatformSpecPage = path === "/docs/api-reference/dev-platform";
   const isPublicRelayerSpecPage = path === "/docs/api-reference/public-relayer";
   const isDocsHome = path === "/docs";
   const isSkillsPage = path === "/docs/skills";
-  const isPasskeyQuickstartPage = path === "/docs/quickstarts/passkey-wallet-prf";
+  const is1ShotWalletQuickstartPage = path === "/docs/quickstarts/1shot-wallet";
   const isGasAbstractionQuickstartPage = path === "/docs/quickstarts/gas-sponsorship-eip7710";
   const isRelayerSupportedNetworksPage = path === "/docs/relayer/get-started/overview";
   const isRelayerFirstJsonRpcPage = path === "/docs/relayer/get-started/first-json-rpc-call";
@@ -718,7 +721,7 @@ export default async function DocsPage({ params }: RouteParams) {
                 </section>
               ) : null}
 
-              {isPasskeyQuickstartPage ? (
+              {is1ShotWalletQuickstartPage ? (
                 <section className="space-y-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5">
                   <h2 className="font-headline text-2xl font-bold text-slate-900">
                     Recommended first step: load the skill
@@ -1456,18 +1459,18 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       </Link>
 
                       <Link
-                        href="/docs/quickstarts/passkey-wallet-prf"
+                        href="/docs/quickstarts/1shot-wallet"
                         className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all"
                       >
                         <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
                           <Icon name="fingerprint" className="text-[20px]" />
                         </div>
                         <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
-                          Build an embedded wallet
+                          1Shot Wallet
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                          Start with a passkey-native wallet flow using WebAuthn PRF and iframe
-                          isolation patterns.
+                          Embed a free, permissionless passkey wallet via iframe — no MAU
+                          fees, no browser extension.
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
                           Open path
@@ -1582,16 +1585,27 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                 </section>
               ) : null}
 
-              {isPasskeyQuickstartPage ? (
+              {is1ShotWalletQuickstartPage ? (
                 <>
                   <section className="space-y-4">
                     <h2 className="font-headline text-xl font-bold text-slate-900">
-                      Why this approach
+                      Why 1Shot Wallet
                     </h2>
                     <p>
-                      Every embedded wallet vendor — Privy, Thirdweb, Turnkey, Web3Auth — is
-                      charging you per-user and per-signature fees to do something your
-                      users&apos; browsers already do natively. The{" "}
+                      1Shot Wallet is free and permissionless. Embed{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        https://wallet.1shotapi.com/
+                      </code>{" "}
+                      with{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        @1shotapi/ows-provider
+                      </code>{" "}
+                      — no developer account, no API keys, no signup. Users unlock the same
+                      passkey-backed account across different apps without installing a browser
+                      extension.
+                    </p>
+                    <p>
+                      The wallet is built around the{" "}
                       <a
                         href="https://github.com/w3c/webauthn/blob/main/explainers/prf-extension.md"
                         target="_blank"
@@ -1599,301 +1613,114 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 hover:text-[#0a5e9f]"
                       >
                         WebAuthn PRF extension
-                      </a>{" "}
-                      landed in Chrome, Safari, Firefox, and Edge in 2025. It lets an
-                      authenticator — a passkey, Face ID, Touch ID, or a hardware key — produce
-                      a deterministic cryptographic output you can use to derive a real EVM
-                      private key. No third party involved. No server holding your
-                      users&apos; keys. No per-signature bill.
-                    </p>
-                    <p>
-                      The architecture that works best hosts the wallet logic in a dedicated
-                      iframe. That iframe runs in its own JavaScript context, so the derived
-                      private key in memory is invisible to the rest of your app — including
-                      any third-party scripts or supply-chain dependencies running on the
-                      parent page. Your app communicates with the wallet via a narrow{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">postMessage</code>{" "}
-                      interface: sign this, get the address, unlock the wallet. The key never
-                      crosses that boundary.
-                    </p>
-                    <p>
-                      The same passkey always produces the same wallet address because the
-                      derivation is deterministic. Register once, and the user can sign in
-                      from any device that has their passkey synced. No seed phrase required.
-                      No browser extension. No vendor account.
+                      </a>
+                      : signing happens client-side in an isolated Signing iframe (implemented
+                      in pure javascript with no dependencies), so 1Shot Wallet will never
+                      charge for MAUs or signing operations.
                     </p>
                   </section>
 
                   <section className="space-y-4">
                     <h2 className="font-headline text-xl font-bold text-slate-900">
-                      How the flow works
+                      Integrate 1Shot Wallet
                     </h2>
                     <p>
-                      At registration, your server generates a WebAuthn credential options
-                      payload with a 32-byte PRF salt encoded as base64url. The browser calls{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">navigator.credentials.create</code>,
-                      the user approves with biometrics, and you send the response back for
-                      server-side verification with{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">@simplewebauthn/server</code>.
-                      No key material is involved yet — this step is just binding a credential
-                      to your relying party.
+                      Install the Host Layer packages, create an{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">OWSProxy</code>{" "}
+                      pointed at the hosted Branding Layer, then connect via EIP-1193. Always
+                      embed Host → Branding → Signing — never point your host at{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">/signer/</code>{" "}
+                      directly.
                     </p>
-                    <p>
-                      At sign-in, the wallet iframe fetches authentication options and re-runs
-                      the passkey ceremony, this time requesting PRF evaluation with a fixed{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">infoLabel</code>{" "}
-                      baked into your client code (for example{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">com.yourapp.eth-key-v1</code>
-                      ). The authenticator returns a 32-byte PRF output. The iframe runs that
-                      through HKDF to produce a valid secp256k1 key, constructs a local
-                      signer, and caches it in module memory. The parent page receives only
-                      the account address — never the key itself.
-                    </p>
-                    <p>
-                      Every signing operation goes through the iframe. If the wallet
-                      isn&apos;t already unlocked from a recent ceremony, it triggers a fresh
-                      passkey prompt. This means even a compromised app session can&apos;t
-                      move funds — the attacker still needs the user&apos;s biometric.
-                    </p>
-                  </section>
+                    <CopyCommandRow
+                      label="Install packages"
+                      command="npm install @1shotapi/ows-provider @1shotapi/ows-types viem"
+                    />
+                    <HighlightedCodeBlock
+                      language="typescript"
+                      code={`import { OWSProxy } from "@1shotapi/ows-provider";
+import { createWalletClient, custom } from "viem";
+import { mainnet } from "viem/chains";
 
-                  <section className="space-y-4">
-                    <h2 className="font-headline text-xl font-bold text-slate-900">
-                      Pairing with the Public Relayer
-                    </h2>
+const WALLET_URL = "https://wallet.1shotapi.com/";
+
+const container = document.getElementById("wallet-container")!;
+const proxy = await OWSProxy.create(container, WALLET_URL);
+
+// Optional: theme / copy before showing the flyout
+await proxy.rpc("setStyle", {
+  copy: { productName: "Acme Wallet", tagline: "Powered by 1Shot" },
+  theme: { primary: "oklch(0.45 0.18 250)" },
+});
+
+proxy.showWallet();
+
+// Use proxy.ethereum as a standard EIP-1193 provider with viem
+const walletClient = createWalletClient({
+  chain: mainnet,
+  transport: custom(proxy.ethereum),
+});
+
+const [address] = await walletClient.requestAddresses();
+const signature = await walletClient.signMessage({
+  account: address,
+  message: "Hello from 1Shot Wallet",
+});`}
+                    />
                     <p>
-                      Passkeys solve who controls the key. The Public Relayer solves who pays
-                      for gas. They&apos;re naturally complementary: the wallet iframe
-                      produces a signed transaction or EIP-7715 permission payload, and your
-                      app submits it to the production relayer at{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.com</code>{" "}
-                      (or the{" "}
+                      For the full Host API surface —{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">setStyle</code>,
+                      credentials,{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">showWallet</code>
+                      /
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">hideWallet</code>,
+                      and local HTTPS notes — use the{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">1shot-wallet</code>{" "}
+                      skill (install command above) or read{" "}
                       <a
-                        href="/docs/relayer/get-started/overview"
+                        href="/.well-known/skills/1shot-wallet/SKILL.md"
                         className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
                       >
-                        dev relayer
+                        /.well-known/skills/1shot-wallet/SKILL.md
+                      </a>
+                      .
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      Test and customize in the playground
+                    </h2>
+                    <p>
+                      Open the{" "}
+                      <a
+                        href="/playground"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        wallet playground
                       </a>{" "}
-                      for Sepolia and Base Sepolia testnets), which covers the gas and broadcasts
-                      on-chain. Your user never needs native ETH in their wallet to complete a
-                      transaction.
+                      to try EIP-1193 flows (connect, sign, send), preview{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">setStyle</code>{" "}
+                      theming and copy, and explore OID4 credential demos before shipping your
+                      integration.
                     </p>
                     <p>
-                      This separation keeps the architecture clean. The wallet layer stays
-                      fully non-custodial — the relayer never has access to the signing key,
-                      only to the signed output the user explicitly authorized. You can set
-                      sponsorship policies, amount caps, and expiry on the permission, so the
-                      relayer only executes within whatever bounds you define. Nothing is open
-                      ended.
+                      When you are ready to add gas abstraction, continue with the{" "}
+                      <a
+                        href="/docs/quickstarts/gas-sponsorship-eip7710"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        Gas Abstraction quickstart
+                      </a>
+                      .
                     </p>
-                  </section>
-
-                  <section className="space-y-4">
-                    <h2 className="font-headline text-xl font-bold text-slate-900">
-                      What you need before you start
-                    </h2>
-                    <p>
-                      This quickstart assumes a web application that can serve a same-origin
-                      iframe route (for example{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">/wallet/local</code>
-                      ) and a server that can store short-lived challenge nonces with a TTL.
-                      Redis is the typical choice; any KV store works.
-                    </p>
-                    <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
-                      <li>
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">@simplewebauthn/browser</code>{" "}
-                        and{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">@simplewebauthn/server</code>{" "}
-                        for credential ceremonies
-                      </li>
-                      <li>
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">ethers</code>{" "}
-                        or{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">viem</code>{" "}
-                        for the local signer inside the iframe
-                      </li>
-                      <li>
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">postmate</code>{" "}
-                        or equivalent for cross-frame RPC
-                      </li>
-                      <li>
-                        Public Relayer access — production at{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.com</code>{" "}
-                        or testnet at{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.dev</code>{" "}
-                        (see{" "}
-                        <a
-                          href="/docs/relayer/get-started/overview"
-                          className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
-                        >
-                          Supported Networks
-                        </a>
-                        ; permissionless — no account required)
-                      </li>
-                    </ul>
-                  </section>
-
-                  <section className="space-y-4">
-                    <h2 className="font-headline text-xl font-bold text-slate-900">
-                      Build sequence
-                    </h2>
-                    <p>
-                      Work through this in order. Each step has a clear deliverable you can
-                      verify before moving on.
-                    </p>
-                    <ol className="list-decimal pl-6 space-y-4 marker:text-[#239aaa] marker:font-semibold">
-                      <li>
-                        <strong className="text-slate-900">Pick your <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">infoLabel</code> now and write it down.</strong>{" "}
-                        Something like{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">com.yourcompany.yourapp.eth-key-v1</code>.
-                        This string is part of the key derivation. Changing it after users register
-                        changes their wallet address — which looks like account loss. Version it
-                        in the string itself and treat it as permanent.
-                      </li>
-                      <li>
-                        <strong className="text-slate-900">Implement the server endpoints.</strong>{" "}
-                        You need two routes: one that returns registration options with a 32-byte
-                        PRF salt as base64url, and one that returns authentication options. Both
-                        routes also accept the credential response for server-side verification.
-                        Store challenge nonces with a ~60s TTL keyed by a server-generated ID
-                        returned to the client.
-                      </li>
-                      <li>
-                        <strong className="text-slate-900">Build the wallet iframe.</strong>{" "}
-                        Create the iframe route with minimal dependencies — only what&apos;s
-                        needed for passkey ceremonies, HKDF derivation, and signing. The iframe
-                        exposes a Postmate{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">Model</code>{" "}
-                        with methods like{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">signIn</code>,{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">getAccountAddress</code>,
-                        and{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">signMessage</code>.
-                        Set{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">allow=&quot;publickey-credentials-get publickey-credentials-create&quot;</code>{" "}
-                        on the iframe element — without it, WebAuthn calls silently fail.
-                      </li>
-                      <li>
-                        <strong className="text-slate-900">Add the parent-side proxy.</strong>{" "}
-                        The proxy holds the Postmate{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">ParentAPI</code>{" "}
-                        handle and exposes typed methods to the rest of your app. Before calling
-                        into the iframe, set the container to{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">display: block; visibility: hidden</code>{" "}
-                        so the WebAuthn prompt can appear — several browsers refuse to show it
-                        if the iframe&apos;s ancestor chain has{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">display: none</code>.
-                      </li>
-                      <li>
-                        <strong className="text-slate-900">Gate platform support at registration.</strong>{" "}
-                        Passkeys and WebAuthn PRF are not available in every environment — in-app
-                        webviews (Facebook, Instagram, LinkedIn) and some mobile browsers
-                        don&apos;t support them even when the underlying engine does. Test your
-                        target platforms before launch, or embed the hosted 1Shot Wallet with the{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">1shot-wallet</code>{" "}
-                        skill so your agent follows OWS integration defaults.
-                      </li>
-                      <li>
-                        <strong className="text-slate-900">Add recovery before launch.</strong>{" "}
-                        Users lose devices. At registration, the iframe can encrypt the derived
-                        key client-side with a user-chosen recovery phrase, and your app stores
-                        the ciphertext. The server stores something it can&apos;t decrypt. You
-                        stay fully non-custodial. This step is non-negotiable before you let real
-                        users register.
-                      </li>
-                      <li>
-                        <strong className="text-slate-900">Wire the relayer.</strong>{" "}
-                        Once the wallet iframe can sign delegations, pipe the signed bundle to{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">POST …/relayers</code>{" "}
-                        as a{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_send7710Transaction</code>{" "}
-                        JSON-RPC call (production:{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.com</code>
-                        ; testnet:{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer.1shotapi.dev</code>
-                        ). Call{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_getCapabilities</code>{" "}
-                        and{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_getFeeData</code>{" "}
-                        first, include the fee transfer as the first execution, and poll{" "}
-                        <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">relayer_getStatus</code>{" "}
-                        (or use webhooks) for confirmation.
-                      </li>
-                    </ol>
-                  </section>
-
-                  <section className="space-y-4">
-                    <h2 className="font-headline text-xl font-bold text-slate-900">
-                      The things that trip people up
-                    </h2>
-                    <p>
-                      <strong className="text-slate-900">The <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">infoLabel</code> is permanent.</strong>{" "}
-                      It&apos;s part of the HKDF derivation. Change it after launch and every
-                      existing user ends up with a different wallet address. Pick it once, put
-                      it in a constant with a comment that says exactly that, and never change
-                      it.
-                    </p>
-                    <p>
-                      <strong className="text-slate-900">PRF salt encoding causes silent failures.</strong>{" "}
-                      The server must encode the salt as base64url, not plain base64. The client
-                      must decode it back to an{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">ArrayBuffer</code>{" "}
-                      before handing it to{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">navigator.credentials.create</code>.
-                      If you pass a string, the browser silently ignores the PRF extension and{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">clientExtensionResults.prf</code>{" "}
-                      comes back undefined. The auth ceremony still succeeds — you just
-                      can&apos;t derive the key.
-                    </p>
-                    <p>
-                      <strong className="text-slate-900">User activation must survive the postMessage hop.</strong>{" "}
-                      WebAuthn requires transient user activation — the user must have clicked
-                      something recently. Call into the iframe{" "}
-                      <em>synchronously</em> inside your click handler. Wrap it behind an extra{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">setTimeout</code>{" "}
-                      or unrelated{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">await</code>{" "}
-                      and the activation window closes before the iframe sees it.
-                    </p>
-                    <p>
-                      <strong className="text-slate-900">A valid session is not a signing authorization.</strong>{" "}
-                      The passkey ceremony in the iframe is what unlocks the wallet — not the
-                      server session. Keep those two things separate in your architecture. The
-                      session says who the user is; the passkey says they&apos;re present and
-                      consenting to sign right now.
-                    </p>
-                  </section>
-
-                  <section className="space-y-4">
-                    <h2 className="font-headline text-xl font-bold text-slate-900">
-                      You&apos;re done when
-                    </h2>
-                    <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
-                      <li>Repeated sign-ins with the same passkey produce the same wallet address.</li>
-                      <li>
-                        No logs, network payloads, or telemetry events contain PRF output or the
-                        derived private key.
-                      </li>
-                      <li>
-                        Wallet operations prompt for biometric approval even when the user has an
-                        active app session.
-                      </li>
-                      <li>
-                        At least one full transaction completes through the Public Relayer without
-                        the user holding native gas.
-                      </li>
-                      <li>
-                        A user who registers, then clears all passkeys, can recover their wallet
-                        address using the recovery phrase.
-                      </li>
-                    </ul>
                   </section>
                 </>
               ) : null}
 
               {!isSkillsPage &&
                 !isDocsHome &&
-                !isPasskeyQuickstartPage &&
+                !is1ShotWalletQuickstartPage &&
                 !isRelayerSupportedNetworksPage &&
                 !isRelayerFirstJsonRpcPage &&
                 !isDevPlatformAuthenticationPage &&

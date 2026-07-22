@@ -278,7 +278,7 @@ function FaqSection() {
             </a>{" "}
             and the{" "}
             <Link
-              href="/docs/quickstarts/passkey-wallet-prf"
+              href="/docs/quickstarts/1shot-wallet"
               className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
             >
               passkey wallet quickstart
@@ -356,7 +356,7 @@ function SkillInstallDemoSection() {
           </p>
           <div className="mt-6">
             <Link
-              href="/docs/quickstarts/passkey-wallet-prf"
+              href="/docs/quickstarts/1shot-wallet"
               className="inline-flex items-center gap-2 rounded-lg bg-cyan-400/15 border border-cyan-300/30 px-5 py-2.5 text-cyan-100 font-semibold hover:bg-cyan-400/25 transition-colors"
             >
               View Docs
@@ -507,7 +507,7 @@ function CtaSection() {
         <div className="flex flex-col items-center gap-8">
           <div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
             <Link
-              href="/docs/quickstarts/passkey-wallet-prf"
+              href="/docs/quickstarts/1shot-wallet"
               className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors inline-flex items-center justify-center gap-2"
             >
               Read the quickstart

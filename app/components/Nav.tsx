@@ -20,7 +20,7 @@ const solutions: SolutionItem[] = [
     icon: "fingerprint",
   },
   {
-    label: "Gas-Abstraction Relayer",
+    label: "Gas Abstraction Relayer",
     description: "Permissionless gas relayer for any wallet.",
     href: "/solutions/gas-relayer",
     icon: "local_gas_station",
