@@ -12,23 +12,56 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "compare", label: "Compare" },
 ];
 
-function tabFromHash(): TabId {
-  if (typeof window === "undefined") return "features";
-  const hash = window.location.hash.slice(1);
-  if (hash === "architecture" || hash === "compare" || hash === "features") {
-    return hash;
-  }
-  return "features";
+const TAB_HASH_IDS = new Set<TabId>(["features", "architecture", "compare"]);
+
+function scrollToTabHash(hash: TabId) {
+  requestAnimationFrame(() => {
+    document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 export function WalletPageTabs() {
   const [activeTab, setActiveTab] = useState<TabId>("features");
 
   useEffect(() => {
-    const syncFromHash = () => setActiveTab(tabFromHash());
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
+    const applyHash = (hash: TabId, scroll: boolean) => {
+      setActiveTab(hash);
+      if (scroll) {
+        scrollToTabHash(hash);
+      }
+    };
+
+    const syncFromHash = (scroll = true) => {
+      const hash = window.location.hash.slice(1);
+      if (TAB_HASH_IDS.has(hash as TabId)) {
+        applyHash(hash as TabId, scroll);
+      }
+    };
+
+    const initialHash = window.location.hash.slice(1);
+    if (TAB_HASH_IDS.has(initialHash as TabId)) {
+      applyHash(initialHash as TabId, true);
+    }
+
+    const onHashChange = () => syncFromHash(true);
+
+    const onDocumentClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement).closest('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute("href")?.slice(1);
+      if (!hash || !TAB_HASH_IDS.has(hash as TabId)) return;
+      applyHash(hash as TabId, true);
+      window.history.replaceState(null, "", `#${hash}`);
+    };
+
+    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("popstate", onHashChange);
+    document.addEventListener("click", onDocumentClick, true);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("popstate", onHashChange);
+      document.removeEventListener("click", onDocumentClick, true);
+    };
   }, []);
 
   const selectTab = useCallback((id: TabId) => {
@@ -38,7 +71,7 @@ export function WalletPageTabs() {
 
   return (
     <div className="bg-white">
-      <div className="sticky top-16 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <div className="sticky top-[68px] z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div
             role="tablist"
@@ -54,7 +87,7 @@ export function WalletPageTabs() {
                   role="tab"
                   aria-selected={isActive}
                   id={`wallet-tab-${tab.id}`}
-                  aria-controls={`wallet-panel-${tab.id}`}
+                  aria-controls={tab.id}
                   onClick={() => selectTab(tab.id)}
                   className={`shrink-0 rounded-lg px-4 py-2 text-[11px] font-label font-bold uppercase tracking-[0.18em] transition-colors ${
                     isActive
@@ -72,25 +105,28 @@ export function WalletPageTabs() {
 
       <div
         role="tabpanel"
-        id="wallet-panel-features"
+        id="features"
         aria-labelledby="wallet-tab-features"
         hidden={activeTab !== "features"}
+        className="scroll-mt-32"
       >
         <FeaturesPanel />
       </div>
       <div
         role="tabpanel"
-        id="wallet-panel-architecture"
+        id="architecture"
         aria-labelledby="wallet-tab-architecture"
         hidden={activeTab !== "architecture"}
+        className="scroll-mt-32"
       >
         <ArchitecturePanel />
       </div>
       <div
         role="tabpanel"
-        id="wallet-panel-compare"
+        id="compare"
         aria-labelledby="wallet-tab-compare"
         hidden={activeTab !== "compare"}
+        className="scroll-mt-32"
       >
         <ComparePanel />
       </div>
@@ -392,6 +428,7 @@ function OwsProxyTerminal() {
   const lines: { text: string; tone?: "comment" | "keyword" | "string" | "dim" }[] = [
     { text: 'import { OWSProxy } from "@1shotapi/ows-provider";', tone: "keyword" },
     { text: "" },
+    { text: "// No dev accounts or API key, just use the wallet iframe", tone: "comment" },
     { text: 'const WALLET_URL = "https://wallet.1shotapi.com/";', tone: "string" },
     { text: "" },
     { text: "const container = document.getElementById(", tone: "dim" },

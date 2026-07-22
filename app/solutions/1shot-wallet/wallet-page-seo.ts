@@ -26,6 +26,10 @@ export const WALLET_OG_IMAGE = "/images/blog/RIP-Embedded-Wallets.jpg";
 export type WalletFaqItem = {
   question: string;
   answer: string;
+  answerLink?: {
+    phrase: string;
+    href: string;
+  };
 };
 
 export const WALLET_FAQ: WalletFaqItem[] = [
@@ -66,6 +70,10 @@ export const WALLET_FAQ: WalletFaqItem[] = [
       "How does this fit with our security review (iframe isolation, OWS layers)?",
     answer:
       "1Shot Wallet uses the Open Wallet Standard three-layer stack (Host → Branding → Signing). XSS in your Host cannot reach Signing postMessage. Passkey ceremonies and PRF derivation run only inside the nested Signing iframe on wallet.1shotapi.com.",
+    answerLink: {
+      phrase: "Open Wallet Standard three-layer stack",
+      href: "https://github.com/1Shot-API/embedded-wallet",
+    },
   },
 ];
 

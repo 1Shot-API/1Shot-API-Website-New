@@ -21,6 +21,7 @@ import {
   WALLET_PATH,
   WALLET_TITLE,
   WALLET_USE_CASES,
+  type WalletFaqItem,
 } from "./wallet-page-seo";
 
 export const metadata: Metadata = {
@@ -219,6 +220,33 @@ function EnterpriseUseCasesSection() {
   );
 }
 
+function FaqAnswer({ item }: { item: WalletFaqItem }) {
+  if (!item.answerLink) {
+    return item.answer;
+  }
+
+  const { phrase, href } = item.answerLink;
+  const [before, after] = item.answer.split(phrase);
+  if (after === undefined) {
+    return item.answer;
+  }
+
+  return (
+    <>
+      {before}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+      >
+        {phrase}
+      </a>
+      {after}
+    </>
+  );
+}
+
 function FaqSection() {
   return (
     <section
@@ -242,12 +270,12 @@ function FaqSection() {
               Privy alternative
             </Link>{" "}
             or planning a security review? Start here — then explore{" "}
-            <Link
+            <a
               href="#architecture"
               className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
             >
               Architecture
-            </Link>{" "}
+            </a>{" "}
             and the{" "}
             <Link
               href="/docs/quickstarts/passkey-wallet-prf"
@@ -268,7 +296,7 @@ function FaqSection() {
                 {item.question}
               </dt>
               <dd className="text-slate-600 text-sm md:text-base leading-relaxed">
-                {item.answer}
+                <FaqAnswer item={item} />
               </dd>
             </div>
           ))}
