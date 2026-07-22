@@ -1,4 +1,4 @@
-/** CORS headers for OID4 demo routes (wallet iframe on wallet.1shotapi.dev). */
+/** CORS headers for OID4 demo routes (wallet iframe on wallet.1shotapi.com). */
 export function demoCorsHeaders(request?: Request): HeadersInit {
   const origin = request?.headers.get("origin");
   return {

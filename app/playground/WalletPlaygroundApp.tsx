@@ -125,7 +125,7 @@ export function WalletPlaygroundApp() {
     [],
   );
 
-  // Credential demo URIs — wallet.1shotapi.dev fetches these cross-origin.
+  // Credential demo URIs — wallet.1shotapi.com fetches these cross-origin.
   // On localhost, prefer NEXT_PUBLIC_OID4_PUBLIC_ORIGIN (ngrok) when set;
   // otherwise enable allowLocalAccess so Chrome can prompt for loopback fetch.
   useEffect(() => {
@@ -180,7 +180,7 @@ export function WalletPlaygroundApp() {
             mode === "design"
               ? EWalletPresentationMode.Inline
               : EWalletPresentationMode.Flyout,
-          // Hosted branding (wallet.1shotapi.dev) fetching localhost OID4 needs
+          // Hosted branding (wallet.1shotapi.com) fetching localhost OID4 needs
           // Chrome Local Network Access (prompt on first Issue/Verify).
           allowLocalAccess: true,
         });

@@ -4,7 +4,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  // Playground OID4 demos: hosted branding (wallet.1shotapi.dev) fetches
+  // Playground OID4 demos: hosted branding (wallet.1shotapi.com) fetches
   // localhost issuer/verifier routes during `vinext dev`. Disable Vite's CORS
   // gate so App Router handlers under /playground/issuer|verifier can set
   // Access-Control-* (including Allow-Private-Network) themselves.

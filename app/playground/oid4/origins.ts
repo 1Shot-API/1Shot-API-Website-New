@@ -34,7 +34,7 @@ export function isLoopbackOrigin(origin: string): boolean {
 /**
  * Origin the wallet iframe should use for OID4 HTTP.
  * Prefer `NEXT_PUBLIC_OID4_PUBLIC_ORIGIN` (e.g. ngrok) when developing on localhost
- * against the hosted branding layer at wallet.1shotapi.dev.
+ * against the hosted branding layer at wallet.1shotapi.com.
  */
 export function oid4ClientOrigin(pageOrigin: string): string {
   const override =
@@ -59,7 +59,7 @@ export function formatOid4NetworkError(error: unknown): string {
     lower.includes("networkerror")
   ) {
     return (
-      "Wallet could not reach the demo OID4 endpoints from wallet.1shotapi.dev. " +
+      "Wallet could not reach the demo OID4 endpoints from wallet.1shotapi.com. " +
       "On localhost: allow Chrome’s Local Network Access prompt (reload after allowing), " +
       "or open the playground via a public HTTPS tunnel and set NEXT_PUBLIC_OID4_PUBLIC_ORIGIN " +
       "to that origin. Original: " +
