@@ -16,6 +16,12 @@ import { Textarea } from "./ui/textarea";
 
 export const HOST_CHAINS = [
   {
+    value: "0x4cef52",
+    label: "Arc Testnet",
+    usdc: "0x3600000000000000000000000000000000000000",
+    blockExplorerUrl: "https://testnet.arcscan.app",
+  },
+  {
     value: "0xaa36a7",
     label: "Sepolia",
     usdc: "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
@@ -28,10 +34,10 @@ export const HOST_CHAINS = [
     blockExplorerUrl: "https://sepolia.basescan.org",
   },
   {
-    value: "0x4cef52",
-    label: "Arc Testnet",
-    usdc: "0x3600000000000000000000000000000000000000",
-    blockExplorerUrl: "https://testnet.arcscan.app",
+    value: "0x2105",
+    label: "Base",
+    usdc: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    blockExplorerUrl: "https://basescan.org",
   },
 ] as const;
 
