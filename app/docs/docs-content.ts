@@ -64,11 +64,11 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
   {
     title: "Quickstarts",
     links: [
+      { label: "1Shot Wallet", href: "/docs/quickstarts/1shot-wallet" },
       {
         label: "Gas Abstraction (EIP-7710)",
         href: "/docs/quickstarts/gas-sponsorship-eip7710",
       },
-      { label: "1Shot Wallet", href: "/docs/quickstarts/1shot-wallet" },
     ],
   },
   {
@@ -1105,7 +1105,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       {
         heading: "Why 1Shot Wallet",
         paragraphs: [
-          "1Shot Wallet is free and permissionless: embed `https://wallet.1shotapi.com/` with `@1shotapi/ows-provider` — no developer account or API keys required.",
+          "1Shot Wallet is free and permissionless: embed `https://wallet.1shotapi.com/` with `@1shotapi/ows-provider` — no developer account or API keys required. Gas abstraction is built in; see [Supported Networks](/docs/relayer/get-started/overview) for available stablecoins that cover gas.",
           "Users unlock the same account across different apps with their passkey, without installing a browser extension. Built around the WebAuthn PRF extension, 1Shot Wallet will never charge for MAUs or signing operations.",
         ],
       },
@@ -1119,6 +1119,16 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
           "Install: `npx skills add 1Shot-API/skills/1shot-wallet -y`",
           "Production wallet URL: `https://wallet.1shotapi.com/`",
           "Never embed the Signing Layer (`/signer/`) from the Host — always Host → Branding → Signing.",
+        ],
+      },
+      {
+        heading: "Focus mode",
+        paragraphs: [
+          "Hosts can lock the wallet shell to a single chain and asset with `focusWallet` (no user confirmation), then restore General mode with `unfocusWallet`. Use Focus mode to keep the experience on-task and conserve user attention during checkout or token-specific flows.",
+        ],
+        bullets: [
+          "`await proxy.rpc(\"focusWallet\", { chainId, assetAddress })` — switches chain, focuses asset, shows Asset Details.",
+          "`await proxy.rpc(\"unfocusWallet\")` — clears focus; returns to network selector + tabs.",
         ],
       },
       {

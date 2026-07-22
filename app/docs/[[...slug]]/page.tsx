@@ -1127,12 +1127,12 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <div className="space-y-3">
                       <CopyCommandRow
-                        label="Public relayer skill"
-                        command="npx skills add 1Shot-API/skills/public-relayer"
-                      />
-                      <CopyCommandRow
                         label="1Shot Wallet skill"
                         command="npx skills add 1Shot-API/skills/1shot-wallet"
+                      />
+                      <CopyCommandRow
+                        label="Public relayer skill"
+                        command="npx skills add 1Shot-API/skills/public-relayer"
                       />
                       <CopyCommandRow
                         label="Dev platform skill"
@@ -1148,20 +1148,6 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="rounded-2xl border border-slate-200 bg-white p-5">
                         <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-3">
-                          <Icon name="local_gas_station" className="text-[20px]" />
-                        </div>
-                        <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
-                          public-relayer
-                        </h3>
-                        <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
-                          <li>Permissionless gas abstraction</li>
-                          <li>EIP-7701/7710 delegation examples</li>
-                          <li>Fee quotes, capability discovery, and status tracking</li>
-                          <li>Single-chain and multichain execution patterns</li>
-                        </ul>
-                      </div>
-                      <div className="rounded-2xl border border-slate-200 bg-white p-5">
-                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-3">
                           <Icon name="fingerprint" className="text-[20px]" />
                         </div>
                         <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
@@ -1172,6 +1158,20 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           <li>setStyle theming and copy overrides</li>
                           <li>EIP-1193 accounts, signing, and chain methods</li>
                           <li>Credentials RPC and Host → Branding → Signing rules</li>
+                        </ul>
+                      </div>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-3">
+                          <Icon name="local_gas_station" className="text-[20px]" />
+                        </div>
+                        <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                          public-relayer
+                        </h3>
+                        <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
+                          <li>Permissionless gas abstraction</li>
+                          <li>EIP-7701/7710 delegation examples</li>
+                          <li>Fee quotes, capability discovery, and status tracking</li>
+                          <li>Single-chain and multichain execution patterns</li>
                         </ul>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:col-span-2">
@@ -1197,14 +1197,16 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <ol className="list-decimal pl-6 space-y-2 marker:text-[#239aaa]">
                       <li>
-                        <strong className="text-slate-900">Phase 1 (relayer path):</strong> use{" "}
-                        <code>public-relayer</code> to implement capabilities discovery, fee quoting,
-                        single/multichain submission, and status tracking for multi-chain gas abstraction.
+                        <strong className="text-slate-900">Phase 1 (embedded wallet):</strong> use{" "}
+                        <code>1shot-wallet</code> when you need a non-custodial embedded wallet
+                        with no vendor lock-in or signature fees. Gas abstraction and delegated
+                        transaction are built-in.
                       </li>
                       <li>
-                        <strong className="text-slate-900">Phase 2 (embedded wallet):</strong> use{" "}
-                        <code>1shot-wallet</code> when you need a non-custodial embedded wallet
-                        with no vendor lock-in or signature fees.
+                        <strong className="text-slate-900">Phase 2 (relayer path):</strong> use{" "}
+                        <code>public-relayer</code> to implement capabilities discovery, fee quoting,
+                        single/multichain submission, and status tracking when you are adding gas
+                        abstraction to existing wallet infrastructure.
                       </li>
                       <li>
                         <strong className="text-slate-900">Phase 3 (Developer Platform):</strong> use{" "}
@@ -1602,7 +1604,15 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       </code>{" "}
                       — no developer account, no API keys, no signup. Users unlock the same
                       passkey-backed account across different apps without installing a browser
-                      extension.
+                      extension. Gas abstraction is built in, so users can pay for gas in
+                      supported stablecoins — see{" "}
+                      <a
+                        href="/docs/relayer/get-started/overview"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        Supported Networks
+                      </a>{" "}
+                      for the available chains and fee tokens.
                     </p>
                     <p>
                       The wallet is built around the{" "}
@@ -1682,6 +1692,47 @@ const signature = await walletClient.signMessage({
                         className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
                       >
                         /.well-known/skills/1shot-wallet/SKILL.md
+                      </a>
+                      .
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-bold text-slate-900">
+                      Focus mode
+                    </h2>
+                    <p>
+                      By default the wallet opens in <strong className="text-slate-900">General</strong>{" "}
+                      mode (network selector + tabs). Use{" "}
+                      <strong className="text-slate-900">Focus mode</strong> when your app should
+                      lock the shell to a single chain and asset — for example a checkout or
+                      token detail flow — without asking the user to confirm. That keeps the
+                      experience on-task and conserves attention: users see only the asset that
+                      matters for the current step in your app,                       not the fully featured multi-chain wallet.
+                    </p>
+                    <HighlightedCodeBlock
+                      language="typescript"
+                      code={`// Lock to one chain + asset (no user confirmation)
+await proxy.rpc("focusWallet", {
+  chainId: "0x4cef52", // Arc Testnet
+  assetAddress: "0x3600000000000000000000000000000000000000", // USDC
+});
+proxy.showWallet();
+
+// Restore general mode (keeps the current chain)
+await proxy.rpc("unfocusWallet");`}
+                    />
+                    <p>
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">focusWallet</code>{" "}
+                      switches the active chain, sets the focused asset, and opens the Asset
+                      Details shell.{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">unfocusWallet</code>{" "}
+                      clears focus and returns to the network selector + tabs. Try both in the{" "}
+                      <a
+                        href="/playground"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        playground
                       </a>
                       .
                     </p>
