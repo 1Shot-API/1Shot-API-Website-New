@@ -224,15 +224,13 @@ function FeaturesPanel() {
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6 max-w-xl">
                 {f.body}
               </p>
-              <ul className="space-y-3">
+              <ul className="space-y-3 list-disc pl-5 marker:text-[#239aaa]">
                 {f.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-[#239aaa] text-white flex items-center justify-center shrink-0 mt-0.5">
-                      <Icon name="check" className="text-[12px]" />
-                    </span>
-                    <span className="text-slate-700 text-sm md:text-base leading-relaxed">
-                      {b}
-                    </span>
+                  <li
+                    key={b}
+                    className="text-slate-700 text-sm md:text-base leading-relaxed pl-1"
+                  >
+                    {b}
                   </li>
                 ))}
               </ul>

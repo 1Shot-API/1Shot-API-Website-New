@@ -30,7 +30,7 @@ ${WALLET_DESCRIPTION}
 
 ## The permissionless embedded wallet you own
 
-Stop renting your user layer from middlemen. Ship a customizable embedded wallet experience with no API keys, MAU overhead or user op fees — built for fintech, neobank, and Web3 product teams.
+Stop renting your user layer from middlemen. Let customers hold, move, and spend stablecoins directly in your existing product experience. Fully non-custodial, with no API keys, paymasters, middlemen, or rent fees.
 
 ### Install the skill
 

@@ -152,19 +152,26 @@ function HeroSection() {
             .
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Stop renting your user layer from middlemen. Ship a customizable,
-            fully non-custodial embedded wallet experience with no API keys, MAU
-            overhead or user op fees — built for fintech, neobank, and Web3
-            product teams.
+            Stop renting your user layer from middlemen. Let customers hold,
+            move, and spend stablecoins directly in your existing product
+            experience. Fully non-custodial, with no API keys, paymasters,
+            middlemen, or rent fees.
           </p>
 
-          <div className="mb-10">
+          <div className="mb-10 flex flex-wrap gap-3">
             <Link
               href="/playground"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#239aaa] px-5 py-2.5 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#239aaa] px-5 py-2.5 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
             >
               Open Wallet Playground
               <Icon name="arrow_forward" className="text-base" />
+            </Link>
+            <Link
+              href="/docs/quickstarts/1shot-wallet"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-5 py-2.5 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+            >
+              Read the quickstart
+              <Icon name="open_in_new" className="text-base" />
             </Link>
           </div>
 
@@ -269,16 +276,13 @@ function UseCaseVisual({
             <div className="space-y-2">
               <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5">
                 <div className="flex items-center gap-2">
-                  <span
-                    className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
-                    style={{
-                      background: "linear-gradient(145deg, #2cb2c5, #1d7f8d)",
-                    }}
-                  >
-                    $
-                  </span>
+                  <img
+                    alt="USDC logo"
+                    src="/images/logos/tokens/CircleUSDC.svg"
+                    className="h-6 w-6 shrink-0"
+                  />
                   <span className="text-sm font-semibold text-slate-800">
-                    Pay with USDT
+                    Pay with USDC
                   </span>
                 </div>
                 <span className="text-[11px] font-semibold text-[#239aaa]">
@@ -391,9 +395,6 @@ function EnterpriseUseCasesSection() {
     <section className="py-16 md:py-20 px-5 sm:px-8 bg-white border-b border-slate-100">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-12">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Enterprise use cases
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Embedded wallet infrastructure for product teams
           </h2>
