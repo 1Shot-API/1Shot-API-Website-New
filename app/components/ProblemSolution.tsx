@@ -1,74 +1,44 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
 
-const points = [
-  {
-    icon: "hub",
-    title: "Unified Development Experience",
-    body: "Choose between pay-per-tx public relayers or create a team account and build your own custom relayer solution.",
-  },
-  {
-    icon: "shield",
-    title: "Institutional Security",
-    body: "1Shot API server wallets are powered by Google KMS.",
-  },
-];
-
 export function ProblemSolution() {
   return (
-    <section className="py-32 px-8 max-w-7xl mx-auto">
-      <div className="grid md:grid-cols-2 gap-24 items-center">
-        <div>
-          <h2 className="text-4xl md:text-5xl font-semibold text-slate-900 mb-8 leading-tight font-headline">
-            Web3 Infrastructure is{" "}
-            <span className="text-slate-400">Complicated</span>
-            <br />
-            We provide the <span className="text-[#239aaa]">1Shot Fix.</span>
-          </h2>
-          <p className="text-lg text-slate-600 leading-relaxed mb-10 font-body">
-            Fragmentation, high latency, and poor abstraction layers prevent
-            developers from getting their onchain products to market. 1Shot API
-            consolidates everything you need into a single, high-performance
-            execution layer — from our{" "}
-            <Link
-              href="/solutions/gas-relayer"
-              className="text-[#239aaa] font-semibold hover:underline"
-            >
-              permissionless gas abstraction relayer
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/solutions/devplatform"
-              className="text-[#239aaa] font-semibold hover:underline"
-            >
-              self-service developer platform
-            </Link>{" "}
-            to{" "}
-            <Link
-              href="/solutions/1shot-wallet"
-              className="text-[#239aaa] font-semibold hover:underline"
-            >
-              embedded passkey wallets
-            </Link>
-            .
-          </p>
-          <div className="space-y-8">
-            {points.map((p) => (
-              <div key={p.title} className="flex items-start space-x-5">
-                <div className="w-12 h-12 rounded-xl bg-cyan-50 flex items-center justify-center shrink-0 border border-cyan-100">
-                  <Icon name={p.icon} className="text-[#239aaa]" />
-                </div>
-                <div>
-                  <h3 className="text-slate-900 font-semibold mb-1 text-lg">
-                    {p.title}
-                  </h3>
-                  <p className="text-slate-500">{p.body}</p>
-                </div>
-              </div>
-            ))}
+    <section className="py-24 md:py-32 px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-semibold text-slate-900 mb-8 leading-tight font-headline">
+              Web3 infrastructure doesn&rsquo;t need to be{" "}
+              <span className="text-[#239aaa]">complicated.</span>
+            </h2>
+            <p className="text-lg text-slate-600 leading-relaxed font-body">
+              1Shot API consolidated everything you need into a single,
+              high-performance execution layer.
+            </p>
           </div>
+          <FragmentationDiagram />
         </div>
-        <FragmentationDiagram />
+
+        <div className="problem-reveal mt-16 md:mt-20 grid gap-4 md:gap-5 sm:grid-cols-3">
+          {quickLinks.map((link) => (
+            <Link
+              key={link.id}
+              href={link.href}
+              className="group flex min-h-[180px] flex-col overflow-hidden rounded-2xl bg-[#eef8f9] px-6 py-7 sm:px-8 sm:py-8 transition-transform hover:-translate-y-1"
+            >
+              <h3 className="flex items-center gap-2 font-headline text-xl font-semibold text-slate-900 mb-2">
+                {link.title}
+                <Icon
+                  name="arrow_forward"
+                  className="text-[20px] leading-none text-[#239aaa] -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                />
+              </h3>
+              <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed max-w-md">
+                {link.body}
+              </p>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -132,22 +102,40 @@ const fragmentedLogos: Logo[] = [
   },
 ];
 
-const unifiedFeatures = [
-  { icon: "hub", label: "Unified Public or Private Relayer" },
-  { icon: "shield_lock", label: "Google KMS Signing" },
-  { icon: "language", label: "Multi-chain Read/Writes" },
-  { icon: "bolt", label: "MEV Protection" },
+type QuickLink = {
+  id: "wallet" | "gas" | "platform";
+  href: string;
+  title: string;
+  body: string;
+};
+
+const quickLinks: QuickLink[] = [
+  {
+    id: "wallet",
+    href: "/solutions/1shot-wallet",
+    title: "Embedded Wallets",
+    body: "Non-custodial passkey accounts inside your product.",
+  },
+  {
+    id: "gas",
+    href: "/solutions/gas-relayer",
+    title: "Gas Abstraction",
+    body: "Sponsored transactions on any supported EVM chain.",
+  },
+  {
+    id: "platform",
+    href: "/solutions/devplatform",
+    title: "Dev Platform",
+    body: "Server wallets and contract endpoints on demand.",
+  },
 ];
 
 function FragmentationDiagram() {
   return (
-    <div className="relative bg-gradient-to-b from-slate-50 to-white rounded-[2.5rem] p-6 border border-slate-100 shadow-xl shadow-slate-200/50">
+    <div className="relative bg-gradient-to-b from-slate-50 to-white rounded-[2.5rem] p-6 border border-[#6657E8] shadow-xl shadow-slate-200/50">
       <div className="mb-4 flex items-center justify-between">
         <span className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-400">
           Today · Fragmented
-        </span>
-        <span className="text-[10px] font-label font-bold uppercase tracking-widest text-rose-400">
-          Pain
         </span>
       </div>
 
@@ -219,71 +207,6 @@ function FragmentationDiagram() {
         </div>
       </div>
 
-      <div className="relative flex items-center justify-center my-5">
-        <div className="absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-        <div className="problem-pill-pulse relative bg-white border border-[#239aaa]/30 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-sm">
-          <span className="problem-arrow-bob inline-flex">
-            <Icon
-              name="arrow_downward"
-              className="text-[#239aaa] text-[16px] leading-none"
-            />
-          </span>
-          <span className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa]">
-            1Shot Fix
-          </span>
-        </div>
-      </div>
-
-      <div className="mb-4 flex items-center justify-between">
-        <span className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-400">
-          With 1Shot · Unified
-        </span>
-        <span className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa]">
-          One API
-        </span>
-      </div>
-
-      <div className="problem-reveal relative rounded-2xl bg-white border border-[#239aaa] shadow-lg shadow-cyan-100/60 p-5">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center shadow-sm shrink-0">
-            <img
-              src="/images/1shot-api-icon.svg"
-              alt="1Shot API"
-              width={40}
-              height={40}
-              decoding="async"
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <div className="min-w-0">
-            <div className="text-sm font-extrabold text-slate-900 leading-tight">
-              1Shot API
-            </div>
-            <div className="text-[11px] text-slate-500 leading-tight">
-              Single execution layer · Institutional grade
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {unifiedFeatures.map((f) => (
-            <div
-              key={f.label}
-              className="problem-chip flex items-center gap-2 bg-cyan-50/60 border border-cyan-100 rounded-lg px-3 py-2 cursor-default"
-            >
-              <span className="problem-chip-icon inline-flex">
-                <Icon
-                  name={f.icon}
-                  className="text-[#239aaa] text-[18px] leading-none"
-                />
-              </span>
-              <span className="text-xs font-bold text-slate-800 leading-tight">
-                {f.label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
