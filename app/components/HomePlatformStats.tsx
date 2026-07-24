@@ -6,9 +6,12 @@ export function HomePlatformStats() {
   return (
     <section className="px-8 py-12 md:py-16 bg-white border-b border-slate-100">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-10 text-left">
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight">
-            Infinite scale without the wallet tax
+        <div className="mb-10 md:mb-12 text-center">
+          <h2 className="font-headline text-3xl sm:text-4xl md:text-[2.75rem] lg:text-5xl font-semibold tracking-tight text-slate-900 leading-[1.12]">
+            Infinite scale without
+            <br />
+            the{" "}
+            <span className="text-[#239aaa]">wallet tax</span>
           </h2>
         </div>
 
