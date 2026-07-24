@@ -3,11 +3,11 @@ import { Icon } from "./Icon";
 
 export function OKXCustomerSpotlight() {
   return (
-    <section className="py-20 md:py-24 px-8 bg-slate-50/50 border-y border-slate-100">
+    <section className="py-20 md:py-24 px-8 bg-slate-50/50 border-b border-slate-100">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-10 text-center">
-          <h2 className="text-xs font-label uppercase tracking-[0.4em] text-slate-400 font-bold">
-            Customer Spotlight
+        <div className="mb-10 text-left">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight">
+            Enterprise-grade Performance for Everyone
           </h2>
         </div>
 
@@ -42,7 +42,7 @@ export function OKXCustomerSpotlight() {
             </Link>
 
             {/* Title & body */}
-            <div className="mb-8 pr-14">
+            <div className="pr-14">
               <h3 className="font-headline text-xl md:text-2xl lg:text-3xl font-semibold text-slate-900 mb-4 leading-tight">
                 From EIP to 3M Users — How OKX Wallet Launched the Gas Station
               </h3>
@@ -68,43 +68,9 @@ export function OKXCustomerSpotlight() {
                 </Link>
               </p>
             </div>
-
-            {/* Footer band: category tag + stats */}
-            <div className="mt-auto border-t border-slate-100 pt-6">
-              <div className="flex items-center gap-2 mb-5">
-                <span className="w-6 h-6 rounded-md bg-cyan-50 flex items-center justify-center">
-                  <Icon
-                    name="local_gas_station"
-                    className="text-[#239aaa] text-[16px]"
-                  />
-                </span>
-                <span className="text-slate-900 font-headline font-semibold text-sm">
-                  Gas Abstraction
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4">
-                <Stat value="3M+" label="Wallet users" />
-                <Stat value="12" label="Supported chains" />
-                <Stat value="0" label="ETH needed for gas" />
-              </div>
-            </div>
           </div>
         </article>
       </div>
     </section>
-  );
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div>
-      <div className="font-headline text-xl md:text-2xl font-semibold text-slate-900">
-        {value}
-      </div>
-      <div className="text-[11px] md:text-xs text-slate-500 mt-1 leading-tight">
-        {label}
-      </div>
-    </div>
   );
 }

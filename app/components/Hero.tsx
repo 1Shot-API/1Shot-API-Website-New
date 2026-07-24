@@ -16,15 +16,15 @@ export function Hero() {
               <span className="text-gradient">Smart Money</span>
             </h1>
             <p className="text-lg text-slate-600 max-w-lg mb-12 leading-relaxed font-body">
-              Gas abstraction is table stakes. 1Shot provides the embedded
-              wallet and intent execution infrastructure to build onchain
-              products that act, not apps that wait.
+            The enterprise stack for programmable stablecoins—embed
+            accounts, control permissions, and automate transactions without
+            custodians, paymasters, or platform rent.
             </p>
             <div className="flex flex-wrap gap-5">
               <button
                 type="button"
                 onClick={openSolutionsMenu}
-                className="bg-[#239aaa] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-cyan-200 hover:bg-[#1d7f8d] hover:-translate-y-0.5 transition-all inline-block"
+                className="bg-[#239aaa] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-slate-900/10 hover:bg-[#1d7f8d] hover:-translate-y-0.5 transition-all inline-block"
               >
                 Get Started
               </button>
@@ -39,7 +39,10 @@ export function Hero() {
 
           <div className="relative min-w-0 flex items-center justify-center">
             <WalletHeroStage>
-              <EmbeddedWalletHero />
+              <EmbeddedWalletHero
+                tagline="The ultimate embedded wallet."
+                radius="2rem"
+              />
             </WalletHeroStage>
           </div>
         </div>
