@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 export function HomePlatformStats() {
   return (
-    <section className="px-8 py-12 md:py-16 bg-white border-b border-slate-100">
+    <section className="px-5 sm:px-8 py-14 md:py-20 bg-white border-b border-slate-100">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-10 md:mb-12 text-center">
+        <div className="mb-8 md:mb-10 text-center">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.12]">
             Infinite Scale Without
             <br />

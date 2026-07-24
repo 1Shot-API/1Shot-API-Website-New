@@ -8,7 +8,7 @@ import { WalletHeroStage } from "./WalletHeroStage";
 export function Hero() {
   return (
     <section className="relative w-full overflow-hidden hero-gradient">
-      <div className="relative min-h-[85vh] flex items-center px-8 max-w-7xl mx-auto">
+      <div className="relative min-h-[78vh] flex items-center px-5 sm:px-8 max-w-7xl mx-auto pb-10 md:pb-14">
         <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
           <div className="z-10">
             <h1 className="text-6xl md:text-7xl font-semibold leading-[1.05] text-slate-900 mb-8 font-headline">

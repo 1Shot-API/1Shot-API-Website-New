@@ -197,9 +197,10 @@ export function SdkPreview() {
   const lines = activeTab === "sdk" ? sdkLines : mcpLines;
 
   return (
-    <section className="py-32 px-8 max-w-7xl mx-auto bg-slate-50 rounded-[3rem] my-16 border border-slate-100 relative overflow-hidden">
+    <section className="py-14 md:py-20 px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto bg-slate-50 rounded-[3rem] px-6 sm:px-8 py-12 md:py-16 border border-slate-100 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-100/30 blur-[100px] rounded-full -mr-48 -mt-48" />
-      <div className="grid lg:grid-cols-2 gap-20 items-center">
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-8">
             Developer Experience <br /> Redefined.
@@ -320,6 +321,7 @@ export function SdkPreview() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

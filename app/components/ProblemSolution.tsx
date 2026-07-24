@@ -3,11 +3,11 @@ import { Icon } from "./Icon";
 
 export function ProblemSolution() {
   return (
-    <section className="py-24 md:py-32 px-5 sm:px-8">
+    <section className="py-14 md:py-20 px-5 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
-            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-8">
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-6">
               Web3 Infrastructure Doesn&rsquo;t Need to Be{" "}
               <span className="text-[#6c77fb]">Complicated</span>
             </h2>
@@ -19,7 +19,7 @@ export function ProblemSolution() {
           <FragmentationDiagram />
         </div>
 
-        <div className="problem-reveal mt-16 md:mt-20 grid gap-4 md:gap-5 sm:grid-cols-3">
+        <div className="problem-reveal mt-12 md:mt-14 grid gap-4 md:gap-5 sm:grid-cols-3">
           {quickLinks.map((link) => (
             <Link
               key={link.id}
@@ -133,12 +133,6 @@ const quickLinks: QuickLink[] = [
 function FragmentationDiagram() {
   return (
     <div className="relative bg-gradient-to-b from-slate-50 to-white rounded-[2.5rem] p-6 border border-[#6657E8] shadow-xl shadow-slate-200/50">
-      <div className="mb-4 flex items-center justify-between">
-        <span className="text-[10px] font-label font-bold uppercase tracking-widest text-slate-400">
-          Today · Fragmented
-        </span>
-      </div>
-
       <div className="relative overflow-hidden rounded-2xl border border-slate-100 p-5 bg-gradient-to-br from-[#6c77fb]/20 via-[#6c77fb]/8 to-[#ecebff]/30">
         <svg
           aria-hidden="true"

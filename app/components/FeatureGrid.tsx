@@ -45,10 +45,10 @@ export function FeatureGrid() {
   return (
     <section
       id="features"
-      className="py-16 md:py-24 px-5 sm:px-8 bg-white border-b border-slate-100"
+      className="py-14 md:py-20 px-5 sm:px-8 bg-white border-b border-slate-100"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mx-auto mb-10 md:mb-14 text-center">
+        <div className="max-w-2xl mx-auto mb-8 md:mb-10 text-center">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-4">
             Engineered for Performance
           </h2>
