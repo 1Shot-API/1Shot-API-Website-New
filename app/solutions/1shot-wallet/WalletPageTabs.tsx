@@ -153,7 +153,7 @@ function FeaturesPanel() {
       eyebrow: "Permissionless Integration",
       icon: "lock_open",
       title: "Go onchain immediately — no purchase necessary.",
-      body: "Ship a seamless native wallet experience in your product with no API keys, no MAU fees and no per-user op metering.",
+      body: "There is no developer account or subscription required to scale. Just import the 1Shot provider package and customize the look and feel for your product.",
       bullets: [
         "No API keys, MAU tiers or wallet signature fees",
         "Users can access the same onchain account between apps, increasing network effects",
@@ -212,12 +212,6 @@ function FeaturesPanel() {
         >
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className={f.reverse ? "lg:order-2" : undefined}>
-              <div className="inline-flex items-center gap-2 text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-50 text-[#239aaa]">
-                  <Icon name={f.icon} className="text-[18px]" />
-                </span>
-                {f.eyebrow}
-              </div>
               <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
                 {f.title}
               </h2>

@@ -194,63 +194,7 @@ function UseCaseVisual({
   id: (typeof WALLET_USE_CASES)[number]["id"];
 }) {
   switch (id) {
-    case "fintech":
-      return (
-        <div className="relative mx-auto w-full max-w-[280px]">
-          <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
-            <div className="flex items-center gap-3 mb-4">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm"
-                style={{
-                  background:
-                    "linear-gradient(145deg, #2cb2c5 0%, #239aaa 55%, #1d7f8d 100%)",
-                }}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                  aria-hidden
-                >
-                  <path
-                    d="M12 3c-2.8 2.4-4.5 5.2-4.5 7.8a4.5 4.5 0 1 0 9 0C16.5 8.2 14.8 5.4 12 3Z"
-                    fill="currentColor"
-                    opacity="0.95"
-                  />
-                  <circle cx="12" cy="11" r="1.6" fill="#1d7f8d" />
-                </svg>
-              </div>
-              <div className="min-w-0">
-                <div className="text-[11px] font-medium text-slate-500">
-                  Stablecoin account
-                </div>
-                <div className="truncate text-sm font-semibold text-slate-900">
-                  Passkey secured
-                </div>
-              </div>
-            </div>
-            <div className="rounded-xl bg-slate-50 px-3.5 py-3">
-              <div className="text-[11px] font-medium text-slate-500 mb-1">
-                Available balance
-              </div>
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-headline text-2xl font-semibold text-slate-900">
-                  $2,480.00
-                </span>
-                <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#1d7f8d] ring-1 ring-cyan-100">
-                  USDC
-                </span>
-              </div>
-            </div>
-            <div className="mt-3 flex items-center gap-2 text-[11px] font-medium text-slate-500">
-              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Face ID ready · no seed phrase
-            </div>
-          </div>
-        </div>
-      );
-
-    case "marketplaces":
+    case "global-payments":
       return (
         <div className="relative mx-auto w-full max-w-[280px]">
           <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
@@ -298,7 +242,7 @@ function UseCaseVisual({
         </div>
       );
 
-    case "agents":
+    case "automate":
       return (
         <div className="relative mx-auto w-full max-w-[300px]">
           <div className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
@@ -404,7 +348,7 @@ function EnterpriseUseCasesSection() {
             vendor.
           </p>
         </div>
-        <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {WALLET_USE_CASES.map((item) => (
             <article
               key={item.id}
