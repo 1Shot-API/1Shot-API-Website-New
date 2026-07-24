@@ -6,7 +6,7 @@ export function FinalCta() {
   return (
     <section className="py-32 text-center px-8 relative overflow-hidden">
       <div className="absolute inset-0 bg-cyan-50/30 -z-10" />
-      <h2 className="text-5xl md:text-6xl font-semibold text-slate-900 mb-8 font-headline">
+      <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-8">
         Ready to&nbsp;<span className="text-gradient">1Shot Web3?</span>
       </h2>
       <p className="text-slate-500 max-w-xl mx-auto mb-12 text-lg">

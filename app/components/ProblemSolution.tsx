@@ -7,9 +7,9 @@ export function ProblemSolution() {
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div>
-            <h2 className="text-4xl md:text-5xl font-semibold text-slate-900 mb-8 leading-tight font-headline">
-              Web3 infrastructure doesn&rsquo;t need to be{" "}
-              <span className="text-[#239aaa]">complicated.</span>
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-8">
+              Web3 Infrastructure Doesn&rsquo;t Need to Be{" "}
+              <span className="text-[#6c77fb]">Complicated</span>
             </h2>
             <p className="text-lg text-slate-600 leading-relaxed font-body">
               1Shot API consolidated everything you need into a single,
@@ -24,7 +24,7 @@ export function ProblemSolution() {
             <Link
               key={link.id}
               href={link.href}
-              className="group flex min-h-[180px] flex-col overflow-hidden rounded-2xl bg-[#eef8f9] px-6 py-7 sm:px-8 sm:py-8 transition-transform hover:-translate-y-1"
+              className="group flex min-h-[180px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 py-7 sm:px-8 sm:py-8 transition-transform hover:-translate-y-1"
             >
               <h3 className="flex items-center gap-2 font-headline text-xl font-semibold text-slate-900 mb-2">
                 {link.title}
@@ -139,7 +139,7 @@ function FragmentationDiagram() {
         </span>
       </div>
 
-      <div className="relative rounded-2xl bg-slate-50/70 border border-slate-100 p-5 overflow-hidden">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-100 p-5 bg-gradient-to-br from-[#6c77fb]/20 via-[#6c77fb]/8 to-[#ecebff]/30">
         <svg
           aria-hidden="true"
           className="absolute inset-0 w-full h-full text-slate-300"

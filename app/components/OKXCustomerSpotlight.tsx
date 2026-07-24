@@ -6,8 +6,8 @@ export function OKXCustomerSpotlight() {
     <section className="py-20 md:py-24 px-8 bg-slate-50/50 border-b border-slate-100">
       <div className="max-w-6xl mx-auto">
         <div className="mb-10 text-left">
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight">
-            Enterprise-grade Performance for Everyone
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight">
+            Enterprise-Grade Performance for Everyone
           </h2>
         </div>
 

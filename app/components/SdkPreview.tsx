@@ -201,8 +201,8 @@ export function SdkPreview() {
       <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-100/30 blur-[100px] rounded-full -mr-48 -mt-48" />
       <div className="grid lg:grid-cols-2 gap-20 items-center">
         <div>
-          <h2 className="text-4xl font-semibold text-slate-900 mb-8 font-headline">
-            Developer Experience <br /> redefined.
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-8">
+            Developer Experience <br /> Redefined.
           </h2>
           <p className="text-slate-600 mb-10 text-lg leading-relaxed">
             We spent 10,000 hours optimizing our Web3 tools so you can build

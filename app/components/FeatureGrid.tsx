@@ -49,7 +49,7 @@ export function FeatureGrid() {
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mx-auto mb-10 md:mb-14 text-center">
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-4">
             Engineered for Performance
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -62,7 +62,7 @@ export function FeatureGrid() {
           {features.map((feature) => (
             <article
               key={feature.id}
-              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8${
+              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8${
                 feature.wide ? " sm:col-span-2 lg:col-span-2" : ""
               }`}
             >
