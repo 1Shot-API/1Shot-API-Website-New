@@ -161,7 +161,7 @@ function ExternalLink({
 
 function Subheading({ children }: { children: ReactNode }) {
   return (
-    <h3 className="font-headline text-lg font-bold text-slate-900">
+    <h3 className="font-headline text-lg font-semibold text-slate-900">
       {children}
     </h3>
   );
@@ -205,8 +205,18 @@ export default function IntroducingAgdBlogPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title, item: absoluteUrl(PATH) },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: absoluteUrl(PATH),
+      },
     ],
   };
 
@@ -220,7 +230,7 @@ export default function IntroducingAgdBlogPage() {
             <p className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               {post.category ?? "Blog"}
             </p>
-            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4 leading-tight">
               Introducing Agent Governance Discovery (AGD): Machine-Readable
               Policy Discovery for the Agentic Web
             </h1>
@@ -282,9 +292,9 @@ export default function IntroducingAgdBlogPage() {
               </p>
               <p>
                 This post explains why we built it, what problem it solves, and
-                how it works. The full specification, JSON schema, examples,
-                and reference implementations are available now in the public
-                GitHub repository:{" "}
+                how it works. The full specification, JSON schema, examples, and
+                reference implementations are available now in the public GitHub
+                repository:{" "}
                 <ExternalLink href={AGD_REPO}>
                   github.com/1Shot-API/Agent-Governance-Discovery
                 </ExternalLink>
@@ -304,14 +314,16 @@ export default function IntroducingAgdBlogPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The old model assumes a browser
               </h2>
               <p>
                 For decades, the implied interaction path for online services
                 has looked like this:
               </p>
-              <CodeBlock>{"Human → Browser → Website → Terms of Service page"}</CodeBlock>
+              <CodeBlock>
+                {"Human → Browser → Website → Terms of Service page"}
+              </CodeBlock>
               <p>
                 Governance communication was designed around that path. Terms of
                 Service live on marketing sites. Privacy policies are linked in
@@ -333,7 +345,7 @@ export default function IntroducingAgdBlogPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The new model: Human → Agent → API
               </h2>
               <p>The interaction path is changing fast:</p>
@@ -372,8 +384,8 @@ export default function IntroducingAgdBlogPage() {
                 </li>
                 <li>
                   x402-enabled APIs where payment and access happen
-                  programmatically, with no login page or marketing site in
-                  the loop
+                  programmatically, with no login page or marketing site in the
+                  loop
                 </li>
                 <li>
                   Autonomous software that selects services, routes requests,
@@ -382,9 +394,9 @@ export default function IntroducingAgdBlogPage() {
                 </li>
               </ul>
               <p>
-                These clients share a common property: they are machines
-                looking for machine interfaces. They expect JSON schemas,
-                OpenAPI documents, MCP tool definitions, and{" "}
+                These clients share a common property: they are machines looking
+                for machine interfaces. They expect JSON schemas, OpenAPI
+                documents, MCP tool definitions, and{" "}
                 <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
                   .well-known
                 </code>{" "}
@@ -401,7 +413,7 @@ export default function IntroducingAgdBlogPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What we learned operating the 1Shot Public Relayer
               </h2>
               <p>
@@ -417,8 +429,8 @@ export default function IntroducingAgdBlogPage() {
               </p>
               <p>
                 But permissionless does not mean policy-free. Every relayer
-                operator still has Terms of Service. Every API has acceptable use
-                constraints, including rate limits, prohibited transaction
+                operator still has Terms of Service. Every API has acceptable
+                use constraints, including rate limits, prohibited transaction
                 types, and abuse reporting channels. Every service has a
                 jurisdiction, an operator identity, and contact paths for legal
                 and security inquiries.
@@ -433,8 +445,8 @@ export default function IntroducingAgdBlogPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
                 <li>
-                  Should it search our website for a Terms of Service link?
-                  Many agents cannot browse websites reliably.
+                  Should it search our website for a Terms of Service link? Many
+                  agents cannot browse websites reliably.
                 </li>
                 <li>
                   Should it look for a custom{" "}
@@ -460,8 +472,8 @@ export default function IntroducingAgdBlogPage() {
                 endpoints. Each operator solves governance communication ad hoc,
                 if at all. Agents cannot interoperably discover policy metadata
                 across providers. Framework authors cannot build generic
-                &quot;check governance before use&quot; tooling because there
-                is nothing generic to check against.
+                &quot;check governance before use&quot; tooling because there is
+                nothing generic to check against.
               </p>
               <p>
                 This is an interoperability problem. And interoperability
@@ -472,7 +484,7 @@ export default function IntroducingAgdBlogPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What exists today, and why it is not enough
               </h2>
               <p>
@@ -499,16 +511,16 @@ export default function IntroducingAgdBlogPage() {
               </p>
               <p>
                 robots.txt communicates crawling policy to automated clients. It
-                is a rare example of a machine-readable policy file designed
-                for non-human consumers, but it covers web crawling, not service
+                is a rare example of a machine-readable policy file designed for
+                non-human consumers, but it covers web crawling, not service
                 governance.
               </p>
               <p>
-                OpenAPI and MCP tool metadata can embed arbitrary
-                documentation, including links to policies. But there is no
-                standard field, no standard relation name, and no standard
-                discovery path that works across OpenAPI, MCP, raw HTTP APIs,
-                and Web3 RPC endpoints alike.
+                OpenAPI and MCP tool metadata can embed arbitrary documentation,
+                including links to policies. But there is no standard field, no
+                standard relation name, and no standard discovery path that
+                works across OpenAPI, MCP, raw HTTP APIs, and Web3 RPC endpoints
+                alike.
               </p>
               <p>
                 The result is a patchwork. Agents that want to be policy-aware
@@ -521,7 +533,7 @@ export default function IntroducingAgdBlogPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Introducing Agent Governance Discovery (AGD)
               </h2>
               <p>
@@ -592,7 +604,7 @@ export default function IntroducingAgdBlogPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 AGD Core: the{" "}
                 <code className="text-lg bg-slate-100 px-1.5 py-0.5 rounded font-mono">
                   /.well-known/api-governance
@@ -737,7 +749,7 @@ export default function IntroducingAgdBlogPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 AGD Link Relations: governance metadata on every response
               </h2>
               <p>
@@ -746,8 +758,9 @@ export default function IntroducingAgdBlogPage() {
                   .well-known
                 </code>{" "}
                 endpoint covers explicit discovery. But agents do not always
-                discover services through a deliberate onboarding step. Sometimes
-                the first interaction is an API call that succeeds, or fails.
+                discover services through a deliberate onboarding step.
+                Sometimes the first interaction is an API call that succeeds, or
+                fails.
               </p>
               <p>
                 An agent submits a transaction to a relayer and receives{" "}
@@ -790,34 +803,52 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                 <table className="min-w-full text-sm text-left">
                   <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
                     <tr>
-                      <th scope="col" className="px-4 py-3 font-headline font-semibold">
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
                         Relation
                       </th>
-                      <th scope="col" className="px-4 py-3 font-headline font-semibold">
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
                         Purpose
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="px-4 py-3 font-mono text-xs">terms-of-service</td>
+                      <td className="px-4 py-3 font-mono text-xs">
+                        terms-of-service
+                      </td>
                       <td className="px-4 py-3">Terms of Service document</td>
                     </tr>
                     <tr>
-                      <td className="px-4 py-3 font-mono text-xs">acceptable-use-policy</td>
+                      <td className="px-4 py-3 font-mono text-xs">
+                        acceptable-use-policy
+                      </td>
                       <td className="px-4 py-3">Acceptable Use Policy</td>
                     </tr>
                     <tr>
-                      <td className="px-4 py-3 font-mono text-xs">privacy-policy</td>
+                      <td className="px-4 py-3 font-mono text-xs">
+                        privacy-policy
+                      </td>
                       <td className="px-4 py-3">Privacy Policy</td>
                     </tr>
                     <tr>
-                      <td className="px-4 py-3 font-mono text-xs">compliance-policy</td>
+                      <td className="px-4 py-3 font-mono text-xs">
+                        compliance-policy
+                      </td>
                       <td className="px-4 py-3">Compliance Policy</td>
                     </tr>
                     <tr>
-                      <td className="px-4 py-3 font-mono text-xs">api-governance</td>
-                      <td className="px-4 py-3">Link to the AGD Core discovery endpoint</td>
+                      <td className="px-4 py-3 font-mono text-xs">
+                        api-governance
+                      </td>
+                      <td className="px-4 py-3">
+                        Link to the AGD Core discovery endpoint
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -845,10 +876,10 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                 <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
                   Link
                 </code>{" "}
-                headers are a defined standard (RFC 8288). Parsers exist in every
-                major HTTP library. CDNs, API gateways, and reverse proxies can
-                inject or pass through Link headers without custom logic. Using
-                standardized relation names instead of proprietary{" "}
+                headers are a defined standard (RFC 8288). Parsers exist in
+                every major HTTP library. CDNs, API gateways, and reverse
+                proxies can inject or pass through Link headers without custom
+                logic. Using standardized relation names instead of proprietary{" "}
                 <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
                   X-Terms-Of-Service
                 </code>{" "}
@@ -860,17 +891,15 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
               </p>
 
               <Subheading>Runtime discovery patterns</Subheading>
-              <p>
-                Link relations enable several useful patterns:
-              </p>
+              <p>Link relations enable several useful patterns:</p>
               <p>
                 Error responses with policy context. When a relayer returns{" "}
                 <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
                   429 Too Many Requests
                 </code>
-                , it can include a link to its acceptable use policy so the agent
-                understands why the request was rejected and what the rules are,
-                without requiring a separate discovery request.
+                , it can include a link to its acceptable use policy so the
+                agent understands why the request was rejected and what the
+                rules are, without requiring a separate discovery request.
               </p>
               <p>
                 API gateway injection. An operator can add governance Link
@@ -898,13 +927,22 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                 <table className="min-w-full text-sm text-left">
                   <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
                     <tr>
-                      <th scope="col" className="px-4 py-3 font-headline font-semibold">
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
                         Mechanism
                       </th>
-                      <th scope="col" className="px-4 py-3 font-headline font-semibold">
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
                         When
                       </th>
-                      <th scope="col" className="px-4 py-3 font-headline font-semibold">
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
                         Use case
                       </th>
                     </tr>
@@ -913,12 +951,18 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                     <tr>
                       <td className="px-4 py-3 font-semibold">AGD Core</td>
                       <td className="px-4 py-3">Explicit discovery</td>
-                      <td className="px-4 py-3">Agent onboarding, SDK config, pre-flight checks</td>
+                      <td className="px-4 py-3">
+                        Agent onboarding, SDK config, pre-flight checks
+                      </td>
                     </tr>
                     <tr>
-                      <td className="px-4 py-3 font-semibold">Link Relations</td>
+                      <td className="px-4 py-3 font-semibold">
+                        Link Relations
+                      </td>
                       <td className="px-4 py-3">Every response</td>
-                      <td className="px-4 py-3">Runtime reference, error context, fallback discovery</td>
+                      <td className="px-4 py-3">
+                        Runtime reference, error context, fallback discovery
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -937,7 +981,7 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What AGD does not do
               </h2>
               <p>
@@ -949,9 +993,9 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                 policy URL does not give a service the ability to automatically
                 block violating clients. Enforcement requires separate systems,
                 including rate limiting, authentication, on-chain permissions,
-                and human review. AGD provides the policy reference.
-                Enforcement is the operator&apos;s responsibility through their
-                own infrastructure.
+                and human review. AGD provides the policy reference. Enforcement
+                is the operator&apos;s responsibility through their own
+                infrastructure.
               </p>
               <p>
                 AGD does not define legal acceptance. Discovering a Terms of
@@ -987,7 +1031,7 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 How agents should use AGD
               </h2>
               <p>
@@ -1049,17 +1093,18 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 How service operators should implement AGD
               </h2>
               <p>
-                For API providers, relayer operators, and MCP server maintainers:
+                For API providers, relayer operators, and MCP server
+                maintainers:
               </p>
               <ol className="list-decimal pl-6 space-y-3 marker:text-[#239aaa]">
                 <li>
                   Prepare your governance document, a JSON file matching the AGD
-                  Core schema with your operator info, policy URLs, jurisdiction,
-                  and contacts.
+                  Core schema with your operator info, policy URLs,
+                  jurisdiction, and contacts.
                 </li>
                 <li>
                   Serve it at{" "}
@@ -1072,7 +1117,9 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                   Add Link headers to API responses with the defined relation
                   types.
                 </li>
-                <li>Validate your document against the published JSON schema.</li>
+                <li>
+                  Validate your document against the published JSON schema.
+                </li>
               </ol>
               <p>
                 We are publishing{" "}
@@ -1094,7 +1141,7 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Relationship to the broader ecosystem
               </h2>
               <p>
@@ -1104,13 +1151,13 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
               <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
                 <li>
                   OpenAPI describes API capabilities. AGD describes API
-                  governance. An OpenAPI document might link to the AGD endpoint;
-                  AGD does not replace OpenAPI.
+                  governance. An OpenAPI document might link to the AGD
+                  endpoint; AGD does not replace OpenAPI.
                 </li>
                 <li>
                   MCP defines tool interfaces for agents. AGD defines governance
-                  metadata for the services those tools call. MCP server metadata
-                  is a natural place to include AGD Link relations.
+                  metadata for the services those tools call. MCP server
+                  metadata is a natural place to include AGD Link relations.
                 </li>
                 <li>
                   x402 defines payment-required HTTP responses. AGD Link headers
@@ -1119,9 +1166,9 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                 </li>
                 <li>
                   ERC-7710/7715 define on-chain delegation permissions. AGD
-                  operates at the HTTP/API layer. It tells agents about off-chain
-                  governance policies that complement on-chain permission
-                  envelopes.
+                  operates at the HTTP/API layer. It tells agents about
+                  off-chain governance policies that complement on-chain
+                  permission envelopes.
                 </li>
               </ul>
               <p>
@@ -1138,7 +1185,7 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What we are publishing today
               </h2>
               <p>
@@ -1197,7 +1244,7 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What comes next
               </h2>
               <p>Our roadmap has five phases:</p>
@@ -1216,8 +1263,8 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                   payment APIs, and Web3 infrastructure
                 </li>
                 <li>
-                  Formal standardization, including an IETF Internet Draft,
-                  IANA Well-Known URI registration, and IANA Link Relation
+                  Formal standardization, including an IETF Internet Draft, IANA
+                  Well-Known URI registration, and IANA Link Relation
                   registration
                 </li>
               </ol>
@@ -1242,7 +1289,7 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The bottom line
               </h2>
               <p>
@@ -1278,7 +1325,7 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Resources
               </h2>
               <ul className="space-y-2">
@@ -1288,7 +1335,9 @@ Link: <https://relayer.1shotapi.com/.well-known/api-governance>; rel="api-govern
                   </ExternalLink>
                 </li>
                 <li>
-                  <ExternalLink href={AGD_CORE_SPEC}>AGD Core specification</ExternalLink>
+                  <ExternalLink href={AGD_CORE_SPEC}>
+                    AGD Core specification
+                  </ExternalLink>
                 </li>
                 <li>
                   <ExternalLink href={AGD_LINK_SPEC}>

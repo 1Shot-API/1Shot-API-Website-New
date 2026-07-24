@@ -25,7 +25,9 @@ export function CopyCommandRow({
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-900 text-slate-100 p-4">
       <div className="flex items-start justify-between gap-3 mb-2">
-        <p className="text-[11px] uppercase tracking-wider text-slate-400">{label}</p>
+        <p className="text-[11px] uppercase tracking-wider text-slate-400">
+          {label}
+        </p>
         <button
           type="button"
           onClick={onCopy}
@@ -36,7 +38,10 @@ export function CopyCommandRow({
               : "bg-white/10 text-slate-100 hover:bg-white/20"
           }`}
         >
-          <Icon name={copied ? "check" : "content_copy"} className="text-[13px]" />
+          <Icon
+            name={copied ? "check" : "content_copy"}
+            className="text-[13px]"
+          />
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
@@ -44,4 +49,3 @@ export function CopyCommandRow({
     </div>
   );
 }
-

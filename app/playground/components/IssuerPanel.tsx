@@ -47,7 +47,7 @@ export function IssuerPanel({
         <CardHeader className="border-b">
           <div className="flex items-center gap-2.5">
             <BadgeCheckIcon className="text-primary size-6 shrink-0" />
-            <CardTitle className="font-heading text-2xl font-bold">
+            <CardTitle className="font-heading text-2xl font-semibold">
               Credential Issuer
             </CardTitle>
           </div>

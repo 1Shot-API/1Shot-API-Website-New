@@ -4,10 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CopyCommandRow } from "./CopyCommandRow";
 import { ChainSelector } from "./ChainSelector";
 import { TokenSelector, type TokenSelectorOption } from "./TokenSelector";
-import {
-  RELAYER_CHAIN_OPTIONS,
-  relayerUrlForChain,
-} from "../lib/relayer-env";
+import { RELAYER_CHAIN_OPTIONS, relayerUrlForChain } from "../lib/relayer-env";
 
 type CapabilityToken = {
   address: string;
@@ -105,7 +102,11 @@ export function RelayerFeeDataCommandRow() {
   return (
     <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
       <div className="grid gap-3 md:grid-cols-2">
-        <ChainSelector value={chainId} options={RELAYER_CHAIN_OPTIONS} onChange={setChainId} />
+        <ChainSelector
+          value={chainId}
+          options={RELAYER_CHAIN_OPTIONS}
+          onChange={setChainId}
+        />
         <TokenSelector
           value={tokenAddress}
           options={tokenOptions}
@@ -116,7 +117,10 @@ export function RelayerFeeDataCommandRow() {
       <p className="text-xs text-slate-500">
         Relayer endpoint: <code>{relayerUrl}</code>
       </p>
-      <CopyCommandRow label="Quote network fee (price lock)" command={command} />
+      <CopyCommandRow
+        label="Quote network fee (price lock)"
+        command={command}
+      />
     </section>
   );
 }

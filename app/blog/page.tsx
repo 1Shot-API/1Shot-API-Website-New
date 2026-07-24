@@ -4,7 +4,12 @@ import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { Icon } from "../components/Icon";
 import { JsonLd } from "../components/JsonLd";
-import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../lib/site";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../lib/site";
 import { BLOG_POSTS } from "../lib/blog";
 
 const PATH = "/blog";
@@ -61,7 +66,7 @@ export default function BlogIndexPage() {
             <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               Blog
             </div>
-            <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">
+            <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-900 mb-4">
               Updates from 1Shot
             </h1>
             <p className="text-slate-600 text-lg leading-relaxed">
@@ -89,7 +94,7 @@ export default function BlogIndexPage() {
                       {formatDate(post.date)}
                     </time>
                   </div>
-                  <h2 className="font-headline text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#1d7f8d] transition-colors leading-snug mb-2">
+                  <h2 className="font-headline text-xl sm:text-2xl font-semibold text-slate-900 group-hover:text-[#1d7f8d] transition-colors leading-snug mb-2">
                     {post.title}
                   </h2>
                   <p className="text-slate-600 leading-relaxed text-sm sm:text-base mb-3">

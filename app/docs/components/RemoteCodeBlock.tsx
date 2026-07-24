@@ -63,10 +63,14 @@ export function RemoteCodeBlock({ files }: { files: RemoteCodeFile[] }) {
   };
 
   const highlightedCode = useMemo(() => {
-    if (activeCode === "Loading example..." || activeCode === "Failed to load example.") {
+    if (
+      activeCode === "Loading example..." ||
+      activeCode === "Failed to load example."
+    ) {
       return activeCode;
     }
-    const grammar = Prism.languages[activeLanguage] ?? Prism.languages.typescript;
+    const grammar =
+      Prism.languages[activeLanguage] ?? Prism.languages.typescript;
     return Prism.highlight(activeCode, grammar, activeLanguage);
   }, [activeCode, activeLanguage]);
 
@@ -97,11 +101,16 @@ export function RemoteCodeBlock({ files }: { files: RemoteCodeFile[] }) {
           type="button"
           onClick={onCopy}
           className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
-            copied ? "bg-[#239aaa] text-white" : "bg-white/10 text-slate-100 hover:bg-white/20"
+            copied
+              ? "bg-[#239aaa] text-white"
+              : "bg-white/10 text-slate-100 hover:bg-white/20"
           }`}
           aria-label={copied ? "Copied" : `Copy ${activeFileLabel}`}
         >
-          <Icon name={copied ? "check" : "content_copy"} className="text-[13px]" />
+          <Icon
+            name={copied ? "check" : "content_copy"}
+            className="text-[13px]"
+          />
           {copied ? "Copied" : "Copy"}
         </button>
       </div>

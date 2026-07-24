@@ -180,10 +180,7 @@ const mcpLines: Line[] = [
   },
   {
     n: "11",
-    parts: [
-      { text: "\u00a0\u00a0" },
-      { text: "}", color: "text-white" },
-    ],
+    parts: [{ text: "\u00a0\u00a0" }, { text: "}", color: "text-white" }],
   },
   { n: "12", parts: [{ text: "}", color: "text-white" }] },
 ];
@@ -200,12 +197,13 @@ export function SdkPreview() {
   const lines = activeTab === "sdk" ? sdkLines : mcpLines;
 
   return (
-    <section className="py-32 px-8 max-w-7xl mx-auto bg-slate-50 rounded-[3rem] my-16 border border-slate-100 relative overflow-hidden">
+    <section className="py-14 md:py-20 px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto bg-slate-50 rounded-[3rem] px-6 sm:px-8 py-12 md:py-16 border border-slate-100 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-100/30 blur-[100px] rounded-full -mr-48 -mt-48" />
-      <div className="grid lg:grid-cols-2 gap-20 items-center">
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div>
-          <h2 className="text-4xl font-extrabold text-slate-900 mb-8 font-headline">
-            Developer Experience <br /> redefined.
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-8">
+            Developer Experience <br /> Redefined.
           </h2>
           <p className="text-slate-600 mb-10 text-lg leading-relaxed">
             We spent 10,000 hours optimizing our Web3 tools so you can build
@@ -288,7 +286,9 @@ export function SdkPreview() {
                         : "text-slate-400 hover:text-slate-200"
                     }`}
                   >
-                    <span className="sm:hidden">{tab.shortLabel ?? tab.label}</span>
+                    <span className="sm:hidden">
+                      {tab.shortLabel ?? tab.label}
+                    </span>
                     <span className="hidden sm:inline">{tab.label}</span>
                   </button>
                 );
@@ -321,6 +321,7 @@ export function SdkPreview() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

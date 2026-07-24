@@ -5,7 +5,12 @@ import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
-import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "rip-embedded-wallets-stop-paying-privy";
@@ -31,43 +36,43 @@ const SEO_KEYWORDS = [
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
-    title: `${postMeta.title} | 1Shot API Blog`,
-    description: SEO_DESCRIPTION,
-    keywords: SEO_KEYWORDS,
-    category: "Embedded wallets",
-    alternates: { canonical: PATH },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
+      title: `${postMeta.title} | 1Shot API Blog`,
+      description: SEO_DESCRIPTION,
+      keywords: SEO_KEYWORDS,
+      category: "Embedded wallets",
+      alternates: { canonical: PATH },
+      robots: {
         index: true,
         follow: true,
-        "max-snippet": -1,
-        "max-image-preview": "large",
-        "max-video-preview": -1,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-snippet": -1,
+          "max-image-preview": "large",
+          "max-video-preview": -1,
+        },
       },
-    },
-    openGraph: {
-      title: postMeta.title,
-      description: SEO_DESCRIPTION,
-      url: absoluteUrl(PATH),
-      type: "article",
-      publishedTime: postMeta.date,
-      modifiedTime: postMeta.date,
-      authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
-      section: postMeta.category,
-      tags: SEO_KEYWORDS,
-      images: [
-        { url: PREVIEW_IMAGE, width: 1200, height: 630, alt: postMeta.title },
-      ],
-    },
-    twitter: {
-      ...TWITTER_CARD_BASE,
-      title: postMeta.title,
-      description: SEO_DESCRIPTION,
-      images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
-    },
-  }
+      openGraph: {
+        title: postMeta.title,
+        description: SEO_DESCRIPTION,
+        url: absoluteUrl(PATH),
+        type: "article",
+        publishedTime: postMeta.date,
+        modifiedTime: postMeta.date,
+        authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
+        section: postMeta.category,
+        tags: SEO_KEYWORDS,
+        images: [
+          { url: PREVIEW_IMAGE, width: 1200, height: 630, alt: postMeta.title },
+        ],
+      },
+      twitter: {
+        ...TWITTER_CARD_BASE,
+        title: postMeta.title,
+        description: SEO_DESCRIPTION,
+        images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
+      },
+    }
   : { title: "Not found", robots: { index: false, follow: false } };
 
 export default function RipEmbeddedWalletsBlogPage() {
@@ -109,8 +114,18 @@ export default function RipEmbeddedWalletsBlogPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title, item: absoluteUrl(PATH) },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: absoluteUrl(PATH),
+      },
     ],
   };
 
@@ -124,7 +139,7 @@ export default function RipEmbeddedWalletsBlogPage() {
             <p className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               {post.category ?? "Blog"}
             </p>
-            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4 leading-tight">
               {post.title}
             </h1>
             <p className="text-lg text-slate-600 leading-relaxed mb-4">
@@ -177,7 +192,7 @@ export default function RipEmbeddedWalletsBlogPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The Pitch vs. The Reality
               </h2>
               <p>
@@ -187,17 +202,15 @@ export default function RipEmbeddedWalletsBlogPage() {
                 browser extensions is genuinely complex infrastructure. Trust us
                 to handle it, and we&apos;ll charge you accordingly.
               </p>
-              <p>
-                That framing was reasonable in 2022. It&apos;s not anymore.
-              </p>
+              <p>That framing was reasonable in 2022. It&apos;s not anymore.</p>
               <p>
                 What these products are fundamentally doing is generating a
-                private key and storing it somewhere the user can access it after
-                authenticating. The hard part was always the authentication,
-                secure storage, onchain smart wallet deployment and P256 signature
-                verifications.                 As of the summer of 2025, every major browser and mobile
-                operating system handles that natively, for free, using a W3C
-                standard called{" "}
+                private key and storing it somewhere the user can access it
+                after authenticating. The hard part was always the
+                authentication, secure storage, onchain smart wallet deployment
+                and P256 signature verifications. As of the summer of 2025,
+                every major browser and mobile operating system handles that
+                natively, for free, using a W3C standard called{" "}
                 <a
                   href="https://github.com/w3c/webauthn/blob/main/explainers/prf-extension.md"
                   target="_blank"
@@ -215,7 +228,7 @@ export default function RipEmbeddedWalletsBlogPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What You&apos;re Actually Paying
               </h2>
               <p>
@@ -262,8 +275,8 @@ export default function RipEmbeddedWalletsBlogPage() {
                       Turnkey
                     </a>
                   </strong>{" "}
-                  — $0.10 per signature on the variable plan; $0.05 per signature
-                  on the $99/month plan.
+                  — $0.10 per signature on the variable plan; $0.05 per
+                  signature on the $99/month plan.
                 </li>
                 <li>
                   <strong className="text-slate-900">
@@ -289,34 +302,35 @@ export default function RipEmbeddedWalletsBlogPage() {
                       Web3Auth
                     </a>
                   </strong>{" "}
-                  — $69/month for 3,000 MAUs, $0.045 per MAU over that; $399/month
-                  for 10,000 MAUs.
+                  — $69/month for 3,000 MAUs, $0.045 per MAU over that;
+                  $399/month for 10,000 MAUs.
                 </li>
               </ul>
               <p>
                 The fees add up fast. But the money isn&apos;t even the most
                 insidious part. Every one of these vendors requires a business
                 account which means another vendor relationship, another set of
-                team permissions, another API key to rotate and secure before you
-                can let Cursor or Claude Code build your onchain feature. For smaller 
-                teams, that&apos;s real overhead at exactly the stage when resources 
-                are tightest.
+                team permissions, another API key to rotate and secure before
+                you can let Cursor or Claude Code build your onchain feature.
+                For smaller teams, that&apos;s real overhead at exactly the
+                stage when resources are tightest.
               </p>
               <p>
                 And then there&apos;s the technical debt baked into the
                 architecture. Many of these products are built on EIP-4337, a
                 smart wallet standard that carries at least 2x the gas overhead
                 per transaction compared to the newer EIP-7702 smart account
-                approach. You'll need to pre-fund a 4337 paymaster before a 
-                single user can transact. So in addition to paying the embedded 
-                wallet vendor you are also paying extra on every transaction, 
-                forever, and your users are locked into their specific smart 
-                wallet implementation. Not very web3 for products that claim to be.
+                approach. You'll need to pre-fund a 4337 paymaster before a
+                single user can transact. So in addition to paying the embedded
+                wallet vendor you are also paying extra on every transaction,
+                forever, and your users are locked into their specific smart
+                wallet implementation. Not very web3 for products that claim to
+                be.
               </p>
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What Changed: WebAuthn PRF
               </h2>
               <div className="flex justify-center">
@@ -346,7 +360,7 @@ export default function RipEmbeddedWalletsBlogPage() {
                       </span>
                     </div>
 
-                    <p className="font-headline text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white">
+                    <p className="font-headline text-2xl sm:text-3xl font-semibold leading-tight text-white">
                       Use a saved passkey for 1shotapi.com
                     </p>
                     <p className="mt-2 text-base sm:text-lg text-slate-200">
@@ -408,8 +422,7 @@ export default function RipEmbeddedWalletsBlogPage() {
                 >
                   January 2023
                 </a>
-                . By summer 2025, Chrome, Safari, Firefox, and
-                Edge all{" "}
+                . By summer 2025, Chrome, Safari, Firefox, and Edge all{" "}
                 <a
                   href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API/WebAuthn_extensions#browser_compatibility"
                   target="_blank"
@@ -450,23 +463,26 @@ export default function RipEmbeddedWalletsBlogPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 How to Actually Build It
               </h2>
               <div className="overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                 <div className="min-w-[720px] bg-slate-50/60 rounded-3xl border border-slate-100 p-6 md:p-8">
                   <div className="grid grid-cols-4 gap-3 mb-5">
-                    {["User", "Parent App", "Wallet Iframe", "Server"].map((lane, i) => (
-                      <div
-                        key={lane}
-                        className={`rounded-xl px-3 py-2.5 text-center text-xs md:text-sm font-headline font-bold ${i === 2
-                            ? "bg-[#239aaa] text-white"
-                            : "bg-white border border-slate-200 text-slate-800"
+                    {["User", "Parent App", "Wallet Iframe", "Server"].map(
+                      (lane, i) => (
+                        <div
+                          key={lane}
+                          className={`rounded-xl px-3 py-2.5 text-center text-xs md:text-sm font-headline font-semibold ${
+                            i === 2
+                              ? "bg-[#239aaa] text-white"
+                              : "bg-white border border-slate-200 text-slate-800"
                           }`}
-                      >
-                        {lane}
-                      </div>
-                    ))}
+                        >
+                          {lane}
+                        </div>
+                      ),
+                    )}
                   </div>
 
                   <ol className="relative grid grid-cols-4 gap-x-3 gap-y-2">
@@ -487,14 +503,34 @@ export default function RipEmbeddedWalletsBlogPage() {
                     {[
                       { from: 0, to: 1, label: "Click sign-in" },
                       { from: 1, to: 3, label: "Request options" },
-                      { from: 3, to: 1, label: "Challenge + PRF salt", tone: "reply" as const },
+                      {
+                        from: 3,
+                        to: 1,
+                        label: "Challenge + PRF salt",
+                        tone: "reply" as const,
+                      },
                       { from: 1, to: 2, label: "signIn(username)" },
                       { from: 2, to: 0, label: "Face ID / PIN prompt" },
-                      { from: 0, to: 2, label: "Biometric OK", tone: "reply" as const },
+                      {
+                        from: 0,
+                        to: 2,
+                        label: "Biometric OK",
+                        tone: "reply" as const,
+                      },
                       { from: 2, to: 2, label: "HKDF → secp256k1" },
                       { from: 2, to: 3, label: "Auth response" },
-                      { from: 3, to: 2, label: "Session", tone: "reply" as const },
-                      { from: 2, to: 1, label: "Ready · address only", tone: "reply" as const },
+                      {
+                        from: 3,
+                        to: 2,
+                        label: "Session",
+                        tone: "reply" as const,
+                      },
+                      {
+                        from: 2,
+                        to: 1,
+                        label: "Ready · address only",
+                        tone: "reply" as const,
+                      },
                     ].map((message, i) => (
                       <SequenceMessage key={i} msg={message} />
                     ))}
@@ -502,9 +538,9 @@ export default function RipEmbeddedWalletsBlogPage() {
                 </div>
               </div>
               <p>
-                Knowing PRF exists is one thing. Doing it right requires thinking
-                through a few details — which is exactly what we&apos;ve done at
-                1Shot.
+                Knowing PRF exists is one thing. Doing it right requires
+                thinking through a few details — which is exactly what
+                we&apos;ve done at 1Shot.
               </p>
               <p>
                 The pattern that works best: host the passkey credential on a
@@ -517,20 +553,23 @@ export default function RipEmbeddedWalletsBlogPage() {
               <p>
                 This is the same architecture payment processors like PayPal,
                 Block and Stripe use for their embedded payment wallets on
-                traditional rails. The iframe handles credential creation and key
-                re-derivation via assertion, and because it runs in an isolated
-                JavaScript context, the derived key in memory is protected from
-                any other scripts running on the parent page. Your app
-                communicates with the wallet via a <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">postMessage</code>{" "}
+                traditional rails. The iframe handles credential creation and
+                key re-derivation via assertion, and because it runs in an
+                isolated JavaScript context, the derived key in memory is
+                protected from any other scripts running on the parent page.
+                Your app communicates with the wallet via a{" "}
+                <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                  postMessage
+                </code>{" "}
                 interface.
               </p>
               <p>
                 You can implement the full EIP-1193 connector interface or
                 EIP-7715 permissions, so the wallet works out of the box with
                 standard web3 libraries like Ethers, viem, or MetaMask&apos;s
-                smart account kit. The key persists in iframe memory for the page
-                session, so users authenticate once with their passkey and are
-                done — no re-prompting per transaction.
+                smart account kit. The key persists in iframe memory for the
+                page session, so users authenticate once with their passkey and
+                are done — no re-prompting per transaction.
               </p>
               <p>
                 When you&apos;re ready for smart account features like batch
@@ -541,23 +580,26 @@ export default function RipEmbeddedWalletsBlogPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The Recovery Question
               </h2>
               <div className="overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                 <div className="min-w-[720px] bg-slate-50/60 rounded-3xl border border-slate-100 p-6 md:p-8">
                   <div className="grid grid-cols-4 gap-3 mb-5">
-                    {["User", "Parent App", "Wallet Iframe", "Server"].map((lane, i) => (
-                      <div
-                        key={lane}
-                        className={`rounded-xl px-3 py-2.5 text-center text-xs md:text-sm font-headline font-bold ${i === 2
-                            ? "bg-[#239aaa] text-white"
-                            : "bg-white border border-slate-200 text-slate-800"
+                    {["User", "Parent App", "Wallet Iframe", "Server"].map(
+                      (lane, i) => (
+                        <div
+                          key={lane}
+                          className={`rounded-xl px-3 py-2.5 text-center text-xs md:text-sm font-headline font-semibold ${
+                            i === 2
+                              ? "bg-[#239aaa] text-white"
+                              : "bg-white border border-slate-200 text-slate-800"
                           }`}
-                      >
-                        {lane}
-                      </div>
-                    ))}
+                        >
+                          {lane}
+                        </div>
+                      ),
+                    )}
                   </div>
 
                   <ol className="relative grid grid-cols-4 gap-x-3 gap-y-2">
@@ -579,24 +621,47 @@ export default function RipEmbeddedWalletsBlogPage() {
                       { from: 0, to: 1, label: "Click recover wallet" },
                       { from: 1, to: 2, label: "recoverWallet(uuid)" },
                       { from: 2, to: 3, label: "Get encrypted key blob" },
-                      { from: 3, to: 2, label: "Ciphertext + metadata", tone: "reply" as const },
+                      {
+                        from: 3,
+                        to: 2,
+                        label: "Ciphertext + metadata",
+                        tone: "reply" as const,
+                      },
                       { from: 2, to: 0, label: "Enter recovery phrase" },
-                      { from: 0, to: 2, label: "Recovery phrase submitted", tone: "reply" as const },
+                      {
+                        from: 0,
+                        to: 2,
+                        label: "Recovery phrase submitted",
+                        tone: "reply" as const,
+                      },
                       { from: 2, to: 2, label: "Decrypt key in iframe memory" },
                       { from: 2, to: 0, label: "Create new passkey prompt" },
-                      { from: 0, to: 2, label: "Biometric OK", tone: "reply" as const },
+                      {
+                        from: 0,
+                        to: 2,
+                        label: "Biometric OK",
+                        tone: "reply" as const,
+                      },
                       { from: 2, to: 3, label: "Bind new credential" },
-                      { from: 3, to: 2, label: "Recovery session", tone: "reply" as const },
-                      { from: 2, to: 1, label: "Wallet restored · address ready", tone: "reply" as const },
+                      {
+                        from: 3,
+                        to: 2,
+                        label: "Recovery session",
+                        tone: "reply" as const,
+                      },
+                      {
+                        from: 2,
+                        to: 1,
+                        label: "Wallet restored · address ready",
+                        tone: "reply" as const,
+                      },
                     ].map((message, i) => (
                       <SequenceMessage key={i} msg={message} />
                     ))}
                   </ol>
                 </div>
               </div>
-              <p>
-                The obvious objection: what if a user loses their passkey?
-              </p>
+              <p>The obvious objection: what if a user loses their passkey?</p>
               <p>
                 It&apos;s a real risk, and anyone selling you a PRF-based wallet
                 without a recovery strategy is cutting corners. Here&apos;s the
@@ -627,25 +692,25 @@ export default function RipEmbeddedWalletsBlogPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What You Actually Own
               </h2>
               <p>
-                With a third-party embedded wallet vendor, you own an integration.
-                When they change their pricing, and they will, your options are
-                renegotiate or rebuild. When they get acquired, you wait and see
-                what the new owners decide. When they deprecate an API version,
-                you scramble.
+                With a third-party embedded wallet vendor, you own an
+                integration. When they change their pricing, and they will, your
+                options are renegotiate or rebuild. When they get acquired, you
+                wait and see what the new owners decide. When they deprecate an
+                API version, you scramble.
               </p>
               <p>
                 With a PRF wallet, you own the source code. Your wallet is an
                 implementation of a W3C standard, running on cryptographic APIs
                 that ship in every browser and mobile OS. There are no per-user
                 fees because there&apos;s no third party touching your
-                users&apos; keys. There are no per-signature fees because signing
-                happens locally. User credentials are secured by Chrome, Safari,
-                iOS, and Android — software that already protects credentials for
-                billions of people.
+                users&apos; keys. There are no per-signature fees because
+                signing happens locally. User credentials are secured by Chrome,
+                Safari, iOS, and Android — software that already protects
+                credentials for billions of people.
               </p>
               <p>
                 The technical moat that justified these vendors&apos; pricing no
@@ -654,7 +719,7 @@ export default function RipEmbeddedWalletsBlogPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Get Started
               </h2>
               <p>
@@ -666,11 +731,11 @@ export default function RipEmbeddedWalletsBlogPage() {
                 >
                   1shotapi.com/solutions/1shot-wallet
                 </Link>
-                . It covers credential creation, key derivation, corner-cases and
-                environment detection, the iframe isolation pattern, the recovery
-                flow, and EIP-1193 connector integration — in enough detail that
-                a modern coding agent can implement it end-to-end in one or two
-                prompts.
+                . It covers credential creation, key derivation, corner-cases
+                and environment detection, the iframe isolation pattern, the
+                recovery flow, and EIP-1193 connector integration — in enough
+                detail that a modern coding agent can implement it end-to-end in
+                one or two prompts.
               </p>
               <p>
                 Zero third-party dependencies. No business account. No
@@ -726,24 +791,22 @@ function SequenceMessage({
       style={{ gridColumnStart: min + 1, gridColumnEnd: `span ${span}` }}
     >
       <div
-        className={`relative flex items-center gap-2 rounded-lg px-3 py-2 shadow-sm border text-[11px] md:text-xs font-semibold ${self
+        className={`relative flex items-center gap-2 rounded-lg px-3 py-2 shadow-sm border text-[11px] md:text-xs font-semibold ${
+          self
             ? "bg-cyan-50/80 border-cyan-200 text-[#1d7f8d] italic"
             : reply
               ? "bg-white border-slate-200 text-slate-700"
               : "bg-[#239aaa] text-white border-[#239aaa]"
-          }`}
+        }`}
       >
         {!self ? (
           <Icon
             name={
-              from > to
-                ? "arrow_back"
-                : reply
-                  ? "arrow_back"
-                  : "arrow_forward"
+              from > to ? "arrow_back" : reply ? "arrow_back" : "arrow_forward"
             }
-            className={`text-[14px] shrink-0 ${reply ? "text-slate-400" : "text-white/80"
-              } ${from > to && !reply ? "text-white/80" : ""}`}
+            className={`text-[14px] shrink-0 ${
+              reply ? "text-slate-400" : "text-white/80"
+            } ${from > to && !reply ? "text-white/80" : ""}`}
           />
         ) : (
           <Icon

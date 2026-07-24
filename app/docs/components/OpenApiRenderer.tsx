@@ -19,4 +19,3 @@ export function OpenApiRenderer({ specUrl }: OpenApiRendererProps) {
     </div>
   );
 }
-

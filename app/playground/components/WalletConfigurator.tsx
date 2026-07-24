@@ -294,6 +294,42 @@ export function WalletConfigurator({
               </AccordionContent>
             </AccordionItem>
 
+            <AccordionItem value="account">
+              <AccordionTrigger>Account shell</AccordionTrigger>
+              <AccordionContent className="flex flex-col gap-3">
+                <TextField
+                  id="select-network-title"
+                  label="Select network title"
+                  value={form.selectNetworkTitle}
+                  onChange={(value) => patch("selectNetworkTitle", value)}
+                />
+                <TextField
+                  id="select-network-cancel"
+                  label="Select network cancel"
+                  value={form.selectNetworkCancelLabel}
+                  onChange={(value) => patch("selectNetworkCancelLabel", value)}
+                />
+                <TextField
+                  id="copy-address-label"
+                  label="Copy address"
+                  value={form.copyAddressLabel}
+                  onChange={(value) => patch("copyAddressLabel", value)}
+                />
+                <TextField
+                  id="address-copied-label"
+                  label="Address copied"
+                  value={form.addressCopiedLabel}
+                  onChange={(value) => patch("addressCopiedLabel", value)}
+                />
+                <TextField
+                  id="address-copy-failed-label"
+                  label="Address copy failed"
+                  value={form.addressCopyFailedLabel}
+                  onChange={(value) => patch("addressCopyFailedLabel", value)}
+                />
+              </AccordionContent>
+            </AccordionItem>
+
             <AccordionItem value="passkey">
               <AccordionTrigger>Passkey name</AccordionTrigger>
               <AccordionContent className="flex flex-col gap-3">
@@ -526,6 +562,12 @@ export function WalletConfigurator({
                   onChange={(value) => patch("balTabLabel", value)}
                 />
                 <TextField
+                  id="bal-refresh"
+                  label="Refresh"
+                  value={form.balRefresh}
+                  onChange={(value) => patch("balRefresh", value)}
+                />
+                <TextField
                   id="receive-label"
                   label="Receive button"
                   value={form.receiveLabel}
@@ -651,17 +693,13 @@ export function WalletConfigurator({
                   id="passkey-prompt-unlock-title"
                   label="Passkey unlock title"
                   value={form.passkeyPromptUnlockTitle}
-                  onChange={(value) =>
-                    patch("passkeyPromptUnlockTitle", value)
-                  }
+                  onChange={(value) => patch("passkeyPromptUnlockTitle", value)}
                 />
                 <TextField
                   id="passkey-prompt-create-title"
                   label="Passkey create title"
                   value={form.passkeyPromptCreateTitle}
-                  onChange={(value) =>
-                    patch("passkeyPromptCreateTitle", value)
-                  }
+                  onChange={(value) => patch("passkeyPromptCreateTitle", value)}
                 />
                 <TextField
                   id="passkey-prompt-sign-title"
@@ -697,9 +735,7 @@ export function WalletConfigurator({
                   id="passkey-prompt-backup-title"
                   label="Passkey backup title"
                   value={form.passkeyPromptBackupTitle}
-                  onChange={(value) =>
-                    patch("passkeyPromptBackupTitle", value)
-                  }
+                  onChange={(value) => patch("passkeyPromptBackupTitle", value)}
                 />
               </AccordionContent>
             </AccordionItem>

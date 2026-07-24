@@ -362,8 +362,8 @@ export function WalletActions({
       <div className="flex flex-col gap-1.5">
         <SectionLabel>Focus mode</SectionLabel>
         <p className="text-muted-foreground text-xs">
-          Host-controlled shell: lock the wallet to one chain + asset, or restore
-          general mode.
+          Host-controlled shell: lock the wallet to one chain + asset, or
+          restore general mode.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button

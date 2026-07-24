@@ -59,8 +59,18 @@ const BREADCRUMB_JSONLD = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
-    { "@type": "ListItem", position: 3, name: "1Shot Conduit", item: absoluteUrl(PATH) },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Solutions",
+      item: `${SITE_URL}/#solutions`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "1Shot Conduit",
+      item: absoluteUrl(PATH),
+    },
   ],
 };
 
@@ -100,22 +110,20 @@ function HeroSection() {
       />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
-          <span className="material-symbols-outlined text-sm">
-            smart_toy
-          </span>
+          <span className="material-symbols-outlined text-sm">smart_toy</span>
           Agentic Web3 · EIP-7710 / 7715
         </div>
-        <h1 className="font-headline text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">
+        <h1 className="font-headline text-4xl md:text-6xl font-semibold text-slate-900 mb-6">
           <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
             1Shot Conduit
           </span>
         </h1>
         <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
-          Turn any wallet into an agent-ready wallet. Conduit is a
-          non-custodial permission relayer, LLM-native API, and whitelabel UI
-          built on <strong className="text-slate-800">EIP-7710 / 7715</strong>
-          {" "}— so any AI agent can transact on a user's behalf, strictly
-          within limits the user signed themselves.
+          Turn any wallet into an agent-ready wallet. Conduit is a non-custodial
+          permission relayer, LLM-native API, and whitelabel UI built on{" "}
+          <strong className="text-slate-800">EIP-7710 / 7715</strong> — so any
+          AI agent can transact on a user's behalf, strictly within limits the
+          user signed themselves.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3">
           <a
@@ -163,7 +171,7 @@ function ValuePropsSection() {
     <section className="py-20 md:py-24 px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-14">
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Agentic Web3, without the custody risk
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed">
@@ -182,12 +190,10 @@ function ValuePropsSection() {
                   {p.icon}
                 </span>
               </div>
-              <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+              <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
                 {p.title}
               </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                {p.body}
-              </p>
+              <p className="text-slate-600 text-sm leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>
@@ -240,12 +246,12 @@ function ComponentsSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Three components
           </div>
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             One integrated stack
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed">
-            Use any component on its own, or combine all three for an
-            end-to-end agentic-transaction pipeline.
+            Use any component on its own, or combine all three for an end-to-end
+            agentic-transaction pipeline.
           </p>
         </div>
 
@@ -264,7 +270,7 @@ function ComponentsSection() {
                     {c.icon}
                   </span>
                 </div>
-                <h3 className="font-headline text-xl md:text-2xl font-bold text-slate-900 leading-tight">
+                <h3 className="font-headline text-xl md:text-2xl font-semibold text-slate-900 leading-tight">
                   {c.title}
                 </h3>
               </div>
@@ -302,7 +308,7 @@ function FlowSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             The user flow
           </div>
-          <h2 className="font-headline text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             From wallet to working agent in three taps
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed">
@@ -366,12 +372,12 @@ function FlowStep({
       {/* Text column */}
       <div className={visualOnRight ? "md:order-1" : "md:order-2"}>
         <div className="flex items-center gap-4 mb-5">
-          <div className="w-12 h-12 rounded-full bg-[#239aaa] text-white flex items-center justify-center font-headline font-extrabold text-lg shadow-sm">
+          <div className="w-12 h-12 rounded-full bg-[#239aaa] text-white flex items-center justify-center font-headline font-semibold text-lg shadow-sm">
             {step}
           </div>
           <div className="h-px flex-1 bg-gradient-to-r from-[#239aaa]/40 to-transparent" />
         </div>
-        <h3 className="font-headline text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 mb-4">
+        <h3 className="font-headline text-2xl md:text-3xl font-semibold text-slate-900 mb-4">
           {title}
         </h3>
         <p className="text-slate-600 text-base md:text-lg leading-relaxed">
@@ -405,7 +411,7 @@ function PermissionDialogMock() {
     <div className="w-full max-w-[340px] bg-slate-200/90 backdrop-blur-sm rounded-[24px] border border-slate-300/80 shadow-xl p-5 text-slate-900 select-none">
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h4 className="font-headline text-[18px] font-extrabold leading-tight">
+          <h4 className="font-headline text-[18px] font-semibold leading-tight">
             Connect to AI Agent
           </h4>
           <p className="text-slate-500 text-xs mt-1">
@@ -421,7 +427,7 @@ function PermissionDialogMock() {
             <Icon name="auto_awesome" className="text-[20px]" />
           </div>
           <div className="min-w-0">
-            <div className="font-headline font-bold text-[13px] leading-tight">
+            <div className="font-headline font-semibold text-[13px] leading-tight">
               Let my ClawBot buy WBTC
             </div>
           </div>
@@ -445,7 +451,7 @@ function PermissionDialogMock() {
 
       <button
         type="button"
-        className="w-full bg-blue-700 text-white font-headline font-bold text-[13px] py-2.5 rounded-xl mb-3 shadow-sm"
+        className="w-full bg-blue-700 text-white font-headline font-semibold text-[13px] py-2.5 rounded-xl mb-3 shadow-sm"
       >
         Confirm Permission Delegation
       </button>
@@ -499,7 +505,7 @@ function AgentSelectMock() {
       {/* Header: "Codex Wallet Budget" */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
         <div className="min-w-0">
-          <div className="font-headline font-bold text-[13px] leading-tight">
+          <div className="font-headline font-semibold text-[13px] leading-tight">
             Codex Wallet Budget
           </div>
           <div className="text-[9px] font-mono text-slate-500 tracking-tight truncate">
@@ -580,7 +586,7 @@ function AgentSelectMock() {
 
         <button
           type="button"
-          className="w-full bg-blue-700 text-white font-headline font-bold text-[13px] py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-sm"
+          className="w-full bg-blue-700 text-white font-headline font-semibold text-[13px] py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-sm"
         >
           Launch with Context
           <Icon name="rocket_launch" className="text-[16px]" />
@@ -696,18 +702,16 @@ function StandardsCallout() {
       <div className="max-w-5xl mx-auto grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-5 border border-white/10">
-            <span className="material-symbols-outlined text-sm">
-              hub
-            </span>
+            <span className="material-symbols-outlined text-sm">hub</span>
             Built on open standards
           </div>
-          <h2 className="font-headline text-2xl md:text-3xl font-extrabold tracking-tight mb-4">
+          <h2 className="font-headline text-2xl md:text-3xl font-semibold mb-4">
             EIP-7715 for permission requests. EIP-7710 for delegated execution.
           </h2>
           <p className="text-slate-300 leading-relaxed max-w-2xl">
             Conduit doesn't invent a new standard — it implements the ones the
-            Ethereum community is converging on. Any wallet that supports 7715
-            / 7710 works out of the box, and every permission context issued
+            Ethereum community is converging on. Any wallet that supports 7715 /
+            7710 works out of the box, and every permission context issued
             through Conduit is portable beyond it.
           </p>
         </div>
@@ -744,10 +748,11 @@ function CtaSection() {
   return (
     <section className="py-20 md:py-28 px-8 bg-slate-50">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-headline text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-6">
+        <h2 className="font-headline text-3xl md:text-5xl font-semibold text-slate-900 mb-6">
           Ready to ship the first agentic wallet
           <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-            {" "}in your category?
+            {" "}
+            in your category?
           </span>
         </h2>
         <p className="text-lg text-slate-600 max-w-2xl mx-auto mb-10">

@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "metamask-1shot-api-dev-cook-off";
@@ -132,8 +137,18 @@ export default function Metamask1shotApiDevCookOffPostPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title, item: absoluteUrl(PATH) },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: absoluteUrl(PATH),
+      },
     ],
   };
 
@@ -177,7 +192,7 @@ export default function Metamask1shotApiDevCookOffPostPage() {
             <p className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               {post.category ?? "Blog"}
             </p>
-            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4 leading-tight">
               We&apos;re Co-Hosting a Hackathon with MetaMask — Here&apos;s What
               You Need to Know
             </h1>
@@ -233,8 +248,9 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                 dApps, this hackathon was made for you.
               </p>
               <p>
-                Submissions close <strong className="text-slate-900">June 15, 2026</strong>.
-                Prize announcements go out{" "}
+                Submissions close{" "}
+                <strong className="text-slate-900">June 15, 2026</strong>. Prize
+                announcements go out{" "}
                 <strong className="text-slate-900">June 22, 2026</strong>.
               </p>
             </section>
@@ -242,19 +258,23 @@ export default function Metamask1shotApiDevCookOffPostPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Why This Hackathon Matters
               </h2>
               <p>Two things are converging right now in Web3:</p>
               <ol className="list-decimal pl-6 space-y-3 marker:text-[#239aaa]">
                 <li>
-                  <strong className="text-slate-900">Smart accounts are finally composable.</strong>{" "}
+                  <strong className="text-slate-900">
+                    Smart accounts are finally composable.
+                  </strong>{" "}
                   ERC-7710 and ERC-7715 make it possible for agents to hold and
                   delegate granular permissions — meaning users can authorize
                   autonomous behavior without handing over full wallet control.
                 </li>
                 <li>
-                  <strong className="text-slate-900">Gas abstraction is no longer a pain.</strong>{" "}
+                  <strong className="text-slate-900">
+                    Gas abstraction is no longer a pain.
+                  </strong>{" "}
                   1Shot&apos;s{" "}
                   <Link
                     href={RELAYER_DOCS_PATH}
@@ -262,10 +282,9 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                   >
                     Permissionless Relayer
                   </Link>{" "}
-                  lets you execute
-                  EIP-7710 transactions and pay gas in stablecoins (USDC,
-                  USDT, USDG, MUSD) with zero signup, zero tier management, and
-                  zero pre-funded paymaster infrastructure.
+                  lets you execute EIP-7710 transactions and pay gas in
+                  stablecoins (USDC, USDT, USDG, MUSD) with zero signup, zero
+                  tier management, and zero pre-funded paymaster infrastructure.
                 </li>
               </ol>
               <p>
@@ -278,12 +297,12 @@ export default function Metamask1shotApiDevCookOffPostPage() {
             <ArticleDivider />
 
             <section className="space-y-8">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The Four Tracks
               </h2>
 
               <div className="space-y-4">
-                <h3 className="font-headline text-lg font-bold text-slate-900">
+                <h3 className="font-headline text-lg font-semibold text-slate-900">
                   <span aria-hidden>🏆 </span>
                   Best x402 + ERC-7710 — $3,000 total ($1,500 / $1,000 / $500)
                 </h3>
@@ -298,15 +317,17 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                   micropayments without any manual wallet interaction.
                 </p>
                 <p>
-                  <strong className="text-slate-900">What judges are looking for:</strong> A
-                  working integration where ERC-7710 permissions drive real x402
-                  payment calls. If you&apos;re using 1Shot API, your demo should
-                  show it in action.
+                  <strong className="text-slate-900">
+                    What judges are looking for:
+                  </strong>{" "}
+                  A working integration where ERC-7710 permissions drive real
+                  x402 payment calls. If you&apos;re using 1Shot API, your demo
+                  should show it in action.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <h3 className="font-headline text-lg font-bold text-slate-900">
+                <h3 className="font-headline text-lg font-semibold text-slate-900">
                   <span aria-hidden>🤖 </span>
                   Best Agent — $3,000 total ($1,500 / $1,000 / $500)
                 </h3>
@@ -318,15 +339,17 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                   implementations.
                 </p>
                 <p>
-                  <strong className="text-slate-900">What judges are looking for:</strong> An
-                  agent where ERC-7710/7715 permissions are central to the user
-                  experience — not bolted on. The MetaMask Smart Accounts Kit
-                  integration must be visible in the demo&apos;s main flow.
+                  <strong className="text-slate-900">
+                    What judges are looking for:
+                  </strong>{" "}
+                  An agent where ERC-7710/7715 permissions are central to the
+                  user experience — not bolted on. The MetaMask Smart Accounts
+                  Kit integration must be visible in the demo&apos;s main flow.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <h3 className="font-headline text-lg font-bold text-slate-900">
+                <h3 className="font-headline text-lg font-semibold text-slate-900">
                   <span aria-hidden>🔗 </span>
                   Best A2A Coordination — $3,000 total ($1,500 / $1,000 / $500)
                 </h3>
@@ -347,20 +370,23 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                   exposure. Just composable, auditable delegation chains.
                 </p>
                 <p>
-                  <strong className="text-slate-900">What judges are looking for:</strong>{" "}
+                  <strong className="text-slate-900">
+                    What judges are looking for:
+                  </strong>{" "}
                   Demonstrated redelegation in the demo. The more meaningfully
                   the A2A coordination maps to a real use case, the better.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <h3 className="font-headline text-lg font-bold text-slate-900">
+                <h3 className="font-headline text-lg font-semibold text-slate-900">
                   <span aria-hidden>⛽ </span>
-                  Best Use of 1Shot Permissionless Relayer — $1,000 total ($500 x2)
+                  Best Use of 1Shot Permissionless Relayer — $1,000 total ($500
+                  x2)
                 </h3>
                 <p>
-                  Two prizes, open to all tracks. Use 1Shot&apos;s permissionless
-                  relayer to:
+                  Two prizes, open to all tracks. Use 1Shot&apos;s
+                  permissionless relayer to:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
                   <li>
@@ -383,7 +409,7 @@ export default function Metamask1shotApiDevCookOffPostPage() {
               </div>
 
               <div className="space-y-4">
-                <h3 className="font-headline text-lg font-bold text-slate-900">
+                <h3 className="font-headline text-lg font-semibold text-slate-900">
                   <span aria-hidden>🧠 </span>
                   Best Use of Venice AI
                 </h3>
@@ -426,34 +452,38 @@ export default function Metamask1shotApiDevCookOffPostPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Technical Requirements at a Glance
               </h2>
               <p>
                 All submissions must use either{" "}
-                <strong className="text-slate-900">MetaMask Smart Accounts</strong> or{" "}
-                <strong className="text-slate-900">Advanced Permissions (ERC-7715)</strong>{" "}
-                via the MetaMask Smart Accounts Kit. The Kit is signer-agnostic —
-                you can use MetaMask extension, MetaMask Embedded Wallets,
+                <strong className="text-slate-900">
+                  MetaMask Smart Accounts
+                </strong>{" "}
+                or{" "}
+                <strong className="text-slate-900">
+                  Advanced Permissions (ERC-7715)
+                </strong>{" "}
+                via the MetaMask Smart Accounts Kit. The Kit is signer-agnostic
+                — you can use MetaMask extension, MetaMask Embedded Wallets,
                 Dynamic, Privy, or any compatible wallet provider.
               </p>
               <p>
                 Your demo video must show a{" "}
                 <strong className="text-slate-900">
-                  working MetaMask Smart Accounts Kit integration in the main flow
+                  working MetaMask Smart Accounts Kit integration in the main
+                  flow
                 </strong>{" "}
                 of the app. Judges will not award track prizes for integrations
                 that are peripheral or cosmetic.
               </p>
-              <p>
-                If you use 1Shot API, your demo must show it being used.
-              </p>
+              <p>If you use 1Shot API, your demo must show it being used.</p>
             </section>
 
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Why Use 1Shot in Your Submission?
               </h2>
               <p>
@@ -462,32 +492,38 @@ export default function Metamask1shotApiDevCookOffPostPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
                 <li>
-                  <strong className="text-slate-900">No signup.</strong> No business account.
-                  No API key tiers.
+                  <strong className="text-slate-900">No signup.</strong> No
+                  business account. No API key tiers.
                 </li>
                 <li>
-                  <strong className="text-slate-900">No paymaster infrastructure.</strong> You
-                  don&apos;t pre-fund anything. 1Shot handles operational capacity.
+                  <strong className="text-slate-900">
+                    No paymaster infrastructure.
+                  </strong>{" "}
+                  You don&apos;t pre-fund anything. 1Shot handles operational
+                  capacity.
                 </li>
                 <li>
-                  <strong className="text-slate-900">JSON-RPC native.</strong> Integrate directly.
-                  Ship immediately.
+                  <strong className="text-slate-900">JSON-RPC native.</strong>{" "}
+                  Integrate directly. Ship immediately.
                 </li>
                 <li>
-                  <strong className="text-slate-900">Stablecoin gas payments.</strong> USDC, USDT,
-                  USDG, MUSD — pick what works for your users.
+                  <strong className="text-slate-900">
+                    Stablecoin gas payments.
+                  </strong>{" "}
+                  USDC, USDT, USDG, MUSD — pick what works for your users.
                 </li>
                 <li>
-                  <strong className="text-slate-900">Enterprise-scale.</strong> When traffic
-                  spikes, you don&apos;t upgrade a plan. It just works.
+                  <strong className="text-slate-900">Enterprise-scale.</strong>{" "}
+                  When traffic spikes, you don&apos;t upgrade a plan. It just
+                  works.
                 </li>
               </ul>
               <p>
                 We&apos;ve also published a public{" "}
-                <strong className="text-slate-900">relayer skill</strong> for agentic coding
-                environments (Cursor, Copilot, Claude, etc.) so you can get the
-                relayer wired up in minutes and spend the rest of your time on
-                product.
+                <strong className="text-slate-900">relayer skill</strong> for
+                agentic coding environments (Cursor, Copilot, Claude, etc.) so
+                you can get the relayer wired up in minutes and spend the rest
+                of your time on product.
               </p>
               <p>
                 <Link
@@ -502,17 +538,23 @@ export default function Metamask1shotApiDevCookOffPostPage() {
             <ArticleDivider />
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Key Dates
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
                 <table className="min-w-full text-sm text-left">
                   <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
                     <tr>
-                      <th scope="col" className="px-4 py-3 font-headline font-semibold">
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
                         Event
                       </th>
-                      <th scope="col" className="px-4 py-3 font-headline font-semibold">
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
                         Date
                       </th>
                     </tr>
@@ -533,7 +575,9 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                     <tr>
                       <td className="px-4 py-3">Submission deadline</td>
                       <td className="px-4 py-3">
-                        <strong className="text-slate-900">June 15, 2026</strong>
+                        <strong className="text-slate-900">
+                          June 15, 2026
+                        </strong>
                       </td>
                     </tr>
                     <tr>
@@ -553,7 +597,7 @@ export default function Metamask1shotApiDevCookOffPostPage() {
             <ArticleDivider />
 
             <section className="space-y-6">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Get Started
               </h2>
               <ul className="space-y-4">
@@ -578,15 +622,17 @@ export default function Metamask1shotApiDevCookOffPostPage() {
                   </Link>
                 </li>
                 <li>
-                  <strong className="text-slate-900">MetaMask Smart Accounts Kit:</strong> See
-                  the MetaMask developer resources for contracts, libraries, and
-                  integration guides.
+                  <strong className="text-slate-900">
+                    MetaMask Smart Accounts Kit:
+                  </strong>{" "}
+                  See the MetaMask developer resources for contracts, libraries,
+                  and integration guides.
                 </li>
               </ul>
               <p>
                 If you&apos;re building in the agentic Web3 space, this is the
-                moment. The infrastructure is ready. The prize pool is live.
-                See you at the kickoff.
+                moment. The infrastructure is ready. The prize pool is live. See
+                you at the kickoff.
               </p>
             </section>
 

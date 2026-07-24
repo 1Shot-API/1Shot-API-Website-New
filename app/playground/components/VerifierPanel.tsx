@@ -116,7 +116,7 @@ export function VerifierPanel({
         <CardHeader className="border-b">
           <div className="flex items-center gap-2.5">
             <ShieldCheckIcon className="text-primary size-6 shrink-0" />
-            <CardTitle className="font-heading text-2xl font-bold">
+            <CardTitle className="font-heading text-2xl font-semibold">
               Credential Verifier
             </CardTitle>
           </div>
@@ -200,10 +200,7 @@ export function VerifierPanel({
                       ["Type (vct)", validation.vct ?? "—"],
                       ["Issuer (iss)", validation.issuer ?? "—"],
                       ["Format", validation.format],
-                      [
-                        "Holder thumbprint",
-                        validation.holderThumbprint ?? "—",
-                      ],
+                      ["Holder thumbprint", validation.holderThumbprint ?? "—"],
                       ...(validation.kb
                         ? ([
                             ["kb+jwt nonce", validation.kb.nonce ?? "—"],

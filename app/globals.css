@@ -19,6 +19,7 @@
   --font-headline: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-label: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-geist: "Geist", "Inter", system-ui, sans-serif;
 
   --radius: 0.375rem;
   --radius-lg: 0.5rem;
@@ -66,6 +67,26 @@
     background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Full-bleed hero texture panel. Bleeds past the viewport so the clipping
+     ancestor (the hero section) decides the visible edges. Stacked layouts back
+     only the wallet column; from lg up it fills the hero height and runs off
+     the right edge. */
+  .hero-texture-bleed {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -50vw;
+    right: -50vw;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-texture-bleed {
+      top: -50vh;
+      bottom: -50vh;
+      left: -2rem;
+    }
   }
 
   .material-symbols-outlined {

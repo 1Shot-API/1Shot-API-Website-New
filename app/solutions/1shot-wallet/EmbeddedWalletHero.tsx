@@ -1,32 +1,38 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  EWalletPresentationMode,
-  OWSProxy,
-} from "@1shotapi/ows-provider";
+import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 
 const WALLET_URL = "https://wallet.1shotapi.com/";
 const WALLET_SIZE_X = 360;
 const WALLET_SIZE_Y = 600;
 
-const SET_STYLE_OPTIONS = {
-  copy: {
-    productName: "1Shot Wallet",
-    tagline: "Permissionless Embedded Wallet",
-  },
-  theme: {
-    primary: "#239aaa",
-  },
-} as const;
-
 type LoadState = "loading" | "ready" | "error";
 
-export function EmbeddedWalletHero() {
+type EmbeddedWalletHeroProps = {
+  tagline?: string;
+  radius?: string;
+};
+
+export function EmbeddedWalletHero({
+  tagline = "Permissionless Embedded Wallet",
+  radius,
+}: EmbeddedWalletHeroProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [loadState, setLoadState] = useState<LoadState>("loading");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
+
+  const setStyleOptions = {
+    copy: {
+      productName: "1Shot Wallet",
+      tagline,
+    },
+    theme: {
+      primary: "#239aaa",
+      ...(radius ? { radius } : {}),
+    },
+  };
 
   const retry = useCallback(() => {
     setLoadState("loading");
@@ -60,7 +66,7 @@ export function EmbeddedWalletHero() {
           return;
         }
 
-        await proxy.rpc("setStyle", SET_STYLE_OPTIONS);
+        await proxy.rpc("setStyle", setStyleOptions);
 
         if (cancelled) {
           proxy.destroy();
@@ -74,7 +80,9 @@ export function EmbeddedWalletHero() {
         }
         setLoadState("error");
         setErrorMessage(
-          error instanceof Error ? error.message : "Failed to connect to wallet",
+          error instanceof Error
+            ? error.message
+            : "Failed to connect to wallet",
         );
       }
     })();
@@ -84,12 +92,12 @@ export function EmbeddedWalletHero() {
       proxy?.destroy();
       container.replaceChildren();
     };
-  }, [sessionKey]);
+  }, [sessionKey, tagline, radius]);
 
   return (
     <div className="relative flex w-full min-w-0 max-w-full items-center justify-center">
       <div
-        className="relative h-[600px] w-[360px] shrink-0 overflow-hidden rounded-2xl shadow-2xl shadow-slate-900/10"
+        className="relative h-[600px] w-[360px] shrink-0 overflow-hidden rounded-2xl border-2 border-[#239aaa] shadow-2xl shadow-slate-900/10"
         aria-label="1Shot Wallet live preview"
       >
         <div ref={mountRef} className="absolute inset-0" />

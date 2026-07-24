@@ -140,7 +140,7 @@ function HeroSection() {
       />
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center">
         <div className="min-w-0 w-full max-w-full">
-          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
+          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
             The{" "}
             <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               permissionless
@@ -152,19 +152,26 @@ function HeroSection() {
             .
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Stop renting your user layer from middlemen. Ship a customizable, fully
-            non-custodial embedded wallet experience with no API keys, MAU
-            overhead or user op fees — built for fintech, neobank, and Web3
-            product teams.
+            Stop renting your user layer from middlemen. Let customers hold,
+            move, and spend stablecoins directly in your existing product
+            experience. Fully non-custodial, with no API keys, paymasters,
+            middlemen, or rent fees.
           </p>
 
-          <div className="mb-10">
+          <div className="mb-10 flex flex-wrap gap-3">
             <Link
               href="/playground"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#239aaa] px-5 py-2.5 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#239aaa] px-5 py-2.5 text-white font-semibold hover:bg-[#1d7f8d] transition-colors"
             >
               Open Wallet Playground
               <Icon name="arrow_forward" className="text-base" />
+            </Link>
+            <Link
+              href="/docs/quickstarts/1shot-wallet"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-5 py-2.5 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+            >
+              Read the quickstart
+              <Icon name="open_in_new" className="text-base" />
             </Link>
           </div>
 
@@ -181,37 +188,186 @@ function HeroSection() {
   );
 }
 
+function UseCaseVisual({
+  id,
+}: {
+  id: (typeof WALLET_USE_CASES)[number]["id"];
+}) {
+  switch (id) {
+    case "global-payments":
+      return (
+        <div className="relative mx-auto w-full max-w-[280px]">
+          <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-medium text-slate-500">
+                Checkout
+              </span>
+              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                3% off
+              </span>
+            </div>
+            <div className="flex items-end justify-between gap-3 mb-4">
+              <div>
+                <div className="text-[11px] text-slate-500 mb-0.5">Total</div>
+                <div className="font-headline text-2xl font-semibold text-slate-900">
+                  $42.00
+                </div>
+              </div>
+              <div className="text-right text-[11px] text-slate-400 line-through">
+                $43.30
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5">
+                <div className="flex items-center gap-2">
+                  <img
+                    alt="USDC logo"
+                    src="/images/logos/tokens/CircleUSDC.svg"
+                    className="h-6 w-6 shrink-0"
+                  />
+                  <span className="text-sm font-semibold text-slate-800">
+                    Pay with USDC
+                  </span>
+                </div>
+                <span className="text-[11px] font-semibold text-[#239aaa]">
+                  Selected
+                </span>
+              </div>
+              <div className="flex items-center justify-between px-1 text-[11px] text-slate-500">
+                <span>Network fee</span>
+                <span className="font-semibold text-emerald-600">Covered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "automate":
+      return (
+        <div className="relative mx-auto w-full max-w-[300px]">
+          <div className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
+            <div className="flex items-center gap-1.5 border-b border-slate-100 px-3.5 py-2.5">
+              <span className="h-2 w-2 rounded-full bg-slate-200" />
+              <span className="h-2 w-2 rounded-full bg-slate-200" />
+              <span className="h-2 w-2 rounded-full bg-slate-200" />
+              <span className="ml-2 text-[10px] font-medium text-slate-400">
+                delegate.ts
+              </span>
+            </div>
+            <pre className="overflow-x-auto px-4 py-3.5 font-mono text-[11px] leading-5 sm:text-[12px]">
+              <code>
+                <span className="text-slate-400">{"await "}</span>
+                <span className="text-[#0c6bb8]">ows</span>
+                <span className="text-slate-800">.delegate(</span>
+                <span className="text-[#c2410c]">{"{"}</span>
+                {"\n"}
+                <span className="text-slate-800">{"  to: "}</span>
+                <span className="text-[#b45309]">agent</span>
+                <span className="text-slate-800">,</span>
+                {"\n"}
+                <span className="text-slate-800">{"  limit: "}</span>
+                <span className="text-[#b45309]">&quot;100 USDC&quot;</span>
+                <span className="text-slate-800">,</span>
+                {"\n"}
+                <span className="text-slate-800">{"  until: "}</span>
+                <span className="text-[#b45309]">&quot;outcome&quot;</span>
+                <span className="text-slate-800">,</span>
+                {"\n"}
+                <span className="text-[#c2410c]">{"}"}</span>
+                <span className="text-slate-800">)</span>
+              </code>
+            </pre>
+          </div>
+        </div>
+      );
+
+    case "identity":
+      return (
+        <div className="relative mx-auto w-full max-w-[280px]">
+          <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-[11px] font-medium text-slate-500">
+                Share with verifier
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-wide text-[#239aaa]">
+                1 of 3
+              </span>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center gap-2.5 rounded-xl bg-[#e8f6f8] px-3 py-2.5 ring-1 ring-[#239aaa]/25">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#239aaa] text-white">
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="h-3 w-3"
+                    fill="none"
+                    aria-hidden
+                  >
+                    <path
+                      d="M3.5 8.5 6.5 11.5 12.5 4.5"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="text-sm font-semibold text-slate-900">
+                  Age over 18
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5">
+                <span className="h-5 w-5 rounded-full ring-1 ring-slate-300" />
+                <span className="text-sm font-medium text-slate-500">
+                  Full legal name
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5">
+                <span className="h-5 w-5 rounded-full ring-1 ring-slate-300" />
+                <span className="text-sm font-medium text-slate-500">
+                  Home address
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+  }
+}
+
 function EnterpriseUseCasesSection() {
   return (
     <section className="py-16 md:py-20 px-5 sm:px-8 bg-white border-b border-slate-100">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-12">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Enterprise use cases
-          </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Embedded wallet infrastructure for product teams
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             Ship passkey-native accounts, stablecoin balances, and agent
-            permissions without renting a closed user layer from a wallet vendor.
+            permissions without renting a closed user layer from a wallet
+            vendor.
           </p>
         </div>
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {WALLET_USE_CASES.map((item) => (
             <article
-              key={item.title}
-              className="rounded-2xl border border-slate-100 bg-slate-50/50 p-6 shadow-sm"
+              key={item.id}
+              className="flex min-h-[340px] flex-col overflow-hidden rounded-2xl bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8"
             >
-              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
-                <Icon name={item.icon} className="text-[22px]" />
-              </div>
-              <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+              <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
                 {item.title}
               </h3>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed">
+              <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed max-w-md">
                 {item.body}
               </p>
+              <div
+                className="relative mt-auto flex flex-1 items-end justify-center pt-8 pb-0"
+                aria-hidden
+              >
+                <div className="w-full translate-y-3 sm:translate-y-4">
+                  <UseCaseVisual id={item.id} />
+                </div>
+              </div>
             </article>
           ))}
         </div>
@@ -258,7 +414,7 @@ function FaqSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             FAQ
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Embedded wallet questions from enterprise teams
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -292,7 +448,7 @@ function FaqSection() {
               key={item.question}
               className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
             >
-              <dt className="font-headline text-base md:text-lg font-bold text-slate-900 mb-3">
+              <dt className="font-headline text-base md:text-lg font-semibold text-slate-900 mb-3">
                 {item.question}
               </dt>
               <dd className="text-slate-600 text-sm md:text-base leading-relaxed">
@@ -348,11 +504,12 @@ function SkillInstallDemoSection() {
             <Icon name="auto_awesome" className="text-sm" />
             Skill-driven integration
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-5">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold mb-5">
             Install the 1Shot Wallet skill, then tell the agent what to ship.
           </h2>
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-            The skill gives the agent everything it needs to integrate and customize the 1Shot Wallet for your product.
+            The skill gives the agent everything it needs to integrate and
+            customize the 1Shot Wallet for your product.
           </p>
           <div className="mt-6">
             <Link
@@ -462,13 +619,16 @@ function SkillInstallDemoSection() {
                 style={{ animationDelay: "10500ms" }}
               >
                 <div className="flex items-center gap-2 text-slate-500 mb-2">
-                  <Icon name="smart_toy" className="text-[15px] text-emerald-300" />
+                  <Icon
+                    name="smart_toy"
+                    className="text-[15px] text-emerald-300"
+                  />
                   <span>Coding agent</span>
                 </div>
                 <div className="min-w-0 rounded-2xl rounded-tl-sm border border-emerald-300/20 bg-emerald-300/10 p-3 text-emerald-50">
                   <span className="prf-terminal-type prf-type-agent [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
-                    I&apos;ll implement the wallet, found skill, reviewing iframe
-                    pattern...
+                    I&apos;ll implement the wallet, found skill, reviewing
+                    iframe pattern...
                   </span>
                   <span
                     className="inline-block h-3 w-[1px] translate-y-0.5 bg-emerald-300 animate-pulse sm:inline-block max-sm:mt-0.5 max-sm:align-baseline"
@@ -497,7 +657,7 @@ function CtaSection() {
           <Icon name="arrow_forward" className="text-sm" />
           See it in action
         </Link>
-        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
+        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
           Stop renting your user layer.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">

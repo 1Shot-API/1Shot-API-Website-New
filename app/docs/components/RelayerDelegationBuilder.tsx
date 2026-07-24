@@ -3,11 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { erc7715ProviderActions } from "@metamask/smart-accounts-kit/actions";
 import { decodeDelegations } from "@metamask/smart-accounts-kit/utils";
-import {
-  createWalletClient,
-  custom,
-  getAddress,
-} from "viem";
+import { createWalletClient, custom, getAddress } from "viem";
 import type { Address } from "viem";
 import { CopyCommandRow } from "./CopyCommandRow";
 import { ChainSelector } from "./ChainSelector";
@@ -43,13 +39,20 @@ import { useRelayerMetaMaskWallet } from "./useRelayerMetaMaskWallet";
 const RELAYER_STATUS_URL_STORAGE_KEY = "relayerStatusLookup:lastUrl";
 const RELAYER_STATUS_URL_EVENT = "relayer-status-url-updated";
 
-async function rpc<T>(url: string, method: string, params: unknown): Promise<T> {
+async function rpc<T>(
+  url: string,
+  method: string,
+  params: unknown,
+): Promise<T> {
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
   });
-  const json = (await res.json()) as { result?: T; error?: { message: string } };
+  const json = (await res.json()) as {
+    result?: T;
+    error?: { message: string };
+  };
   if (!res.ok || json.error || json.result === undefined) {
     throw new Error(json.error?.message ?? `HTTP ${res.status}`);
   }
@@ -73,13 +76,17 @@ function tokenLogoForSymbol(symbol?: string): string | null {
 export function RelayerDelegationBuilder() {
   const [chainId, setChainId] = useState("1");
   const [tokens, setTokens] = useState<CapabilityToken[]>([]);
-  const [capabilities, setCapabilities] = useState<ChainCapabilities | null>(null);
+  const [capabilities, setCapabilities] = useState<ChainCapabilities | null>(
+    null,
+  );
   const [tokenAddress, setTokenAddress] = useState("");
   const [feeData, setFeeData] = useState<FeeData | null>(null);
   const [targetAddress, setTargetAddress] = useState<Address | null>(null);
   const [amount, setAmount] = useState("0.01");
   const [destination, setDestination] = useState("");
-  const [status, setStatus] = useState("Select a chain to load supported tokens.");
+  const [status, setStatus] = useState(
+    "Select a chain to load supported tokens.",
+  );
   const [curlCommand, setCurlCommand] = useState("");
   const [signWorking, setSignWorking] = useState(false);
   const [tokenOpen, setTokenOpen] = useState(false);
@@ -101,7 +108,8 @@ export function RelayerDelegationBuilder() {
 
   const relayerUrl = useMemo(() => relayerUrlForChain(chainId), [chainId]);
   const selectedChain =
-    RELAYER_CHAIN_OPTIONS.find((option) => option.id === chainId) ?? RELAYER_CHAIN_OPTIONS[0];
+    RELAYER_CHAIN_OPTIONS.find((option) => option.id === chainId) ??
+    RELAYER_CHAIN_OPTIONS[0];
   const selectedToken = tokens.find(
     (token) => token.address.toLowerCase() === tokenAddress.toLowerCase(),
   );
@@ -170,13 +178,19 @@ export function RelayerDelegationBuilder() {
     let cancelled = false;
     (async () => {
       try {
-        const nextFeeData = await rpc<FeeData>(relayerUrl, "relayer_getFeeData", {
-          chainId,
-          token: tokenAddress,
-        });
+        const nextFeeData = await rpc<FeeData>(
+          relayerUrl,
+          "relayer_getFeeData",
+          {
+            chainId,
+            token: tokenAddress,
+          },
+        );
         if (cancelled) return;
         setFeeData(nextFeeData);
-        setTargetAddress(nextFeeData.targetAddress ?? capabilities?.targetAddress ?? null);
+        setTargetAddress(
+          nextFeeData.targetAddress ?? capabilities?.targetAddress ?? null,
+        );
       } catch {
         if (!cancelled) {
           setFeeData(null);
@@ -196,7 +210,9 @@ export function RelayerDelegationBuilder() {
       return;
     }
     if (accountMismatch) {
-      setStatus("MetaMask active account differs from connected account. Reconnect or switch accounts.");
+      setStatus(
+        "MetaMask active account differs from connected account. Reconnect or switch accounts.",
+      );
       return;
     }
     if (!destination) {
@@ -208,7 +224,9 @@ export function RelayerDelegationBuilder() {
       return;
     }
     if (!feeData) {
-      setStatus("Fee quote missing. Select token again to refetch relayer_getFeeData.");
+      setStatus(
+        "Fee quote missing. Select token again to refetch relayer_getFeeData.",
+      );
       return;
     }
     if (!targetAddress) {
@@ -243,29 +261,35 @@ export function RelayerDelegationBuilder() {
 
       // Mirror the working MetaMask extension flow from the 7715 testbed:
       // request execution permissions from the extension, then decode to delegations.
-      const walletClientWithPermissions = (walletClient as unknown as {
-        extend: (arg: unknown) => {
-          requestExecutionPermissions: (params: unknown[]) => Promise<Array<{ context?: `0x${string}` }>>;
-        };
-      }).extend(erc7715ProviderActions());
+      const walletClientWithPermissions = (
+        walletClient as unknown as {
+          extend: (arg: unknown) => {
+            requestExecutionPermissions: (
+              params: unknown[],
+            ) => Promise<Array<{ context?: `0x${string}` }>>;
+          };
+        }
+      ).extend(erc7715ProviderActions());
 
-      const granted = await walletClientWithPermissions.requestExecutionPermissions([
-        {
-          chainId: Number(chainId),
-          to: targetAddress,
-          permission: {
-            type: "erc20-token-periodic",
-            data: {
-              tokenAddress: token.address,
-              periodAmount: maxTransferAmount,
-              periodDuration: 86400,
-              justification: "Allow relayer fee payment and user-selected transfer amount.",
+      const granted =
+        await walletClientWithPermissions.requestExecutionPermissions([
+          {
+            chainId: Number(chainId),
+            to: targetAddress,
+            permission: {
+              type: "erc20-token-periodic",
+              data: {
+                tokenAddress: token.address,
+                periodAmount: maxTransferAmount,
+                periodDuration: 86400,
+                justification:
+                  "Allow relayer fee payment and user-selected transfer amount.",
+              },
+              isAdjustmentAllowed: true,
             },
-            isAdjustmentAllowed: true,
+            expiry: Math.floor(Date.now() / 1000) + 3600,
           },
-          expiry: Math.floor(Date.now() / 1000) + 3600,
-        },
-      ]);
+        ]);
       const context = granted[0]?.context;
       if (!context) {
         throw new Error("No permission context returned from wallet.");
@@ -294,7 +318,9 @@ export function RelayerDelegationBuilder() {
           delegationSecret: RELAYER_DELEGATION_SECRET_EXAMPLE,
           transactions: [
             {
-              permissionContext: decoded.map((delegation) => toRelayerJson(delegation)),
+              permissionContext: decoded.map((delegation) =>
+                toRelayerJson(delegation),
+              ),
               executions,
             },
           ],
@@ -312,7 +338,10 @@ export function RelayerDelegationBuilder() {
       setCurlCommand(buildCurl(relayerUrl, sendBody));
       if (typeof window !== "undefined") {
         const statusPayload = JSON.stringify({ url: relayerUrl, chainId });
-        window.localStorage.setItem(RELAYER_STATUS_URL_STORAGE_KEY, statusPayload);
+        window.localStorage.setItem(
+          RELAYER_STATUS_URL_STORAGE_KEY,
+          statusPayload,
+        );
         window.dispatchEvent(
           new CustomEvent(RELAYER_STATUS_URL_EVENT, {
             detail: { url: relayerUrl, chainId },
@@ -326,10 +355,12 @@ export function RelayerDelegationBuilder() {
       }
       setStatus(`Delegation signed from ${walletAddress}.`);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Signing failed.";
+      const message =
+        error instanceof Error ? error.message : "Signing failed.";
       if (
         message.includes("wallet_requestExecutionPermissions") &&
-        (message.includes("does not exist") || message.includes("not available"))
+        (message.includes("does not exist") ||
+          message.includes("not available"))
       ) {
         setStatus(
           "This wallet does not support EIP-7715 permissions. Please use a wallet with EIP-7715 capabilities.",
@@ -344,7 +375,7 @@ export function RelayerDelegationBuilder() {
 
   return (
     <section className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-4">
-      <h3 className="font-headline text-base font-bold text-slate-900">
+      <h3 className="font-headline text-base font-semibold text-slate-900">
         Example: One-time Gas Abstracted Token Send
       </h3>
       <div className="flex flex-wrap items-center gap-3">
@@ -375,18 +406,26 @@ export function RelayerDelegationBuilder() {
       </div>
       {accountMismatch && walletAddress ? (
         <p className="text-xs text-amber-700">
-          MetaMask active account differs from connected account ({formatShortAddress(walletAddress)}).
-          Switch accounts in MetaMask or click Reconnect.
+          MetaMask active account differs from connected account (
+          {formatShortAddress(walletAddress)}). Switch accounts in MetaMask or
+          click Reconnect.
         </p>
       ) : null}
-      {isConnected && targetAddress && !destination.trim() && !accountMismatch ? (
+      {isConnected &&
+      targetAddress &&
+      !destination.trim() &&
+      !accountMismatch ? (
         <p className="text-xs text-amber-700">
           Enter a destination address to enable signing.
         </p>
       ) : null}
 
       <div className="grid gap-3 md:grid-cols-[1fr_1fr_180px]">
-        <ChainSelector value={chainId} options={RELAYER_CHAIN_OPTIONS} onChange={setChainId} />
+        <ChainSelector
+          value={chainId}
+          options={RELAYER_CHAIN_OPTIONS}
+          onChange={setChainId}
+        />
         <label className="space-y-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
           Token Selector
           <div className="relative" ref={tokenMenuRef}>
@@ -410,7 +449,9 @@ export function RelayerDelegationBuilder() {
                     ) : (
                       <span className="inline-block h-[18px] w-[18px] rounded-full bg-slate-200" />
                     )}
-                    <span className="truncate">{selectedToken.symbol ?? selectedToken.address}</span>
+                    <span className="truncate">
+                      {selectedToken.symbol ?? selectedToken.address}
+                    </span>
                   </>
                 ) : (
                   <span className="text-slate-500">No tokens</span>
@@ -478,7 +519,9 @@ export function RelayerDelegationBuilder() {
         destination={destination}
       />
 
-      <p className="min-w-0 max-w-full break-all text-sm text-slate-600">{status}</p>
+      <p className="min-w-0 max-w-full break-all text-sm text-slate-600">
+        {status}
+      </p>
       <p className="min-w-0 max-w-full break-all text-xs text-slate-500">
         Relayer endpoint: <code>{relayerUrl}</code>
         {feeData?.gasPrice ? (
@@ -505,7 +548,9 @@ export function RelayerDelegationBuilder() {
         <CopyCommandRow label="Gas relay transaction" command={curlCommand} />
       ) : (
         <div className="rounded-xl border border-slate-200 bg-slate-900 p-4 text-slate-400">
-          <p className="text-[11px] uppercase tracking-wider text-slate-500">Gas relay transaction</p>
+          <p className="text-[11px] uppercase tracking-wider text-slate-500">
+            Gas relay transaction
+          </p>
           <code className="mt-2 block text-sm">Curl -X POST ...</code>
         </div>
       )}

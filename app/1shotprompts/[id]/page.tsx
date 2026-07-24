@@ -125,8 +125,18 @@ export default async function PromptDetailPage({ params }: PageProps) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "1Shot Prompts", item: `${SITE_URL}/1shotprompts` },
-      { "@type": "ListItem", position: 3, name: prompt.name, item: absoluteUrl(pagePath) },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "1Shot Prompts",
+        item: `${SITE_URL}/1shotprompts`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: prompt.name,
+        item: absoluteUrl(pagePath),
+      },
     ],
   };
 
@@ -135,10 +145,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
       <JsonLd data={[promptJsonLd, breadcrumbJsonLd]} />
       <Nav />
       <main className="pt-20">
-        <PromptDetail
-          prompt={{ ...prompt, functions: enriched }}
-          abi={abi}
-        />
+        <PromptDetail prompt={{ ...prompt, functions: enriched }} abi={abi} />
       </main>
       <Footer />
     </>

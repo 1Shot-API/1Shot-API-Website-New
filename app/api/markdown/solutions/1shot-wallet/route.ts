@@ -30,7 +30,7 @@ ${WALLET_DESCRIPTION}
 
 ## The permissionless embedded wallet you own
 
-Stop renting your user layer from middlemen. Ship a customizable embedded wallet experience with no API keys, MAU overhead or user op fees — built for fintech, neobank, and Web3 product teams.
+Stop renting your user layer from middlemen. Let customers hold, move, and spend stablecoins directly in your existing product experience. Fully non-custodial, with no API keys, paymasters, middlemen, or rent fees.
 
 ### Install the skill
 
@@ -44,10 +44,9 @@ npx skills add 1Shot-API/skills/1shot-wallet
 
 ## Enterprise use cases
 
-- **Fintech & neobank onboarding** — passkey-secured stablecoin accounts without browser extensions.
-- **Marketplaces & loyalty** — in-product stablecoin balances with gas abstraction via the public relayer.
-- **Agent-native apps** — EIP-7710 outcome-scoped delegations for offline execution.
-- **Identity & KYC flows** — OpenID-compliant verifiable credentials with progressive disclosure.
+- **Move money globally with fewer barriers** — embedded stablecoins for faster, always-on payments and transfers across markets.
+- **Automate transactions without losing control** — delegate account actions with precise permissions, limits, and enterprise policies.
+- **Reduce identity friction and compliance costs** — verify once and reuse portable credentials across products, markets, and providers.
 
 ## Features
 

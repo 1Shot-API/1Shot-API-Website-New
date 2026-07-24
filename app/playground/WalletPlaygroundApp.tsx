@@ -1,10 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  EWalletPresentationMode,
-  OWSProxy,
-} from "@1shotapi/ows-provider";
+import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 import {
   CredentialIssuer,
   CredentialOfferUri,
@@ -564,7 +561,9 @@ export function WalletPlaygroundApp() {
 
     proxy.showWallet();
     setWalletVisible(true);
-    reportStatus("Wallet panel shown. Use Hide Wallet or the wallet menu to close.");
+    reportStatus(
+      "Wallet panel shown. Use Hide Wallet or the wallet menu to close.",
+    );
   };
 
   const handleApplyStyle = async (options: Record<string, unknown>) => {
@@ -753,9 +752,7 @@ export function WalletPlaygroundApp() {
         );
 
         setVerifyValidation(validation);
-        setVerifyRawJson(
-          JSON.stringify({ presentation, validation }, null, 2),
-        );
+        setVerifyRawJson(JSON.stringify({ presentation, validation }, null, 2));
 
         if (validation.valid) {
           reportStatus(
@@ -865,4 +862,3 @@ export function WalletPlaygroundApp() {
     </TooltipProvider>
   );
 }
-

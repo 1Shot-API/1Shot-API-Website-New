@@ -59,8 +59,10 @@ const NAV_ITEMS: {
 const MODE_HINTS: Record<HostMode, string> = {
   test: "Wallet stays hidden. Use actions below to exercise EIP-1193.",
   design: "Configurator on the left; wallet flyout stays open on the right.",
-  issue: "Send a KYC offer to the wallet, then switch to Verify Test Credential to present it.",
-  verify: "Request a presentation of the issued KYC credential and inspect custody.",
+  issue:
+    "Send a KYC offer to the wallet, then switch to Verify Test Credential to present it.",
+  verify:
+    "Request a presentation of the issued KYC credential and inspect custody.",
 };
 
 export function AppSidebar({ mode, onModeChange }: IAppSidebarProps) {

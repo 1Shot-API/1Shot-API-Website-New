@@ -16,7 +16,9 @@ const TAB_HASH_IDS = new Set<TabId>(["features", "architecture", "compare"]);
 
 function scrollToTabHash(hash: TabId) {
   requestAnimationFrame(() => {
-    document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document
+      .getElementById(hash)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
 
@@ -151,7 +153,7 @@ function FeaturesPanel() {
       eyebrow: "Permissionless Integration",
       icon: "lock_open",
       title: "Go onchain immediately — no purchase necessary.",
-      body: "Ship a seamless native wallet experience in your product with no API keys, no MAU fees and no per-user op metering.",
+      body: "There is no developer account or subscription required to scale. Just import the 1Shot provider package and customize the look and feel for your product.",
       bullets: [
         "No API keys, MAU tiers or wallet signature fees",
         "Users can access the same onchain account between apps, increasing network effects",
@@ -204,35 +206,32 @@ function FeaturesPanel() {
   return (
     <div>
       {features.map((f) => (
-        <section key={f.eyebrow} className={`py-16 md:py-24 px-5 sm:px-8 ${f.bg}`}>
+        <section
+          key={f.eyebrow}
+          className={`py-16 md:py-24 px-5 sm:px-8 ${f.bg}`}
+        >
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className={f.reverse ? "lg:order-2" : undefined}>
-              <div className="inline-flex items-center gap-2 text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-50 text-[#239aaa]">
-                  <Icon name={f.icon} className="text-[18px]" />
-                </span>
-                {f.eyebrow}
-              </div>
-              <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+              <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
                 {f.title}
               </h2>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6 max-w-xl">
                 {f.body}
               </p>
-              <ul className="space-y-3">
+              <ul className="space-y-3 list-disc pl-5 marker:text-[#239aaa]">
                 {f.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-[#239aaa] text-white flex items-center justify-center shrink-0 mt-0.5">
-                      <Icon name="check" className="text-[12px]" />
-                    </span>
-                    <span className="text-slate-700 text-sm md:text-base leading-relaxed">
-                      {b}
-                    </span>
+                  <li
+                    key={b}
+                    className="text-slate-700 text-sm md:text-base leading-relaxed pl-1"
+                  >
+                    {b}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className={`relative min-w-0 ${f.reverse ? "lg:order-1" : ""}`}>
+            <div
+              className={`relative min-w-0 ${f.reverse ? "lg:order-1" : ""}`}
+            >
               {f.accent === "terminal" ? (
                 <OwsProxyTerminal />
               ) : f.accent === "credentials" ? (
@@ -253,7 +252,7 @@ function FeaturesPanel() {
                   <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-[#239aaa]/10 text-[#239aaa] mb-6">
                     <Icon name={f.icon} className="text-[36px]" />
                   </div>
-                  <div className="font-headline text-xl font-bold text-slate-900 mb-2">
+                  <div className="font-headline text-xl font-semibold text-slate-900 mb-2">
                     {f.eyebrow}
                   </div>
                   <p className="text-slate-600 text-sm leading-relaxed">
@@ -314,7 +313,7 @@ function CredentialsWalletMockup() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-2">
               <span className="h-7 w-7 rounded-lg bg-[#239aaa]/25" />
-              <span className="font-headline text-sm font-bold text-slate-800">
+              <span className="font-headline text-sm font-semibold text-slate-800">
                 1Shot Wallet
               </span>
             </div>
@@ -331,11 +330,13 @@ function CredentialsWalletMockup() {
           <div className="w-full max-w-[22rem] rounded-2xl bg-white p-6 sm:p-7 shadow-2xl shadow-slate-900/15 border border-slate-100">
             {mode === "issue" ? (
               <>
-                <h3 className="font-headline text-xl font-bold text-slate-900 mb-3">
+                <h3 className="font-headline text-xl font-semibold text-slate-900 mb-3">
                   Accept credential offer?
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                  <span className="font-semibold text-slate-800">1shotapi.com</span>{" "}
+                  <span className="font-semibold text-slate-800">
+                    1shotapi.com
+                  </span>{" "}
                   <span className="text-slate-500">
                     (https://1shotapi.com/playground/issuer)
                   </span>{" "}
@@ -348,7 +349,8 @@ function CredentialsWalletMockup() {
                   <li>KycCredential (vc+sd-jwt) — kyc</li>
                 </ul>
                 <p className="text-xs text-slate-500 leading-relaxed mb-6">
-                  You may be asked to verify with your passkey after you continue.
+                  You may be asked to verify with your passkey after you
+                  continue.
                 </p>
                 <div className="space-y-2.5">
                   <button
@@ -369,26 +371,28 @@ function CredentialsWalletMockup() {
               </>
             ) : (
               <>
-                <h3 className="font-headline text-xl font-bold text-slate-900 mb-3">
+                <h3 className="font-headline text-xl font-semibold text-slate-900 mb-3">
                   Share credential?
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                    <span className="font-semibold text-slate-800">
-                      My App&apos;s Verifier
-                    </span>{" "}
-                    <span className="text-slate-500">
-                      (https://myapp.com/verifier)
-                    </span>{" "}
-                    is requesting proof.
+                  <span className="font-semibold text-slate-800">
+                    My App&apos;s Verifier
+                  </span>{" "}
+                  <span className="text-slate-500">
+                    (https://myapp.com/verifier)
+                  </span>{" "}
+                  is requesting proof.
                 </p>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                    Credential:{" "}
-                    <span className="font-medium text-slate-800">KycCredential</span>{" "}
-                    from{" "}
-                    <span className="text-slate-500">
-                      https://examplekyc.com/issuer
-                    </span>
-                  </p>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                  Credential:{" "}
+                  <span className="font-medium text-slate-800">
+                    KycCredential
+                  </span>{" "}
+                  from{" "}
+                  <span className="text-slate-500">
+                    https://examplekyc.com/issuer
+                  </span>
+                </p>
                 <div className="text-sm font-semibold text-slate-800 mb-2">
                   Claims to disclose:
                 </div>
@@ -397,7 +401,8 @@ function CredentialsWalletMockup() {
                   <li>country</li>
                 </ul>
                 <p className="text-xs text-slate-500 leading-relaxed mb-6">
-                  You may be asked to verify with your passkey after you continue.
+                  You may be asked to verify with your passkey after you
+                  continue.
                 </p>
                 <div className="space-y-2.5">
                   <button
@@ -425,11 +430,23 @@ function CredentialsWalletMockup() {
 }
 
 function OwsProxyTerminal() {
-  const lines: { text: string; tone?: "comment" | "keyword" | "string" | "dim" }[] = [
-    { text: 'import { OWSProxy } from "@1shotapi/ows-provider";', tone: "keyword" },
+  const lines: {
+    text: string;
+    tone?: "comment" | "keyword" | "string" | "dim";
+  }[] = [
+    {
+      text: 'import { OWSProxy } from "@1shotapi/ows-provider";',
+      tone: "keyword",
+    },
     { text: "" },
-    { text: "// No dev accounts or API key, just use the wallet iframe", tone: "comment" },
-    { text: 'const WALLET_URL = "https://wallet.1shotapi.com/";', tone: "string" },
+    {
+      text: "// No dev accounts or API key, just use the wallet iframe",
+      tone: "comment",
+    },
+    {
+      text: 'const WALLET_URL = "https://wallet.1shotapi.com/";',
+      tone: "string",
+    },
     { text: "" },
     { text: "const container = document.getElementById(", tone: "dim" },
     { text: '  "wallet-container"', tone: "string" },
@@ -447,7 +464,10 @@ function OwsProxyTerminal() {
     { text: "" },
     { text: "proxy.showWallet();", tone: "keyword" },
     { text: "" },
-    { text: "const accounts = await proxy.ethereum.request({", tone: "keyword" },
+    {
+      text: "const accounts = await proxy.ethereum.request({",
+      tone: "keyword",
+    },
     { text: '  method: "eth_requestAccounts",', tone: "string" },
     { text: "});", tone: "dim" },
   ];
@@ -564,14 +584,18 @@ function ArchitecturePanel() {
   ];
 
   const lanes = ["Host", "Branding", "Signing"];
-  const messages: { from: number; to: number; label: string; tone?: "reply" }[] =
-    [
-      { from: 0, to: 1, label: "OWSProxy / eth_requestAccounts" },
-      { from: 1, to: 2, label: "Unlock / sign ceremony" },
-      { from: 2, to: 2, label: "Passkey + PRF → secp256k1" },
-      { from: 2, to: 1, label: "Signature / address", tone: "reply" },
-      { from: 1, to: 0, label: "EIP-1193 result", tone: "reply" },
-    ];
+  const messages: {
+    from: number;
+    to: number;
+    label: string;
+    tone?: "reply";
+  }[] = [
+    { from: 0, to: 1, label: "OWSProxy / eth_requestAccounts" },
+    { from: 1, to: 2, label: "Unlock / sign ceremony" },
+    { from: 2, to: 2, label: "Passkey + PRF → secp256k1" },
+    { from: 2, to: 1, label: "Signature / address", tone: "reply" },
+    { from: 1, to: 0, label: "EIP-1193 result", tone: "reply" },
+  ];
 
   return (
     <div>
@@ -581,12 +605,12 @@ function ArchitecturePanel() {
             <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               Three-layer model
             </div>
-            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
               Host → Branding → Signing
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              The hosted 1Shot Wallet is an Open Wallet Standard stack. Same-origin
-              Branding and Signing under{" "}
+              The hosted 1Shot Wallet is an Open Wallet Standard stack.
+              Same-origin Branding and Signing under{" "}
               <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
                 wallet.1shotapi.com
               </code>
@@ -614,7 +638,7 @@ function ArchitecturePanel() {
                 <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
                   <Icon name={layer.icon} className="text-[22px]" />
                 </div>
-                <div className="font-headline text-lg font-bold text-slate-900">
+                <div className="font-headline text-lg font-semibold text-slate-900">
                   {layer.name}
                 </div>
                 <div className="text-[11px] font-mono uppercase tracking-widest text-[#239aaa] font-bold mt-1 mb-3">
@@ -635,7 +659,7 @@ function ArchitecturePanel() {
             <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               How it works
             </div>
-            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
               Integrate the hosted wallet — don’t rebuild PRF
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -660,10 +684,12 @@ function ArchitecturePanel() {
                     {s.kicker}
                   </span>
                 </div>
-                <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+                <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
                   {s.title}
                 </h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{s.body}</p>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  {s.body}
+                </p>
               </div>
             ))}
           </div>
@@ -676,7 +702,7 @@ function ArchitecturePanel() {
             <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               Trust boundary
             </div>
-            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
               Where keys live — and where they don’t
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -687,7 +713,7 @@ function ArchitecturePanel() {
           <div className="grid lg:grid-cols-[1.3fr_1fr] gap-8 items-stretch">
             <OwsTrustBoundaryDiagram />
             <div className="bg-slate-50 border border-slate-100 rounded-3xl p-6 md:p-8 flex flex-col">
-              <h3 className="font-headline text-xl font-bold text-slate-900 mb-5">
+              <h3 className="font-headline text-xl font-semibold text-slate-900 mb-5">
                 Security positioning
               </h3>
               <ul className="space-y-3">
@@ -713,7 +739,7 @@ function ArchitecturePanel() {
             <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               Native EVM, out of the box
             </div>
-            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
               A real EVM key —{" "}
               <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
                 not a smart-wallet workaround.
@@ -758,7 +784,7 @@ function ArchitecturePanel() {
             <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               Sequence flow
             </div>
-            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
               Connect &amp; sign at a glance
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -773,7 +799,7 @@ function ArchitecturePanel() {
                 {lanes.map((lane) => (
                   <div
                     key={lane}
-                    className="text-center font-headline font-bold text-sm text-slate-900"
+                    className="text-center font-headline font-semibold text-sm text-slate-900"
                   >
                     {lane}
                   </div>
@@ -1025,7 +1051,7 @@ function ComparePanel() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Comparison at a glance
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             1Shotting the competition
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -1052,7 +1078,7 @@ function ComparePanel() {
                   key={c}
                   className="p-5 border-l border-slate-100 bg-slate-50/60"
                 >
-                  <div className="font-headline font-bold text-sm md:text-base text-slate-900">
+                  <div className="font-headline font-semibold text-sm md:text-base text-slate-900">
                     {c}
                   </div>
                 </div>

@@ -70,8 +70,12 @@ export function RelayerStatusLookup() {
         <CopyCommandRow label="Query relay status" command={command} />
       ) : (
         <div className="rounded-xl border border-slate-200 bg-slate-900 p-4 text-slate-400">
-          <p className="text-[11px] uppercase tracking-wider text-slate-500">Query relay status</p>
-          <code className="mt-2 block text-sm">Enter a TaskId to generate the curl command.</code>
+          <p className="text-[11px] uppercase tracking-wider text-slate-500">
+            Query relay status
+          </p>
+          <code className="mt-2 block text-sm">
+            Enter a TaskId to generate the curl command.
+          </code>
         </div>
       )}
     </section>

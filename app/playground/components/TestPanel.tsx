@@ -18,13 +18,13 @@ export function TestPanel(props: IWalletActionsProps) {
         <CardHeader className="border-b">
           <div className="flex items-center gap-2.5">
             <SquareTerminalIcon className="text-primary size-6 shrink-0" />
-            <CardTitle className="font-heading text-2xl font-bold">
+            <CardTitle className="font-heading text-2xl font-semibold">
               Wallet Integration Test
             </CardTitle>
           </div>
           <CardDescription className="mt-1.5">
-            Exercise connect, personal_sign, chain switch, and ERC-20 reads.
-            The wallet flyout stays hidden until an action needs it.
+            Exercise connect, personal_sign, chain switch, and ERC-20 reads. The
+            wallet flyout stays hidden until an action needs it.
           </CardDescription>
         </CardHeader>
         <CardContent>

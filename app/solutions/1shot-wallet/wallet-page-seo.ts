@@ -79,23 +79,18 @@ export const WALLET_FAQ: WalletFaqItem[] = [
 
 export const WALLET_USE_CASES = [
   {
-    icon: "account_balance",
-    title: "Fintech & neobank onboarding",
-    body: "Onboard retail and business users with passkey-secured stablecoin accounts — no extension, no seed phrase support burden.",
+    id: "global-payments",
+    title: "Move money globally with fewer barriers",
+    body: "Use embedded stablecoins to enable faster, always-on payments and transfers across markets.",
   },
   {
-    icon: "storefront",
-    title: "Marketplaces & loyalty",
-    body: "Hold USDC, USDT, and other stablecoins in-product and pay network fees from balances users already hold via built-in gas abstraction.",
+    id: "automate",
+    title: "Automate transactions without losing control",
+    body: "Delegate account actions to users, teams, and AI agents with precise permissions, limits, and enterprise policies.",
   },
   {
-    icon: "smart_toy",
-    title: "Agent-native apps",
-    body: "Grant outcome-scoped EIP-7710 delegations so agents execute when users are offline, bounded by onchain enforcers.",
-  },
-  {
-    icon: "badge",
-    title: "Identity & KYC flows",
-    body: "Issue OpenID-compliant verifiable credentials to the wallet with progressive disclosure — users reveal only what verifiers need.",
+    id: "identity",
+    title: "Reduce identity friction and compliance costs",
+    body: "Verify customers once and reuse portable credentials across products, markets, and providers.",
   },
 ] as const;

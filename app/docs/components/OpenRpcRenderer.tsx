@@ -9,7 +9,12 @@ type OpenRpcSchema = {
     name: string;
     summary?: string;
     description?: string;
-    params?: Array<{ name?: string; required?: boolean; schema?: unknown; $ref?: string }>;
+    params?: Array<{
+      name?: string;
+      required?: boolean;
+      schema?: unknown;
+      $ref?: string;
+    }>;
     result?: { name?: string; schema?: unknown; $ref?: string };
     errors?: Array<{ code?: number; message?: string; $ref?: string }>;
     examples?: Array<{
@@ -45,7 +50,11 @@ function getByJsonPointer(root: unknown, pointer: string): unknown {
   return current;
 }
 
-function dereference(value: unknown, root: unknown, seen = new Set<string>()): unknown {
+function dereference(
+  value: unknown,
+  root: unknown,
+  seen = new Set<string>(),
+): unknown {
   if (Array.isArray(value)) {
     return value.map((item) => dereference(item, root, seen));
   }
@@ -99,7 +108,8 @@ export function OpenRpcRenderer({ specUrl }: OpenRpcRendererProps) {
         }
       } catch (err) {
         if (!cancelled) {
-          const message = err instanceof Error ? err.message : "Failed to load OpenRPC spec";
+          const message =
+            err instanceof Error ? err.message : "Failed to load OpenRPC spec";
           setError(message);
           setSpec(null);
         }
@@ -119,7 +129,9 @@ export function OpenRpcRenderer({ specUrl }: OpenRpcRendererProps) {
   const methods = useMemo(() => spec?.methods ?? [], [spec]);
   const resolvedMethods = useMemo(() => {
     if (!spec?.methods) return [];
-    return spec.methods.map((method) => dereference(method, spec) as OpenRpcSchema["methods"][number]);
+    return spec.methods.map(
+      (method) => dereference(method, spec) as OpenRpcSchema["methods"][number],
+    );
   }, [spec]);
 
   if (loading) {
@@ -149,14 +161,16 @@ export function OpenRpcRenderer({ specUrl }: OpenRpcRendererProps) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
       <div className="border-b border-slate-200 px-5 py-4">
-        <h3 className="font-headline text-xl font-bold text-slate-900">
+        <h3 className="font-headline text-xl font-semibold text-slate-900">
           {spec.info?.title ?? "OpenRPC Specification"}
         </h3>
         <p className="text-sm text-slate-600 mt-1">
           Version {spec.info?.version ?? "unknown"}
           {spec.openrpc ? ` • OpenRPC ${spec.openrpc}` : ""}
         </p>
-        {spec.info?.description ? <p className="text-sm text-slate-700 mt-3">{spec.info.description}</p> : null}
+        {spec.info?.description ? (
+          <p className="text-sm text-slate-700 mt-3">{spec.info.description}</p>
+        ) : null}
       </div>
 
       <div className="divide-y divide-slate-200">
@@ -165,16 +179,24 @@ export function OpenRpcRenderer({ specUrl }: OpenRpcRendererProps) {
             <summary className="cursor-pointer list-none px-5 py-4 hover:bg-slate-50">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="font-mono text-sm font-semibold text-[#239aaa]">{method.name}</div>
+                  <div className="font-mono text-sm font-semibold text-[#239aaa]">
+                    {method.name}
+                  </div>
                   {method.summary ? (
-                    <p className="text-sm text-slate-700 mt-1">{method.summary}</p>
+                    <p className="text-sm text-slate-700 mt-1">
+                      {method.summary}
+                    </p>
                   ) : null}
                 </div>
-                <span className="material-symbols-outlined text-slate-400">expand_more</span>
+                <span className="material-symbols-outlined text-slate-400">
+                  expand_more
+                </span>
               </div>
             </summary>
             <div className="px-5 pb-5 space-y-4">
-              {method.description ? <p className="text-sm text-slate-700">{method.description}</p> : null}
+              {method.description ? (
+                <p className="text-sm text-slate-700">{method.description}</p>
+              ) : null}
 
               {method.params?.length ? (
                 <section className="space-y-2">
@@ -189,7 +211,9 @@ export function OpenRpcRenderer({ specUrl }: OpenRpcRendererProps) {
 
               {method.result ? (
                 <section className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Result</h4>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Result
+                  </h4>
                   <pre className="text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 overflow-x-auto">
                     {prettyJson(method.result)}
                   </pre>
@@ -198,7 +222,9 @@ export function OpenRpcRenderer({ specUrl }: OpenRpcRendererProps) {
 
               {method.errors?.length ? (
                 <section className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Errors</h4>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Errors
+                  </h4>
                   <pre className="text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 overflow-x-auto">
                     {prettyJson(method.errors)}
                   </pre>

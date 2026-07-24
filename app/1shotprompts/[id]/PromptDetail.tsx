@@ -84,7 +84,9 @@ export function PromptDetail({ prompt, abi }: Props) {
           <a href="/1shotprompts" className="hover:text-[#239aaa]">
             1Shot Prompts
           </a>
-          <span className="material-symbols-outlined text-sm">chevron_right</span>
+          <span className="material-symbols-outlined text-sm">
+            chevron_right
+          </span>
           <span className="text-[#239aaa] font-semibold">{prompt.name}</span>
         </nav>
 
@@ -102,13 +104,13 @@ export function PromptDetail({ prompt, abi }: Props) {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-2xl font-headline font-black text-[#239aaa]">
+                <span className="text-2xl font-headline font-semibold text-[#239aaa]">
                   {prompt.name.substring(0, 2).toUpperCase()}
                 </span>
               )}
             </div>
             <div>
-              <h1 className="text-4xl md:text-5xl font-headline font-extrabold tracking-tight text-slate-900">
+              <h1 className="text-4xl md:text-5xl font-headline font-semibold text-slate-900">
                 {prompt.name}
               </h1>
               <div className="flex flex-wrap items-center gap-3 mt-3">
@@ -139,7 +141,9 @@ export function PromptDetail({ prompt, abi }: Props) {
                   )}
                   {chainInfo.name}
                   {chainInfo.isTestnet && (
-                    <span className="text-[10px] text-slate-400">· Testnet</span>
+                    <span className="text-[10px] text-slate-400">
+                      · Testnet
+                    </span>
                   )}
                 </span>
               </div>
@@ -193,7 +197,7 @@ export function PromptDetail({ prompt, abi }: Props) {
         <div className="grid grid-cols-12 gap-8 items-start">
           <aside className="col-span-12 lg:col-span-3 space-y-6 lg:sticky lg:top-28">
             <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4 px-2">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-4 px-2">
                 Contract tools
               </h3>
               <nav className="space-y-1">
@@ -276,7 +280,7 @@ export function PromptDetail({ prompt, abi }: Props) {
             <section className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h2 className="text-2xl font-headline font-bold text-slate-900">
+                  <h2 className="text-2xl font-headline font-semibold text-slate-900">
                     Contract Level Prompt
                   </h2>
                   <p className="text-slate-500 mt-1">
@@ -288,7 +292,8 @@ export function PromptDetail({ prompt, abi }: Props) {
                 </span>
               </div>
               <div className="rounded-xl p-6 bg-slate-50 border-l-4 border-[#239aaa] text-slate-700 leading-relaxed whitespace-pre-line">
-                {prompt.description || "No description provided for this contract."}
+                {prompt.description ||
+                  "No description provided for this contract."}
               </div>
             </section>
 
@@ -356,7 +361,7 @@ function FunctionDetail({ fn }: { fn: ContractFunctionDescription }) {
     <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="md:col-span-2 bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
         <div className="flex flex-wrap items-center gap-3 mb-5">
-          <h3 className="text-[#239aaa] font-headline font-bold text-2xl m-0">
+          <h3 className="text-[#239aaa] font-headline font-semibold text-2xl m-0">
             {fn.name}()
           </h3>
           <span
@@ -449,13 +454,7 @@ function ParamList({
   );
 }
 
-function AbiModal({
-  abi,
-  onClose,
-}: {
-  abi: unknown[];
-  onClose: () => void;
-}) {
+function AbiModal({ abi, onClose }: { abi: unknown[]; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
   const json = useMemo(() => JSON.stringify(abi, null, 2), [abi]);
 
@@ -480,7 +479,7 @@ function AbiModal({
       >
         <header className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div>
-            <h3 className="font-headline text-xl font-bold text-slate-900">
+            <h3 className="font-headline text-xl font-semibold text-slate-900">
               Contract ABI
             </h3>
             <p className="text-sm text-slate-500 mt-0.5">

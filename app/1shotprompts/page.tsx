@@ -84,16 +84,15 @@ export default async function PromptsGalleryPage() {
               </span>
               Curated Library
             </div>
-            <h1 className="font-headline text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 max-w-4xl">
+            <h1 className="font-headline text-5xl md:text-7xl font-semibold text-slate-900 mb-6 max-w-4xl">
               1Shot{" "}
               <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
                 Prompts
               </span>
             </h1>
             <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">
-              Smart Contracts with Context. Explore a library of annotated
-              smart contracts ready for your AI agents to build, deploy, and
-              interact.
+              Smart Contracts with Context. Explore a library of annotated smart
+              contracts ready for your AI agents to build, deploy, and interact.
             </p>
           </div>
         </section>

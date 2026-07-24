@@ -3,11 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { erc7715ProviderActions } from "@metamask/smart-accounts-kit/actions";
 import { decodeDelegations } from "@metamask/smart-accounts-kit/utils";
-import {
-  createWalletClient,
-  custom,
-  getAddress,
-} from "viem";
+import { createWalletClient, custom, getAddress } from "viem";
 import type { Address } from "viem";
 import { CopyCommandRow } from "./CopyCommandRow";
 import { CopyableTruncatedText } from "./CopyableTruncatedText";
@@ -40,7 +36,8 @@ import {
 } from "./relayerWalletUtils";
 import { useRelayerMetaMaskWallet } from "./useRelayerMetaMaskWallet";
 
-export const RELAYER_ESTIMATE_BODY_STORAGE_KEY = "relayerEstimateCommand:lastBody";
+export const RELAYER_ESTIMATE_BODY_STORAGE_KEY =
+  "relayerEstimateCommand:lastBody";
 export const RELAYER_ESTIMATE_BODY_EVENT = "relayer-estimate-body-updated";
 
 type EstimateMode = "single" | "multichain";
@@ -55,11 +52,17 @@ type EstimateResult = {
   paymentTokenAddress?: string;
 };
 
-function multichainEnvironmentMismatch(feeChainId: string, workChainId: string): boolean {
+function multichainEnvironmentMismatch(
+  feeChainId: string,
+  workChainId: string,
+): boolean {
   return isTestnetChain(feeChainId) !== isTestnetChain(workChainId);
 }
 
-function relayerUrlForMultichain(feeChainId: string, workChainId: string): string {
+function relayerUrlForMultichain(
+  feeChainId: string,
+  workChainId: string,
+): string {
   if (multichainEnvironmentMismatch(feeChainId, workChainId)) {
     throw new Error(
       "Multichain requires both chains on mainnet or both on testnet (Sepolia / Base Sepolia).",
@@ -68,7 +71,9 @@ function relayerUrlForMultichain(feeChainId: string, workChainId: string): strin
   return relayerUrlForChain(feeChainId);
 }
 
-function pickPreferredToken(tokens: CapabilityToken[]): CapabilityToken | undefined {
+function pickPreferredToken(
+  tokens: CapabilityToken[],
+): CapabilityToken | undefined {
   return (
     tokens.find((token) => token.symbol === "USDC") ??
     tokens.find((token) => token.symbol === "USDT") ??
@@ -76,7 +81,10 @@ function pickPreferredToken(tokens: CapabilityToken[]): CapabilityToken | undefi
   );
 }
 
-async function switchEthereumChain(provider: MetaMaskProvider, chainId: string): Promise<void> {
+async function switchEthereumChain(
+  provider: MetaMaskProvider,
+  chainId: string,
+): Promise<void> {
   try {
     await provider.request({
       method: "wallet_switchEthereumChain",
@@ -106,29 +114,35 @@ async function signErc20Delegation(args: {
     throw new Error("Wallet account unavailable after connect.");
   }
 
-  const walletClientWithPermissions = (walletClient as unknown as {
-    extend: (arg: unknown) => {
-      requestExecutionPermissions: (params: unknown[]) => Promise<Array<{ context?: `0x${string}` }>>;
-    };
-  }).extend(erc7715ProviderActions());
+  const walletClientWithPermissions = (
+    walletClient as unknown as {
+      extend: (arg: unknown) => {
+        requestExecutionPermissions: (
+          params: unknown[],
+        ) => Promise<Array<{ context?: `0x${string}` }>>;
+      };
+    }
+  ).extend(erc7715ProviderActions());
 
-  const granted = await walletClientWithPermissions.requestExecutionPermissions([
-    {
-      chainId: Number(args.chainId),
-      to: args.targetAddress,
-      permission: {
-        type: "erc20-token-periodic",
-        data: {
-          tokenAddress: args.tokenAddress,
-          periodAmount: args.periodAmount,
-          periodDuration: 86400,
-          justification: args.justification,
+  const granted = await walletClientWithPermissions.requestExecutionPermissions(
+    [
+      {
+        chainId: Number(args.chainId),
+        to: args.targetAddress,
+        permission: {
+          type: "erc20-token-periodic",
+          data: {
+            tokenAddress: args.tokenAddress,
+            periodAmount: args.periodAmount,
+            periodDuration: 86400,
+            justification: args.justification,
+          },
+          isAdjustmentAllowed: true,
         },
-        isAdjustmentAllowed: true,
+        expiry: Math.floor(Date.now() / 1000) + 3600,
       },
-      expiry: Math.floor(Date.now() / 1000) + 3600,
-    },
-  ]);
+    ],
+  );
   const permissionContext = granted[0]?.context;
   if (!permissionContext) {
     throw new Error("No permission context returned from wallet.");
@@ -141,7 +155,11 @@ async function signErc20Delegation(args: {
   return decoded.map((delegation) => toRelayerJson(delegation));
 }
 
-async function rpc<T>(url: string, method: string, params: unknown): Promise<T> {
+async function rpc<T>(
+  url: string,
+  method: string,
+  params: unknown,
+): Promise<T> {
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -165,7 +183,10 @@ function buildCurl(url: string, body: unknown): string {
   return `curl -X POST "${url}" -H "Content-Type: application/json" -d '${payload}' | jq`;
 }
 
-function formatEstimateFailureStatus(error: string, workChainId?: string): string {
+function formatEstimateFailureStatus(
+  error: string,
+  workChainId?: string,
+): string {
   if (error.includes("redeemDelegationsContractMethodId is not set")) {
     const chainMatch = error.match(/chain (\d+)/);
     const chainId = chainMatch?.[1] ?? workChainId ?? "unknown";
@@ -186,9 +207,16 @@ function tokenLogoForSymbol(symbol?: string): string | null {
 export function buildEstimateBodyFromSend(sendBody: {
   method: string;
   params: Record<string, unknown> | Array<Record<string, unknown>>;
-}): { method: string; params: Record<string, unknown> | Array<Record<string, unknown>> } {
+}): {
+  method: string;
+  params: Record<string, unknown> | Array<Record<string, unknown>>;
+} {
   const stripContext = (param: Record<string, unknown>) => {
-    const { context: _context, delegationSecret: _delegationSecret, ...rest } = param;
+    const {
+      context: _context,
+      delegationSecret: _delegationSecret,
+      ...rest
+    } = param;
     return rest;
   };
 
@@ -210,20 +238,29 @@ export function RelayerEstimateCommandRow() {
   const [chainId, setChainId] = useState("8453");
   const [workChainId, setWorkChainId] = useState("84532");
   const [tokens, setTokens] = useState<CapabilityToken[]>([]);
-  const [capabilities, setCapabilities] = useState<ChainCapabilities | null>(null);
+  const [capabilities, setCapabilities] = useState<ChainCapabilities | null>(
+    null,
+  );
   const [tokenAddress, setTokenAddress] = useState("");
   const [feeData, setFeeData] = useState<FeeData | null>(null);
   const [targetAddress, setTargetAddress] = useState<Address | null>(null);
   const [workTokens, setWorkTokens] = useState<CapabilityToken[]>([]);
-  const [workCapabilities, setWorkCapabilities] = useState<ChainCapabilities | null>(null);
+  const [workCapabilities, setWorkCapabilities] =
+    useState<ChainCapabilities | null>(null);
   const [workTokenAddress, setWorkTokenAddress] = useState("");
-  const [workTargetAddress, setWorkTargetAddress] = useState<Address | null>(null);
+  const [workTargetAddress, setWorkTargetAddress] = useState<Address | null>(
+    null,
+  );
   const [amount, setAmount] = useState("0.01");
   const [destination, setDestination] = useState("");
   const [curlCommand, setCurlCommand] = useState("");
-  const [estimateResult, setEstimateResult] = useState<EstimateResult | null>(null);
+  const [estimateResult, setEstimateResult] = useState<EstimateResult | null>(
+    null,
+  );
   const [signWorking, setSignWorking] = useState(false);
-  const [status, setStatus] = useState("Select a chain to load supported tokens.");
+  const [status, setStatus] = useState(
+    "Select a chain to load supported tokens.",
+  );
 
   const {
     walletAddress,
@@ -240,7 +277,9 @@ export function RelayerEstimateCommandRow() {
   const working = connectWorking || signWorking;
 
   const multichainEnvMismatch = useMemo(
-    () => mode === "multichain" && multichainEnvironmentMismatch(chainId, workChainId),
+    () =>
+      mode === "multichain" &&
+      multichainEnvironmentMismatch(chainId, workChainId),
     [mode, chainId, workChainId],
   );
 
@@ -252,7 +291,10 @@ export function RelayerEstimateCommandRow() {
     return relayerUrlForChain(chainId);
   }, [chainId, workChainId, mode, multichainEnvMismatch]);
   const feeRelayerUrl = useMemo(() => relayerUrlForChain(chainId), [chainId]);
-  const workRelayerUrl = useMemo(() => relayerUrlForChain(workChainId), [workChainId]);
+  const workRelayerUrl = useMemo(
+    () => relayerUrlForChain(workChainId),
+    [workChainId],
+  );
 
   const tokenOptions = useMemo<TokenSelectorOption[]>(
     () =>
@@ -283,11 +325,11 @@ export function RelayerEstimateCommandRow() {
       ? Boolean(isConnected && targetAddress && destination.trim())
       : Boolean(
           isConnected &&
-            targetAddress &&
-            workTargetAddress &&
-            tokenAddress &&
-            workTokenAddress &&
-            destination.trim(),
+          targetAddress &&
+          workTargetAddress &&
+          tokenAddress &&
+          workTokenAddress &&
+          destination.trim(),
         );
   const showSignButton =
     mode === "single"
@@ -389,13 +431,19 @@ export function RelayerEstimateCommandRow() {
     let cancelled = false;
     (async () => {
       try {
-        const nextFeeData = await rpc<FeeData>(feeRelayerUrl, "relayer_getFeeData", {
-          chainId,
-          token: tokenAddress,
-        });
+        const nextFeeData = await rpc<FeeData>(
+          feeRelayerUrl,
+          "relayer_getFeeData",
+          {
+            chainId,
+            token: tokenAddress,
+          },
+        );
         if (cancelled) return;
         setFeeData(nextFeeData);
-        setTargetAddress(nextFeeData.targetAddress ?? capabilities?.targetAddress ?? null);
+        setTargetAddress(
+          nextFeeData.targetAddress ?? capabilities?.targetAddress ?? null,
+        );
       } catch {
         if (!cancelled) {
           setFeeData(null);
@@ -414,7 +462,8 @@ export function RelayerEstimateCommandRow() {
   };
 
   const handleWalletError = (error: unknown) => {
-    const message = error instanceof Error ? error.message : "Signing or estimate failed.";
+    const message =
+      error instanceof Error ? error.message : "Signing or estimate failed.";
     if (
       message.includes("wallet_requestExecutionPermissions") &&
       (message.includes("does not exist") || message.includes("not available"))
@@ -447,7 +496,9 @@ export function RelayerEstimateCommandRow() {
       return;
     }
     if (accountMismatch) {
-      setStatus("MetaMask active account differs from connected account. Reconnect or switch accounts.");
+      setStatus(
+        "MetaMask active account differs from connected account. Reconnect or switch accounts.",
+      );
       return;
     }
     if (mode === "multichain" && multichainEnvMismatch) {
@@ -466,7 +517,9 @@ export function RelayerEstimateCommandRow() {
         return;
       }
       if (!feeData) {
-        setStatus("Fee quote missing. Select token again to refetch relayer_getFeeData.");
+        setStatus(
+          "Fee quote missing. Select token again to refetch relayer_getFeeData.",
+        );
         return;
       }
       if (!targetAddress) {
@@ -519,7 +572,10 @@ export function RelayerEstimateCommandRow() {
     }
   };
 
-  const onSignAndEstimateSingle = async (provider: MetaMaskProvider, walletAddress: Address) => {
+  const onSignAndEstimateSingle = async (
+    provider: MetaMaskProvider,
+    walletAddress: Address,
+  ) => {
     const token = capabilities!.tokens.find(
       (item) => item.address.toLowerCase() === tokenAddress.toLowerCase(),
     );
@@ -540,7 +596,8 @@ export function RelayerEstimateCommandRow() {
       targetAddress: targetAddress!,
       tokenAddress: token.address,
       periodAmount: maxTransferAmount,
-      justification: "Allow relayer fee payment and user-selected transfer amount.",
+      justification:
+        "Allow relayer fee payment and user-selected transfer amount.",
     });
 
     const executions = buildFeeAndWorkExecutions({
@@ -599,7 +656,9 @@ export function RelayerEstimateCommandRow() {
     if (!feeToken) throw new Error("Fee token not found in capabilities.");
     if (!workToken) throw new Error("Work token not found in capabilities.");
 
-    const feeDecimals = tokenDecimals(feeData!.token.decimals ?? feeToken.decimals);
+    const feeDecimals = tokenDecimals(
+      feeData!.token.decimals ?? feeToken.decimals,
+    );
     const workDecimals = tokenDecimals(workToken.decimals);
     const feeAmount = parseRelayerMinFee(feeData!.minFee, feeDecimals);
     const workAmount = parseUserTokenAmount(amount || "0", workDecimals);
@@ -678,13 +737,18 @@ export function RelayerEstimateCommandRow() {
         `Multichain estimate succeeded. Required payment: ${result.requiredPaymentAmount ?? "unknown"} token atoms.`,
       );
     } else {
-      setStatus(formatEstimateFailureStatus(result.error ?? "Unknown error", workChainId));
+      setStatus(
+        formatEstimateFailureStatus(
+          result.error ?? "Unknown error",
+          workChainId,
+        ),
+      );
     }
   };
 
   return (
     <section className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-4">
-      <h3 className="font-headline text-base font-bold text-slate-900">
+      <h3 className="font-headline text-base font-semibold text-slate-900">
         Example: Estimate Gas Abstracted Token Send
       </h3>
 
@@ -708,7 +772,9 @@ export function RelayerEstimateCommandRow() {
             <button
               type="button"
               onClick={onSignAndEstimate}
-              disabled={working || accountMismatch || !canSign || multichainEnvMismatch}
+              disabled={
+                working || accountMismatch || !canSign || multichainEnvMismatch
+              }
               className="rounded-lg bg-[#239aaa] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1d7f8d] disabled:opacity-60"
             >
               {signWorking ? "Working..." : "Sign & Estimate"}
@@ -747,8 +813,9 @@ export function RelayerEstimateCommandRow() {
 
       {accountMismatch && walletAddress ? (
         <p className="text-xs text-amber-700">
-          MetaMask active account differs from connected account ({formatShortAddress(walletAddress)}).
-          Switch accounts in MetaMask or click Reconnect.
+          MetaMask active account differs from connected account (
+          {formatShortAddress(walletAddress)}). Switch accounts in MetaMask or
+          click Reconnect.
         </p>
       ) : null}
 
@@ -762,26 +829,37 @@ export function RelayerEstimateCommandRow() {
 
       {multichainEnvMismatch ? (
         <p className="text-xs text-amber-700">
-          Fee and work chains must both be mainnet or both be testnet. Try Sepolia (11155111, fee) + Base Sepolia (84532, work).
+          Fee and work chains must both be mainnet or both be testnet. Try
+          Sepolia (11155111, fee) + Base Sepolia (84532, work).
         </p>
       ) : null}
 
       {mode === "multichain" && workChainId === "1" ? (
         <p className="text-xs text-slate-600">
-          Ethereum mainnet work-chain multichain estimate may be unavailable until the relayer registers{" "}
-          <code>redeemDelegations</code> gas pricing for chain 1. Use Sepolia + Base Sepolia to demo multichain estimate on dev.
+          Ethereum mainnet work-chain multichain estimate may be unavailable
+          until the relayer registers <code>redeemDelegations</code> gas pricing
+          for chain 1. Use Sepolia + Base Sepolia to demo multichain estimate on
+          dev.
         </p>
       ) : null}
 
-      {mode === "multichain" && isConnected && !accountMismatch && !multichainEnvMismatch ? (
+      {mode === "multichain" &&
+      isConnected &&
+      !accountMismatch &&
+      !multichainEnvMismatch ? (
         <p className="text-xs text-slate-600">
-          Signing requests two MetaMask permission prompts — one on the fee chain, then one on the work chain.
+          Signing requests two MetaMask permission prompts — one on the fee
+          chain, then one on the work chain.
         </p>
       ) : null}
 
       {mode === "single" ? (
         <div className="grid gap-3 md:grid-cols-[1fr_1fr_180px]">
-          <ChainSelector value={chainId} options={RELAYER_CHAIN_OPTIONS} onChange={setChainId} />
+          <ChainSelector
+            value={chainId}
+            options={RELAYER_CHAIN_OPTIONS}
+            onChange={setChainId}
+          />
           <TokenSelector
             value={tokenAddress}
             options={tokenOptions}
@@ -815,7 +893,9 @@ export function RelayerEstimateCommandRow() {
                 options={tokenOptions}
                 onChange={setTokenAddress}
                 label="Fee token"
-                placeholder={tokens.length ? "Select token" : "Loading tokens..."}
+                placeholder={
+                  tokens.length ? "Select token" : "Loading tokens..."
+                }
               />
             </div>
           </div>
@@ -835,7 +915,9 @@ export function RelayerEstimateCommandRow() {
                 options={workTokenOptions}
                 onChange={setWorkTokenAddress}
                 label="Work token"
-                placeholder={workTokens.length ? "Select token" : "Loading tokens..."}
+                placeholder={
+                  workTokens.length ? "Select token" : "Loading tokens..."
+                }
               />
               <label className="space-y-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 Amount
@@ -901,7 +983,9 @@ export function RelayerEstimateCommandRow() {
         </div>
       ) : null}
 
-      <p className="min-w-0 max-w-full break-all text-sm text-slate-600">{status}</p>
+      <p className="min-w-0 max-w-full break-all text-sm text-slate-600">
+        {status}
+      </p>
       <p className="min-w-0 max-w-full break-all text-xs text-slate-500">
         Relayer endpoint: <code>{relayerUrl}</code>
         {mode === "single" && feeData?.gasPrice ? (
@@ -925,9 +1009,9 @@ export function RelayerEstimateCommandRow() {
         {mode === "multichain" ? (
           <>
             {" "}
-            · Fee delegation <code>to</code>: <code>{targetAddress ?? "…"}</code>
-            {" "}
-            · Work delegation <code>to</code>: <code>{workTargetAddress ?? "…"}</code>
+            · Fee delegation <code>to</code>:{" "}
+            <code>{targetAddress ?? "…"}</code> · Work delegation{" "}
+            <code>to</code>: <code>{workTargetAddress ?? "…"}</code>
           </>
         ) : null}
         {feeData?.feeCollector ? (
@@ -948,14 +1032,18 @@ export function RelayerEstimateCommandRow() {
       ) : null}
 
       {curlCommand ? (
-        <CopyCommandRow label="Estimate transaction fee" command={curlCommand} />
+        <CopyCommandRow
+          label="Estimate transaction fee"
+          command={curlCommand}
+        />
       ) : (
         <div className="rounded-xl border border-slate-200 bg-slate-900 p-4 text-slate-400">
           <p className="text-[11px] uppercase tracking-wider text-slate-500">
             Estimate transaction fee
           </p>
           <code className="mt-2 block text-sm">
-            Connect, sign a delegation, and run estimate to generate the curl command.
+            Connect, sign a delegation, and run estimate to generate the curl
+            command.
           </code>
         </div>
       )}
