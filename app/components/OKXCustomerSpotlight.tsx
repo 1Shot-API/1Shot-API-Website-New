@@ -43,13 +43,13 @@ export function OKXCustomerSpotlight() {
 
             {/* Title & body */}
             <div className="mb-8 pr-14">
-              <h3 className="font-headline text-xl md:text-2xl lg:text-3xl font-extrabold text-slate-900 mb-4 leading-tight tracking-tight">
+              <h3 className="font-headline text-xl md:text-2xl lg:text-3xl font-semibold text-slate-900 mb-4 leading-tight">
                 From EIP to 3M Users — How OKX Wallet Launched the Gas Station
               </h3>
               <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
-                OKX Wallet partnered with 1Shot API on their new EIP-7702 wallet standard
-                to enable multi-chain gas abstraction, letting users pay for
-                transactions in the most popular stablecoins.
+                OKX Wallet partnered with 1Shot API on their new EIP-7702 wallet
+                standard to enable multi-chain gas abstraction, letting users
+                pay for transactions in the most popular stablecoins.
               </p>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Powered by our{" "}
@@ -78,7 +78,7 @@ export function OKXCustomerSpotlight() {
                     className="text-[#239aaa] text-[16px]"
                   />
                 </span>
-                <span className="text-slate-900 font-headline font-bold text-sm">
+                <span className="text-slate-900 font-headline font-semibold text-sm">
                   Gas Abstraction
                 </span>
               </div>
@@ -99,7 +99,7 @@ export function OKXCustomerSpotlight() {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <div className="font-headline text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
+      <div className="font-headline text-xl md:text-2xl font-semibold text-slate-900">
         {value}
       </div>
       <div className="text-[11px] md:text-xs text-slate-500 mt-1 leading-tight">

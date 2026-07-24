@@ -2,11 +2,7 @@ import { HexColorPicker } from "react-colorful";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "./ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
 function normalizeHex(value: string): string | null {
   const trimmed = value.trim();

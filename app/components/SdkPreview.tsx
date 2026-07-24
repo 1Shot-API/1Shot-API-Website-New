@@ -180,10 +180,7 @@ const mcpLines: Line[] = [
   },
   {
     n: "11",
-    parts: [
-      { text: "\u00a0\u00a0" },
-      { text: "}", color: "text-white" },
-    ],
+    parts: [{ text: "\u00a0\u00a0" }, { text: "}", color: "text-white" }],
   },
   { n: "12", parts: [{ text: "}", color: "text-white" }] },
 ];
@@ -204,7 +201,7 @@ export function SdkPreview() {
       <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-100/30 blur-[100px] rounded-full -mr-48 -mt-48" />
       <div className="grid lg:grid-cols-2 gap-20 items-center">
         <div>
-          <h2 className="text-4xl font-extrabold text-slate-900 mb-8 font-headline">
+          <h2 className="text-4xl font-semibold text-slate-900 mb-8 font-headline">
             Developer Experience <br /> redefined.
           </h2>
           <p className="text-slate-600 mb-10 text-lg leading-relaxed">
@@ -288,7 +285,9 @@ export function SdkPreview() {
                         : "text-slate-400 hover:text-slate-200"
                     }`}
                   >
-                    <span className="sm:hidden">{tab.shortLabel ?? tab.label}</span>
+                    <span className="sm:hidden">
+                      {tab.shortLabel ?? tab.label}
+                    </span>
                     <span className="hidden sm:inline">{tab.label}</span>
                   </button>
                 );

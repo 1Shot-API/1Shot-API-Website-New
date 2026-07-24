@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "namefi-agent-native-domain";
@@ -70,8 +75,18 @@ export default function NamefiAgentNativeDomainPostPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title, item: absoluteUrl(PATH) },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: absoluteUrl(PATH),
+      },
     ],
   };
 
@@ -85,7 +100,7 @@ export default function NamefiAgentNativeDomainPostPage() {
             <p className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               {post.category ?? "Blog"}
             </p>
-            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4 leading-tight">
               Powering Namefi&apos;s Agent-Native Domain Registry: Autonomous
               Domain Management with x402 and SIWE
             </h1>
@@ -135,7 +150,7 @@ export default function NamefiAgentNativeDomainPostPage() {
 
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Overview
               </h2>
               <p>
@@ -157,7 +172,7 @@ export default function NamefiAgentNativeDomainPostPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The Challenge: Giving Agents Ownership
               </h2>
               <p>
@@ -183,19 +198,19 @@ export default function NamefiAgentNativeDomainPostPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What 1Shot API Provided
               </h2>
 
-              <h3 className="font-headline text-lg font-bold text-slate-900 pt-1">
+              <h3 className="font-headline text-lg font-semibold text-slate-900 pt-1">
                 x402 Payment Facilitation
               </h3>
               <p>
                 1Shot API&apos;s x402 facilitator handles stablecoin payments on
                 Base using the emerging x402 payment standard, enabling agents
-                to purchase domain names using USDC without any
-                human-initiated transaction flow. Three details made this the
-                right fit for Namefi:
+                to purchase domain names using USDC without any human-initiated
+                transaction flow. Three details made this the right fit for
+                Namefi:
               </p>
               <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
                 <li>
@@ -209,8 +224,8 @@ export default function NamefiAgentNativeDomainPostPage() {
                   <strong className="text-slate-900">
                     EIP-1271 smart contract signature compatibility
                   </strong>{" "}
-                  — agents operating through smart contract accounts can sign and
-                  authorize payments natively, without EOA workarounds
+                  — agents operating through smart contract accounts can sign
+                  and authorize payments natively, without EOA workarounds
                 </li>
                 <li>
                   <strong className="text-slate-900">
@@ -218,13 +233,13 @@ export default function NamefiAgentNativeDomainPostPage() {
                   </strong>{" "}
                   — 1Shot API simulates payments via static calls before
                   checkout, so transactions from smart contract accounts pass
-                  pre-checkout validation without reverting on-chain. This is the
-                  difference between an agent that can reliably transact and one
-                  that fails unpredictably at the last step.
+                  pre-checkout validation without reverting on-chain. This is
+                  the difference between an agent that can reliably transact and
+                  one that fails unpredictably at the last step.
                 </li>
               </ul>
 
-              <h3 className="font-headline text-lg font-bold text-slate-900 pt-2">
+              <h3 className="font-headline text-lg font-semibold text-slate-900 pt-2">
                 Sign In With Ethereum (SIWE) for DNS Management
               </h3>
               <p>
@@ -239,7 +254,7 @@ export default function NamefiAgentNativeDomainPostPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Agents Buy Their Own Domains, End-to-End
               </h2>
               <p>
@@ -259,19 +274,19 @@ export default function NamefiAgentNativeDomainPostPage() {
                 login to a DNS management interface.
               </p>
               <p>
-                The video shows this isn&apos;t a future
-                capability; it actually works today.
+                The video shows this isn&apos;t a future capability; it actually
+                works today.
               </p>
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 A New Category: The Agent-Native Registrar
               </h2>
               <p>
-                With x402 payments and SIWE-based DNS management live, Namefi
-                is now the first and only agent-native domain name registrar on
-                the market. Agents can handle every aspect of domain ownership
+                With x402 payments and SIWE-based DNS management live, Namefi is
+                now the first and only agent-native domain name registrar on the
+                market. Agents can handle every aspect of domain ownership
                 autonomously — acquisition, payment, and configuration — closing
                 the loop on a workflow that previously required human
                 intervention at every step.

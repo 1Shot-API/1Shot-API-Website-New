@@ -8,7 +8,10 @@ export function AppHeader() {
       <div className="flex h-14 items-center gap-3 px-4">
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mr-1 h-5" />
-        <Link href="/solutions/1shot-wallet" className="flex items-center gap-2.5 no-underline">
+        <Link
+          href="/solutions/1shot-wallet"
+          className="flex items-center gap-2.5 no-underline"
+        >
           <img
             src="/1Shot-Icon-New.svg"
             alt=""
@@ -17,7 +20,7 @@ export function AppHeader() {
             className="size-7"
           />
           <div className="leading-tight">
-            <p className="font-heading text-primary text-lg font-extrabold tracking-tighter">
+            <p className="font-heading text-primary text-lg font-semibold">
               1Shot Wallet
             </p>
             <p className="text-muted-foreground text-[0.7rem] font-medium tracking-wide uppercase">

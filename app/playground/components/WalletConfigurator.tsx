@@ -307,9 +307,7 @@ export function WalletConfigurator({
                   id="select-network-cancel"
                   label="Select network cancel"
                   value={form.selectNetworkCancelLabel}
-                  onChange={(value) =>
-                    patch("selectNetworkCancelLabel", value)
-                  }
+                  onChange={(value) => patch("selectNetworkCancelLabel", value)}
                 />
                 <TextField
                   id="copy-address-label"
@@ -327,9 +325,7 @@ export function WalletConfigurator({
                   id="address-copy-failed-label"
                   label="Address copy failed"
                   value={form.addressCopyFailedLabel}
-                  onChange={(value) =>
-                    patch("addressCopyFailedLabel", value)
-                  }
+                  onChange={(value) => patch("addressCopyFailedLabel", value)}
                 />
               </AccordionContent>
             </AccordionItem>
@@ -697,17 +693,13 @@ export function WalletConfigurator({
                   id="passkey-prompt-unlock-title"
                   label="Passkey unlock title"
                   value={form.passkeyPromptUnlockTitle}
-                  onChange={(value) =>
-                    patch("passkeyPromptUnlockTitle", value)
-                  }
+                  onChange={(value) => patch("passkeyPromptUnlockTitle", value)}
                 />
                 <TextField
                   id="passkey-prompt-create-title"
                   label="Passkey create title"
                   value={form.passkeyPromptCreateTitle}
-                  onChange={(value) =>
-                    patch("passkeyPromptCreateTitle", value)
-                  }
+                  onChange={(value) => patch("passkeyPromptCreateTitle", value)}
                 />
                 <TextField
                   id="passkey-prompt-sign-title"
@@ -743,9 +735,7 @@ export function WalletConfigurator({
                   id="passkey-prompt-backup-title"
                   label="Passkey backup title"
                   value={form.passkeyPromptBackupTitle}
-                  onChange={(value) =>
-                    patch("passkeyPromptBackupTitle", value)
-                  }
+                  onChange={(value) => patch("passkeyPromptBackupTitle", value)}
                 />
               </AccordionContent>
             </AccordionItem>

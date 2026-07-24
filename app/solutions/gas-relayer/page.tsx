@@ -76,8 +76,18 @@ const BREADCRUMB_JSONLD = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
-    { "@type": "ListItem", position: 3, name: "Permissionless Gas Abstraction Relayer", item: absoluteUrl(PATH) },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Solutions",
+      item: `${SITE_URL}/#solutions`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Permissionless Gas Abstraction Relayer",
+      item: absoluteUrl(PATH),
+    },
   ],
 };
 
@@ -127,7 +137,7 @@ function HeroSection() {
               <Icon name="local_gas_station" className="text-sm" />
               Permissionless Gas Abstraction
             </div>
-            <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] max-w-4xl">
+            <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] max-w-4xl">
               Permissionless gas{" "}
               <span className="whitespace-nowrap">abstraction</span> for{" "}
               <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
@@ -136,8 +146,8 @@ function HeroSection() {
               .
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl min-w-0 [overflow-wrap:anywhere]">
-              No API keys, no sdk, no paymasters, and no business signup. Fully permissionless and
-              100% non-custodial. Agent ready out-of-the-box.
+              No API keys, no sdk, no paymasters, and no business signup. Fully
+              permissionless and 100% non-custodial. Agent ready out-of-the-box.
             </p>
             <div className="flex w-full min-w-0 mb-8 max-w-full">
               <InstallCommand
@@ -207,7 +217,10 @@ function HeroRelayerFlowCard() {
               </div>
             </div>
             <div className="flex justify-center">
-              <Icon name="arrow_forward" className="text-[18px] text-slate-500" />
+              <Icon
+                name="arrow_forward"
+                className="text-[18px] text-slate-500"
+              />
             </div>
             <div className="w-full min-w-0 rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d] [overflow-wrap:anywhere]">
               relayer_getFeeData
@@ -229,7 +242,10 @@ function HeroRelayerFlowCard() {
               Agent
             </div>
             <div className="flex justify-center">
-              <Icon name="arrow_forward" className="text-[18px] text-slate-500" />
+              <Icon
+                name="arrow_forward"
+                className="text-[18px] text-slate-500"
+              />
             </div>
             <div className="w-full min-w-0 rounded-lg border-2 border-[#239aaa] bg-cyan-50 px-3 py-2 text-center text-xs sm:text-sm font-bold text-[#1d7f8d] [overflow-wrap:anywhere]">
               relayer_send7710Transaction
@@ -296,14 +312,14 @@ function PillarsSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Why teams choose it
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             The simplest path from &ldquo;user has no ETH&rdquo; to
             &ldquo;transaction confirmed&rdquo;
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Permissionless gas abstraction and intent execution built around wallet standards that
-            are already shipping — EIP-7702, EIP-7710, and EIP-7715 — with the
-            operational rigor to run in production.
+            Permissionless gas abstraction and intent execution built around
+            wallet standards that are already shipping — EIP-7702, EIP-7710, and
+            EIP-7715 — with the operational rigor to run in production.
           </p>
         </div>
 
@@ -316,7 +332,7 @@ function PillarsSection() {
               <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-5">
                 <Icon name={p.icon} className="text-[22px]" />
               </div>
-              <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+              <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
                 {p.title}
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">{p.body}</p>
@@ -338,14 +354,15 @@ function VisualSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             How a sponsored transaction flows
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             The account abstraction endgame.
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
             Save your team and your users money by upgrading to a smart account
             with EIP-7702. Your user grants an EIP-7710 permission scoped to
             your app from an EIP-7715 enabled wallet. Give the signed permission
-            context to an agent and it can execute transactions on behalf of the user.
+            context to an agent and it can execute transactions on behalf of the
+            user.
           </p>
           <ul className="grid gap-3">
             {[
@@ -386,14 +403,14 @@ function CrossNetworkStablecoinSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Any stablecoin. Any network.
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             Let users pay for transactions in stablecoins they already have
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
             Your users pick the token they want to pay with — USDC, USDT, USDG,
-            etc. We bridge, swap, and settle the gas fee under the hood,
-            even when the transaction is executing on a different
-            network than the payment token sits on.
+            etc. We bridge, swap, and settle the gas fee under the hood, even
+            when the transaction is executing on a different network than the
+            payment token sits on.
           </p>
           <ul className="grid gap-3">
             {[
@@ -428,9 +445,9 @@ function PrfComboSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Better together
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
-            Pair with the 1Shot Wallet for non-custodial stablecoin
-            payments in minutes
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
+            Pair with the 1Shot Wallet for non-custodial stablecoin payments in
+            minutes
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
             Combine the relayer with our passkey-derived, XSS-hardened wallet
@@ -481,13 +498,15 @@ function PricingSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Pricing
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Transparent relayer pricing with no surprises
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-            Many providers tax growth with MAU-based pricing, charging you for users even when they do not transact.
-            1Shot only charges when a transaction is confirmed: flat $0.01 gas fee for any transaction payload under
-            $0.01, and a 20% gas premium when the gas fee is over $0.01. No other charges or hidden fees.
+            Many providers tax growth with MAU-based pricing, charging you for
+            users even when they do not transact. 1Shot only charges when a
+            transaction is confirmed: flat $0.01 gas fee for any transaction
+            payload under $0.01, and a 20% gas premium when the gas fee is over
+            $0.01. No other charges or hidden fees.
           </p>
         </div>
 
@@ -496,16 +515,24 @@ function PricingSection() {
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-50 text-[#1d7f8d] text-xs font-bold uppercase tracking-wider mb-4">
               Under $0.01 gas
             </div>
-            <div className="font-headline text-3xl font-extrabold tracking-tight text-slate-900 mb-2">$0.01</div>
-            <p className="text-slate-600">Flat fee per transaction. Great for batching.</p>
+            <div className="font-headline text-3xl font-semibold text-slate-900 mb-2">
+              $0.01
+            </div>
+            <p className="text-slate-600">
+              Flat fee per transaction. Great for batching.
+            </p>
           </div>
 
           <div className="rounded-2xl border border-cyan-100 bg-white p-6">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-50 text-[#1d7f8d] text-xs font-bold uppercase tracking-wider mb-4">
               Over $0.01 gas
             </div>
-            <div className="font-headline text-3xl font-extrabold tracking-tight text-slate-900 mb-2">20%</div>
-            <p className="text-slate-600">Premium applied to the network gas cost.</p>
+            <div className="font-headline text-3xl font-semibold text-slate-900 mb-2">
+              20%
+            </div>
+            <p className="text-slate-600">
+              Premium applied to the network gas cost.
+            </p>
           </div>
         </div>
       </div>
@@ -543,11 +570,12 @@ function CompatibilitySection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Works out of the box
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Compatible with industry tested smart account wallets
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Built on open standards. Contact us at info@1shotapi.com about adding your wallet standard to the relayer.
+            Built on open standards. Contact us at info@1shotapi.com about
+            adding your wallet standard to the relayer.
           </p>
         </div>
 
@@ -581,7 +609,7 @@ function CompatibilitySection() {
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-headline text-base font-bold text-slate-900">
+                  <div className="font-headline text-base font-semibold text-slate-900">
                     {w.name}
                   </div>
                   <div className="text-sm text-slate-500 truncate">{w.tag}</div>
@@ -633,12 +661,15 @@ function CtaSection() {
           <Icon name="local_gas_station" className="text-sm" />
           Start sponsoring
         </div>
-        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
+        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
           Give agents an intent, not your keys.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
-          Point at <span className="font-mono text-cyan-300">relayer.1shotapi.com/relayers</span>,
-          provide a delegation, and start executing.
+          Point at{" "}
+          <span className="font-mono text-cyan-300">
+            relayer.1shotapi.com/relayers
+          </span>
+          , provide a delegation, and start executing.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link

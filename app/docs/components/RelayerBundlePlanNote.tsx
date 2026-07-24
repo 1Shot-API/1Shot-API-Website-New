@@ -41,7 +41,9 @@ export function RelayerBundlePlanNote({
   const plan = useMemo(() => {
     if (!targetAddress || !tokenAddress) return null;
     try {
-      const decimals = tokenDecimals(tokenDecimalsRaw ?? feeData?.token.decimals ?? 6);
+      const decimals = tokenDecimals(
+        tokenDecimalsRaw ?? feeData?.token.decimals ?? 6,
+      );
       if (variant === "fee") {
         if (!feeData) return null;
         const feeCollector = resolveFeeCollector(feeData, capabilities);
@@ -90,7 +92,9 @@ export function RelayerBundlePlanNote({
 
   if (!plan) return null;
 
-  const decimals = tokenDecimals(tokenDecimalsRaw ?? feeData?.token.decimals ?? 6);
+  const decimals = tokenDecimals(
+    tokenDecimalsRaw ?? feeData?.token.decimals ?? 6,
+  );
   const feeLabel = formatUnits(plan.feeAmount, decimals);
   const workLabel = formatUnits(plan.workAmount, decimals);
 
@@ -104,19 +108,24 @@ export function RelayerBundlePlanNote({
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 space-y-3">
-      <p className="font-semibold text-slate-900">{heading ?? "How addresses are used"}</p>
+      <p className="font-semibold text-slate-900">
+        {heading ?? "How addresses are used"}
+      </p>
       {variant === "combined" ? (
         <p className="text-slate-600">
           MetaMask shows <code>{plan.delegationTo}</code> because the{" "}
-          <strong className="text-slate-800">delegation is granted to the relayer</strong> (
-          <code>targetAddress</code>). That is not the fee payment destination. The relayer redeems
-          your permission and runs two separate token transfers on-chain.
+          <strong className="text-slate-800">
+            delegation is granted to the relayer
+          </strong>{" "}
+          (<code>targetAddress</code>). That is not the fee payment destination.
+          The relayer redeems your permission and runs two separate token
+          transfers on-chain.
         </p>
       ) : (
         <p className="text-slate-600">
-          MetaMask shows <code>{plan.delegationTo}</code> as the delegation recipient (
-          <code>targetAddress</code>) for this chain. The on-chain execution is a single ERC-20
-          transfer scoped to this permission.
+          MetaMask shows <code>{plan.delegationTo}</code> as the delegation
+          recipient (<code>targetAddress</code>) for this chain. The on-chain
+          execution is a single ERC-20 transfer scoped to this permission.
         </p>
       )}
       <ul className="list-disc space-y-2 pl-5 marker:text-[#239aaa]">
@@ -128,14 +137,17 @@ export function RelayerBundlePlanNote({
         {variant !== "work" && plan.feeRecipient ? (
           <li className="break-all">
             <strong className="text-slate-900">Fee transfer to</strong> (
-            <code>feeCollector</code>): <code>{plan.feeRecipient}</code> · {feeLabel} tokens
-            {feeData && !feeMatchesCollector ? " (expected feeCollector mismatch)" : null}
+            <code>feeCollector</code>): <code>{plan.feeRecipient}</code> ·{" "}
+            {feeLabel} tokens
+            {feeData && !feeMatchesCollector
+              ? " (expected feeCollector mismatch)"
+              : null}
           </li>
         ) : null}
         {variant !== "fee" && plan.workRecipient ? (
           <li className="break-all">
-            <strong className="text-slate-900">Work transfer to</strong> (your destination):{" "}
-            <code>{plan.workRecipient}</code> · {workLabel} tokens
+            <strong className="text-slate-900">Work transfer to</strong> (your
+            destination): <code>{plan.workRecipient}</code> · {workLabel} tokens
           </li>
         ) : null}
       </ul>

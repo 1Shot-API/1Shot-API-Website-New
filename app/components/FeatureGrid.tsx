@@ -51,12 +51,12 @@ export function FeatureGrid() {
   return (
     <section id="features" className="py-32 px-8 max-w-7xl mx-auto">
       <div className="text-center mb-20">
-        <h2 className="text-4xl font-extrabold text-slate-900 mb-4 font-headline">
+        <h2 className="text-4xl font-semibold text-slate-900 mb-4 font-headline">
           Engineered for Performance
         </h2>
         <p className="text-slate-500 max-w-2xl mx-auto text-lg">
-          The full-stack platform for building sovereign agents, smart wallets, neobanks,
-          and unstoppable money flows.
+          The full-stack platform for building sovereign agents, smart wallets,
+          neobanks, and unstoppable money flows.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
@@ -94,7 +94,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
             className={`text-[#239aaa] ${iconTextSize}`}
           />
         </div>
-        <h3 className={`${titleSize} font-bold text-slate-900`}>
+        <h3 className={`${titleSize} font-semibold text-slate-900`}>
           {feature.title}
         </h3>
         <p className={`${bodySize} text-slate-500 leading-relaxed`}>

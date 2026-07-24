@@ -10,6 +10,8 @@ export default defineConfig({
   // Access-Control-* (including Allow-Private-Network) themselves.
   server: {
     cors: false,
+    // Local dev via ngrok (vinext dev): Vite blocks unknown Host headers by default.
+    allowedHosts: [".ngrok-free.dev", ".ngrok-free.app", ".ngrok.io", ".ngrok.app"],
   },
   plugins: [
     tailwindcss(),

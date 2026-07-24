@@ -45,9 +45,8 @@ export function PromptsGallery({
   const [selectedChain, setSelectedChain] = useState<string>("All");
   const [selectedTag, setSelectedTag] = useState<string>("All");
   const [page, setPage] = useState(1);
-  const [prompts, setPrompts] = useState<ContractDescriptionModel[]>(
-    initialPrompts,
-  );
+  const [prompts, setPrompts] =
+    useState<ContractDescriptionModel[]>(initialPrompts);
   const [total, setTotal] = useState<number | undefined>(initialTotal);
   const [isFetching, setIsFetching] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -118,9 +117,7 @@ export function PromptsGallery({
     if (tagOptions.length) return tagOptions;
     const seen = new Map<string, number>();
     [...initialPrompts, ...prompts].forEach((p) => {
-      (p.tags ?? []).forEach((t) =>
-        seen.set(t, (seen.get(t) ?? 0) + 1),
-      );
+      (p.tags ?? []).forEach((t) => seen.set(t, (seen.get(t) ?? 0) + 1));
     });
     return Array.from(seen.entries())
       .sort((a, b) => b[1] - a[1])
@@ -132,7 +129,8 @@ export function PromptsGallery({
       ? page * PROMPTS_PAGE_SIZE < total
       : prompts.length === PROMPTS_PAGE_SIZE;
   const hasPrev = page > 1;
-  const startIdx = prompts.length === 0 ? 0 : (page - 1) * PROMPTS_PAGE_SIZE + 1;
+  const startIdx =
+    prompts.length === 0 ? 0 : (page - 1) * PROMPTS_PAGE_SIZE + 1;
   const endIdx = (page - 1) * PROMPTS_PAGE_SIZE + prompts.length;
 
   const goToPage = (next: number) => {
@@ -201,7 +199,7 @@ export function PromptsGallery({
         <div className="max-w-7xl mx-auto">
           {error ? (
             <div className="text-center py-20 px-6 text-rose-600">
-              <h3 className="text-2xl font-bold mb-2">
+              <h3 className="text-2xl font-semibold mb-2">
                 Failed to load prompts
               </h3>
               <p>{error}</p>
@@ -214,7 +212,7 @@ export function PromptsGallery({
             </div>
           ) : prompts.length === 0 ? (
             <div className="text-center py-20 px-6">
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">
+              <h3 className="text-2xl font-semibold text-slate-900 mb-2">
                 No prompts found
               </h3>
               <p className="text-slate-600">
@@ -245,7 +243,8 @@ export function PromptsGallery({
                     </span>
                     {typeof total === "number" ? (
                       <>
-                        {" "}of{" "}
+                        {" "}
+                        of{" "}
                         <span className="font-bold text-slate-700">
                           {total}
                         </span>
@@ -469,7 +468,7 @@ function PromptCard({ prompt }: { prompt: ContractDescriptionModel }) {
           </span>
         </div>
       </div>
-      <h3 className="font-headline text-xl font-bold text-slate-900 mb-2 group-hover:text-[#239aaa] transition-colors line-clamp-2">
+      <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2 group-hover:text-[#239aaa] transition-colors line-clamp-2">
         {prompt.name}
       </h3>
       <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">

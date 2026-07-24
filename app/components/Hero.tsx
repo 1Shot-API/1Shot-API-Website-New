@@ -10,14 +10,14 @@ export function Hero() {
     <section className="relative min-h-[85vh] flex items-center px-8 max-w-7xl mx-auto hero-gradient">
       <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
         <div className="z-10">
-          <h1 className="text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-slate-900 mb-8 font-headline">
+          <h1 className="text-6xl md:text-7xl font-semibold leading-[1.05] text-slate-900 mb-8 font-headline">
             Smart Tools for <br />
             <span className="text-gradient">Smart Money</span>
           </h1>
           <p className="text-lg text-slate-600 max-w-lg mb-12 leading-relaxed font-body">
-          Gas abstraction is table stakes. 1Shot provides the embedded wallet
-          and intent execution infrastructure to build onchain products that act,
-          not apps that wait.
+            Gas abstraction is table stakes. 1Shot provides the embedded wallet
+            and intent execution infrastructure to build onchain products that
+            act, not apps that wait.
           </p>
           <div className="flex flex-wrap gap-5">
             <button

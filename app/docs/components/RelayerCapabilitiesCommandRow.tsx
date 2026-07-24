@@ -3,10 +3,7 @@
 import { useMemo, useState } from "react";
 import { CopyCommandRow } from "./CopyCommandRow";
 import { ChainSelector } from "./ChainSelector";
-import {
-  RELAYER_CHAIN_OPTIONS,
-  relayerUrlForChain,
-} from "../lib/relayer-env";
+import { RELAYER_CHAIN_OPTIONS, relayerUrlForChain } from "../lib/relayer-env";
 
 function buildCapabilitiesCurl(chainId: string): string {
   const url = relayerUrlForChain(chainId);
@@ -22,7 +19,11 @@ export function RelayerCapabilitiesCommandRow() {
   return (
     <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
       <div className="max-w-[340px]">
-        <ChainSelector value={chainId} options={RELAYER_CHAIN_OPTIONS} onChange={setChainId} />
+        <ChainSelector
+          value={chainId}
+          options={RELAYER_CHAIN_OPTIONS}
+          onChange={setChainId}
+        />
       </div>
       <p className="text-xs text-slate-500">
         Relayer endpoint: <code>{relayerUrl}</code>

@@ -24,7 +24,10 @@ export function TokenSelector({
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const selectedOption = useMemo(
-    () => options.find((option) => option.id.toLowerCase() === value.toLowerCase()) ?? null,
+    () =>
+      options.find(
+        (option) => option.id.toLowerCase() === value.toLowerCase(),
+      ) ?? null,
     [options, value],
   );
 

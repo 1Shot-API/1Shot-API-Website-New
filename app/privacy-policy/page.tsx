@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
             <div className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa] mb-3">
               Legal
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-headline mb-4">
+            <h1 className="text-4xl md:text-5xl font-semibold text-slate-900 font-headline mb-4">
               1Shot API, Inc. Privacy Policy
             </h1>
             <p className="text-sm text-slate-500">
@@ -82,9 +82,9 @@ export default function PrivacyPolicyPage() {
             <p>
               1Shot API is a developer infrastructure company. We design the
               Services to process only the information reasonably necessary to
-              operate a reliable onchain automation and payments platform. We
-              do not sell personal information or share personal information
-              with third parties for their independent marketing purposes.
+              operate a reliable onchain automation and payments platform. We do
+              not sell personal information or share personal information with
+              third parties for their independent marketing purposes.
             </p>
             <p>
               If you have questions, contact us at{" "}
@@ -100,9 +100,7 @@ export default function PrivacyPolicyPage() {
             <Section title="1. Overview" />
             <Subsection title="1.1 Audience and Scope" />
             <ul className="list-disc pl-6 space-y-2">
-              <li>
-                1Shot API is aimed at developers and businesses.
-              </li>
+              <li>1Shot API is aimed at developers and businesses.</li>
               <li>
                 1ShotPay is aimed at consumers and also may be used by
                 merchants, creators, and other payees to request or receive
@@ -136,9 +134,8 @@ export default function PrivacyPolicyPage() {
 
             <Section title="2. Information We Collect" />
             <p>
-              The information we collect depends on whether you are using
-              1Shot API (developer product), 1ShotPay (consumer product), or
-              both.
+              The information we collect depends on whether you are using 1Shot
+              API (developer product), 1ShotPay (consumer product), or both.
             </p>
 
             <Subsection title="2.1 Account and Contact Information" />
@@ -165,8 +162,8 @@ export default function PrivacyPolicyPage() {
             <p>
               If password-based login is used, we store a hashed version of the
               password, not the plain text. When single sign-on is used, the
-              identity provider may share basic profile information such as
-              name and email.
+              identity provider may share basic profile information such as name
+              and email.
             </p>
             <p>
               You should not submit sensitive categories of data (such as
@@ -176,13 +173,16 @@ export default function PrivacyPolicyPage() {
 
             <Subsection title="2.2 Identity, Verification, and Compliance Information (If Applicable)" />
             <p>
-              We may collect limited information to comply with law, enforce
-              our Terms, or mitigate fraud and abuse. Depending on the feature
-              and jurisdiction, this may include:
+              We may collect limited information to comply with law, enforce our
+              Terms, or mitigate fraud and abuse. Depending on the feature and
+              jurisdiction, this may include:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>sanctions screening results and related compliance flags;</li>
-              <li>fraud and risk signals (for example, device risk indicators); and</li>
+              <li>
+                fraud and risk signals (for example, device risk indicators);
+                and
+              </li>
               <li>information required to respond to legal requests.</li>
             </ul>
             <p className="bg-cyan-50/60 border-l-4 border-[#239aaa] p-4 rounded-r-lg text-slate-700">
@@ -214,7 +214,9 @@ export default function PrivacyPolicyPage() {
                 API key or token identifiers (for example, key IDs, not full
                 secret values);
               </li>
-              <li>error messages, crash reports, and performance metrics; and</li>
+              <li>
+                error messages, crash reports, and performance metrics; and
+              </li>
               <li>
                 approximate location (such as country or region) inferred from
                 IP address.
@@ -265,48 +267,52 @@ export default function PrivacyPolicyPage() {
             <Subsection title="2.5 1Shot-Managed Wallets, Smart Accounts, and Signing Material" />
             <p>
               Some Services may involve the creation and operation of smart
-              accounts or other wallets that are orchestrated or managed
-              through our infrastructure. To sign and broadcast transactions
-              from those accounts, the system may generate and store private
-              keys or equivalent signing material.
+              accounts or other wallets that are orchestrated or managed through
+              our infrastructure. To sign and broadcast transactions from those
+              accounts, the system may generate and store private keys or
+              equivalent signing material.
             </p>
             <p>
               Such signing material is used only to provide and secure the
               Services, including executing transactions that you or your
               integrations initiate. It is treated as highly sensitive and
               protected with appropriate technical and organizational measures.
-              Access is limited to systems and personnel that need it to
-              operate or secure the Services.
+              Access is limited to systems and personnel that need it to operate
+              or secure the Services.
             </p>
             <p className="bg-rose-50/60 border-l-4 border-rose-400 p-4 rounded-r-lg text-slate-700">
               You should <strong>not</strong> send private keys, seed phrases,
-              or recovery phrases for your own self-custodial wallets to
-              1Shot API, and such information should never be pasted into
-              tickets, chats, emails, or forms.
+              or recovery phrases for your own self-custodial wallets to 1Shot
+              API, and such information should never be pasted into tickets,
+              chats, emails, or forms.
             </p>
 
             <Subsection title="2.6 Passkeys and Authentication Data (Including for 1ShotPay)" />
             <p>
-              1ShotPay may support creating and accessing wallets using
-              passkeys (a passwordless authentication method that uses
-              device-based security like Face ID, fingerprint, or PIN).
-              Passkeys generally rely on cryptographic keys designed not to
-              leave your device and may be synced via your operating system or
-              cloud keychain provider.
+              1ShotPay may support creating and accessing wallets using passkeys
+              (a passwordless authentication method that uses device-based
+              security like Face ID, fingerprint, or PIN). Passkeys generally
+              rely on cryptographic keys designed not to leave your device and
+              may be synced via your operating system or cloud keychain
+              provider.
             </p>
             <p>We may process:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>passkey credential identifiers and associated public keys;</li>
+              <li>
+                passkey credential identifiers and associated public keys;
+              </li>
               <li>authentication events and security logs; and</li>
-              <li>device and session information needed to operate passkey login.</li>
+              <li>
+                device and session information needed to operate passkey login.
+              </li>
             </ul>
             <p>We do not receive or store your passkey's private key.</p>
 
             <Subsection title="2.7 Yield Feature Data (If You Opt In)" />
             <p>
-              If you opt into yield features (for example, routing idle
-              balances to Aave or similar protocols), we may process
-              information needed to provide those features, such as:
+              If you opt into yield features (for example, routing idle balances
+              to Aave or similar protocols), we may process information needed
+              to provide those features, such as:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>which yield option(s) you enable and related preferences;</li>
@@ -345,8 +351,7 @@ export default function PrivacyPolicyPage() {
 
             <Section title="3. How We Use Information" />
             <p>
-              We use the information described above for the following
-              purposes:
+              We use the information described above for the following purposes:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
@@ -359,8 +364,8 @@ export default function PrivacyPolicyPage() {
               <li>
                 <strong>Security and fraud prevention:</strong> protecting
                 wallets and signing infrastructure, detecting suspicious
-                activity, rate-limiting abusive traffic, enforcing technical
-                and usage limits, and investigating security incidents.
+                activity, rate-limiting abusive traffic, enforcing technical and
+                usage limits, and investigating security incidents.
               </li>
               <li>
                 <strong>Communications:</strong> sending verification messages,
@@ -384,8 +389,8 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
             <p>
-              We do not use personal information to build behavioral
-              advertising profiles and we do not sell personal information.
+              We do not use personal information to build behavioral advertising
+              profiles and we do not sell personal information.
             </p>
 
             <Section title="4. Legal Bases for Processing (EEA/UK)" />
@@ -423,9 +428,8 @@ export default function PrivacyPolicyPage() {
               We use third-party providers for functions such as hosting,
               infrastructure, analytics, error tracking, email delivery,
               customer support tooling, and payment processing. These providers
-              are permitted to use personal information only to provide
-              services to 1Shot API and are contractually required to protect
-              it.
+              are permitted to use personal information only to provide services
+              to 1Shot API and are contractually required to protect it.
             </p>
 
             <Subsection title="5.2 Third-Party Integrations and Links" />
@@ -435,8 +439,8 @@ export default function PrivacyPolicyPage() {
               protocols), your interactions with those services are governed by
               their terms and policies. We may transmit limited information as
               needed to enable your requested integration (for example, routing
-              a request, displaying an onramp, or constructing a transaction
-              for signing).
+              a request, displaying an onramp, or constructing a transaction for
+              signing).
             </p>
 
             <Subsection title="5.3 Business Transactions" />
@@ -462,18 +466,18 @@ export default function PrivacyPolicyPage() {
             <Section title="6. International Transfers" />
             <p>
               The Services are operated from the United States and may be
-              supported by infrastructure in other countries. When personal
-              data is transferred from regions with specific data-transfer
-              rules (such as the EEA or UK) to countries that may not have
-              equivalent protection, we use appropriate safeguards where
-              required (for example, standard contractual clauses and
-              additional technical measures).
+              supported by infrastructure in other countries. When personal data
+              is transferred from regions with specific data-transfer rules
+              (such as the EEA or UK) to countries that may not have equivalent
+              protection, we use appropriate safeguards where required (for
+              example, standard contractual clauses and additional technical
+              measures).
             </p>
 
             <Section title="7. Retention" />
             <p>
-              We retain information only as long as reasonably necessary for
-              the purposes described in this Privacy Policy, including:
+              We retain information only as long as reasonably necessary for the
+              purposes described in this Privacy Policy, including:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
@@ -499,13 +503,13 @@ export default function PrivacyPolicyPage() {
             <p>
               We maintain reasonable technical and organizational measures to
               protect information processed by the Services, including
-              encryption in transit, access controls, and monitoring of
-              critical systems.
+              encryption in transit, access controls, and monitoring of critical
+              systems.
             </p>
             <p>
               No system is perfectly secure. You are responsible for using
-              strong, unique passwords (if applicable), protecting your API
-              keys and device access, safeguarding your passkeys and wallet
+              strong, unique passwords (if applicable), protecting your API keys
+              and device access, safeguarding your passkeys and wallet
               credentials, and rotating credentials promptly if compromise is
               suspected.
             </p>
@@ -515,8 +519,7 @@ export default function PrivacyPolicyPage() {
               The Services are not intended for children under 18. We do not
               knowingly collect personal information from individuals known to
               be under 18. If we learn we have collected such information, we
-              will take reasonable steps to delete it. Concerns can be raised
-              at{" "}
+              will take reasonable steps to delete it. Concerns can be raised at{" "}
               <a
                 href="mailto:info@1shotapi.com"
                 className="text-[#239aaa] hover:underline"
@@ -549,23 +552,23 @@ export default function PrivacyPolicyPage() {
               >
                 info@1shotapi.com
               </a>
-              . We may need to verify your identity before fulfilling a
-              request. We may retain certain information as required by law or
-              where there is a compelling legitimate interest (for example,
-              security and fraud prevention).
+              . We may need to verify your identity before fulfilling a request.
+              We may retain certain information as required by law or where
+              there is a compelling legitimate interest (for example, security
+              and fraud prevention).
             </p>
             <p>
-              Individuals in the EEA/UK also have the right to lodge a
-              complaint with their local data protection authority.
+              Individuals in the EEA/UK also have the right to lodge a complaint
+              with their local data protection authority.
             </p>
 
             <Subsection title="10.1 U.S. State Privacy Disclosures (If Applicable)" />
             <p>
-              If you are a resident of a U.S. state with a comprehensive
-              privacy law (for example, California, Colorado, Connecticut,
-              Utah, Virginia, and others), you may have additional rights,
-              including the right to appeal certain decisions. To exercise your
-              rights, contact{" "}
+              If you are a resident of a U.S. state with a comprehensive privacy
+              law (for example, California, Colorado, Connecticut, Utah,
+              Virginia, and others), you may have additional rights, including
+              the right to appeal certain decisions. To exercise your rights,
+              contact{" "}
               <a
                 href="mailto:info@1shotapi.com"
                 className="text-[#239aaa] hover:underline"
@@ -582,9 +585,9 @@ export default function PrivacyPolicyPage() {
             <Section title="11. Do Not Track" />
             <p>
               There is no widely accepted standard for responding to "Do Not
-              Track" signals. The Sites do not currently respond to Do Not
-              Track signals. If standards emerge and we adopt them, we may
-              update this Privacy Policy.
+              Track" signals. The Sites do not currently respond to Do Not Track
+              signals. If standards emerge and we adopt them, we may update this
+              Privacy Policy.
             </p>
 
             <Section title="12. Changes to This Policy" />
@@ -602,8 +605,8 @@ export default function PrivacyPolicyPage() {
 
             <Section title="13. Contact" />
             <p>
-              Questions, concerns, or requests regarding this Privacy Policy
-              can be sent to:
+              Questions, concerns, or requests regarding this Privacy Policy can
+              be sent to:
             </p>
             <p>
               <strong>Email:</strong>{" "}
@@ -634,7 +637,7 @@ export default function PrivacyPolicyPage() {
 
 function Section({ title }: { title: string }) {
   return (
-    <h2 className="text-2xl font-extrabold text-slate-900 font-headline mt-12 mb-2 scroll-mt-24">
+    <h2 className="text-2xl font-semibold text-slate-900 font-headline mt-12 mb-2 scroll-mt-24">
       {title}
     </h2>
   );
@@ -642,7 +645,7 @@ function Section({ title }: { title: string }) {
 
 function Subsection({ title }: { title: string }) {
   return (
-    <h3 className="text-lg font-bold text-slate-900 font-headline mt-6 mb-1">
+    <h3 className="text-lg font-semibold text-slate-900 font-headline mt-6 mb-1">
       {title}
     </h3>
   );

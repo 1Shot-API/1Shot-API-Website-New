@@ -40,7 +40,7 @@ export function NamefiCustomerSpotlight() {
             </Link>
 
             <div className="mb-8 pr-14">
-              <h3 className="font-headline text-xl md:text-2xl lg:text-3xl font-extrabold text-slate-900 mb-4 leading-tight tracking-tight">
+              <h3 className="font-headline text-xl md:text-2xl lg:text-3xl font-semibold text-slate-900 mb-4 leading-tight">
                 Autonomous Domains: Namefi × 1Shot API
               </h3>
               <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4">
@@ -64,7 +64,7 @@ export function NamefiCustomerSpotlight() {
                 <span className="w-6 h-6 rounded-md bg-cyan-50 flex items-center justify-center">
                   <Icon name="dns" className="text-[#239aaa] text-[16px]" />
                 </span>
-                <span className="text-slate-900 font-headline font-bold text-sm">
+                <span className="text-slate-900 font-headline font-semibold text-sm">
                   Agent-native domains
                 </span>
               </div>
@@ -85,7 +85,7 @@ export function NamefiCustomerSpotlight() {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <div className="font-headline text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight [overflow-wrap:anywhere]">
+      <div className="font-headline text-lg sm:text-xl md:text-2xl font-semibold text-slate-900 [overflow-wrap:anywhere]">
         {value}
       </div>
       <div className="text-[11px] md:text-xs text-slate-500 mt-1 leading-tight">

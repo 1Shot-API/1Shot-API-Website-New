@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import { SITE_NAME, SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../../lib/site";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "okx-wallet-gas-station";
@@ -69,8 +74,18 @@ export default function OkxWalletGasStationPostPage() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: post!.title, item: absoluteUrl(PATH) },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post!.title,
+        item: absoluteUrl(PATH),
+      },
     ],
   };
 
@@ -84,7 +99,7 @@ export default function OkxWalletGasStationPostPage() {
             <p className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
               {post.category ?? "Blog"}
             </p>
-            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+            <h1 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4 leading-tight">
               Powering OKX Wallet&apos;s Gas Station: High-Performance Gas
               Abstraction for the Smart Wallet Era
             </h1>
@@ -133,7 +148,7 @@ export default function OkxWalletGasStationPostPage() {
 
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Overview
               </h2>
               <p>
@@ -151,7 +166,7 @@ export default function OkxWalletGasStationPostPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The Challenge: Gas Abstraction at Scale
               </h2>
               <p>
@@ -162,18 +177,18 @@ export default function OkxWalletGasStationPostPage() {
                 hold native gas tokens on every chain they interact with.
               </p>
               <p>
-                But enabling this cleanly across millions of users requires
-                more than a standard smart account setup. Gas Station needed a
+                But enabling this cleanly across millions of users requires more
+                than a standard smart account setup. Gas Station needed a
                 publicly accessible, high-performance transaction relayer that
                 could accept sponsored transactions, handle gas payment in
-                stablecoins, and operate reliably across a broad set of
-                networks — all without adding latency or friction to the wallet
+                stablecoins, and operate reliably across a broad set of networks
+                — all without adding latency or friction to the wallet
                 experience.
               </p>
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What 1Shot API Built
               </h2>
               <p>
@@ -183,7 +198,9 @@ export default function OkxWalletGasStationPostPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
                 <li>
-                  <strong className="text-slate-900">12 blockchain networks</strong>
+                  <strong className="text-slate-900">
+                    12 blockchain networks
+                  </strong>
                   , giving OKX users gas abstraction across the chains they use
                   most
                 </li>
@@ -194,7 +211,9 @@ export default function OkxWalletGasStationPostPage() {
                   in USDT, USDG, and USDC — no native tokens required
                 </li>
                 <li>
-                  <strong className="text-slate-900">Public accessibility</strong>
+                  <strong className="text-slate-900">
+                    Public accessibility
+                  </strong>
                   , so any OKX Wallet user can benefit without additional setup
                 </li>
                 <li>
@@ -213,37 +232,38 @@ export default function OkxWalletGasStationPostPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Immediate Adoption
               </h2>
               <p>
                 Gas Station launched on April 8, 2026 and saw immediate usage
                 from day one. The feature was announced directly by the OKX
-                Wallet team and quickly picked up by the community — a reflection
-                of how much demand exists for this kind of frictionless,
-                chain-agnostic experience in self-custodial wallets. Try it in{" "}
+                Wallet team and quickly picked up by the community — a
+                reflection of how much demand exists for this kind of
+                frictionless, chain-agnostic experience in self-custodial
+                wallets. Try it in{" "}
                 <Link
                   href="https://chromewebstore.google.com/detail/okx-wallet/mcohilncbfahbmgdjkbpemcciiolgcge"
                   className="font-semibold text-[#239aaa] hover:underline"
                 >
-                  OKX Wallet for Chrome 
-                </Link> or{" "}
-                visit the app store for iOS and Android.
+                  OKX Wallet for Chrome
+                </Link>{" "}
+                or visit the app store for iOS and Android.
               </p>
             </section>
 
             <section className="space-y-4">
-              <h2 className="font-headline text-xl font-bold text-slate-900">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Why It Matters
               </h2>
               <p>
                 The smart wallet transition — driven by standards like EIP-7702
-                and EIP-7710 — is moving fast, and gas abstraction is one of
-                the highest-impact UX improvements it enables. But the
-                infrastructure to support it at production scale is
-                non-trivial. Wallets need relayers that are reliable, fast,
-                multi-chain, and designed for the specific transaction formats
-                these new standards introduce.
+                and EIP-7710 — is moving fast, and gas abstraction is one of the
+                highest-impact UX improvements it enables. But the
+                infrastructure to support it at production scale is non-trivial.
+                Wallets need relayers that are reliable, fast, multi-chain, and
+                designed for the specific transaction formats these new
+                standards introduce.
               </p>
               <p>
                 This is exactly what 1Shot API is built to deliver:

@@ -140,7 +140,7 @@ function HeroSection() {
       />
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center">
         <div className="min-w-0 w-full max-w-full">
-          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
+          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
             The{" "}
             <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               permissionless
@@ -152,8 +152,8 @@ function HeroSection() {
             .
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
-            Stop renting your user layer from middlemen. Ship a customizable, fully
-            non-custodial embedded wallet experience with no API keys, MAU
+            Stop renting your user layer from middlemen. Ship a customizable,
+            fully non-custodial embedded wallet experience with no API keys, MAU
             overhead or user op fees — built for fintech, neobank, and Web3
             product teams.
           </p>
@@ -181,7 +181,11 @@ function HeroSection() {
   );
 }
 
-function UseCaseVisual({ id }: { id: (typeof WALLET_USE_CASES)[number]["id"] }) {
+function UseCaseVisual({
+  id,
+}: {
+  id: (typeof WALLET_USE_CASES)[number]["id"];
+}) {
   switch (id) {
     case "fintech":
       return (
@@ -223,7 +227,7 @@ function UseCaseVisual({ id }: { id: (typeof WALLET_USE_CASES)[number]["id"] }) 
                 Available balance
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-headline text-2xl font-extrabold tracking-tight text-slate-900">
+                <span className="font-headline text-2xl font-semibold text-slate-900">
                   $2,480.00
                 </span>
                 <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#1d7f8d] ring-1 ring-cyan-100">
@@ -254,7 +258,7 @@ function UseCaseVisual({ id }: { id: (typeof WALLET_USE_CASES)[number]["id"] }) 
             <div className="flex items-end justify-between gap-3 mb-4">
               <div>
                 <div className="text-[11px] text-slate-500 mb-0.5">Total</div>
-                <div className="font-headline text-2xl font-extrabold tracking-tight text-slate-900">
+                <div className="font-headline text-2xl font-semibold text-slate-900">
                   $42.00
                 </div>
               </div>
@@ -268,8 +272,7 @@ function UseCaseVisual({ id }: { id: (typeof WALLET_USE_CASES)[number]["id"] }) 
                   <span
                     className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
                     style={{
-                      background:
-                        "linear-gradient(145deg, #2cb2c5, #1d7f8d)",
+                      background: "linear-gradient(145deg, #2cb2c5, #1d7f8d)",
                     }}
                   >
                     $
@@ -345,7 +348,12 @@ function UseCaseVisual({ id }: { id: (typeof WALLET_USE_CASES)[number]["id"] }) 
             <div className="space-y-2">
               <div className="flex items-center gap-2.5 rounded-xl bg-[#e8f6f8] px-3 py-2.5 ring-1 ring-[#239aaa]/25">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#239aaa] text-white">
-                  <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" aria-hidden>
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="h-3 w-3"
+                    fill="none"
+                    aria-hidden
+                  >
                     <path
                       d="M3.5 8.5 6.5 11.5 12.5 4.5"
                       stroke="currentColor"
@@ -386,12 +394,13 @@ function EnterpriseUseCasesSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Enterprise use cases
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Embedded wallet infrastructure for product teams
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             Ship passkey-native accounts, stablecoin balances, and agent
-            permissions without renting a closed user layer from a wallet vendor.
+            permissions without renting a closed user layer from a wallet
+            vendor.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
@@ -400,7 +409,7 @@ function EnterpriseUseCasesSection() {
               key={item.id}
               className="flex min-h-[340px] flex-col overflow-hidden rounded-2xl bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8"
             >
-              <h3 className="font-headline text-xl font-bold tracking-tight text-slate-900 mb-2">
+              <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
                 {item.title}
               </h3>
               <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed max-w-md">
@@ -460,7 +469,7 @@ function FaqSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             FAQ
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Embedded wallet questions from enterprise teams
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -494,7 +503,7 @@ function FaqSection() {
               key={item.question}
               className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
             >
-              <dt className="font-headline text-base md:text-lg font-bold text-slate-900 mb-3">
+              <dt className="font-headline text-base md:text-lg font-semibold text-slate-900 mb-3">
                 {item.question}
               </dt>
               <dd className="text-slate-600 text-sm md:text-base leading-relaxed">
@@ -550,11 +559,12 @@ function SkillInstallDemoSection() {
             <Icon name="auto_awesome" className="text-sm" />
             Skill-driven integration
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-5">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold mb-5">
             Install the 1Shot Wallet skill, then tell the agent what to ship.
           </h2>
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-            The skill gives the agent everything it needs to integrate and customize the 1Shot Wallet for your product.
+            The skill gives the agent everything it needs to integrate and
+            customize the 1Shot Wallet for your product.
           </p>
           <div className="mt-6">
             <Link
@@ -664,13 +674,16 @@ function SkillInstallDemoSection() {
                 style={{ animationDelay: "10500ms" }}
               >
                 <div className="flex items-center gap-2 text-slate-500 mb-2">
-                  <Icon name="smart_toy" className="text-[15px] text-emerald-300" />
+                  <Icon
+                    name="smart_toy"
+                    className="text-[15px] text-emerald-300"
+                  />
                   <span>Coding agent</span>
                 </div>
                 <div className="min-w-0 rounded-2xl rounded-tl-sm border border-emerald-300/20 bg-emerald-300/10 p-3 text-emerald-50">
                   <span className="prf-terminal-type prf-type-agent [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
-                    I&apos;ll implement the wallet, found skill, reviewing iframe
-                    pattern...
+                    I&apos;ll implement the wallet, found skill, reviewing
+                    iframe pattern...
                   </span>
                   <span
                     className="inline-block h-3 w-[1px] translate-y-0.5 bg-emerald-300 animate-pulse sm:inline-block max-sm:mt-0.5 max-sm:align-baseline"
@@ -699,7 +712,7 @@ function CtaSection() {
           <Icon name="arrow_forward" className="text-sm" />
           See it in action
         </Link>
-        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
+        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
           Stop renting your user layer.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">

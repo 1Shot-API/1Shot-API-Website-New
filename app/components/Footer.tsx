@@ -8,8 +8,16 @@ type SocialLink = {
 
 const socials: SocialLink[] = [
   { label: "X", href: "https://x.com/1shotapi", icon: "x" },
-  { label: "YouTube", href: "https://www.youtube.com/@1ShotAPI", icon: "youtube" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/1shot-api", icon: "linkedin" },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@1ShotAPI",
+    icon: "youtube",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/1shot-api",
+    icon: "linkedin",
+  },
   { label: "GitHub", href: "https://github.com/1shot-api/", icon: "github" },
   { label: "Telegram", href: "https://t.me/oneshotapi", icon: "telegram" },
 ];

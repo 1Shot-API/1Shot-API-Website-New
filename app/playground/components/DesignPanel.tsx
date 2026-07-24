@@ -21,9 +21,7 @@ export function DesignPanel({
     <div className="grid h-[calc(100svh-8.5rem)] grid-cols-1 lg:grid-cols-[minmax(22rem,26rem)_1fr]">
       <aside className="border-border bg-background min-w-[22rem] overflow-y-auto border-r">
         <div className="border-border border-b px-5 py-4">
-          <h2 className="font-heading text-lg font-bold tracking-tight">
-            Configure
-          </h2>
+          <h2 className="font-heading text-lg font-semibold">Configure</h2>
           <p className="text-muted-foreground mt-1 text-sm">
             Tune copy and theme for the Branding Layer.
           </p>
@@ -39,9 +37,7 @@ export function DesignPanel({
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-heading text-lg font-bold tracking-tight">
-              Preview
-            </h2>
+            <h2 className="font-heading text-lg font-semibold">Preview</h2>
             <p className="text-muted-foreground mt-1 text-sm">
               Fresh inline proxy in this slot. Styles are re-applied via{" "}
               <code className="text-xs">setStyle</code> when you return to Test.

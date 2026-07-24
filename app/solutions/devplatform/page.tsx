@@ -63,8 +63,18 @@ const BREADCRUMB_JSONLD = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Solutions", item: `${SITE_URL}/#solutions` },
-    { "@type": "ListItem", position: 3, name: "Developer Platform", item: absoluteUrl(PATH) },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Solutions",
+      item: `${SITE_URL}/#solutions`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Developer Platform",
+      item: absoluteUrl(PATH),
+    },
   ],
 };
 
@@ -112,7 +122,7 @@ function HeroSection() {
             <Icon name="dashboard" className="text-sm" />
             Self-service Web3 Platform
           </div>
-          <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.08] [overflow-wrap:anywhere]">
+          <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] [overflow-wrap:anywhere]">
             One platform to ship{" "}
             <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               production-grade Web3
@@ -254,7 +264,7 @@ function PillarsSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             What you get
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             A complete backend for any Web3 product
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -271,7 +281,7 @@ function PillarsSection() {
               <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-5">
                 <Icon name={p.icon} className="text-[22px]" />
               </div>
-              <h3 className="font-headline text-lg font-bold text-slate-900 mb-2">
+              <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
                 {p.title}
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">{p.body}</p>
@@ -293,7 +303,7 @@ function WalletsMockSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Server wallets
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             Institutional-grade signing, managed for you
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
@@ -475,7 +485,7 @@ function TransactionsMockSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Unified transaction history
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             Every API-driven tx, in one timeline
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
@@ -516,9 +526,15 @@ function TransactionsMock() {
           <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[#1d7f8d] shadow-sm whitespace-nowrap">
             All transactions
           </span>
-          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">Confirmed</span>
-          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">Pending</span>
-          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">Failed</span>
+          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">
+            Confirmed
+          </span>
+          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">
+            Pending
+          </span>
+          <span className="px-2.5 py-1 text-slate-500 whitespace-nowrap">
+            Failed
+          </span>
         </div>
         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 whitespace-nowrap shrink-0">
           <Icon name="filter_alt" className="text-[16px]" />
@@ -727,7 +743,7 @@ function PricingSection() {
           <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
             Pricing
           </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Simple, predictable pricing that scales with you
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -754,7 +770,7 @@ function PricingSection() {
               ) : null}
 
               <div className="mb-4">
-                <div className="font-headline text-lg font-bold text-slate-900">
+                <div className="font-headline text-lg font-semibold text-slate-900">
                   {t.name}
                 </div>
                 <p className="text-sm text-slate-600 mt-1 leading-snug">
@@ -763,7 +779,7 @@ function PricingSection() {
               </div>
 
               <div className="flex items-baseline gap-1 mb-5">
-                <span className="font-headline text-4xl font-extrabold tracking-tight text-slate-900">
+                <span className="font-headline text-4xl font-semibold text-slate-900">
                   {t.price}
                 </span>
                 {t.priceSuffix ? (
@@ -815,7 +831,7 @@ function CtaSection() {
           <Icon name="dashboard" className="text-sm" />
           Start free
         </div>
-        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-5">
+        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
           Get started in under a minute.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">

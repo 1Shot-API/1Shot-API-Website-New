@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { OPEN_SOLUTIONS_MENU_EVENT, openSolutionsMenu } from "../lib/solutions-menu";
+import {
+  OPEN_SOLUTIONS_MENU_EVENT,
+  openSolutionsMenu,
+} from "../lib/solutions-menu";
 
 type SolutionItem = {
   label: string;
@@ -33,7 +36,8 @@ const solutions: SolutionItem[] = [
   },
   {
     label: "1ShotPay",
-    description: "Turn-key merchant stablecoin wallet for accepting online or in-person payments.",
+    description:
+      "Turn-key merchant stablecoin wallet for accepting online or in-person payments.",
     href: "https://1shotpay.com",
     icon: "payments",
     external: true,
@@ -116,7 +120,10 @@ export function Nav() {
     };
     window.addEventListener(OPEN_SOLUTIONS_MENU_EVENT, onOpenSolutionsMenu);
     return () =>
-      window.removeEventListener(OPEN_SOLUTIONS_MENU_EVENT, onOpenSolutionsMenu);
+      window.removeEventListener(
+        OPEN_SOLUTIONS_MENU_EVENT,
+        onOpenSolutionsMenu,
+      );
   }, []);
 
   const closeAll = () => {
@@ -130,7 +137,7 @@ export function Nav() {
       <div className="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto">
         <Link
           href="/"
-          className="text-2xl font-black text-[#239aaa] tracking-tighter shrink-0"
+          className="text-2xl font-geist font-semibold text-[#239aaa] tracking-tighter shrink-0"
           onClick={closeAll}
           aria-label="1Shot API — home"
         >
@@ -140,17 +147,13 @@ export function Nav() {
         <div className="hidden md:flex items-center space-x-8">
           {links.map((link) =>
             link.children ? (
-              <div
-                key={link.label}
-                ref={solutionsRef}
-                className="relative"
-              >
+              <div key={link.label} ref={solutionsRef} className="relative">
                 <button
                   type="button"
                   onClick={() => setSolutionsOpen((v) => !v)}
                   aria-expanded={solutionsOpen}
                   aria-haspopup="menu"
-                  className="text-slate-600 font-semibold tracking-tight font-headline hover:text-[#239aaa] transition-colors inline-flex items-center gap-1"
+                  className="text-slate-600 font-semibold font-headline hover:text-[#239aaa] transition-colors inline-flex items-center gap-1"
                 >
                   {link.label}
                   <span
@@ -221,7 +224,7 @@ export function Nav() {
             ) : link.external ? (
               <a
                 key={link.label}
-                className="text-slate-600 font-semibold tracking-tight font-headline hover:text-[#239aaa] transition-colors"
+                className="text-slate-600 font-semibold font-headline hover:text-[#239aaa] transition-colors"
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -231,7 +234,7 @@ export function Nav() {
             ) : (
               <Link
                 key={link.label}
-                className="text-slate-600 font-semibold tracking-tight font-headline hover:text-[#239aaa] transition-colors"
+                className="text-slate-600 font-semibold font-headline hover:text-[#239aaa] transition-colors"
                 href={link.href ?? "#"}
               >
                 {link.label}
@@ -245,14 +248,14 @@ export function Nav() {
             href="https://app.1shotapi.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-600 font-semibold tracking-tight font-headline px-4 py-2 hover:text-[#239aaa] active:scale-95 transition-all"
+            className="text-slate-600 font-semibold font-headline px-4 py-2 hover:text-[#239aaa] active:scale-95 transition-all"
           >
             Log In
           </a>
           <button
             type="button"
             onClick={openSolutionsMenu}
-            className="bg-[#239aaa] text-white font-semibold tracking-tight font-headline px-6 py-2 rounded-lg hover:bg-[#1d7f8d] transition-all active:scale-95 inline-block"
+            className="bg-[#239aaa] text-white font-semibold font-headline px-6 py-2 rounded-lg hover:bg-[#1d7f8d] transition-all active:scale-95 inline-block"
           >
             Get Started
           </button>
@@ -287,15 +290,12 @@ export function Nav() {
             <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col">
               {links.map((link) =>
                 link.children ? (
-                  <div
-                    key={link.label}
-                    className="border-b border-slate-100"
-                  >
+                  <div key={link.label} className="border-b border-slate-100">
                     <button
                       type="button"
                       onClick={() => setMobileSolutionsOpen((v) => !v)}
                       aria-expanded={mobileSolutionsOpen}
-                      className="w-full flex items-center justify-between text-slate-700 font-semibold tracking-tight font-headline py-3 hover:text-[#239aaa] transition-colors"
+                      className="w-full flex items-center justify-between text-slate-700 font-semibold font-headline py-3 hover:text-[#239aaa] transition-colors"
                     >
                       <span>{link.label}</span>
                       <span
@@ -363,7 +363,7 @@ export function Nav() {
                     key={link.label}
                     href={link.href}
                     onClick={closeAll}
-                    className="text-slate-700 font-semibold tracking-tight font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
+                    className="text-slate-700 font-semibold font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -374,7 +374,7 @@ export function Nav() {
                     key={link.label}
                     href={link.href ?? "#"}
                     onClick={closeAll}
-                    className="text-slate-700 font-semibold tracking-tight font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
+                    className="text-slate-700 font-semibold font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -386,14 +386,14 @@ export function Nav() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={closeAll}
-                  className="text-center text-slate-700 font-semibold tracking-tight font-headline py-3 rounded-lg border border-slate-200 hover:border-[#239aaa] hover:text-[#239aaa] transition-colors"
+                  className="text-center text-slate-700 font-semibold font-headline py-3 rounded-lg border border-slate-200 hover:border-[#239aaa] hover:text-[#239aaa] transition-colors"
                 >
                   Log In
                 </a>
                 <button
                   type="button"
                   onClick={openSolutionsMenu}
-                  className="text-center bg-[#239aaa] text-white font-semibold tracking-tight font-headline py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors"
+                  className="text-center bg-[#239aaa] text-white font-semibold font-headline py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors"
                 >
                   Get Started
                 </button>

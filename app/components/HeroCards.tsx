@@ -7,10 +7,26 @@ type Token = {
 };
 
 const tokens: Token[] = [
-  { symbol: "ETH", logo: "/images/logos/networks/ethereum-eth-logo.png", balance: "0.000346 ETH" },
-  { symbol: "USDC", logo: "/images/logos/tokens/CircleUSDC.svg", balance: "67.42 USDC" },
-  { symbol: "USDG", logo: "/images/logos/tokens/GlobalDollarUSDG.svg", balance: "47.30 USDG" },
-  { symbol: "USDT", logo: "/images/logos/tokens/tetherUSD.svg", balance: "20.65 USDT" },
+  {
+    symbol: "ETH",
+    logo: "/images/logos/networks/ethereum-eth-logo.png",
+    balance: "0.000346 ETH",
+  },
+  {
+    symbol: "USDC",
+    logo: "/images/logos/tokens/CircleUSDC.svg",
+    balance: "67.42 USDC",
+  },
+  {
+    symbol: "USDG",
+    logo: "/images/logos/tokens/GlobalDollarUSDG.svg",
+    balance: "47.30 USDG",
+  },
+  {
+    symbol: "USDT",
+    logo: "/images/logos/tokens/tetherUSD.svg",
+    balance: "20.65 USDT",
+  },
 ];
 
 type Speed = {
@@ -23,9 +39,30 @@ type Speed = {
 };
 
 const speeds: Speed[] = [
-  { name: "Slow", icon: "electric_scooter", duration: "1 min", gwei: "0.90 Gwei", cost: "0.000031 ETH", usd: "0.07 USDC" },
-  { name: "Average", icon: "directions_car", duration: "30 sec", gwei: "1.49 Gwei", cost: "0.000051 ETH", usd: "0.12 USDC" },
-  { name: "Fast", icon: "rocket_launch", duration: "15 sec", gwei: "2.69 Gwei", cost: "0.000093 ETH", usd: "0.21 USDC" },
+  {
+    name: "Slow",
+    icon: "electric_scooter",
+    duration: "1 min",
+    gwei: "0.90 Gwei",
+    cost: "0.000031 ETH",
+    usd: "0.07 USDC",
+  },
+  {
+    name: "Average",
+    icon: "directions_car",
+    duration: "30 sec",
+    gwei: "1.49 Gwei",
+    cost: "0.000051 ETH",
+    usd: "0.12 USDC",
+  },
+  {
+    name: "Fast",
+    icon: "rocket_launch",
+    duration: "15 sec",
+    gwei: "2.69 Gwei",
+    cost: "0.000093 ETH",
+    usd: "0.21 USDC",
+  },
 ];
 
 export function NetworkFeeCard() {
@@ -35,7 +72,7 @@ export function NetworkFeeCard() {
   return (
     <div className="relative w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-[#239aaa] p-7">
       <div className="flex items-center justify-between mb-7">
-        <h3 className="text-lg font-extrabold text-slate-900 font-headline">
+        <h3 className="text-lg font-semibold text-slate-900 font-headline">
           Network fee
         </h3>
         <button
@@ -153,7 +190,7 @@ export function PermissionsCard() {
           <div className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa] mb-1">
             EIP-7715 Permission
           </div>
-          <h3 className="text-base font-extrabold text-slate-900 font-headline truncate">
+          <h3 className="text-base font-semibold text-slate-900 font-headline truncate">
             wallet.1shotapi.com
           </h3>
         </div>
@@ -185,7 +222,9 @@ export function PermissionsCard() {
                 className="text-white text-[16px] leading-none"
               />
             </div>
-            <span className="font-bold text-slate-900">Alice&apos;s Wallet</span>
+            <span className="font-bold text-slate-900">
+              Alice&apos;s Wallet
+            </span>
             <Icon name="content_copy" className="text-slate-400 text-[14px]" />
           </div>
         </div>
@@ -256,7 +295,7 @@ export function SendMoneyCard() {
   return (
     <div className="relative w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-slate-200 p-7">
       <div className="flex items-center justify-between pb-5 mb-5 border-b border-slate-100">
-        <h3 className="text-xl font-extrabold text-slate-900 font-headline">
+        <h3 className="text-xl font-semibold text-slate-900 font-headline">
           Send Money
         </h3>
         <button
@@ -274,9 +313,7 @@ export function SendMoneyCard() {
           <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] flex items-center justify-center text-white font-extrabold text-lg shrink-0 shadow-sm">
             C
           </div>
-          <span className="font-extrabold text-lg text-slate-900">
-            Charlie
-          </span>
+          <span className="font-extrabold text-lg text-slate-900">Charlie</span>
         </div>
       </div>
 
@@ -325,4 +362,3 @@ export function SendMoneyCard() {
     </div>
   );
 }
-

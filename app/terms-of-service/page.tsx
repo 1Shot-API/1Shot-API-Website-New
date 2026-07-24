@@ -31,7 +31,7 @@ export default function TermsOfServicePage() {
             <div className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa] mb-3">
               Legal
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-headline mb-4">
+            <h1 className="text-4xl md:text-5xl font-semibold text-slate-900 font-headline mb-4">
               1Shot API Terms of Service
             </h1>
             <p className="text-sm text-slate-500">
@@ -50,8 +50,8 @@ export default function TermsOfServicePage() {
                 https://www.1shotapi.com
               </a>{" "}
               and all related APIs, SDKs, tools, documentation, and services
-              (collectively, the "Service") operated by 1Shot API, Inc.
-              ("1Shot API", "we", "us", or "our").
+              (collectively, the "Service") operated by 1Shot API, Inc. ("1Shot
+              API", "we", "us", or "our").
             </p>
             <p>
               By creating an account, integrating our APIs, or otherwise using
@@ -72,29 +72,31 @@ export default function TermsOfServicePage() {
               posting. These Terms replace prior versions. If you used the
               Service before the Effective Date, the prior Terms applied until
               this version became effective. By continuing to access or use the
-              Service after the updated Terms become effective, you agree to
-              be bound by the updated Terms. If you do not agree to the
-              updated Terms, you must stop using the Service.
+              Service after the updated Terms become effective, you agree to be
+              bound by the updated Terms. If you do not agree to the updated
+              Terms, you must stop using the Service.
             </p>
 
             <Section title="1. Service Overview" />
             <Subsection title="1.1 What 1Shot API Does" />
             <p>
-              1Shot API is a developer platform for onchain automation. It
-              turns smart contract functions into production-ready API
-              endpoints so you can:
+              1Shot API is a developer platform for onchain automation. It turns
+              smart contract functions into production-ready API endpoints so
+              you can:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Read data from EVM-compatible smart contracts</li>
               <li>Encode, simulate, and estimate gas for contract calls</li>
-              <li>Execute contract methods and batches on supported networks</li>
+              <li>
+                Execute contract methods and batches on supported networks
+              </li>
               <li>
                 Use managed wallets / smart accounts to send stablecoin and
                 other onchain payments
               </li>
               <li>
-                Trigger and react to blockchain events via webhooks and
-                workflow tools (e.g., n8n, Make, IFTTT, etc.)
+                Trigger and react to blockchain events via webhooks and workflow
+                tools (e.g., n8n, Make, IFTTT, etc.)
               </li>
             </ul>
 
@@ -106,8 +108,8 @@ export default function TermsOfServicePage() {
               <li>do not operate a centralized exchange or marketplace;</li>
               <li>do not hold user deposits in omnibus accounts; and</li>
               <li>
-                do not act as your broker, dealer, investment adviser, or
-                money transmitter.
+                do not act as your broker, dealer, investment adviser, or money
+                transmitter.
               </li>
             </ul>
             <p>
@@ -122,14 +124,19 @@ export default function TermsOfServicePage() {
               protocols you interact with. We cannot:
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>guarantee that any transaction will be included in a block;</li>
+              <li>
+                guarantee that any transaction will be included in a block;
+              </li>
               <li>reverse or modify transactions; or</li>
-              <li>guarantee any particular behavior of a chain, token, or protocol.</li>
+              <li>
+                guarantee any particular behavior of a chain, token, or
+                protocol.
+              </li>
             </ul>
             <p>
               You are responsible for selecting contracts, parameters, and
-              networks, and for reviewing all transactions before you submit
-              or approve them.
+              networks, and for reviewing all transactions before you submit or
+              approve them.
             </p>
 
             <Subsection title="1.4 1ShotPay; Supplemental Terms" />
@@ -147,8 +154,8 @@ export default function TermsOfServicePage() {
             <Section title="2. Eligibility and Account" />
             <Subsection title="2.1 Age Restrictions" />
             <p>
-              You must be at least 18 years old and have legal capacity to
-              enter into a binding contract.
+              You must be at least 18 years old and have legal capacity to enter
+              into a binding contract.
             </p>
 
             <Subsection title="2.2 Account Registration" />
@@ -161,16 +168,16 @@ export default function TermsOfServicePage() {
             <p>You are responsible for:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                maintaining the confidentiality of your passwords, API keys,
-                and access tokens;
+                maintaining the confidentiality of your passwords, API keys, and
+                access tokens;
               </li>
               <li>
                 all activity occurring under your account, whether or not
                 authorized by you; and
               </li>
               <li>
-                notifying us promptly if you suspect any unauthorized access
-                to your account or API keys.
+                notifying us promptly if you suspect any unauthorized access to
+                your account or API keys.
               </li>
             </ul>
 
@@ -188,8 +195,8 @@ export default function TermsOfServicePage() {
                 workflow configuration, and event handlers).
               </Definition>
               <Definition term='"Output"'>
-                means any data returned by the Service in response to your
-                use, including:
+                means any data returned by the Service in response to your use,
+                including:
                 <ul className="list-disc pl-6 mt-2 space-y-1">
                   <li>smart contract read results;</li>
                   <li>simulation results;</li>
@@ -201,16 +208,16 @@ export default function TermsOfServicePage() {
                 </ul>
               </Definition>
               <Definition term='"End User"'>
-                means any individual or entity that uses your product or
-                service that is powered by or integrated with the Service.
+                means any individual or entity that uses your product or service
+                that is powered by or integrated with the Service.
               </Definition>
               <Definition term='"Personal Data"'>
                 means information relating to an identified or identifiable
                 natural person processed via the Service on your behalf.
               </Definition>
               <Definition term='"Third-Party Service"'>
-                means any third-party product or service integrated with or
-                used alongside the Service (e.g., n8n, Make, IFTTT, messaging
+                means any third-party product or service integrated with or used
+                alongside the Service (e.g., n8n, Make, IFTTT, messaging
                 platforms, block explorers).
               </Definition>
               <Definition term='"1ShotPay"'>
@@ -227,9 +234,9 @@ export default function TermsOfServicePage() {
               Subject to your compliance with these Terms and payment of
               applicable fees, we grant you a limited, non-exclusive,
               non-transferable, non-sublicensable license to access and use the
-              Service and integrate the APIs into your applications,
-              workflows, or agents solely for your internal business purposes
-              or as otherwise expressly permitted in your plan or order form.
+              Service and integrate the APIs into your applications, workflows,
+              or agents solely for your internal business purposes or as
+              otherwise expressly permitted in your plan or order form.
             </p>
 
             <Subsection title="4.2 API Credentials" />
@@ -241,8 +248,8 @@ export default function TermsOfServicePage() {
                 repositories;
               </li>
               <li>
-                not share them with any third party except as strictly
-                necessary to operate your own services; and
+                not share them with any third party except as strictly necessary
+                to operate your own services; and
               </li>
               <li>
                 promptly revoke or rotate keys if they may have been
@@ -250,33 +257,32 @@ export default function TermsOfServicePage() {
               </li>
             </ul>
             <p>
-              We may revoke or rotate API Credentials if reasonably necessary
-              to protect the Service, other users, or comply with law.
+              We may revoke or rotate API Credentials if reasonably necessary to
+              protect the Service, other users, or comply with law.
             </p>
 
             <Subsection title="4.3 Usage & Rate Limits" />
             <p>
-              Your use of the Service may be subject to plan-based usage
-              limits (e.g., requests per month, number of wallets, workflows,
-              or transactions) and rate limits (e.g., requests per second). We
-              may monitor usage and enforce these limits by throttling,
-              temporary suspension, or requiring you to upgrade your plan.
+              Your use of the Service may be subject to plan-based usage limits
+              (e.g., requests per month, number of wallets, workflows, or
+              transactions) and rate limits (e.g., requests per second). We may
+              monitor usage and enforce these limits by throttling, temporary
+              suspension, or requiring you to upgrade your plan.
             </p>
 
             <Subsection title="4.4 Reservation of Rights" />
             <p>
               Except as expressly granted in these Terms, we and our licensors
               reserve all rights, title, and interest in and to the Service,
-              including all software, APIs, interfaces, Documentation,
-              designs, and underlying technology.
+              including all software, APIs, interfaces, Documentation, designs,
+              and underlying technology.
             </p>
 
             <Section title="5. Blockchain Transactions and Wallets" />
             <Subsection title="5.1 Irreversible Transactions" />
             <p>
-              Blockchain transactions are typically irreversible once
-              broadcast and included in a block. You are solely responsible
-              for:
+              Blockchain transactions are typically irreversible once broadcast
+              and included in a block. You are solely responsible for:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
@@ -294,78 +300,75 @@ export default function TermsOfServicePage() {
             </ul>
 
             <Subsection title="5.2 Managed Wallets / Smart Accounts" />
-            <p>
-              If you use 1Shot API-managed wallets or smart accounts:
-            </p>
+            <p>If you use 1Shot API-managed wallets or smart accounts:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                they may be created, configured, and orchestrated by us, but
-                are intended for non-custodial use;
+                they may be created, configured, and orchestrated by us, but are
+                intended for non-custodial use;
               </li>
               <li>
                 you remain responsible for funding those accounts and for all
                 transactions executed from them;
               </li>
               <li>
-                you must not share any recovery mechanism, signing authority,
-                or credentials with unauthorized parties.
+                you must not share any recovery mechanism, signing authority, or
+                credentials with unauthorized parties.
               </li>
             </ul>
             <p>
               For 1Shot API-managed wallets or smart accounts, you instruct us
               to generate and hold the cryptographic keys or other signing
-              material necessary to operate those wallets solely so that we
-              can sign and relay transactions that you or your integrations
+              material necessary to operate those wallets solely so that we can
+              sign and relay transactions that you or your integrations
               initiate. We will apply commercially reasonable safeguards to
               protect such keys in accordance with Section 11.3, but you
               understand that digital assets associated with those wallets
-              remain on public blockchains and are not held by us in omnibus
-              or custodial accounts.
+              remain on public blockchains and are not held by us in omnibus or
+              custodial accounts.
             </p>
 
             <Subsection title="5.3 No Contract Review or Endorsement" />
             <p>
-              We do not audit or review smart contracts or tokens you
-              interact with, and we do not endorse any particular protocol,
-              token, or onchain strategy. Any annotations, prompts, or labels
-              we provide are for developer convenience only and do not
-              constitute security audits, legal advice, financial advice, or
-              investment recommendations.
+              We do not audit or review smart contracts or tokens you interact
+              with, and we do not endorse any particular protocol, token, or
+              onchain strategy. Any annotations, prompts, or labels we provide
+              are for developer convenience only and do not constitute security
+              audits, legal advice, financial advice, or investment
+              recommendations.
             </p>
 
             <Subsection title="5.4 Digital Assets and Stablecoins (Including USDC)" />
             <p>
-              The Service may facilitate transactions involving digital
-              assets, including stablecoins such as USDC and other supported
-              tokens. Digital assets are not legal tender, are not bank
-              deposits, and are not insured by the FDIC, SIPC, or any similar
-              protections. Even "stablecoins" may lose value, become illiquid,
-              or deviate from their intended peg due to market conditions,
-              issuer actions, smart contract features, regulatory actions, or
-              other risks.
+              The Service may facilitate transactions involving digital assets,
+              including stablecoins such as USDC and other supported tokens.
+              Digital assets are not legal tender, are not bank deposits, and
+              are not insured by the FDIC, SIPC, or any similar protections.
+              Even "stablecoins" may lose value, become illiquid, or deviate
+              from their intended peg due to market conditions, issuer actions,
+              smart contract features, regulatory actions, or other risks.
             </p>
             <p>
               Some tokens and smart contracts may include features that can
-              restrict, freeze, block, claw back, or otherwise affect
-              transfers. Such features are determined by token issuers and
-              smart contract code and are outside of 1Shot API's control.
-              1Shot API does not issue digital assets and does not guarantee
-              any asset's value, redemption, availability, or 1:1 peg.
+              restrict, freeze, block, claw back, or otherwise affect transfers.
+              Such features are determined by token issuers and smart contract
+              code and are outside of 1Shot API's control. 1Shot API does not
+              issue digital assets and does not guarantee any asset's value,
+              redemption, availability, or 1:1 peg.
             </p>
             <p>
-              You are solely responsible for evaluating digital asset risks
-              and for determining and satisfying any tax or reporting
-              obligations arising from your use of the Service.
+              You are solely responsible for evaluating digital asset risks and
+              for determining and satisfying any tax or reporting obligations
+              arising from your use of the Service.
             </p>
 
             <Subsection title="5.5 Supported Networks and Assets May Change" />
             <p>
-              Supported networks, tokens, and features may change over time.
-              We may add, remove, or modify supported networks, token
-              support, or functionality at any time, including for legal,
-              technical, security, or liquidity reasons. You are responsible
-              for verifying support before building or relying on a given
-              network, token, or feature.
+              Supported networks, tokens, and features may change over time. We
+              may add, remove, or modify supported networks, token support, or
+              functionality at any time, including for legal, technical,
+              security, or liquidity reasons. You are responsible for verifying
+              support before building or relying on a given network, token, or
+              feature.
             </p>
 
             <Section title="6. Your Responsibilities" />
@@ -376,14 +379,14 @@ export default function TermsOfServicePage() {
                 agents, and automations that use the Service;
               </li>
               <li>
-                selecting which contracts, chains, tokens, and counterparties
-                to interact with;
+                selecting which contracts, chains, tokens, and counterparties to
+                interact with;
               </li>
               <li>
                 complying with all applicable laws, regulations, and industry
                 rules (including financial, consumer protection, AML/CTF,
-                sanctions, and privacy laws) in each jurisdiction where you
-                and your End Users are located;
+                sanctions, and privacy laws) in each jurisdiction where you and
+                your End Users are located;
               </li>
               <li>
                 providing any required notices and obtaining any required
@@ -400,13 +403,13 @@ export default function TermsOfServicePage() {
             <p>
               If you use the Service to provide products or services to End
               Users, you are solely responsible for all such products and
-              services and for your relationships with End Users. As between
-              you and 1Shot API, you are solely responsible for:
+              services and for your relationships with End Users. As between you
+              and 1Shot API, you are solely responsible for:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                all information, content, and instructions you or your End
-                Users provide;
+                all information, content, and instructions you or your End Users
+                provide;
               </li>
               <li>
                 all transactions that you or your End Users initiate, approve,
@@ -421,8 +424,8 @@ export default function TermsOfServicePage() {
 
             <Subsection title="7.2 No Liability to End Users" />
             <p>
-              1Shot API has no obligation or liability to any End User, and
-              our obligations under these Terms are owed only to you. Your
+              1Shot API has no obligation or liability to any End User, and our
+              obligations under these Terms are owed only to you. Your
               obligations or liability to any End User will not increase or
               expand 1Shot API's obligations or liability under these Terms.
             </p>
@@ -436,11 +439,11 @@ export default function TermsOfServicePage() {
 
             <Subsection title="7.4 Carve-Out for 1ShotPay Users" />
             <p>
-              If you access or use 1ShotPay (for example, as a payee or payer
-              on a paylink or QR code), your rights and obligations for
-              1ShotPay are governed by the 1ShotPay Terms. This Section 7
-              does not limit or override any rights or obligations that apply
-              under the 1ShotPay Terms with respect to 1ShotPay.
+              If you access or use 1ShotPay (for example, as a payee or payer on
+              a paylink or QR code), your rights and obligations for 1ShotPay
+              are governed by the 1ShotPay Terms. This Section 7 does not limit
+              or override any rights or obligations that apply under the
+              1ShotPay Terms with respect to 1ShotPay.
             </p>
 
             <Section title="8. Acceptable Use" />
@@ -463,22 +466,22 @@ export default function TermsOfServicePage() {
               </li>
               <li>
                 reverse engineer, decompile, or attempt to derive the source
-                code or underlying models of any part of the Service (except
-                to the extent such restriction is prohibited by law);
+                code or underlying models of any part of the Service (except to
+                the extent such restriction is prohibited by law);
               </li>
               <li>
                 circumvent or attempt to circumvent any usage, rate limits,
-                geofencing, IP blocking, or access controls, including by
-                using VPNs, proxies, Tor, or similar technologies to evade
-                such controls;
+                geofencing, IP blocking, or access controls, including by using
+                VPNs, proxies, Tor, or similar technologies to evade such
+                controls;
               </li>
               <li>
                 probe, scan, or test the vulnerability of the Service or any
                 related system;
               </li>
               <li>
-                use the Service to develop or train a directly competing
-                service that replicates core functionality of 1Shot API;
+                use the Service to develop or train a directly competing service
+                that replicates core functionality of 1Shot API;
               </li>
               <li>
                 submit content that is unlawful, infringes third-party rights,
@@ -494,15 +497,14 @@ export default function TermsOfServicePage() {
             <Subsection title="9.1 Sanctions & Restricted Parties" />
             <p>
               You represent and warrant that you are not (and, if you are an
-              entity, none of your directors, officers, or beneficial owners
-              are not) on any list of sanctioned or restricted parties
-              maintained by the United States (including OFAC's Specially
-              Designated Nationals ("SDN") or Sectoral Sanctions
-              Identification ("SSI") lists), the United Nations, the European
-              Union, the United Kingdom, or any other applicable sanctions
-              authority, and are not owned or controlled by any such
-              sanctioned party, and will not use the Service for or on behalf
-              of any sanctioned party.
+              entity, none of your directors, officers, or beneficial owners are
+              not) on any list of sanctioned or restricted parties maintained by
+              the United States (including OFAC's Specially Designated Nationals
+              ("SDN") or Sectoral Sanctions Identification ("SSI") lists), the
+              United Nations, the European Union, the United Kingdom, or any
+              other applicable sanctions authority, and are not owned or
+              controlled by any such sanctioned party, and will not use the
+              Service for or on behalf of any sanctioned party.
             </p>
 
             <Subsection title="9.2 Restricted Jurisdictions" />
@@ -510,19 +512,19 @@ export default function TermsOfServicePage() {
               You may not access or use the Service if you are located,
               organized, or resident in a jurisdiction that is subject to
               comprehensive sanctions or embargoes by the United States, the
-              European Union, the United Kingdom, the United Nations, or
-              another applicable authority (for example, as of the date of
-              these Terms: Cuba, Iran, North Korea, Syria, and certain
-              regions of Ukraine) or are otherwise prohibited under applicable
-              law from receiving or using the Service. We may update the list
-              of restricted jurisdictions from time to time to reflect
-              changes in sanctions laws.
+              European Union, the United Kingdom, the United Nations, or another
+              applicable authority (for example, as of the date of these Terms:
+              Cuba, Iran, North Korea, Syria, and certain regions of Ukraine) or
+              are otherwise prohibited under applicable law from receiving or
+              using the Service. We may update the list of restricted
+              jurisdictions from time to time to reflect changes in sanctions
+              laws.
             </p>
 
             <Subsection title="9.3 No Circumvention (VPN / Proxy)" />
             <p>
-              You must not use any VPN, proxy, anonymization service, or
-              similar technology for the purpose of:
+              You must not use any VPN, proxy, anonymization service, or similar
+              technology for the purpose of:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
@@ -546,34 +548,34 @@ export default function TermsOfServicePage() {
             <ul className="list-disc pl-6 space-y-2">
               <li>
                 conducting any know-your-customer (KYC), sanctions screening,
-                and transaction monitoring required by law in relation to
-                your use of the Service and your End Users;
+                and transaction monitoring required by law in relation to your
+                use of the Service and your End Users;
               </li>
               <li>
-                ensuring that transactions executed through the Service do
-                not involve proceeds of crime or unlawful activity; and
+                ensuring that transactions executed through the Service do not
+                involve proceeds of crime or unlawful activity; and
               </li>
               <li>
                 immediately suspending use of the Service and notifying us if
-                you become subject to an investigation, enforcement action,
-                or sanctions designation that would make your continued use
+                you become subject to an investigation, enforcement action, or
+                sanctions designation that would make your continued use
                 unlawful.
               </li>
             </ul>
 
             <Subsection title="9.5 Export Control" />
             <p>
-              You must comply with all applicable export control and
-              technology transfer laws. You may not export, re-export, or
-              allow access to the Service in violation of such laws,
-              including to any prohibited jurisdictions or persons.
+              You must comply with all applicable export control and technology
+              transfer laws. You may not export, re-export, or allow access to
+              the Service in violation of such laws, including to any prohibited
+              jurisdictions or persons.
             </p>
 
             <Section title="10. Fees, Billing & Taxes" />
             <Subsection title="10.1 Fees" />
             <p>
-              Fees for the Service and plan details are described on our
-              pricing page or in your order form.
+              Fees for the Service and plan details are described on our pricing
+              page or in your order form.
             </p>
 
             <Subsection title="10.2 Billing" />
@@ -602,8 +604,8 @@ export default function TermsOfServicePage() {
             <Subsection title="10.4 Taxes" />
             <p>
               Fees are exclusive of taxes. You are responsible for any
-              applicable taxes (other than our income taxes), and we may
-              charge such taxes when required by law.
+              applicable taxes (other than our income taxes), and we may charge
+              such taxes when required by law.
             </p>
 
             <Section title="11. Data, Privacy & Security" />
@@ -617,12 +619,11 @@ export default function TermsOfServicePage() {
               </li>
               <li>
                 we may access and use Customer Content and Output (including
-                account identifiers, usage logs, and transaction data
-                associated with 1Shot API-managed wallets or smart accounts)
-                solely as necessary to provide, maintain, secure, and improve
-                the Service, to prevent or address service, security, or
-                technical issues, to comply with law, and to enforce these
-                Terms.
+                account identifiers, usage logs, and transaction data associated
+                with 1Shot API-managed wallets or smart accounts) solely as
+                necessary to provide, maintain, secure, and improve the Service,
+                to prevent or address service, security, or technical issues, to
+                comply with law, and to enforce these Terms.
               </li>
             </ul>
 
@@ -635,54 +636,52 @@ export default function TermsOfServicePage() {
               >
                 Privacy Policy
               </a>
-              , which is incorporated by reference into these Terms. The
-              Privacy Policy applies to both 1Shot API and 1ShotPay, including
-              paylink and QR code payment initiation pages.
+              , which is incorporated by reference into these Terms. The Privacy
+              Policy applies to both 1Shot API and 1ShotPay, including paylink
+              and QR code payment initiation pages.
             </p>
 
             <Subsection title="11.3 Security" />
             <p>
-              We implement commercially reasonable technical and
-              organizational measures to protect Customer Content against
-              accidental or unlawful destruction, loss, or unauthorized
-              access. However, no system is perfectly secure, and you are
-              responsible for securing your own infrastructure and promptly
-              notifying us if you suspect a security issue related to your
-              use of the Service.
+              We implement commercially reasonable technical and organizational
+              measures to protect Customer Content against accidental or
+              unlawful destruction, loss, or unauthorized access. However, no
+              system is perfectly secure, and you are responsible for securing
+              your own infrastructure and promptly notifying us if you suspect a
+              security issue related to your use of the Service.
             </p>
 
             <Subsection title="11.4 Data Processing (Business Customers)" />
             <p>
               To the extent you provide Personal Data to the Service for
-              processing on your behalf, you represent and warrant that you
-              have provided all required notices and obtained all required
-              consents, and that you have the right to provide such Personal
-              Data to 1Shot API for processing. Where required by law, we will
-              provide a data processing addendum ("DPA") on request.
+              processing on your behalf, you represent and warrant that you have
+              provided all required notices and obtained all required consents,
+              and that you have the right to provide such Personal Data to 1Shot
+              API for processing. Where required by law, we will provide a data
+              processing addendum ("DPA") on request.
             </p>
 
             <Section title="12. Intellectual Property" />
             <Subsection title="12.1 Our IP" />
             <p>
-              All rights, title, and interest in and to the Service
-              (including, but not limited to, software, APIs, models,
-              documentation, designs, and branding) are owned by 1Shot API or
-              our licensors. We reserve all rights not expressly granted to
-              you under these Terms.
+              All rights, title, and interest in and to the Service (including,
+              but not limited to, software, APIs, models, documentation,
+              designs, and branding) are owned by 1Shot API or our licensors. We
+              reserve all rights not expressly granted to you under these Terms.
             </p>
 
             <Subsection title="12.2 Your IP" />
             <p>
               You retain ownership of your applications, workflows, smart
               contracts, and Customer Content. You grant us a non-exclusive,
-              worldwide, royalty-free license to use Customer Content solely
-              to provide, maintain, secure, and improve the Service.
+              worldwide, royalty-free license to use Customer Content solely to
+              provide, maintain, secure, and improve the Service.
             </p>
 
             <Subsection title="12.3 Feedback" />
             <p>
-              If you provide any suggestions, ideas, or other feedback about
-              the Service ("Feedback"), you grant us a perpetual, irrevocable,
+              If you provide any suggestions, ideas, or other feedback about the
+              Service ("Feedback"), you grant us a perpetual, irrevocable,
               worldwide, royalty-free license to use and exploit such Feedback
               for any purpose, without obligation or compensation to you.
             </p>
@@ -696,22 +695,22 @@ export default function TermsOfServicePage() {
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                use Confidential Information only to perform its obligations
-                or exercise its rights under these Terms;
+                use Confidential Information only to perform its obligations or
+                exercise its rights under these Terms;
               </li>
               <li>
-                protect Confidential Information using at least reasonable
-                care; and
+                protect Confidential Information using at least reasonable care;
+                and
               </li>
               <li>
-                not disclose Confidential Information to any third party
-                except to personnel, contractors, or advisors who need to
-                know it and are bound by confidentiality obligations.
+                not disclose Confidential Information to any third party except
+                to personnel, contractors, or advisors who need to know it and
+                are bound by confidentiality obligations.
               </li>
             </ul>
             <p>
-              Confidential Information does not include information that is
-              or becomes public through no fault of the Receiving Party, was
+              Confidential Information does not include information that is or
+              becomes public through no fault of the Receiving Party, was
               lawfully known to the Receiving Party before disclosure, is
               received from a third party without breach of any duty, or is
               independently developed without use of the Disclosing Party's
@@ -727,23 +726,23 @@ export default function TermsOfServicePage() {
             <Section title="14. Service Changes, Availability & Support" />
             <Subsection title="14.1 Service Changes" />
             <p>
-              We may update, modify, or discontinue parts of the Service at
-              any time, including adding or removing features, supporting new
+              We may update, modify, or discontinue parts of the Service at any
+              time, including adding or removing features, supporting new
               chains, or deprecating endpoints.
             </p>
 
             <Subsection title="14.2 Availability" />
             <p>
-              We use reasonable efforts to keep the Service available but do
-              not guarantee uptime. Maintenance, internet issues, node
-              provider outages, blockchain network disruptions, and other
-              factors may affect availability.
+              We use reasonable efforts to keep the Service available but do not
+              guarantee uptime. Maintenance, internet issues, node provider
+              outages, blockchain network disruptions, and other factors may
+              affect availability.
             </p>
 
             <Subsection title="14.3 Support" />
             <p>
-              Support, if any, is provided according to your plan or a
-              separate written agreement.
+              Support, if any, is provided according to your plan or a separate
+              written agreement.
             </p>
 
             <Section title="15. Disclaimers" />
@@ -757,9 +756,8 @@ export default function TermsOfServicePage() {
               </li>
               <li>
                 We disclaim all warranties, whether express, implied, or
-                statutory, including any implied warranties of
-                merchantability, fitness for a particular purpose, title, and
-                non-infringement;
+                statutory, including any implied warranties of merchantability,
+                fitness for a particular purpose, title, and non-infringement;
               </li>
               <li>
                 We do not warrant that the Service will be uninterrupted,
@@ -774,8 +772,8 @@ export default function TermsOfServicePage() {
             </ul>
             <p>
               Nothing in the Service constitutes legal, financial, investment,
-              or tax advice. You are solely responsible for any decisions
-              made based on the Service or Output.
+              or tax advice. You are solely responsible for any decisions made
+              based on the Service or Output.
             </p>
 
             <Section title="16. Limitation of Liability" />
@@ -786,25 +784,24 @@ export default function TermsOfServicePage() {
             <p className="uppercase text-xs tracking-wide font-semibold text-slate-700">
               Neither party will be liable for any indirect, incidental,
               consequential, special, or punitive damages, or any loss of
-              profits, revenue, goodwill, or data, arising out of or related
-              to these Terms or the Service, even if advised of the
-              possibility of such damages.
+              profits, revenue, goodwill, or data, arising out of or related to
+              these Terms or the Service, even if advised of the possibility of
+              such damages.
             </p>
             <Subsection title="16.2 Liability Cap" />
             <p className="uppercase text-xs tracking-wide font-semibold text-slate-700">
-              Except for: (A) your payment obligations; (B) your
-              indemnification obligations; and (C) liability that cannot be
-              limited under applicable law, each party's total aggregate
-              liability arising out of or relating to these Terms will not
-              exceed the amounts paid by you to 1Shot API for the Service in
-              the twelve (12) months before the event giving rise to the
-              claim.
+              Except for: (A) your payment obligations; (B) your indemnification
+              obligations; and (C) liability that cannot be limited under
+              applicable law, each party's total aggregate liability arising out
+              of or relating to these Terms will not exceed the amounts paid by
+              you to 1Shot API for the Service in the twelve (12) months before
+              the event giving rise to the claim.
             </p>
             <Subsection title="16.3 No Liability for End User Amounts" />
             <p className="uppercase text-xs tracking-wide font-semibold text-slate-700">
               In no event shall 1Shot API be liable for any amounts you are
-              obligated to pay or voluntarily pay to any end user or other
-              third party.
+              obligated to pay or voluntarily pay to any end user or other third
+              party.
             </p>
 
             <Section title="17. Indemnification" />
@@ -812,8 +809,8 @@ export default function TermsOfServicePage() {
               You will defend, indemnify, and hold harmless 1Shot API and our
               affiliates, officers, directors, employees, and agents from and
               against any claims, damages, losses, liabilities, costs, and
-              expenses (including reasonable attorneys' fees) arising out of
-              or related to:
+              expenses (including reasonable attorneys' fees) arising out of or
+              related to:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>your use of the Service;</li>
@@ -840,40 +837,38 @@ export default function TermsOfServicePage() {
             <p>Either party may terminate these Terms:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                for convenience, by closing your account (with any amounts
-                owed remaining due); or
+                for convenience, by closing your account (with any amounts owed
+                remaining due); or
               </li>
               <li>
                 for cause, if the other party materially breaches these Terms
-                and fails to cure within thirty (30) days after written
-                notice.
+                and fails to cure within thirty (30) days after written notice.
               </li>
             </ul>
 
             <Subsection title="18.4 Data Retention" />
             <p>
               Upon termination, your right to access the Service ends. We may
-              retain or delete Customer Content, if any, in accordance with
-              our standard data retention policies and legal obligations.
+              retain or delete Customer Content, if any, in accordance with our
+              standard data retention policies and legal obligations.
             </p>
 
             <Section title="19. Governing Law & Dispute Resolution" />
             <Subsection title="19.1 Governing Law" />
             <p>
-              These Terms and any dispute, claim, or controversy arising out
-              of or relating to them or the Service (collectively,
-              "Disputes") are governed by the laws of the State of Delaware,
-              without regard to its conflict-of-laws principles, except that
-              the U.S. Federal Arbitration Act governs the interpretation and
-              enforcement of this Section 19.
+              These Terms and any dispute, claim, or controversy arising out of
+              or relating to them or the Service (collectively, "Disputes") are
+              governed by the laws of the State of Delaware, without regard to
+              its conflict-of-laws principles, except that the U.S. Federal
+              Arbitration Act governs the interpretation and enforcement of this
+              Section 19.
             </p>
 
             <Subsection title="19.2 Agreement to Arbitrate" />
             <p>
-              Except as expressly provided in Section 19.3 (Exceptions)
-              below, you and 1Shot API agree that any Dispute between you and
-              us will be resolved exclusively by binding, individual
-              arbitration.
+              Except as expressly provided in Section 19.3 (Exceptions) below,
+              you and 1Shot API agree that any Dispute between you and us will
+              be resolved exclusively by binding, individual arbitration.
             </p>
             <p className="bg-cyan-50/60 border-l-4 border-[#239aaa] p-4 rounded-r-lg text-slate-800 font-semibold">
               You and 1Shot API each waive the right to a trial in court
@@ -885,38 +880,36 @@ export default function TermsOfServicePage() {
             <p>This agreement to arbitrate does not apply to:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                individual claims that may be brought in small claims court
-                if they qualify; and
+                individual claims that may be brought in small claims court if
+                they qualify; and
               </li>
               <li>
-                either party's right to seek temporary or preliminary
-                injunctive or other equitable relief in any court of
-                competent jurisdiction, in order to prevent or stop actual or
-                threatened infringement, misappropriation, or violation of
-                that party's intellectual property rights or Confidential
-                Information, or to preserve the status quo pending
-                arbitration.
+                either party's right to seek temporary or preliminary injunctive
+                or other equitable relief in any court of competent
+                jurisdiction, in order to prevent or stop actual or threatened
+                infringement, misappropriation, or violation of that party's
+                intellectual property rights or Confidential Information, or to
+                preserve the status quo pending arbitration.
               </li>
             </ul>
 
             <Subsection title="19.4 Arbitration Rules and Process" />
             <p>
-              The arbitration will be administered by the American
-              Arbitration Association ("AAA") under its Commercial
-              Arbitration Rules and, where applicable, its Supplementary
-              Procedures for Consumer-Related Disputes (collectively, the
-              "AAA Rules"), as modified by these Terms. The arbitration will
-              be conducted by a single arbitrator. Unless you and 1Shot API
-              agree otherwise, the seat and place of arbitration will be San
-              Francisco, California, U.S.A., and the arbitration may be
-              conducted in person, by video conference, or by other remote
-              means as the arbitrator deems appropriate. The language of the
-              arbitration will be English. The arbitrator has the authority
-              to grant any relief that would be available in court under law
-              or in equity, consistent with these Terms, and the award shall
-              be final and binding on you and 1Shot API. Judgment on the
-              arbitral award may be entered and enforced in any court of
-              competent jurisdiction.
+              The arbitration will be administered by the American Arbitration
+              Association ("AAA") under its Commercial Arbitration Rules and,
+              where applicable, its Supplementary Procedures for
+              Consumer-Related Disputes (collectively, the "AAA Rules"), as
+              modified by these Terms. The arbitration will be conducted by a
+              single arbitrator. Unless you and 1Shot API agree otherwise, the
+              seat and place of arbitration will be San Francisco, California,
+              U.S.A., and the arbitration may be conducted in person, by video
+              conference, or by other remote means as the arbitrator deems
+              appropriate. The language of the arbitration will be English. The
+              arbitrator has the authority to grant any relief that would be
+              available in court under law or in equity, consistent with these
+              Terms, and the award shall be final and binding on you and 1Shot
+              API. Judgment on the arbitral award may be entered and enforced in
+              any court of competent jurisdiction.
             </p>
 
             <Subsection title="19.5 Class Action and Representative Action Waiver" />
@@ -926,14 +919,14 @@ export default function TermsOfServicePage() {
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                any arbitration or court proceeding will be conducted only on
-                an individual basis; and
+                any arbitration or court proceeding will be conducted only on an
+                individual basis; and
               </li>
               <li>
-                neither you nor 1Shot API will seek to have any Dispute heard
-                as a class action, collective action, private attorney
-                general action, or in any other proceeding in which either
-                party acts or proposes to act in a representative capacity.
+                neither you nor 1Shot API will seek to have any Dispute heard as
+                a class action, collective action, private attorney general
+                action, or in any other proceeding in which either party acts or
+                proposes to act in a representative capacity.
               </li>
             </ul>
             <p>
@@ -945,62 +938,61 @@ export default function TermsOfServicePage() {
             <Subsection title="19.6 Time Limit to Bring Claims" />
             <p>
               To the fullest extent permitted by law, you and 1Shot API agree
-              that any Dispute (other than 1Shot API's claims for
-              infringement, misappropriation, or violation of 1Shot API's
-              intellectual property rights or Confidential Information) must
-              be filed within one (1) year after the cause of action arose;
-              otherwise, the claim is permanently barred.
+              that any Dispute (other than 1Shot API's claims for infringement,
+              misappropriation, or violation of 1Shot API's intellectual
+              property rights or Confidential Information) must be filed within
+              one (1) year after the cause of action arose; otherwise, the claim
+              is permanently barred.
             </p>
 
             <Subsection title="19.7 Confidentiality of Proceedings" />
             <p>
               The parties will keep confidential the existence of the
-              arbitration, the arbitration proceeding, and any related
-              rulings or awards, except to the extent disclosure is required
-              to prepare for or conduct the arbitration, to enforce or
-              challenge the award in court, or as otherwise required by law.
+              arbitration, the arbitration proceeding, and any related rulings
+              or awards, except to the extent disclosure is required to prepare
+              for or conduct the arbitration, to enforce or challenge the award
+              in court, or as otherwise required by law.
             </p>
 
             <Section title="20. Miscellaneous" />
             <Subsection title="20.1 Entire Agreement" />
             <p>
-              These Terms, together with any order form or addenda, the
-              1ShotPay Terms (if applicable), and our{" "}
+              These Terms, together with any order form or addenda, the 1ShotPay
+              Terms (if applicable), and our{" "}
               <a
                 href="/privacy-policy"
                 className="text-[#239aaa] hover:underline"
               >
                 Privacy Policy
               </a>
-              , constitute the entire agreement between you and us regarding
-              the Service and supersede any prior or contemporaneous
-              agreements on that subject.
+              , constitute the entire agreement between you and us regarding the
+              Service and supersede any prior or contemporaneous agreements on
+              that subject.
             </p>
 
             <Subsection title="20.2 Assignment" />
             <p>
-              You may not assign or transfer these Terms, in whole or in
-              part, without our prior written consent, and any attempted
-              assignment in violation of this Section is void. We may assign
-              or transfer these Terms without restriction, including to an
-              affiliate or in connection with a merger, acquisition,
-              corporate reorganization, or sale of assets.
+              You may not assign or transfer these Terms, in whole or in part,
+              without our prior written consent, and any attempted assignment in
+              violation of this Section is void. We may assign or transfer these
+              Terms without restriction, including to an affiliate or in
+              connection with a merger, acquisition, corporate reorganization,
+              or sale of assets.
             </p>
 
             <Subsection title="20.3 Relationship of the Parties" />
             <p>
-              The parties are independent contractors. These Terms do not
-              create any partnership, joint venture, agency, or employment
+              The parties are independent contractors. These Terms do not create
+              any partnership, joint venture, agency, or employment
               relationship.
             </p>
 
             <Subsection title="20.4 Severability" />
             <p>
-              If any provision of these Terms is held to be invalid, illegal,
-              or unenforceable, the remaining provisions will remain in full
-              force and effect, and the invalid provision will be replaced by
-              a valid provision that most closely reflects the parties'
-              original intent.
+              If any provision of these Terms is held to be invalid, illegal, or
+              unenforceable, the remaining provisions will remain in full force
+              and effect, and the invalid provision will be replaced by a valid
+              provision that most closely reflects the parties' original intent.
             </p>
 
             <Subsection title="20.5 No Waiver" />
@@ -1014,23 +1006,23 @@ export default function TermsOfServicePage() {
             <p>
               To the extent any Dispute is found not to be subject to
               arbitration (whether because an exception applies or a court of
-              competent jurisdiction so determines), the parties agree that
-              such Dispute will be brought exclusively in the state and
-              federal courts located in San Francisco County, California,
-              U.S.A., and each party irrevocably submits to the personal
-              jurisdiction and venue of such courts for such purposes. Either
-              party may also seek to confirm, enforce, or vacate an
-              arbitration award in those courts.
+              competent jurisdiction so determines), the parties agree that such
+              Dispute will be brought exclusively in the state and federal
+              courts located in San Francisco County, California, U.S.A., and
+              each party irrevocably submits to the personal jurisdiction and
+              venue of such courts for such purposes. Either party may also seek
+              to confirm, enforce, or vacate an arbitration award in those
+              courts.
             </p>
 
             <Subsection title="20.7 Force Majeure" />
             <p>
-              We are not liable for any failure or delay in performance to
-              the extent caused by events beyond our reasonable control,
-              including acts of God, natural disasters, war, terrorism,
-              riots, labor disputes, governmental actions, failures of
-              telecommunications or internet services, or major failures of
-              underlying blockchain networks or node providers.
+              We are not liable for any failure or delay in performance to the
+              extent caused by events beyond our reasonable control, including
+              acts of God, natural disasters, war, terrorism, riots, labor
+              disputes, governmental actions, failures of telecommunications or
+              internet services, or major failures of underlying blockchain
+              networks or node providers.
             </p>
           </div>
         </article>
@@ -1042,7 +1034,7 @@ export default function TermsOfServicePage() {
 
 function Section({ title }: { title: string }) {
   return (
-    <h2 className="text-2xl font-extrabold text-slate-900 font-headline mt-12 mb-2 scroll-mt-24">
+    <h2 className="text-2xl font-semibold text-slate-900 font-headline mt-12 mb-2 scroll-mt-24">
       {title}
     </h2>
   );
@@ -1050,7 +1042,7 @@ function Section({ title }: { title: string }) {
 
 function Subsection({ title }: { title: string }) {
   return (
-    <h3 className="text-lg font-bold text-slate-900 font-headline mt-6 mb-1">
+    <h3 className="text-lg font-semibold text-slate-900 font-headline mt-6 mb-1">
       {title}
     </h3>
   );

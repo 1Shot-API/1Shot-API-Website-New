@@ -19,7 +19,7 @@ export function ProblemSolution() {
     <section className="py-32 px-8 max-w-7xl mx-auto">
       <div className="grid md:grid-cols-2 gap-24 items-center">
         <div>
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-8 leading-tight font-headline">
+          <h2 className="text-4xl md:text-5xl font-semibold text-slate-900 mb-8 leading-tight font-headline">
             Web3 Infrastructure is{" "}
             <span className="text-slate-400">Complicated</span>
             <br />
@@ -28,8 +28,8 @@ export function ProblemSolution() {
           <p className="text-lg text-slate-600 leading-relaxed mb-10 font-body">
             Fragmentation, high latency, and poor abstraction layers prevent
             developers from getting their onchain products to market. 1Shot API
-            consolidates everything you need into a single, high-performance execution
-            layer — from our{" "}
+            consolidates everything you need into a single, high-performance
+            execution layer — from our{" "}
             <Link
               href="/solutions/gas-relayer"
               className="text-[#239aaa] font-semibold hover:underline"
@@ -59,7 +59,7 @@ export function ProblemSolution() {
                   <Icon name={p.icon} className="text-[#239aaa]" />
                 </div>
                 <div>
-                  <h3 className="text-slate-900 font-bold mb-1 text-lg">
+                  <h3 className="text-slate-900 font-semibold mb-1 text-lg">
                     {p.title}
                   </h3>
                   <p className="text-slate-500">{p.body}</p>
@@ -82,14 +82,54 @@ type Logo = {
 };
 
 const fragmentedLogos: Logo[] = [
-  { name: "ethers.js", src: "/images/logos/problemstatement/ethers-seeklogo.svg", rotate: "-rotate-6", translate: "translate-y-1" },
-  { name: "Alchemy", src: "/images/logos/problemstatement/alchemy.avif", rotate: "rotate-3", translate: "-translate-y-2" },
-  { name: "Infura", src: "/images/logos/problemstatement/infura.jpeg", rotate: "-rotate-3", translate: "translate-y-2" },
-  { name: "Ankr", src: "/images/logos/problemstatement/Ankr-logo.svg", rotate: "rotate-6", translate: "-translate-y-1" },
-  { name: "Redis", src: "/images/logos/problemstatement/redis.svg", rotate: "-rotate-2", translate: "translate-y-3" },
-  { name: "Etherscan", src: "/images/logos/problemstatement/etherscan.svg", rotate: "rotate-4", translate: "-translate-y-2" },
-  { name: "Google Cloud KMS", src: "/images/logos/problemstatement/google-cloud-svgrepo-com.svg", rotate: "-rotate-5", translate: "translate-y-1" },
-  { name: "Flashbots", src: "/images/logos/problemstatement/flashbots_icon.svg", rotate: "rotate-2", translate: "-translate-y-1" },
+  {
+    name: "ethers.js",
+    src: "/images/logos/problemstatement/ethers-seeklogo.svg",
+    rotate: "-rotate-6",
+    translate: "translate-y-1",
+  },
+  {
+    name: "Alchemy",
+    src: "/images/logos/problemstatement/alchemy.avif",
+    rotate: "rotate-3",
+    translate: "-translate-y-2",
+  },
+  {
+    name: "Infura",
+    src: "/images/logos/problemstatement/infura.jpeg",
+    rotate: "-rotate-3",
+    translate: "translate-y-2",
+  },
+  {
+    name: "Ankr",
+    src: "/images/logos/problemstatement/Ankr-logo.svg",
+    rotate: "rotate-6",
+    translate: "-translate-y-1",
+  },
+  {
+    name: "Redis",
+    src: "/images/logos/problemstatement/redis.svg",
+    rotate: "-rotate-2",
+    translate: "translate-y-3",
+  },
+  {
+    name: "Etherscan",
+    src: "/images/logos/problemstatement/etherscan.svg",
+    rotate: "rotate-4",
+    translate: "-translate-y-2",
+  },
+  {
+    name: "Google Cloud KMS",
+    src: "/images/logos/problemstatement/google-cloud-svgrepo-com.svg",
+    rotate: "-rotate-5",
+    translate: "translate-y-1",
+  },
+  {
+    name: "Flashbots",
+    src: "/images/logos/problemstatement/flashbots_icon.svg",
+    rotate: "rotate-2",
+    translate: "-translate-y-1",
+  },
 ];
 
 const unifiedFeatures = [
@@ -125,11 +165,36 @@ function FragmentationDiagram() {
             strokeDasharray="3 4"
             opacity="0.6"
           >
-            <path className="problem-dash-flow" d="M 40 40 C 120 20, 180 180, 260 60" />
-            <path className="problem-dash-flow" style={{ animationDuration: "1.9s" }} d="M 60 160 C 160 100, 220 40, 360 140" />
-            <path className="problem-dash-flow" style={{ animationDuration: "1.2s" }} d="M 20 100 C 140 60, 200 160, 380 90" />
-            <path className="problem-dash-flow" style={{ animationDuration: "2.3s", animationDirection: "reverse" }} d="M 100 30 C 160 120, 280 80, 340 180" />
-            <path className="problem-dash-flow" style={{ animationDuration: "1.6s", animationDirection: "reverse" }} d="M 40 180 C 150 140, 240 20, 360 40" />
+            <path
+              className="problem-dash-flow"
+              d="M 40 40 C 120 20, 180 180, 260 60"
+            />
+            <path
+              className="problem-dash-flow"
+              style={{ animationDuration: "1.9s" }}
+              d="M 60 160 C 160 100, 220 40, 360 140"
+            />
+            <path
+              className="problem-dash-flow"
+              style={{ animationDuration: "1.2s" }}
+              d="M 20 100 C 140 60, 200 160, 380 90"
+            />
+            <path
+              className="problem-dash-flow"
+              style={{
+                animationDuration: "2.3s",
+                animationDirection: "reverse",
+              }}
+              d="M 100 30 C 160 120, 280 80, 340 180"
+            />
+            <path
+              className="problem-dash-flow"
+              style={{
+                animationDuration: "1.6s",
+                animationDirection: "reverse",
+              }}
+              d="M 40 180 C 150 140, 240 20, 360 40"
+            />
           </g>
         </svg>
 

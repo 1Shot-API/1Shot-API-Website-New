@@ -1,10 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  EWalletPresentationMode,
-  OWSProxy,
-} from "@1shotapi/ows-provider";
+import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 
 const WALLET_URL = "https://wallet.1shotapi.com/";
 const WALLET_SIZE_X = 360;
@@ -74,7 +71,9 @@ export function EmbeddedWalletHero() {
         }
         setLoadState("error");
         setErrorMessage(
-          error instanceof Error ? error.message : "Failed to connect to wallet",
+          error instanceof Error
+            ? error.message
+            : "Failed to connect to wallet",
         );
       }
     })();
