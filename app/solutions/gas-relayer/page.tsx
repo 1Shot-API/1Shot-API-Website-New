@@ -16,7 +16,6 @@ import {
 import {
   PermissionsCard,
   NetworkFeeCard,
-  SendMoneyCard,
 } from "../../components/HeroCards";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
 
@@ -101,7 +100,6 @@ export default function GasRelayerPage() {
         <PillarsSection />
         <VisualSection />
         <CrossNetworkStablecoinSection />
-        <PrfComboSection />
         <PricingSection />
         <CompatibilitySection />
         <CtaSection />
@@ -133,10 +131,6 @@ function HeroSection() {
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,460px)] lg:items-start">
           <div className="min-w-0 w-full max-w-full">
-            <div className="inline-flex max-w-full flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-[10px] sm:text-xs uppercase tracking-wide sm:tracking-widest mb-6 border border-cyan-100">
-              <Icon name="local_gas_station" className="text-sm" />
-              Permissionless Gas Abstraction
-            </div>
             <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] max-w-4xl">
               Permissionless gas{" "}
               <span className="whitespace-nowrap">abstraction</span> for{" "}
@@ -149,13 +143,7 @@ function HeroSection() {
               No API keys, no sdk, no paymasters, and no business signup. Fully
               permissionless and 100% non-custodial. Agent ready out-of-the-box.
             </p>
-            <div className="flex w-full min-w-0 mb-8 max-w-full">
-              <InstallCommand
-                variant="light"
-                command="npx skills add 1Shot-API/skills/public-relayer"
-              />
-            </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="mb-10 flex flex-wrap gap-3">
               <Link
                 href="/docs/quickstarts/gas-sponsorship-eip7710"
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
@@ -163,6 +151,12 @@ function HeroSection() {
                 View documentation
                 <Icon name="open_in_new" className="text-base" />
               </Link>
+            </div>
+            <div className="flex w-full min-w-0 max-w-full">
+              <InstallCommand
+                variant="light"
+                command="npx skills add 1Shot-API/skills/public-relayer"
+              />
             </div>
           </div>
           <HeroRelayerFlowCard />
@@ -519,19 +513,17 @@ function VisualSection() {
             context to an agent and it can execute transactions on behalf of the
             user.
           </p>
-          <ul className="grid gap-3">
+          <ul className="space-y-3 list-disc pl-5 marker:text-[#239aaa]">
             {[
               "Save up to 50% on gas costs compared to EIP-4337",
               "No prefunding - pay only when a transaction is confirmed",
               "Callable from any agentic environment with a simple POST request",
             ].map((t) => (
-              <li key={t} className="flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
-                  <Icon name="check" className="text-[14px]" />
-                </span>
-                <span className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                  {t}
-                </span>
+              <li
+                key={t}
+                className="text-slate-700 text-sm md:text-base leading-relaxed pl-1"
+              >
+                {t}
               </li>
             ))}
           </ul>
@@ -567,76 +559,21 @@ function CrossNetworkStablecoinSection() {
             when the transaction is executing on a different network than the
             payment token sits on.
           </p>
-          <ul className="grid gap-3">
+          <ul className="space-y-3 list-disc pl-5 marker:text-[#239aaa]">
             {[
               "Users never need native gas on the destination chain",
               "Transparent fee quote shown in the currency they\u2019re paying with",
               "Sub 200ms response time for fee quotes and transaction sumbission",
               "SLAs available for high-volume integrations",
             ].map((t) => (
-              <li key={t} className="flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
-                  <Icon name="check" className="text-[14px]" />
-                </span>
-                <span className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                  {t}
-                </span>
+              <li
+                key={t}
+                className="text-slate-700 text-sm md:text-base leading-relaxed pl-1"
+              >
+                {t}
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------- PRF wallet combo section --------------------- */
-
-function PrfComboSection() {
-  return (
-    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div className="order-2 lg:order-1">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Better together
-          </div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
-            Pair with the 1Shot Wallet for non-custodial stablecoin payments in
-            minutes
-          </h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
-            Combine the relayer with our passkey-derived, XSS-hardened wallet
-            pattern to ship reliable stablecoin payments from day one — no seed
-            phrases, no browser extensions, no custodian in the middle. Users
-            sign in with a passkey; you sponsor the gas.
-          </p>
-          <ul className="grid gap-3 mb-8">
-            {[
-              "Passkey-derived Ethereum key (secp256k1), generated in an isolated iframe",
-              "Total source code ownership - no vendor lock-in",
-              "100% non-custodial - 0 per-signature fees",
-            ].map((t) => (
-              <li key={t} className="flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
-                  <Icon name="check" className="text-[14px]" />
-                </span>
-                <span className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                  {t}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <a
-            href="/solutions/1shot-wallet"
-            className="inline-flex items-center gap-2 text-[#1d7f8d] font-semibold hover:text-[#239aaa] transition-colors"
-          >
-            Explore the 1Shot Wallet
-            <Icon name="arrow_forward" className="text-base" />
-          </a>
-        </div>
-
-        <div className="order-1 lg:order-2 flex items-center justify-center">
-          <SendMoneyCard />
         </div>
       </div>
     </section>
