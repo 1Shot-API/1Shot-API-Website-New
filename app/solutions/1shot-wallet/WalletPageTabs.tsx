@@ -16,9 +16,11 @@ const TAB_HASH_IDS = new Set<TabId>(["features", "architecture", "compare"]);
 
 function scrollToTabHash(hash: TabId) {
   requestAnimationFrame(() => {
-    document
-      .getElementById(hash)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    requestAnimationFrame(() => {
+      document
+        .getElementById(hash)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 }
 
@@ -69,6 +71,7 @@ export function WalletPageTabs() {
   const selectTab = useCallback((id: TabId) => {
     setActiveTab(id);
     window.history.replaceState(null, "", `#${id}`);
+    scrollToTabHash(id);
   }, []);
 
   return (
