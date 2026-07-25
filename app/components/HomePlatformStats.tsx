@@ -10,8 +10,8 @@ export function HomePlatformStats() {
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.12]">
             Infinite Scale Without
             <br />
-            The{" "}
-            <span className="text-[#6c77fb]">Wallet Tax</span>
+            the{" "}
+            <span className="text-[#ff8170]">Wallet Tax</span>
           </h2>
         </div>
 

@@ -118,10 +118,6 @@ function HeroSection() {
 
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
-            <Icon name="dashboard" className="text-sm" />
-            Self-service Web3 Platform
-          </div>
           <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] [overflow-wrap:anywhere]">
             One platform to ship{" "}
             <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
@@ -137,7 +133,7 @@ function HeroSection() {
         </div>
 
         <div className="lg:col-span-5 w-full min-w-0">
-          <div className="relative rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-xl shadow-slate-200/50 p-6 sm:p-7 flex flex-col gap-6">
+          <div className="relative rounded-2xl border border-[#239aaa] bg-white/70 backdrop-blur-sm shadow-xl shadow-slate-200/50 p-6 sm:p-7 flex flex-col gap-6">
             <div className="flex flex-wrap gap-3">
               <a
                 href="https://app.1shotapi.com"
@@ -156,6 +152,13 @@ function HeroSection() {
                 <Icon name="open_in_new" className="text-base" />
               </Link>
             </div>
+            <Link
+              href="/1shotprompts"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-5 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+            >
+              Smart Contract Skills Directory
+              <Icon name="arrow_forward" className="text-base" />
+            </Link>
 
             <div className="w-full min-w-0">
               <InstallCommand

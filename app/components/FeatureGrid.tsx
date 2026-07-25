@@ -1,4 +1,5 @@
 import { Icon } from "./Icon";
+import { PermissionsCard } from "./HeroCards";
 
 type Feature = {
   id:
@@ -97,23 +98,7 @@ function FeatureVisual({ id }: { id: Feature["id"] }) {
     case "account-abstraction":
       return (
         <div className="relative mx-auto w-full max-w-[280px]">
-          <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
-            <div className="mb-3 text-[11px] font-medium text-slate-500">
-              Gasless + delegated execution
-            </div>
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-center text-[11px] font-semibold text-slate-800">
-                EOA
-              </div>
-              <span className="text-[#239aaa] text-xs font-bold">→</span>
-              <div className="rounded-xl border-2 border-[#239aaa] bg-[#e8f6f8] px-2.5 py-2 text-center text-[10px] font-bold leading-tight text-[#1d7f8d]">
-                7702 + 7710
-              </div>
-            </div>
-            <div className="mt-3 rounded-xl bg-emerald-50 px-3 py-2 text-center text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-100">
-              Permission context stored
-            </div>
-          </div>
+          <PermissionsCard compact />
         </div>
       );
 

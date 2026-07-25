@@ -16,9 +16,11 @@ const TAB_HASH_IDS = new Set<TabId>(["features", "architecture", "compare"]);
 
 function scrollToTabHash(hash: TabId) {
   requestAnimationFrame(() => {
-    document
-      .getElementById(hash)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    requestAnimationFrame(() => {
+      document
+        .getElementById(hash)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 }
 
@@ -69,6 +71,7 @@ export function WalletPageTabs() {
   const selectTab = useCallback((id: TabId) => {
     setActiveTab(id);
     window.history.replaceState(null, "", `#${id}`);
+    scrollToTabHash(id);
   }, []);
 
   return (
@@ -304,7 +307,7 @@ function CredentialsWalletMockup() {
         })}
       </div>
 
-      <div className="relative h-[32rem] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-100 shadow-xl">
+      <div className="relative h-[32rem] overflow-hidden rounded-[1.75rem] border border-[#239aaa] bg-slate-100 shadow-xl">
         {/* Blurred wallet chrome behind the modal */}
         <div
           aria-hidden
@@ -526,44 +529,37 @@ function ArchitecturePanel() {
       name: "Host",
       detail: "Your dapp",
       body: "Embeds Branding with OWSProxy. EIP-1193, credentials RPC, and setStyle. Never embeds Signing.",
-      icon: "web",
     },
     {
       name: "Branding",
       detail: "wallet.1shotapi.com",
       body: "Product UX, consent modals, theming, and credential UI. Talks to Signing — holds no private keys.",
-      icon: "palette",
     },
     {
       name: "Signing",
       detail: "/signer/",
-      body: "PRF custody kernel. Passkey → HKDF → secp256k1. Signs digests. Accepts postMessage only from its nested parent.",
-      icon: "vpn_key",
+      body: "PRF custody kernel; 0 external dependencies. Passkey → HKDF → secp256k1. Signs digests. Accepts postMessage only from its nested parent.",
     },
   ];
 
   const steps = [
     {
       kicker: "01",
-      icon: "integration_instructions",
       title: "Embed Branding",
       body: 'OWSProxy.create(container, "https://wallet.1shotapi.com/") — Host points at the Branding root only.',
     },
     {
       kicker: "02",
-      icon: "palette",
       title: "Theme with setStyle",
       body: "Optional product name, colors, and copy merge into the Branding Layer before you show the flyout.",
     },
     {
       kicker: "03",
-      icon: "fingerprint",
       title: "Passkey + PRF in Signing",
       body: "Unlock and sign ceremonies run inside the Signing Layer. Challenges are generated client-side there — not by your backend.",
     },
     {
       kicker: "04",
-      icon: "hub",
       title: "EIP-1193 to your app",
       body: "Host receives addresses and signatures only via ethereum.request — never private keys or PRF output.",
     },
@@ -621,34 +617,43 @@ function ArchitecturePanel() {
               .
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {layers.map((layer, i) => (
-              <div
-                key={layer.name}
-                className="relative rounded-2xl border border-slate-100 bg-slate-50/60 p-6"
-              >
-                {i < layers.length - 1 ? (
-                  <div
-                    className="hidden md:block absolute top-1/2 -right-3 z-10 text-[#239aaa]"
-                    aria-hidden
-                  >
-                    <Icon name="arrow_forward" className="text-[20px]" />
+          <div className="flex flex-col gap-4 md:flex-row md:items-stretch">
+            {layers.flatMap((layer, i) => {
+              const card = (
+                <article
+                  key={layer.name}
+                  className="flex min-w-0 flex-1 flex-col rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-5 py-5 sm:px-6 sm:py-6"
+                >
+                  <h3 className="font-headline text-lg font-semibold text-slate-900 mb-1">
+                    {layer.name}
+                  </h3>
+                  <div className="text-[11px] font-mono uppercase tracking-widest text-[#239aaa] font-bold mb-2">
+                    {layer.detail}
                   </div>
-                ) : null}
-                <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
-                  <Icon name={layer.icon} className="text-[22px]" />
-                </div>
-                <div className="font-headline text-lg font-semibold text-slate-900">
-                  {layer.name}
-                </div>
-                <div className="text-[11px] font-mono uppercase tracking-widest text-[#239aaa] font-bold mt-1 mb-3">
-                  {layer.detail}
-                </div>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  {layer.body}
-                </p>
-              </div>
-            ))}
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {layer.body}
+                  </p>
+                </article>
+              );
+
+              if (i === layers.length - 1) {
+                return [card];
+              }
+
+              return [
+                card,
+                <div
+                  key={`${layer.name}-flow`}
+                  className="hidden shrink-0 items-center justify-center self-center text-[#239aaa] md:flex md:w-10 lg:w-12"
+                  aria-hidden
+                >
+                  <Icon
+                    name="arrow_forward"
+                    className="text-[20px] leading-none"
+                  />
+                </div>,
+              ];
+            })}
           </div>
         </div>
       </section>
@@ -676,10 +681,7 @@ function ArchitecturePanel() {
                 key={s.title}
                 className="relative bg-white rounded-2xl border border-slate-100 p-6 shadow-sm"
               >
-                <div className="flex items-center gap-3 mb-5">
-                  <span className="w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] flex items-center justify-center">
-                    <Icon name={s.icon} className="text-[22px]" />
-                  </span>
+                <div className="mb-4">
                   <span className="font-mono text-[11px] font-bold text-[#239aaa] tracking-widest">
                     {s.kicker}
                   </span>
@@ -716,15 +718,13 @@ function ArchitecturePanel() {
               <h3 className="font-headline text-xl font-semibold text-slate-900 mb-5">
                 Security positioning
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-3 list-disc pl-5 marker:text-[#239aaa]">
                 {trustPoints.map((s) => (
-                  <li key={s} className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-[#239aaa] text-white flex items-center justify-center shrink-0 mt-0.5">
-                      <Icon name="check" className="text-[12px]" />
-                    </span>
-                    <span className="text-slate-700 text-sm md:text-base leading-relaxed">
-                      {s}
-                    </span>
+                  <li
+                    key={s}
+                    className="text-slate-700 text-sm md:text-base leading-relaxed pl-1"
+                  >
+                    {s}
                   </li>
                 ))}
               </ul>
@@ -764,12 +764,9 @@ function ArchitecturePanel() {
             {nativePoints.map((label) => (
               <li
                 key={label}
-                className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"
+                className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm"
               >
-                <span className="w-9 h-9 rounded-lg bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0">
-                  <Icon name="check_circle" className="text-[20px]" />
-                </span>
-                <span className="text-slate-700 text-sm md:text-base leading-relaxed pt-1.5">
+                <span className="text-slate-700 text-sm md:text-base leading-relaxed">
                   {label}
                 </span>
               </li>

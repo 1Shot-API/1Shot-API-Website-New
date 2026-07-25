@@ -182,111 +182,149 @@ const permissionDetails: PermissionField[] = [
   { label: "Expiration date", value: "06/07/2026 15:00" },
 ];
 
-export function PermissionsCard() {
+export function PermissionsCard({ compact = false }: { compact?: boolean }) {
+  const shell = compact
+    ? "relative w-full max-w-[280px] bg-white rounded-2xl shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5 border border-[#239aaa] p-3.5 sm:p-4"
+    : "relative w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-[#239aaa] p-7";
+  const rowText = compact ? "text-[11px]" : "text-sm";
+  const headerMb = compact ? "mb-3" : "mb-6";
+  const sectionGap = compact ? "gap-2" : "gap-3";
+  const dividerMy = compact ? "my-3" : "my-5";
+  const titleText = compact ? "text-xs" : "text-base";
+  const revokeText = compact ? "text-[11px]" : "text-sm";
+  const accountIconSize = compact ? "w-5 h-5" : "w-6 h-6";
+  const accountIconGlyph = compact ? "text-[14px]" : "text-[16px]";
+  const copyIconSize = compact ? "text-[12px]" : "text-[14px]";
+  const networkIconSize = compact ? "w-4 h-4" : "w-5 h-5";
+  const networkLabel = compact ? "text-[11px]" : "text-sm";
+
   return (
-    <div className="relative w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-[#239aaa] p-7">
-      <div className="flex items-center justify-between mb-6">
+    <div className={shell}>
+      <div className={`flex items-center justify-between ${headerMb}`}>
         <div className="min-w-0">
-          <div className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa] mb-1">
+          <div className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa] mb-0.5 sm:mb-1">
             EIP-7715 Permission
           </div>
-          <h3 className="text-base font-semibold text-slate-900 font-headline truncate">
+          <h3
+            className={`${titleText} font-semibold text-slate-900 font-headline truncate`}
+          >
             wallet.1shotapi.com
           </h3>
         </div>
         <button
           type="button"
-          className="text-sm font-bold text-rose-500 hover:text-rose-600 transition-colors"
+          className={`${revokeText} font-bold text-rose-500 hover:text-rose-600 transition-colors shrink-0 ml-2`}
         >
           Revoke
         </button>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className={`flex flex-col ${sectionGap}`}>
         {permissionSummary.map((f) => (
           <div
             key={f.label}
-            className="flex items-center justify-between text-sm"
+            className={`flex items-center justify-between ${rowText}`}
           >
             <span className="text-slate-500">{f.label}</span>
             <span className="font-bold text-slate-900">{f.value}</span>
           </div>
         ))}
 
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-slate-500">Account</span>
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-sm">
+        <div className={`flex items-center justify-between ${rowText}`}>
+          <span className="text-slate-500 shrink-0">Account</span>
+          <div className="flex items-center gap-1.5 min-w-0">
+            <div
+              className={`${accountIconSize} rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shadow-sm shrink-0`}
+            >
               <Icon
                 name="play_arrow"
-                className="text-white text-[16px] leading-none"
+                className={`text-white ${accountIconGlyph} leading-none`}
               />
             </div>
-            <span className="font-bold text-slate-900">
+            <span className="font-bold text-slate-900 truncate">
               Alice&apos;s Wallet
             </span>
-            <Icon name="content_copy" className="text-slate-400 text-[14px]" />
+            {!compact && (
+              <Icon
+                name="content_copy"
+                className={`text-slate-400 ${copyIconSize}`}
+              />
+            )}
           </div>
         </div>
       </div>
 
-      <div className="my-5 border-t border-slate-100" />
+      {!compact && (
+        <>
+          <div className={`${dividerMy} border-t border-slate-100`} />
 
-      <div className="flex flex-col gap-3">
-        <div className="flex items-start justify-between text-sm gap-6">
-          <span className="text-slate-500 shrink-0">Justification</span>
-          <span className="font-medium text-slate-700 text-right">
-            ClawdBot stablecoin budget
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-slate-500">Networks</span>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5">
-              <div className="w-5 h-5 rounded-full bg-slate-50 flex items-center justify-center overflow-hidden">
-                <img
-                  alt="Ethereum logo"
-                  src="/images/logos/networks/ethereum-eth-logo.png"
-                  width={20}
-                  height={20}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-5 h-5 object-contain"
-                />
-              </div>
-              <span className="font-bold text-slate-900">Ethereum</span>
+          <div className={`flex flex-col ${sectionGap}`}>
+            <div
+              className={`flex items-start justify-between ${rowText} gap-6`}
+            >
+              <span className="text-slate-500 shrink-0">Justification</span>
+              <span className="font-medium text-slate-700 text-right leading-snug">
+                ClawdBot stablecoin budget
+              </span>
             </div>
-            <span className="text-slate-300">·</span>
-            <div className="flex items-center gap-1.5">
-              <div className="w-5 h-5 rounded-full bg-slate-50 flex items-center justify-center overflow-hidden">
-                <img
-                  alt="Arc logo"
-                  src="/images/logos/networks/arc-network.jpg"
-                  width={20}
-                  height={20}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-5 h-5 object-cover"
-                />
-              </div>
-              <span className="font-bold text-slate-900">Arc</span>
-            </div>
-          </div>
-        </div>
 
-        {permissionDetails.map((f) => (
-          <div
-            key={f.label}
-            className="flex items-center justify-between text-sm"
-          >
-            <span className="text-slate-500">{f.label}</span>
-            <span className="font-bold text-slate-900 tabular-nums">
-              {f.value}
-            </span>
+            <div className={`flex items-center justify-between ${rowText}`}>
+              <span className="text-slate-500 shrink-0">Networks</span>
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
+                  <div
+                    className={`${networkIconSize} rounded-full bg-slate-50 flex items-center justify-center overflow-hidden shrink-0`}
+                  >
+                    <img
+                      alt="Ethereum logo"
+                      src="/images/logos/networks/ethereum-eth-logo.png"
+                      width={20}
+                      height={20}
+                      loading="lazy"
+                      decoding="async"
+                      className={`${networkIconSize} object-contain`}
+                    />
+                  </div>
+                  <span className={`font-bold text-slate-900 ${networkLabel}`}>
+                    Ethereum
+                  </span>
+                </div>
+                <span className="text-slate-300">·</span>
+                <div className="flex items-center gap-1.5">
+                  <div
+                    className={`${networkIconSize} rounded-full bg-slate-50 flex items-center justify-center overflow-hidden shrink-0`}
+                  >
+                    <img
+                      alt="Arc logo"
+                      src="/images/logos/networks/arc-network.jpg"
+                      width={20}
+                      height={20}
+                      loading="lazy"
+                      decoding="async"
+                      className={`${networkIconSize} object-cover`}
+                    />
+                  </div>
+                  <span className={`font-bold text-slate-900 ${networkLabel}`}>
+                    Arc
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {permissionDetails.map((f) => (
+              <div
+                key={f.label}
+                className={`flex items-center justify-between ${rowText}`}
+              >
+                <span className="text-slate-500">{f.label}</span>
+                <span className="font-bold text-slate-900 tabular-nums">
+                  {f.value}
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
     </div>
   );
 }

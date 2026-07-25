@@ -244,14 +244,6 @@ export function Nav() {
         </div>
 
         <div className="hidden md:flex items-center space-x-4">
-          <a
-            href="https://app.1shotapi.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-600 font-semibold font-headline px-4 py-2 hover:text-[#239aaa] active:scale-95 transition-all"
-          >
-            Log In
-          </a>
           <button
             type="button"
             onClick={openSolutionsMenu}
@@ -381,15 +373,6 @@ export function Nav() {
                 ),
               )}
               <div className="flex flex-col gap-3 mt-5 mb-2">
-                <a
-                  href="https://app.1shotapi.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={closeAll}
-                  className="text-center text-slate-700 font-semibold font-headline py-3 rounded-lg border border-slate-200 hover:border-[#239aaa] hover:text-[#239aaa] transition-colors"
-                >
-                  Log In
-                </a>
                 <button
                   type="button"
                   onClick={openSolutionsMenu}

@@ -188,6 +188,69 @@ function HeroSection() {
   );
 }
 
+type TerminalLine = {
+  text: string;
+  tone?: "comment" | "keyword" | "string" | "dim";
+};
+
+function terminalToneClass(tone?: TerminalLine["tone"]) {
+  switch (tone) {
+    case "comment":
+      return "text-slate-500";
+    case "keyword":
+      return "text-cyan-100";
+    case "string":
+      return "text-emerald-300/90";
+    case "dim":
+      return "text-slate-300";
+    default:
+      return "text-slate-200";
+  }
+}
+
+function MiniTerminalMockup({
+  filename,
+  lines,
+}: {
+  filename: string;
+  lines: TerminalLine[];
+}) {
+  return (
+    <div className="relative mx-auto w-full max-w-[280px]">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-lg shadow-cyan-950/15">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-cyan-400/10"
+        />
+        <div className="relative border-b border-white/10 bg-white/[0.03] px-3 py-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-red-400/80" />
+              <span className="h-2 w-2 rounded-full bg-amber-300/80" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+            </div>
+            <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500 truncate">
+              {filename}
+            </div>
+          </div>
+        </div>
+        <pre className="relative overflow-x-auto px-3 py-2.5 font-mono text-[10px] leading-[1.45]">
+          <code>
+            {lines.map((line, i) => (
+              <div
+                key={i}
+                className={`whitespace-pre ${terminalToneClass(line.tone)}`}
+              >
+                {line.text || "\u00A0"}
+              </div>
+            ))}
+          </code>
+        </pre>
+      </div>
+    </div>
+  );
+}
+
 function UseCaseVisual({
   id,
 }: {
@@ -244,41 +307,16 @@ function UseCaseVisual({
 
     case "automate":
       return (
-        <div className="relative mx-auto w-full max-w-[300px]">
-          <div className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
-            <div className="flex items-center gap-1.5 border-b border-slate-100 px-3.5 py-2.5">
-              <span className="h-2 w-2 rounded-full bg-slate-200" />
-              <span className="h-2 w-2 rounded-full bg-slate-200" />
-              <span className="h-2 w-2 rounded-full bg-slate-200" />
-              <span className="ml-2 text-[10px] font-medium text-slate-400">
-                delegate.ts
-              </span>
-            </div>
-            <pre className="overflow-x-auto px-4 py-3.5 font-mono text-[11px] leading-5 sm:text-[12px]">
-              <code>
-                <span className="text-slate-400">{"await "}</span>
-                <span className="text-[#0c6bb8]">ows</span>
-                <span className="text-slate-800">.delegate(</span>
-                <span className="text-[#c2410c]">{"{"}</span>
-                {"\n"}
-                <span className="text-slate-800">{"  to: "}</span>
-                <span className="text-[#b45309]">agent</span>
-                <span className="text-slate-800">,</span>
-                {"\n"}
-                <span className="text-slate-800">{"  limit: "}</span>
-                <span className="text-[#b45309]">&quot;100 USDC&quot;</span>
-                <span className="text-slate-800">,</span>
-                {"\n"}
-                <span className="text-slate-800">{"  until: "}</span>
-                <span className="text-[#b45309]">&quot;outcome&quot;</span>
-                <span className="text-slate-800">,</span>
-                {"\n"}
-                <span className="text-[#c2410c]">{"}"}</span>
-                <span className="text-slate-800">)</span>
-              </code>
-            </pre>
-          </div>
-        </div>
+        <MiniTerminalMockup
+          filename="delegate.ts"
+          lines={[
+            { text: "await ows.delegate({", tone: "keyword" },
+            { text: "  to: agent,", tone: "dim" },
+            { text: '  limit: "100 USDC",', tone: "string" },
+            { text: '  until: "outcome",', tone: "string" },
+            { text: "})", tone: "dim" },
+          ]}
+        />
       );
 
     case "identity":
@@ -352,7 +390,9 @@ function EnterpriseUseCasesSection() {
           {WALLET_USE_CASES.map((item) => (
             <article
               key={item.id}
-              className="flex min-h-[340px] flex-col overflow-hidden rounded-2xl bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8"
+              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8${
+                item.id === "automate" ? " pb-6 sm:pb-8" : " pb-0"
+              }`}
             >
               <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
                 {item.title}
@@ -361,12 +401,20 @@ function EnterpriseUseCasesSection() {
                 {item.body}
               </p>
               <div
-                className="relative mt-auto flex flex-1 items-end justify-center pt-8 pb-0"
+                className={
+                  item.id === "automate"
+                    ? "relative mt-auto flex min-h-0 flex-1 items-center justify-center"
+                    : "relative mt-auto flex flex-1 items-end justify-center pt-8 pb-0"
+                }
                 aria-hidden
               >
-                <div className="w-full translate-y-3 sm:translate-y-4">
+                {item.id === "automate" ? (
                   <UseCaseVisual id={item.id} />
-                </div>
+                ) : (
+                  <div className="w-full translate-y-3 sm:translate-y-4">
+                    <UseCaseVisual id={item.id} />
+                  </div>
+                )}
               </div>
             </article>
           ))}
