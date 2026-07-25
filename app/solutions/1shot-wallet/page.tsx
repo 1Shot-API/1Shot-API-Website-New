@@ -352,7 +352,7 @@ function EnterpriseUseCasesSection() {
           {WALLET_USE_CASES.map((item) => (
             <article
               key={item.id}
-              className="flex min-h-[340px] flex-col overflow-hidden rounded-2xl bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8"
+              className="flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8"
             >
               <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
                 {item.title}

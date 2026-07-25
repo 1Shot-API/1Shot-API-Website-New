@@ -304,7 +304,7 @@ function CredentialsWalletMockup() {
         })}
       </div>
 
-      <div className="relative h-[32rem] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-100 shadow-xl">
+      <div className="relative h-[32rem] overflow-hidden rounded-[1.75rem] border border-[#239aaa] bg-slate-100 shadow-xl">
         {/* Blurred wallet chrome behind the modal */}
         <div
           aria-hidden
