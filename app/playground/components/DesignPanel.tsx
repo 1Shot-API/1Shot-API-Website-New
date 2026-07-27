@@ -1,8 +1,13 @@
 import type { RefCallback } from "react";
+import type { IStyleFormState } from "../styleForm";
 import { WalletConfigurator } from "./WalletConfigurator";
 
 export interface IDesignPanelProps {
   ready: boolean;
+  form: IStyleFormState;
+  onFormChange: (next: IStyleFormState) => void;
+  configuratorTab: string;
+  onConfiguratorTabChange: (tab: string) => void;
   onApplyStyle: (options: Record<string, unknown>) => Promise<void>;
   /** Create() container for inline OWSProxy (never reparent the iframe). */
   previewMountRef: RefCallback<HTMLDivElement>;
@@ -14,6 +19,10 @@ export interface IDesignPanelProps {
  */
 export function DesignPanel({
   ready,
+  form,
+  onFormChange,
+  configuratorTab,
+  onConfiguratorTabChange,
   onApplyStyle,
   previewMountRef,
 }: IDesignPanelProps) {
@@ -23,11 +32,19 @@ export function DesignPanel({
         <div className="border-border border-b px-5 py-4">
           <h2 className="font-heading text-lg font-semibold">Configure</h2>
           <p className="text-muted-foreground mt-1 text-sm">
-            Tune copy and theme for the Branding Layer.
+            Tune copy and theme for the Branding Layer. Changes apply
+            automatically to the preview.
           </p>
         </div>
         <div className="px-5 py-4">
-          <WalletConfigurator ready={ready} onApply={onApplyStyle} />
+          <WalletConfigurator
+            ready={ready}
+            form={form}
+            onFormChange={onFormChange}
+            activeTab={configuratorTab}
+            onActiveTabChange={onConfiguratorTabChange}
+            onApply={onApplyStyle}
+          />
         </div>
       </aside>
 
@@ -39,8 +56,8 @@ export function DesignPanel({
           <div>
             <h2 className="font-heading text-lg font-semibold">Preview</h2>
             <p className="text-muted-foreground mt-1 text-sm">
-              Fresh inline proxy in this slot. Styles are re-applied via{" "}
-              <code className="text-xs">setStyle</code> when you return to Test.
+              Live inline wallet. Your settings persist when you switch modes
+              and are re-applied when the wallet reconnects.
             </p>
           </div>
           <span className="bg-accent text-accent-foreground inline-flex items-center rounded-full border border-cyan-100 px-2.5 py-1 text-xs font-semibold">

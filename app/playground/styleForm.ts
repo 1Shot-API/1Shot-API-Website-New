@@ -581,3 +581,8 @@ export function buildSetStylePayload(
   }
   return payload;
 }
+
+/** Pretty-printed JSON for copying `setStyle` options from the playground. */
+export function formatSetStyleExportJson(form: IStyleFormState): string {
+  return JSON.stringify(buildSetStylePayload(form), null, 2);
+}

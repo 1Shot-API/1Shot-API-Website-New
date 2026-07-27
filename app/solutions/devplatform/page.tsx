@@ -216,9 +216,8 @@ function HeroSection() {
 /* ------------------------------ Pillars ------------------------------ */
 
 function PillarsSection() {
-  const pillars: { icon: string; title: string; body: ReactNode }[] = [
+  const pillars: { title: string; body: ReactNode }[] = [
     {
-      icon: "inventory_2",
       title: "Import verified contracts or bring your own",
       body: (
         <>
@@ -235,27 +234,22 @@ function PillarsSection() {
       ),
     },
     {
-      icon: "groups",
       title: "Unlimited team members",
       body: "Invite your whole org at no extra cost. Role-based access, per-project permissions, and SSO-friendly auth out of the box.",
     },
     {
-      icon: "receipt_long",
       title: "Unified transaction history dashboard",
       body: "Every API-driven tx across every chain in one view — status, gas, counterparties, and calldata. Export full transaction history.",
     },
     {
-      icon: "webhook",
       title: "Webhook events for real-time status",
       body: "Subscribe to confirmations, failures, and mempool events. Signed payloads, automatic retries, and per-project delivery logs.",
     },
     {
-      icon: "hub",
       title: "Most popular EVM chains supported",
       body: "Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche, Linea, and more — with consistent APIs across every network.",
     },
     {
-      icon: "account_balance_wallet",
       title: "Private x402 Facilitator",
       body: "Facilitate x402 payments in any compatible token from relayer wallets you control with the fastest settlement times available.",
     },
@@ -264,9 +258,6 @@ function PillarsSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            What you get
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             A complete backend for any Web3 product
           </h2>
@@ -275,20 +266,19 @@ function PillarsSection() {
             instead of plumbing.
           </p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
           {pillars.map((p) => (
-            <div
+            <article
               key={p.title}
-              className="rounded-2xl border border-slate-100 bg-slate-50/60 p-6 hover:border-cyan-200 hover:bg-white transition-colors"
+              className="rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 py-7 sm:px-8 sm:py-8"
             >
-              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-5">
-                <Icon name={p.icon} className="text-[22px]" />
-              </div>
-              <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
+              <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
                 {p.title}
               </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">{p.body}</p>
-            </div>
+              <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed max-w-md">
+                {p.body}
+              </p>
+            </article>
           ))}
         </div>
       </div>
@@ -303,9 +293,6 @@ function WalletsMockSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="order-2 lg:order-1">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Server wallets
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             Institutional-grade signing, managed for you
           </h2>
@@ -485,9 +472,6 @@ function TransactionsMockSection() {
           <TransactionsMock />
         </div>
         <div>
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Unified transaction history
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             Every API-driven tx, in one timeline
           </h2>
@@ -743,9 +727,6 @@ function PricingSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white border-t border-slate-100">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Pricing
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Simple, predictable pricing that scales with you
           </h2>

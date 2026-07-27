@@ -53,6 +53,7 @@ import {
   type MockVerifierResult,
 } from "./oid4/validate";
 import { WALLET_IFRAME_URL } from "./wallet";
+import { ACME_PRESET, type IStyleFormState } from "./styleForm";
 
 const USDC_DECIMALS = 6;
 
@@ -98,6 +99,8 @@ export function WalletPlaygroundApp() {
   const [statusIsOk, setStatusIsOk] = useState(false);
   const [oid4Origin, setOid4Origin] = useState("");
   const [loopbackOid4, setLoopbackOid4] = useState(false);
+  const [styleForm, setStyleForm] = useState<IStyleFormState>(ACME_PRESET);
+  const [styleConfiguratorTab, setStyleConfiguratorTab] = useState("basic");
 
   const reportStatus = useCallback((next: string, isError = false) => {
     setStatus(next);
@@ -219,7 +222,7 @@ export function WalletPlaygroundApp() {
           }
           const readyMessage =
             mode === "design"
-              ? `Design preview connected on ${defaultChain}. Apply setStyle to refresh.`
+              ? `Design preview connected on ${defaultChain}. Changes apply automatically.`
               : mode === "issue"
                 ? "Ready — send a demo KYC offer to the wallet."
                 : mode === "verify"
@@ -231,7 +234,7 @@ export function WalletPlaygroundApp() {
             const connectedChain = await refreshChainFromWallet(proxy);
             const readyMessage =
               mode === "design"
-                ? `Design preview connected on ${connectedChain}. Apply setStyle to refresh.`
+                ? `Design preview connected on ${connectedChain}. Changes apply automatically.`
                 : mode === "issue"
                   ? "Ready — send a demo KYC offer to the wallet."
                   : mode === "verify"
@@ -566,14 +569,17 @@ export function WalletPlaygroundApp() {
     );
   };
 
-  const handleApplyStyle = async (options: Record<string, unknown>) => {
-    lastStyleRef.current = options;
-    const proxy = proxyRef.current;
-    if (!proxy) {
-      throw new Error("Wallet not connected");
-    }
-    await proxy.rpc("setStyle", options);
-  };
+  const handleApplyStyle = useCallback(
+    async (options: Record<string, unknown>) => {
+      lastStyleRef.current = options;
+      const proxy = proxyRef.current;
+      if (!proxy) {
+        throw new Error("Wallet not connected");
+      }
+      await proxy.rpc("setStyle", options);
+    },
+    [],
+  );
 
   const handleFocusUsdcArc = () => {
     const proxy = proxyRef.current;
@@ -823,6 +829,10 @@ export function WalletPlaygroundApp() {
           ) : mode === "design" ? (
             <DesignPanel
               ready={ready}
+              form={styleForm}
+              onFormChange={setStyleForm}
+              configuratorTab={styleConfiguratorTab}
+              onConfiguratorTabChange={setStyleConfiguratorTab}
               onApplyStyle={handleApplyStyle}
               previewMountRef={setPreviewMount}
             />

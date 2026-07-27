@@ -63,6 +63,70 @@
       radial-gradient(circle at bottom left, rgba(35, 154, 170, 0.03), transparent 40%);
   }
 
+  .use-case-hero-gradient {
+    background:
+      radial-gradient(65% 50% at 88% 100%, rgba(52, 190, 220, 0.22) 0%, transparent 70%),
+      radial-gradient(50% 40% at 12% 92%, rgba(124, 96, 226, 0.14) 0%, transparent 65%),
+      linear-gradient(
+        155deg,
+        color-mix(in srgb, #7d86e6 11%, white) 0%,
+        color-mix(in srgb, #6ea8dd 13%, white) 28%,
+        color-mix(in srgb, #3aa7c0 15%, white) 58%,
+        color-mix(in srgb, #239aaa 17%, white) 80%,
+        color-mix(in srgb, #58c4d6 13%, white) 100%
+      );
+  }
+
+  .use-case-automate-gradient {
+    background:
+      radial-gradient(58% 45% at 82% 6%, rgba(186, 152, 245, 0.22) 0%, transparent 68%),
+      radial-gradient(62% 50% at 18% 100%, rgba(20, 116, 134, 0.2) 0%, transparent 70%),
+      linear-gradient(
+        200deg,
+        color-mix(in srgb, #7c60e2 12%, white) 0%,
+        color-mix(in srgb, #5c94de 11%, white) 35%,
+        color-mix(in srgb, #18a6be 14%, white) 70%,
+        color-mix(in srgb, #147486 12%, white) 100%
+      );
+  }
+
+  .use-case-identity-gradient {
+    background:
+      radial-gradient(52% 44% at 8% 14%, rgba(178, 226, 240, 0.3) 0%, transparent 65%),
+      radial-gradient(56% 48% at 90% 90%, rgba(140, 112, 232, 0.16) 0%, transparent 68%),
+      linear-gradient(
+        170deg,
+        color-mix(in srgb, #b2e2f0 16%, white) 0%,
+        color-mix(in srgb, #58c4d6 12%, white) 38%,
+        color-mix(in srgb, #239aaa 15%, white) 72%,
+        color-mix(in srgb, #8c70e8 10%, white) 100%
+      );
+  }
+
+  .feature-gradient-relayer {
+    background:
+      radial-gradient(54% 46% at 94% 20%, rgba(92, 148, 222, 0.2) 0%, transparent 66%),
+      radial-gradient(58% 48% at 8% 88%, rgba(56, 186, 206, 0.18) 0%, transparent 68%),
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, #6ea8dd 11%, white) 0%,
+        color-mix(in srgb, #239aaa 14%, white) 50%,
+        color-mix(in srgb, #7c60e2 11%, white) 100%
+      );
+  }
+
+  .feature-gradient-analytics {
+    background:
+      radial-gradient(50% 42% at 50% 0%, rgba(226, 232, 252, 0.35) 0%, transparent 60%),
+      radial-gradient(60% 50% at 85% 95%, rgba(35, 154, 170, 0.18) 0%, transparent 70%),
+      linear-gradient(
+        225deg,
+        color-mix(in srgb, #e2e8fc 14%, white) 0%,
+        color-mix(in srgb, #3aa7c0 13%, white) 45%,
+        color-mix(in srgb, #58c4d6 12%, white) 100%
+      );
+  }
+
   .glass-panel {
     background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(12px);

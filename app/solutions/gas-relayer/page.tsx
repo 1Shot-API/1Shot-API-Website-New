@@ -451,9 +451,6 @@ function PillarsSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Why teams choose it
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             The simplest path from &ldquo;user has no ETH&rdquo; to
             &ldquo;transaction confirmed&rdquo;
@@ -500,9 +497,6 @@ function VisualSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="order-2 lg:order-1">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            How a sponsored transaction flows
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             The account abstraction endgame.
           </h2>
@@ -547,9 +541,6 @@ function CrossNetworkStablecoinSection() {
           <NetworkFeeCard />
         </div>
         <div className="order-1 lg:order-2">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Any stablecoin. Any network.
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             Let users pay for transactions in stablecoins they already have
           </h2>
@@ -587,9 +578,6 @@ function PricingSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-200/70">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Pricing
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Transparent relayer pricing with no surprises
           </h2>
@@ -659,9 +647,6 @@ function CompatibilitySection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Works out of the box
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Compatible with industry tested smart account wallets
           </h2>
@@ -749,10 +734,6 @@ function CtaSection() {
   return (
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-900 text-white">
       <div className="max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-6 border border-white/10">
-          <Icon name="local_gas_station" className="text-sm" />
-          Start sponsoring
-        </div>
         <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
           Give agents an intent, not your keys.
         </h2>

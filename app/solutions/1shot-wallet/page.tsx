@@ -372,6 +372,15 @@ function UseCaseVisual({
   }
 }
 
+const USE_CASE_GRADIENT_CLASS: Record<
+  (typeof WALLET_USE_CASES)[number]["id"],
+  string
+> = {
+  "global-payments": "use-case-hero-gradient",
+  automate: "use-case-automate-gradient",
+  identity: "use-case-identity-gradient",
+};
+
 function EnterpriseUseCasesSection() {
   return (
     <section className="py-16 md:py-20 px-5 sm:px-8 bg-white border-b border-slate-100">
@@ -390,7 +399,7 @@ function EnterpriseUseCasesSection() {
           {WALLET_USE_CASES.map((item) => (
             <article
               key={item.id}
-              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8${
+              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8 ${USE_CASE_GRADIENT_CLASS[item.id]}${
                 item.id === "automate" ? " pb-6 sm:pb-8" : " pb-0"
               }`}
             >
