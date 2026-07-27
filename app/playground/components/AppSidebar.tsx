@@ -1,8 +1,8 @@
 import {
-  BadgeCheckIcon,
   FlaskConicalIcon,
-  PaletteIcon,
+  PenLineIcon,
   ShieldCheckIcon,
+  ShieldPlusIcon,
 } from "lucide-react";
 import {
   Sidebar,
@@ -16,6 +16,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "./ui/sidebar";
+import { cn } from "../lib/utils";
 
 export type HostMode = "test" | "design" | "issue" | "verify";
 
@@ -24,12 +25,14 @@ export interface IAppSidebarProps {
   onModeChange: (mode: HostMode) => void;
 }
 
-const NAV_ITEMS: {
+type NavItem = {
   mode: HostMode;
   label: string;
   description: string;
   icon: typeof FlaskConicalIcon;
-}[] = [
+};
+
+const MAIN_OPERATION_ITEMS: NavItem[] = [
   {
     mode: "test",
     label: "Test",
@@ -40,13 +43,16 @@ const NAV_ITEMS: {
     mode: "design",
     label: "Design",
     description: "Live setStyle playground",
-    icon: PaletteIcon,
+    icon: PenLineIcon,
   },
+];
+
+const CREDENTIAL_ITEMS: NavItem[] = [
   {
     mode: "issue",
     label: "Issue Test Credential",
     description: "OID4VCI demo credential offer",
-    icon: BadgeCheckIcon,
+    icon: ShieldPlusIcon,
   },
   {
     mode: "verify",
@@ -65,38 +71,81 @@ const MODE_HINTS: Record<HostMode, string> = {
     "Request a presentation of the issued KYC credential and inspect custody.",
 };
 
+const NAV_BUTTON_CLASS = cn(
+  "h-10 gap-3 rounded-md border-l-4 border-transparent bg-transparent px-3 py-2.5",
+  "text-sm font-medium text-slate-600",
+  "hover:bg-[#e0f2f4] hover:text-slate-900",
+  "data-active:border-[#239aaa] data-active:bg-transparent data-active:text-[#1d7f8d] data-active:font-semibold",
+  "data-active:hover:bg-[#e0f2f4] data-active:hover:text-[#1d7f8d]",
+  "[&_svg]:size-[18px] [&_svg]:text-slate-500",
+  "hover:[&_svg]:text-[#239aaa]",
+  "data-active:[&_svg]:text-[#239aaa]",
+);
+
+function NavGroup({
+  label,
+  items,
+  mode,
+  onModeChange,
+}: {
+  label: string;
+  items: NavItem[];
+  mode: HostMode;
+  onModeChange: (mode: HostMode) => void;
+}) {
+  return (
+    <SidebarGroup className="px-1 py-0">
+      <SidebarGroupLabel className="h-auto px-3 pt-4 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+        {label}
+      </SidebarGroupLabel>
+      <SidebarGroupContent>
+        <SidebarMenu className="gap-1.5 px-1">
+          {items.map((item) => (
+            <SidebarMenuItem key={item.mode}>
+              <SidebarMenuButton
+                isActive={mode === item.mode}
+                tooltip={item.description}
+                onClick={() => onModeChange(item.mode)}
+                className={NAV_BUTTON_CLASS}
+              >
+                <item.icon />
+                <span>{item.label}</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  );
+}
+
 export function AppSidebar({ mode, onModeChange }: IAppSidebarProps) {
   return (
     <Sidebar collapsible="icon" variant="sidebar">
       <SidebarHeader className="gap-0 border-b border-sidebar-border px-3 py-3">
-        <p className="text-sidebar-foreground/70 px-1 text-xs font-semibold tracking-wide uppercase">
+        <p className="px-1 text-xs font-semibold uppercase tracking-wide text-sidebar-foreground/70">
           Host
         </p>
       </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Modes</SidebarGroupLabel>
+      <SidebarContent className="gap-0">
+        <NavGroup
+          label="Main operations"
+          items={MAIN_OPERATION_ITEMS}
+          mode={mode}
+          onModeChange={onModeChange}
+        />
+        <NavGroup
+          label="Credentials"
+          items={CREDENTIAL_ITEMS}
+          mode={mode}
+          onModeChange={onModeChange}
+        />
+        <SidebarGroup className="group-data-[collapsible=icon]:hidden px-1">
+          <SidebarGroupLabel className="h-auto px-3 pt-4 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+            Hint
+          </SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV_ITEMS.map((item) => (
-                <SidebarMenuItem key={item.mode}>
-                  <SidebarMenuButton
-                    isActive={mode === item.mode}
-                    tooltip={item.label}
-                    onClick={() => onModeChange(item.mode)}
-                  >
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-          <SidebarGroupLabel>Hint</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <p className="text-muted-foreground px-2 text-xs leading-relaxed">
+            <p className="px-3 text-xs leading-relaxed text-muted-foreground">
               {MODE_HINTS[mode]}
             </p>
           </SidebarGroupContent>

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { createContext, useCallback, useContext, useRef, useState } from "react";
+import { CheckIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
@@ -11,21 +12,31 @@ import {
   AccordionTrigger,
 } from "./ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
-import { ColorPickerField } from "./ColorPickerField";
 import {
-  ACME_PRESET,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
+import { ColorPickerField } from "./ColorPickerField";
+import { HighlightedJsonBlock } from "./HighlightedJsonBlock";
+import {
   CATALOG_CHAIN_OPTIONS,
   DEFAULTS_PRESET,
   OCEAN_PRESET,
   buildSetStylePayload,
+  formatSetStyleExportJson,
   type IStyleFormState,
 } from "../styleForm";
+import { cn } from "../lib/utils";
 
-export interface IWalletConfiguratorProps {
-  /** When false, apply/presets are disabled (wallet not connected yet). */
-  ready: boolean;
-  onApply: (options: Record<string, unknown>) => Promise<void>;
-}
+const DISCRETE_APPLY_DEBOUNCE_MS = 600;
+
+const StyleConfiguratorApplyContext = createContext<{
+  onTextBlur: () => void;
+} | null>(null);
 
 function TextField({
   id,
@@ -40,6 +51,8 @@ function TextField({
   onChange: (value: string) => void;
   mono?: boolean;
 }) {
+  const applyCtx = useContext(StyleConfiguratorApplyContext);
+
   return (
     <div className="grid gap-1.5">
       <Label htmlFor={id}>{label}</Label>
@@ -49,6 +62,7 @@ function TextField({
         spellCheck={mono ? false : undefined}
         className={mono ? "font-mono text-[0.85rem]" : undefined}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={() => applyCtx?.onTextBlur()}
       />
     </div>
   );
@@ -65,6 +79,8 @@ function BodyField({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const applyCtx = useContext(StyleConfiguratorApplyContext);
+
   return (
     <div className="grid gap-1.5">
       <Label htmlFor={id}>{label}</Label>
@@ -73,9 +89,20 @@ function BodyField({
         value={value}
         rows={3}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={() => applyCtx?.onTextBlur()}
       />
     </div>
   );
+}
+
+export interface IWalletConfiguratorProps {
+  /** When false, apply/presets are disabled (wallet not connected yet). */
+  ready: boolean;
+  form: IStyleFormState;
+  onFormChange: (next: IStyleFormState) => void;
+  activeTab: string;
+  onActiveTabChange: (tab: string) => void;
+  onApply: (options: Record<string, unknown>) => Promise<void>;
 }
 
 /**
@@ -84,40 +111,144 @@ function BodyField({
  */
 export function WalletConfigurator({
   ready,
+  form,
+  onFormChange,
+  activeTab,
+  onActiveTabChange,
   onApply,
 }: IWalletConfiguratorProps) {
-  const [form, setForm] = useState<IStyleFormState>(ACME_PRESET);
   const [status, setStatus] = useState<string>("");
   const [isError, setIsError] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportCopied, setExportCopied] = useState(false);
+  const applyGenerationRef = useRef(0);
+  const discreteApplyTimerRef = useRef<number | undefined>(undefined);
+  const formRef = useRef(form);
+  const configuratorRootRef = useRef<HTMLElement>(null);
+  formRef.current = form;
 
   const patch = <K extends keyof IStyleFormState>(
     key: K,
     value: IStyleFormState[K],
   ) => {
-    setForm((current) => ({ ...current, [key]: value }));
+    onFormChange({ ...form, [key]: value });
   };
 
-  const apply = async (next?: IStyleFormState) => {
-    const payloadForm = next ?? form;
-    if (next) setForm(next);
+  const applyNow = useCallback(async (payloadForm: IStyleFormState) => {
+    const root = configuratorRootRef.current;
+    const active = document.activeElement;
+    const shouldRestoreFocus =
+      active instanceof HTMLElement &&
+      root?.contains(active) &&
+      (active instanceof HTMLInputElement ||
+        active instanceof HTMLTextAreaElement);
+
+    const restoreTarget = shouldRestoreFocus ? active : null;
+    const selectionStart =
+      restoreTarget instanceof HTMLInputElement ||
+      restoreTarget instanceof HTMLTextAreaElement
+        ? restoreTarget.selectionStart
+        : null;
+    const selectionEnd =
+      restoreTarget instanceof HTMLInputElement ||
+      restoreTarget instanceof HTMLTextAreaElement
+        ? restoreTarget.selectionEnd
+        : null;
+
+    const generation = ++applyGenerationRef.current;
     setBusy(true);
     setIsError(false);
-    setStatus("Calling setStyle…");
+    setStatus("Applying…");
     try {
       await onApply(buildSetStylePayload(payloadForm));
-      setStatus("setStyle applied.");
+      if (generation !== applyGenerationRef.current) {
+        return;
+      }
+      setStatus("Applied.");
     } catch (error) {
+      if (generation !== applyGenerationRef.current) {
+        return;
+      }
       setIsError(true);
       setStatus(error instanceof Error ? error.message : "setStyle failed");
     } finally {
-      setBusy(false);
+      if (generation === applyGenerationRef.current) {
+        setBusy(false);
+      }
+      if (
+        restoreTarget &&
+        document.contains(restoreTarget) &&
+        document.activeElement !== restoreTarget
+      ) {
+        restoreTarget.focus({ preventScroll: true });
+        if (
+          selectionStart != null &&
+          selectionEnd != null &&
+          (restoreTarget instanceof HTMLInputElement ||
+            restoreTarget instanceof HTMLTextAreaElement)
+        ) {
+          restoreTarget.setSelectionRange(selectionStart, selectionEnd);
+        }
+      }
+    }
+  }, [onApply]);
+
+  const applyOnBlur = useCallback(() => {
+    if (!ready) {
+      return;
+    }
+    if (discreteApplyTimerRef.current !== undefined) {
+      window.clearTimeout(discreteApplyTimerRef.current);
+      discreteApplyTimerRef.current = undefined;
+    }
+    void applyNow(formRef.current);
+  }, [ready, applyNow]);
+
+  const patchDiscrete = <K extends keyof IStyleFormState>(
+    key: K,
+    value: IStyleFormState[K],
+  ) => {
+    const next = { ...form, [key]: value };
+    onFormChange(next);
+    if (!ready) {
+      return;
+    }
+    if (discreteApplyTimerRef.current !== undefined) {
+      window.clearTimeout(discreteApplyTimerRef.current);
+    }
+    discreteApplyTimerRef.current = window.setTimeout(() => {
+      void applyNow(next);
+    }, DISCRETE_APPLY_DEBOUNCE_MS);
+  };
+
+  const applyPreset = (preset: IStyleFormState) => {
+    if (discreteApplyTimerRef.current !== undefined) {
+      window.clearTimeout(discreteApplyTimerRef.current);
+      discreteApplyTimerRef.current = undefined;
+    }
+    onFormChange(preset);
+    void applyNow(preset);
+  };
+
+  const exportJson = formatSetStyleExportJson(form);
+
+  const copyExportJson = async () => {
+    try {
+      await navigator.clipboard.writeText(exportJson);
+      setExportCopied(true);
+      window.setTimeout(() => {
+        setExportCopied(false);
+      }, 1500);
+    } catch {
+      // clipboard can fail in restricted contexts
     }
   };
 
   return (
-    <section className="flex flex-col gap-4" aria-label="Style configuration">
-      <Tabs defaultValue="basic">
+    <StyleConfiguratorApplyContext.Provider value={{ onTextBlur: applyOnBlur }}>
+    <section ref={configuratorRootRef} className="flex flex-col gap-4" aria-label="Style configuration">
+      <Tabs value={activeTab} onValueChange={onActiveTabChange}>
         <TabsList variant="line" className="w-full justify-start">
           <TabsTrigger value="basic">Basic</TabsTrigger>
           <TabsTrigger value="style">Style</TabsTrigger>
@@ -165,14 +296,12 @@ export function WalletConfigurator({
                       type="checkbox"
                       checked={checked}
                       onChange={() => {
-                        patch(
-                          "allowedChainIds",
-                          checked
-                            ? form.allowedChainIds.filter(
-                                (id) => id !== chain.chainId,
-                              )
-                            : [...form.allowedChainIds, chain.chainId],
-                        );
+                        const nextIds = checked
+                          ? form.allowedChainIds.filter(
+                              (id) => id !== chain.chainId,
+                            )
+                          : [...form.allowedChainIds, chain.chainId];
+                        patchDiscrete("allowedChainIds", nextIds);
                       }}
                     />
                     <span>{chain.label}</span>
@@ -192,54 +321,63 @@ export function WalletConfigurator({
             label="Primary"
             value={form.primary}
             onChange={(value) => patch("primary", value)}
+            onCommit={applyOnBlur}
           />
           <ColorPickerField
             id="style-primary-fg"
             label="Primary FG"
             value={form.primaryForeground}
             onChange={(value) => patch("primaryForeground", value)}
+            onCommit={applyOnBlur}
           />
           <ColorPickerField
             id="style-background"
             label="Background"
             value={form.background}
             onChange={(value) => patch("background", value)}
+            onCommit={applyOnBlur}
           />
           <ColorPickerField
             id="style-foreground"
             label="Foreground"
             value={form.foreground}
             onChange={(value) => patch("foreground", value)}
+            onCommit={applyOnBlur}
           />
           <ColorPickerField
             id="style-muted"
             label="Muted"
             value={form.muted}
             onChange={(value) => patch("muted", value)}
+            onCommit={applyOnBlur}
           />
           <ColorPickerField
             id="style-muted-fg"
             label="Muted FG"
             value={form.mutedForeground}
             onChange={(value) => patch("mutedForeground", value)}
+            onCommit={applyOnBlur}
           />
           <ColorPickerField
             id="style-border"
             label="Border"
             value={form.border}
             onChange={(value) => patch("border", value)}
+            onCommit={applyOnBlur}
           />
           <ColorPickerField
             id="style-accent"
             label="Accent"
             value={form.accent}
             onChange={(value) => patch("accent", value)}
+            onCommit={applyOnBlur}
           />
           <ColorPickerField
             id="style-accent-fg"
             label="Accent FG"
             value={form.accentForeground}
             onChange={(value) => patch("accentForeground", value)}
+            onCommit={applyOnBlur}
           />
           <TextField
             id="style-radius"
@@ -262,7 +400,7 @@ export function WalletConfigurator({
             <Switch
               id="style-dark"
               checked={form.dark}
-              onCheckedChange={(checked) => patch("dark", checked)}
+              onCheckedChange={(checked) => patchDiscrete("dark", checked)}
             />
           </div>
         </TabsContent>
@@ -847,19 +985,10 @@ export function WalletConfigurator({
       <div className="flex flex-wrap gap-2 border-t pt-4">
         <Button
           type="button"
-          disabled={!ready || busy}
-          onClick={() => {
-            void apply();
-          }}
-        >
-          Apply setStyle
-        </Button>
-        <Button
-          type="button"
           variant="outline"
           disabled={!ready || busy}
           onClick={() => {
-            void apply(OCEAN_PRESET);
+            applyPreset(OCEAN_PRESET);
           }}
         >
           Preset: ocean
@@ -869,12 +998,92 @@ export function WalletConfigurator({
           variant="outline"
           disabled={!ready || busy}
           onClick={() => {
-            void apply(DEFAULTS_PRESET);
+            applyPreset(DEFAULTS_PRESET);
           }}
         >
           Preset: defaults
         </Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => {
+            setExportOpen(true);
+          }}
+        >
+          Export
+        </Button>
       </div>
+
+      <Dialog
+        open={exportOpen}
+        onOpenChange={(open) => {
+          setExportOpen(open);
+          if (!open) {
+            setExportCopied(false);
+          }
+        }}
+      >
+        <DialogContent className="max-w-2xl border-slate-200 bg-white text-slate-900">
+          <DialogHeader>
+            <DialogTitle className="text-slate-900">
+              Export setStyle options
+            </DialogTitle>
+            <DialogDescription className="text-slate-600">
+              Paste into your Host app&apos;s{" "}
+              <code className="rounded bg-slate-100 px-1 py-0.5 text-[0.8rem] text-slate-800">
+                setStyle
+              </code>{" "}
+              options.
+            </DialogDescription>
+          </DialogHeader>
+          <HighlightedJsonBlock code={exportJson} />
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setExportOpen(false);
+              }}
+            >
+              Close
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className={cn(
+                "relative min-w-[6.75rem] border-slate-300 bg-white hover:bg-slate-50",
+                exportCopied &&
+                  "border-emerald-500 bg-emerald-50 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-700",
+              )}
+              aria-label={exportCopied ? "Copied" : "Copy JSON"}
+              onClick={() => {
+                void copyExportJson();
+              }}
+            >
+              <span
+                className={cn(
+                  "inline-flex items-center transition-all duration-200",
+                  exportCopied
+                    ? "scale-90 opacity-0"
+                    : "scale-100 opacity-100",
+                )}
+                aria-hidden={exportCopied}
+              >
+                Copy JSON
+              </span>
+              <CheckIcon
+                className={cn(
+                  "absolute inset-0 m-auto size-4 transition-all duration-200",
+                  exportCopied
+                    ? "scale-100 text-emerald-600 opacity-100"
+                    : "scale-75 opacity-0",
+                )}
+                aria-hidden={!exportCopied}
+              />
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <p
         className={`min-h-5 text-sm ${isError ? "text-destructive" : "text-muted-foreground"}`}
@@ -883,5 +1092,6 @@ export function WalletConfigurator({
         {status}
       </p>
     </section>
+    </StyleConfiguratorApplyContext.Provider>
   );
 }

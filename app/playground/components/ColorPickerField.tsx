@@ -19,6 +19,8 @@ export interface IColorPickerFieldProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  /** Fired when hex input loses focus or the picker canvas changes a color. */
+  onCommit?: () => void;
 }
 
 /**
@@ -30,6 +32,7 @@ export function ColorPickerField({
   label,
   value,
   onChange,
+  onCommit,
 }: IColorPickerFieldProps) {
   const hex = normalizeHex(value) ?? "#000000";
 
@@ -57,6 +60,7 @@ export function ColorPickerField({
               color={hex}
               onChange={(next) => {
                 onChange(next);
+                onCommit?.();
               }}
             />
           </PopoverContent>
@@ -68,6 +72,7 @@ export function ColorPickerField({
           className="font-mono text-[0.85rem]"
           placeholder="#000000"
           onChange={(event) => onChange(event.target.value)}
+          onBlur={() => onCommit?.()}
         />
       </div>
     </div>
