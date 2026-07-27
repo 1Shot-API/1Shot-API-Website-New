@@ -42,6 +42,24 @@ const features: Feature[] = [
   },
 ];
 
+const FEATURE_GRADIENT_CLASS: Record<Feature["id"], string> = {
+  "account-abstraction": "use-case-hero-gradient",
+  "smart-contract-skills": "use-case-automate-gradient",
+  "mev-protection": "use-case-identity-gradient",
+  "relayer-keys": "feature-gradient-relayer",
+  analytics: "feature-gradient-analytics",
+};
+
+const COMPACT_FEATURE_IDS = new Set<Feature["id"]>([
+  "mev-protection",
+  "relayer-keys",
+  "analytics",
+]);
+
+function isCompactFeature(id: Feature["id"]): boolean {
+  return COMPACT_FEATURE_IDS.has(id);
+}
+
 export function FeatureGrid() {
   return (
     <section
@@ -63,8 +81,12 @@ export function FeatureGrid() {
           {features.map((feature) => (
             <article
               key={feature.id}
-              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8${
-                feature.wide ? " sm:col-span-2 lg:col-span-2" : ""
+              className={`flex flex-col overflow-hidden rounded-2xl border border-[#239aaa] px-6 pt-7 sm:px-8 sm:pt-8 ${FEATURE_GRADIENT_CLASS[feature.id]}${
+                isCompactFeature(feature.id)
+                  ? " min-h-[272px] sm:min-h-[288px]"
+                  : " min-h-[340px] sm:min-h-[360px]"
+              }${feature.wide ? " sm:col-span-2 lg:col-span-2" : ""}${
+                isCompactFeature(feature.id) ? " pb-5 sm:pb-6" : " pb-0"
               }`}
             >
               <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
@@ -78,12 +100,26 @@ export function FeatureGrid() {
                 {feature.body}
               </p>
               <div
-                className="relative mt-auto flex flex-1 items-end justify-center pt-8 pb-0"
+                className={
+                  feature.id === "relayer-keys"
+                    ? "relative mt-4 flex flex-1 items-center justify-center sm:mt-5"
+                    : isCompactFeature(feature.id)
+                      ? "relative mt-4 flex items-end justify-center sm:mt-5"
+                      : "relative mt-auto flex flex-1 items-end justify-center pt-8 pb-0"
+                }
                 aria-hidden
               >
-                <div className="w-full translate-y-3 sm:translate-y-4">
+                {feature.id === "relayer-keys" ? (
                   <FeatureVisual id={feature.id} />
-                </div>
+                ) : isCompactFeature(feature.id) ? (
+                  <div className="w-full">
+                    <FeatureVisual id={feature.id} />
+                  </div>
+                ) : (
+                  <div className="w-full translate-y-3 sm:translate-y-4">
+                    <FeatureVisual id={feature.id} />
+                  </div>
+                )}
               </div>
             </article>
           ))}
@@ -161,31 +197,21 @@ function FeatureVisual({ id }: { id: Feature["id"] }) {
 
     case "relayer-keys":
       return (
-        <div className="relative mx-auto w-full max-w-[280px]">
-          <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-[11px] font-medium text-slate-500">
-                Relayer signing
-              </span>
-              <span className="text-[10px] font-bold uppercase tracking-wide text-[#239aaa]">
-                KMS
-              </span>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5">
-                <span className="text-[11px] text-slate-500">Key material</span>
-                <span className="text-sm font-semibold text-slate-900">
-                  Isolated
-                </span>
-              </div>
-              <div className="flex items-center justify-between rounded-xl bg-[#e8f6f8] px-3 py-2.5 ring-1 ring-[#239aaa]/25">
-                <span className="text-[11px] text-slate-500">Latency</span>
-                <span className="text-sm font-semibold text-slate-900">
-                  Low
-                </span>
-              </div>
-            </div>
-          </div>
+        <div className="flex items-center justify-center gap-4 sm:gap-5">
+          <img
+            src="/images/logos/platforms/icons8-google-cloud.svg"
+            alt="Google Cloud"
+            width={72}
+            height={72}
+            className="h-[72px] w-[72px] shrink-0 sm:h-20 sm:w-20"
+          />
+          <img
+            src="/images/logos/platforms/Key%20Management%20Service.svg"
+            alt="Google Cloud Key Management Service"
+            width={72}
+            height={72}
+            className="h-[72px] w-[72px] shrink-0 sm:h-20 sm:w-20"
+          />
         </div>
       );
 

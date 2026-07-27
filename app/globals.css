@@ -103,6 +103,30 @@
       );
   }
 
+  .feature-gradient-relayer {
+    background:
+      radial-gradient(54% 46% at 94% 20%, rgba(92, 148, 222, 0.2) 0%, transparent 66%),
+      radial-gradient(58% 48% at 8% 88%, rgba(56, 186, 206, 0.18) 0%, transparent 68%),
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, #6ea8dd 11%, white) 0%,
+        color-mix(in srgb, #239aaa 14%, white) 50%,
+        color-mix(in srgb, #7c60e2 11%, white) 100%
+      );
+  }
+
+  .feature-gradient-analytics {
+    background:
+      radial-gradient(50% 42% at 50% 0%, rgba(226, 232, 252, 0.35) 0%, transparent 60%),
+      radial-gradient(60% 50% at 85% 95%, rgba(35, 154, 170, 0.18) 0%, transparent 70%),
+      linear-gradient(
+        225deg,
+        color-mix(in srgb, #e2e8fc 14%, white) 0%,
+        color-mix(in srgb, #3aa7c0 13%, white) 45%,
+        color-mix(in srgb, #58c4d6 12%, white) 100%
+      );
+  }
+
   .glass-panel {
     background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(12px);
