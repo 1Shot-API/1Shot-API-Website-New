@@ -264,9 +264,6 @@ function PillarsSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            What you get
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             A complete backend for any Web3 product
           </h2>
@@ -303,9 +300,6 @@ function WalletsMockSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="order-2 lg:order-1">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Server wallets
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             Institutional-grade signing, managed for you
           </h2>
@@ -485,9 +479,6 @@ function TransactionsMockSection() {
           <TransactionsMock />
         </div>
         <div>
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Unified transaction history
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             Every API-driven tx, in one timeline
           </h2>
@@ -743,9 +734,6 @@ function PricingSection() {
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white border-t border-slate-100">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Pricing
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             Simple, predictable pricing that scales with you
           </h2>
