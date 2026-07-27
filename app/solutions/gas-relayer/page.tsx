@@ -749,10 +749,6 @@ function CtaSection() {
   return (
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-900 text-white">
       <div className="max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-6 border border-white/10">
-          <Icon name="local_gas_station" className="text-sm" />
-          Start sponsoring
-        </div>
         <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
           Give agents an intent, not your keys.
         </h2>
