@@ -222,6 +222,22 @@ export function WalletConfigurator({
     }, DISCRETE_APPLY_DEBOUNCE_MS);
   };
 
+  const patchColorImmediate = <K extends keyof IStyleFormState>(
+    key: K,
+    value: IStyleFormState[K],
+  ) => {
+    const next = { ...form, [key]: value };
+    onFormChange(next);
+    if (!ready) {
+      return;
+    }
+    if (discreteApplyTimerRef.current !== undefined) {
+      window.clearTimeout(discreteApplyTimerRef.current);
+      discreteApplyTimerRef.current = undefined;
+    }
+    void applyNow(next);
+  };
+
   const applyPreset = (preset: IStyleFormState) => {
     if (discreteApplyTimerRef.current !== undefined) {
       window.clearTimeout(discreteApplyTimerRef.current);
@@ -321,6 +337,7 @@ export function WalletConfigurator({
             label="Primary"
             value={form.primary}
             onChange={(value) => patch("primary", value)}
+            onPickerSelect={(value) => patchColorImmediate("primary", value)}
             onCommit={applyOnBlur}
           />
           <ColorPickerField
@@ -328,6 +345,9 @@ export function WalletConfigurator({
             label="Primary FG"
             value={form.primaryForeground}
             onChange={(value) => patch("primaryForeground", value)}
+            onPickerSelect={(value) =>
+              patchColorImmediate("primaryForeground", value)
+            }
             onCommit={applyOnBlur}
           />
           <ColorPickerField
@@ -335,6 +355,7 @@ export function WalletConfigurator({
             label="Background"
             value={form.background}
             onChange={(value) => patch("background", value)}
+            onPickerSelect={(value) => patchColorImmediate("background", value)}
             onCommit={applyOnBlur}
           />
           <ColorPickerField
@@ -342,6 +363,7 @@ export function WalletConfigurator({
             label="Foreground"
             value={form.foreground}
             onChange={(value) => patch("foreground", value)}
+            onPickerSelect={(value) => patchColorImmediate("foreground", value)}
             onCommit={applyOnBlur}
           />
           <ColorPickerField
@@ -349,6 +371,7 @@ export function WalletConfigurator({
             label="Muted"
             value={form.muted}
             onChange={(value) => patch("muted", value)}
+            onPickerSelect={(value) => patchColorImmediate("muted", value)}
             onCommit={applyOnBlur}
           />
           <ColorPickerField
@@ -356,6 +379,9 @@ export function WalletConfigurator({
             label="Muted FG"
             value={form.mutedForeground}
             onChange={(value) => patch("mutedForeground", value)}
+            onPickerSelect={(value) =>
+              patchColorImmediate("mutedForeground", value)
+            }
             onCommit={applyOnBlur}
           />
           <ColorPickerField
@@ -363,6 +389,7 @@ export function WalletConfigurator({
             label="Border"
             value={form.border}
             onChange={(value) => patch("border", value)}
+            onPickerSelect={(value) => patchColorImmediate("border", value)}
             onCommit={applyOnBlur}
           />
           <ColorPickerField
@@ -370,6 +397,7 @@ export function WalletConfigurator({
             label="Accent"
             value={form.accent}
             onChange={(value) => patch("accent", value)}
+            onPickerSelect={(value) => patchColorImmediate("accent", value)}
             onCommit={applyOnBlur}
           />
           <ColorPickerField
@@ -377,6 +405,9 @@ export function WalletConfigurator({
             label="Accent FG"
             value={form.accentForeground}
             onChange={(value) => patch("accentForeground", value)}
+            onPickerSelect={(value) =>
+              patchColorImmediate("accentForeground", value)
+            }
             onCommit={applyOnBlur}
           />
           <TextField
