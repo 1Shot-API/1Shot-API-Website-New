@@ -4,7 +4,7 @@ import { Separator } from "./ui/separator";
 
 export function AppHeader() {
   return (
-    <header className="glass-panel border-border sticky top-0 z-40 border-b bg-white/80 backdrop-blur-xl">
+    <header className="glass-panel border-border sticky top-[4.5rem] z-40 border-b bg-white/80 backdrop-blur-xl sm:top-20 max-md:bg-white max-md:backdrop-blur-none">
       <div className="flex h-14 items-center gap-3 px-4">
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mr-1 h-5" />

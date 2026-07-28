@@ -15,6 +15,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "./ui/sidebar";
 import { cn } from "../lib/utils";
 
@@ -93,6 +94,15 @@ function NavGroup({
   mode: HostMode;
   onModeChange: (mode: HostMode) => void;
 }) {
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  const handleSelect = (nextMode: HostMode) => {
+    onModeChange(nextMode);
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
+
   return (
     <SidebarGroup className="px-1 py-0">
       <SidebarGroupLabel className="h-auto px-3 pt-4 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
@@ -105,7 +115,7 @@ function NavGroup({
               <SidebarMenuButton
                 isActive={mode === item.mode}
                 tooltip={item.description}
-                onClick={() => onModeChange(item.mode)}
+                onClick={() => handleSelect(item.mode)}
                 className={NAV_BUTTON_CLASS}
               >
                 <item.icon />

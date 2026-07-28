@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Nav } from "../components/Nav";
-import { Footer } from "../components/Footer";
 import {
   SOCIAL_LINK_PREVIEW,
   SOCIAL_LINK_PREVIEW_HEIGHT,
@@ -45,10 +44,11 @@ export default function PlaygroundPage() {
   return (
     <>
       <Nav />
-      <main className="pt-20">
-        <WalletPlaygroundApp />
+      <main className="pt-[4.5rem] sm:pt-20">
+        <div className="min-h-[calc(100dvh-4.5rem)] sm:min-h-[calc(100dvh-5rem)]">
+          <WalletPlaygroundApp />
+        </div>
       </main>
-      <Footer />
     </>
   );
 }

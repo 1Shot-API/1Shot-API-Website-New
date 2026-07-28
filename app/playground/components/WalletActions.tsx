@@ -281,7 +281,7 @@ export function WalletActions({
             <SelectTrigger
               id="usdc-mode-select"
               aria-label="USDC action"
-              className="min-w-48 flex-1"
+              className="w-full flex-1 sm:min-w-48"
             >
               <SelectValue />
             </SelectTrigger>
