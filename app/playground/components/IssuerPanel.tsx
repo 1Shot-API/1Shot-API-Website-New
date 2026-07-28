@@ -42,7 +42,7 @@ export function IssuerPanel({
   onToggleWallet,
 }: IIssuerPanelProps) {
   return (
-    <div className="mx-auto w-full max-w-2xl p-6">
+    <div className="mx-auto w-full max-w-2xl p-4 sm:p-6">
       <Card className="shadow-lg shadow-slate-200/50">
         <CardHeader className="border-b">
           <div className="flex items-center gap-2.5">

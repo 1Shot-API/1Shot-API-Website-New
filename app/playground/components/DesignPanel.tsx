@@ -1,6 +1,10 @@
-import type { RefCallback } from "react";
+"use client";
+
+import { useState, type RefCallback } from "react";
 import type { IStyleFormState } from "../styleForm";
+import { cn } from "../lib/utils";
 import { WalletConfigurator } from "./WalletConfigurator";
+import { Button } from "./ui/button";
 
 export interface IDesignPanelProps {
   ready: boolean;
@@ -11,6 +15,89 @@ export interface IDesignPanelProps {
   onApplyStyle: (options: Record<string, unknown>) => Promise<void>;
   /** Create() container for inline OWSProxy (never reparent the iframe). */
   previewMountRef: RefCallback<HTMLDivElement>;
+}
+
+type MobilePane = "configure" | "preview";
+
+function ConfigureSection({
+  ready,
+  form,
+  onFormChange,
+  configuratorTab,
+  onConfiguratorTabChange,
+  onApplyStyle,
+}: Omit<IDesignPanelProps, "previewMountRef">) {
+  return (
+    <>
+      <div className="border-border border-b px-4 py-4 lg:px-5">
+        <h2 className="font-heading text-lg font-semibold">Configure</h2>
+        <p className="text-muted-foreground mt-1 text-sm">
+          Tune copy and theme for the Branding Layer. Changes apply
+          automatically to the preview.
+        </p>
+      </div>
+      <div className="px-4 py-4 lg:px-5">
+        <WalletConfigurator
+          ready={ready}
+          form={form}
+          onFormChange={onFormChange}
+          activeTab={configuratorTab}
+          onActiveTabChange={onConfiguratorTabChange}
+          onApply={onApplyStyle}
+        />
+      </div>
+    </>
+  );
+}
+
+function PreviewSection({
+  ready,
+  previewMountRef,
+}: {
+  ready: boolean;
+  previewMountRef: RefCallback<HTMLDivElement>;
+}) {
+  return (
+    <>
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <h2 className="font-heading text-lg font-semibold">Preview</h2>
+          <p className="text-muted-foreground mt-1 text-sm">
+            Live inline wallet. Your settings persist when you switch modes
+            and are re-applied when the wallet reconnects.
+          </p>
+        </div>
+        <span className="bg-accent text-accent-foreground inline-flex shrink-0 items-center rounded-full border border-cyan-100 px-2.5 py-1 text-xs font-semibold">
+          Design mode
+        </span>
+      </div>
+
+      <div className="relative flex flex-1 items-center justify-center overflow-auto rounded-2xl border-2 border-dashed border-slate-300/80 bg-white shadow-sm">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-center gap-1.5 border-b border-slate-100 bg-slate-50/90 px-3">
+          <span className="size-2.5 rounded-full bg-red-300" />
+          <span className="size-2.5 rounded-full bg-amber-300" />
+          <span className="size-2.5 rounded-full bg-emerald-300" />
+          <span className="text-muted-foreground ml-2 text-xs">
+            Host canvas · inline presentation
+          </span>
+        </div>
+
+        <div className="flex min-h-[24rem] w-full items-center justify-center px-3 pt-12 pb-6 lg:min-h-[36rem] lg:px-6 lg:pb-8">
+          <div
+            className="relative aspect-[360/600] w-full max-w-[360px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md lg:aspect-auto lg:h-[600px] lg:w-[360px] lg:max-w-none lg:shrink-0"
+            aria-label="Wallet inline mount"
+          >
+            <div ref={previewMountRef} className="absolute inset-0" />
+            {!ready ? (
+              <p className="text-muted-foreground absolute inset-0 z-20 flex items-center justify-center bg-white/80 px-6 text-center text-sm">
+                Connecting to wallet…
+              </p>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }
 
 /**
@@ -26,70 +113,58 @@ export function DesignPanel({
   onApplyStyle,
   previewMountRef,
 }: IDesignPanelProps) {
+  const [mobilePane, setMobilePane] = useState<MobilePane>("configure");
+
+  const configureProps = {
+    ready,
+    form,
+    onFormChange,
+    configuratorTab,
+    onConfiguratorTabChange,
+    onApplyStyle,
+  };
+
   return (
-    <div className="grid h-[calc(100svh-8.5rem)] grid-cols-1 lg:grid-cols-[minmax(22rem,26rem)_1fr]">
-      <aside className="border-border bg-background min-w-[22rem] overflow-y-auto border-r">
-        <div className="border-border border-b px-5 py-4">
-          <h2 className="font-heading text-lg font-semibold">Configure</h2>
-          <p className="text-muted-foreground mt-1 text-sm">
-            Tune copy and theme for the Branding Layer. Changes apply
-            automatically to the preview.
-          </p>
-        </div>
-        <div className="px-5 py-4">
-          <WalletConfigurator
-            ready={ready}
-            form={form}
-            onFormChange={onFormChange}
-            activeTab={configuratorTab}
-            onActiveTabChange={onConfiguratorTabChange}
-            onApply={onApplyStyle}
-          />
-        </div>
-      </aside>
+    <div className="flex min-h-[calc(100dvh-12rem)] flex-col lg:h-[calc(100svh-8.5rem)]">
+      <div className="border-border bg-background sticky top-[calc(4.5rem+3.5rem)] z-30 flex shrink-0 gap-2 border-b px-4 py-3 max-lg:shadow-sm sm:top-[calc(5rem+3.5rem)] lg:hidden">
+        <Button
+          type="button"
+          variant={mobilePane === "configure" ? "default" : "outline"}
+          className="flex-1"
+          onClick={() => setMobilePane("configure")}
+        >
+          Configure
+        </Button>
+        <Button
+          type="button"
+          variant={mobilePane === "preview" ? "default" : "outline"}
+          className="flex-1"
+          onClick={() => setMobilePane("preview")}
+        >
+          Preview
+        </Button>
+      </div>
 
-      <section
-        className="relative flex min-h-[28rem] flex-col bg-[#f8fafc] p-6"
-        aria-label="Wallet preview"
-      >
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <div>
-            <h2 className="font-heading text-lg font-semibold">Preview</h2>
-            <p className="text-muted-foreground mt-1 text-sm">
-              Live inline wallet. Your settings persist when you switch modes
-              and are re-applied when the wallet reconnects.
-            </p>
-          </div>
-          <span className="bg-accent text-accent-foreground inline-flex items-center rounded-full border border-cyan-100 px-2.5 py-1 text-xs font-semibold">
-            Design mode
-          </span>
-        </div>
+      <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[minmax(22rem,26rem)_1fr]">
+        <aside
+          className={cn(
+            "border-border bg-background min-w-0 overflow-y-auto border-r lg:min-w-[22rem]",
+            mobilePane !== "configure" && "hidden lg:block",
+          )}
+        >
+          <ConfigureSection {...configureProps} />
+        </aside>
 
-        <div className="relative flex flex-1 items-center justify-center overflow-auto rounded-2xl border-2 border-dashed border-slate-300/80 bg-white shadow-sm">
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-center gap-1.5 border-b border-slate-100 bg-slate-50/90 px-3">
-            <span className="size-2.5 rounded-full bg-red-300" />
-            <span className="size-2.5 rounded-full bg-amber-300" />
-            <span className="size-2.5 rounded-full bg-emerald-300" />
-            <span className="text-muted-foreground ml-2 text-xs">
-              Host canvas · inline presentation
-            </span>
-          </div>
-
-          <div className="flex min-h-[36rem] w-full items-center justify-center px-6 pt-12 pb-8">
-            <div
-              className="relative h-[600px] w-[360px] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md"
-              aria-label="Wallet inline mount"
-            >
-              <div ref={previewMountRef} className="absolute inset-0" />
-              {!ready ? (
-                <p className="text-muted-foreground absolute inset-0 z-20 flex items-center justify-center bg-white/80 px-6 text-center text-sm">
-                  Connecting to wallet…
-                </p>
-              ) : null}
-            </div>
-          </div>
-        </div>
-      </section>
+        <section
+          className={cn(
+            "relative flex min-h-[28rem] flex-col bg-[#f8fafc] p-4 lg:min-h-0 lg:p-6",
+            mobilePane !== "preview" && "hidden lg:flex",
+          )}
+          aria-label="Wallet preview"
+        >
+          <PreviewSection ready={ready} previewMountRef={previewMountRef} />
+        </section>
+      </div>
     </div>
   );
 }

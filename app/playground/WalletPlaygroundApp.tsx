@@ -29,6 +29,7 @@ import { DesignPanel } from "./components/DesignPanel";
 import { IssuerPanel } from "./components/IssuerPanel";
 import { TestPanel } from "./components/TestPanel";
 import { VerifierPanel } from "./components/VerifierPanel";
+import { Footer } from "../components/Footer";
 import {
   DEFAULT_HOST_CHAIN_ID,
   FOCUS_USDC_ARC,
@@ -819,10 +820,11 @@ export function WalletPlaygroundApp() {
   };
 
   return (
+    <div className="playground-root flex min-h-0 flex-1 flex-col">
     <TooltipProvider>
       <SidebarProvider defaultOpen>
         <AppSidebar mode={mode} onModeChange={setMode} />
-        <SidebarInset className="bg-muted min-h-svh">
+        <SidebarInset className="bg-muted flex min-h-svh flex-col">
           <AppHeader />
           {mode === "test" ? (
             <TestPanel {...walletActionProps} />
@@ -865,10 +867,14 @@ export function WalletPlaygroundApp() {
               onToggleWallet={handleToggleWallet}
             />
           )}
+          <div className="mt-auto hidden md:block">
+            <Footer />
+          </div>
         </SidebarInset>
         {/* Flyout create() target — never reparented; non-design modes. */}
         <div ref={flyoutContainerRef} aria-hidden="true" />
       </SidebarProvider>
     </TooltipProvider>
+    </div>
   );
 }

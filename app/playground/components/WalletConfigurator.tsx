@@ -28,6 +28,7 @@ import {
   OCEAN_PRESET,
   buildSetStylePayload,
   formatSetStyleExportJson,
+  parseSetStyleImportJson,
   type IStyleFormState,
 } from "../styleForm";
 import { cn } from "../lib/utils";
@@ -122,6 +123,9 @@ export function WalletConfigurator({
   const [busy, setBusy] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [exportCopied, setExportCopied] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [importText, setImportText] = useState("");
+  const [importError, setImportError] = useState<string | null>(null);
   const applyGenerationRef = useRef(0);
   const discreteApplyTimerRef = useRef<number | undefined>(undefined);
   const formRef = useRef(form);
@@ -258,6 +262,35 @@ export function WalletConfigurator({
       }, 1500);
     } catch {
       // clipboard can fail in restricted contexts
+    }
+  };
+
+  const pasteImportFromClipboard = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setImportText(text);
+      setImportError(null);
+    } catch {
+      // clipboard can fail in restricted contexts
+    }
+  };
+
+  const applyImport = () => {
+    try {
+      const imported = parseSetStyleImportJson(importText);
+      if (discreteApplyTimerRef.current !== undefined) {
+        window.clearTimeout(discreteApplyTimerRef.current);
+        discreteApplyTimerRef.current = undefined;
+      }
+      onFormChange(imported);
+      setImportOpen(false);
+      setImportText("");
+      setImportError(null);
+      void applyNow(imported);
+    } catch (error) {
+      setImportError(
+        error instanceof Error ? error.message : "Import failed",
+      );
     }
   };
 
@@ -1013,37 +1046,123 @@ export function WalletConfigurator({
         </TabsContent>
       </Tabs>
 
-      <div className="flex flex-wrap gap-2 border-t pt-4">
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!ready || busy}
-          onClick={() => {
-            applyPreset(OCEAN_PRESET);
-          }}
-        >
-          Preset: ocean
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!ready || busy}
-          onClick={() => {
-            applyPreset(DEFAULTS_PRESET);
-          }}
-        >
-          Preset: defaults
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => {
-            setExportOpen(true);
-          }}
-        >
-          Export
-        </Button>
+      <div className="flex flex-col gap-2 border-t pt-4">
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={() => {
+              applyPreset(OCEAN_PRESET);
+            }}
+          >
+            Preset: ocean
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={() => {
+              applyPreset(DEFAULTS_PRESET);
+            }}
+          >
+            Preset: defaults
+          </Button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready || busy}
+            onClick={() => {
+              setImportOpen(true);
+            }}
+          >
+            Import
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setExportOpen(true);
+            }}
+          >
+            Export
+          </Button>
+        </div>
       </div>
+
+      <Dialog
+        open={importOpen}
+        onOpenChange={(open) => {
+          setImportOpen(open);
+          if (!open) {
+            setImportError(null);
+            setImportText("");
+          }
+        }}
+      >
+        <DialogContent className="max-w-2xl border-slate-200 bg-white text-slate-900">
+          <DialogHeader>
+            <DialogTitle className="text-slate-900">
+              Import setStyle options
+            </DialogTitle>
+            <DialogDescription className="text-slate-600">
+              Paste JSON exported from this playground or from your Host
+              app&apos;s{" "}
+              <code className="rounded bg-slate-100 px-1 py-0.5 text-[0.8rem] text-slate-800">
+                setStyle
+              </code>{" "}
+              call. Keys omitted from the JSON fall back to wallet defaults.
+            </DialogDescription>
+          </DialogHeader>
+          <Textarea
+            value={importText}
+            rows={8}
+            spellCheck={false}
+            placeholder='{ "dark": false, "theme": { ... }, "copy": { ... } }'
+            className="max-h-[min(24rem,60vh)] overflow-y-auto font-mono text-[0.75rem]"
+            onChange={(event) => {
+              setImportText(event.target.value);
+              if (importError) {
+                setImportError(null);
+              }
+            }}
+          />
+          {importError ? (
+            <p className="text-sm text-destructive" role="alert">
+              {importError}
+            </p>
+          ) : null}
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setImportOpen(false);
+              }}
+            >
+              Close
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                void pasteImportFromClipboard();
+              }}
+            >
+              Paste from clipboard
+            </Button>
+            <Button
+              type="button"
+              disabled={!importText.trim() || busy}
+              onClick={applyImport}
+            >
+              Apply import
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog
         open={exportOpen}

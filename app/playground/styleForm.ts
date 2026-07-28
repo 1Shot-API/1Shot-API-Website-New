@@ -586,3 +586,342 @@ export function buildSetStylePayload(
 export function formatSetStyleExportJson(form: IStyleFormState): string {
   return JSON.stringify(buildSetStylePayload(form), null, 2);
 }
+
+function pickString(
+  record: Record<string, unknown> | undefined,
+  key: string,
+): string | undefined {
+  if (!record) {
+    return undefined;
+  }
+  const value = record[key];
+  return typeof value === "string" ? value : undefined;
+}
+
+function asRecord(value: unknown): Record<string, unknown> | undefined {
+  if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+    return value as Record<string, unknown>;
+  }
+  return undefined;
+}
+
+const HEX_CHAIN_ID = /^0x[0-9a-fA-F]+$/;
+
+/** Parse pasted `setStyle` JSON into flat playground form state (DEFAULTS base). */
+export function parseSetStyleImportJson(json: string): IStyleFormState {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(json);
+  } catch {
+    throw new Error("Invalid JSON");
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error("Expected a JSON object");
+  }
+
+  const payload = parsed as Record<string, unknown>;
+  const next: IStyleFormState = { ...DEFAULTS_PRESET };
+
+  if (typeof payload.dark === "boolean") {
+    next.dark = payload.dark;
+  }
+
+  if (Array.isArray(payload.allowedChains)) {
+    next.allowedChainIds = payload.allowedChains.filter(
+      (id): id is string => typeof id === "string" && HEX_CHAIN_ID.test(id),
+    );
+  }
+
+  const theme = asRecord(payload.theme);
+  if (theme) {
+    const primary = pickString(theme, "primary");
+    if (primary !== undefined) next.primary = primary;
+    const primaryForeground = pickString(theme, "primaryForeground");
+    if (primaryForeground !== undefined) next.primaryForeground = primaryForeground;
+    const background = pickString(theme, "background");
+    if (background !== undefined) next.background = background;
+    const foreground = pickString(theme, "foreground");
+    if (foreground !== undefined) next.foreground = foreground;
+    const muted = pickString(theme, "muted");
+    if (muted !== undefined) next.muted = muted;
+    const mutedForeground = pickString(theme, "mutedForeground");
+    if (mutedForeground !== undefined) next.mutedForeground = mutedForeground;
+    const border = pickString(theme, "border");
+    if (border !== undefined) next.border = border;
+    const accent = pickString(theme, "accent");
+    if (accent !== undefined) next.accent = accent;
+    const accentForeground = pickString(theme, "accentForeground");
+    if (accentForeground !== undefined) next.accentForeground = accentForeground;
+    const radius = pickString(theme, "radius");
+    if (radius !== undefined) next.radius = radius;
+    const fontSans = pickString(theme, "fontSans");
+    if (fontSans !== undefined) next.fontSans = fontSans;
+  }
+
+  const copy = asRecord(payload.copy);
+  if (copy) {
+    const productName = pickString(copy, "productName");
+    if (productName !== undefined) next.productName = productName;
+    const tagline = pickString(copy, "tagline");
+    if (tagline !== undefined) next.tagline = tagline;
+    const logoUrl = pickString(copy, "logoUrl");
+    if (logoUrl !== undefined) next.logoUrl = logoUrl;
+
+    const connect = asRecord(copy.connect);
+    if (connect) {
+      const title = pickString(connect, "title");
+      if (title !== undefined) next.connectTitle = title;
+      const body = pickString(connect, "body");
+      if (body !== undefined) next.connectBody = body;
+      const continueLabel = pickString(connect, "continueLabel");
+      if (continueLabel !== undefined) next.connectContinue = continueLabel;
+      const rejectLabel = pickString(connect, "rejectLabel");
+      if (rejectLabel !== undefined) next.connectReject = rejectLabel;
+    }
+
+    const walletSetup = asRecord(copy.walletSetup);
+    if (walletSetup) {
+      const title = pickString(walletSetup, "title");
+      if (title !== undefined) next.setupTitle = title;
+      const body = pickString(walletSetup, "body");
+      if (body !== undefined) next.setupBody = body;
+      const createLabel = pickString(walletSetup, "createLabel");
+      if (createLabel !== undefined) next.setupCreate = createLabel;
+      const loginLabel = pickString(walletSetup, "loginLabel");
+      if (loginLabel !== undefined) next.setupLogin = loginLabel;
+      const cancelLabel = pickString(walletSetup, "cancelLabel");
+      if (cancelLabel !== undefined) next.setupCancel = cancelLabel;
+    }
+
+    const account = asRecord(copy.account);
+    if (account) {
+      const selectNetworkTitle = pickString(account, "selectNetworkTitle");
+      if (selectNetworkTitle !== undefined) next.selectNetworkTitle = selectNetworkTitle;
+      const selectNetworkCancelLabel = pickString(account, "selectNetworkCancelLabel");
+      if (selectNetworkCancelLabel !== undefined) {
+        next.selectNetworkCancelLabel = selectNetworkCancelLabel;
+      }
+      const copyAddressLabel = pickString(account, "copyAddressLabel");
+      if (copyAddressLabel !== undefined) next.copyAddressLabel = copyAddressLabel;
+      const addressCopiedLabel = pickString(account, "addressCopiedLabel");
+      if (addressCopiedLabel !== undefined) next.addressCopiedLabel = addressCopiedLabel;
+      const addressCopyFailedLabel = pickString(account, "addressCopyFailedLabel");
+      if (addressCopyFailedLabel !== undefined) {
+        next.addressCopyFailedLabel = addressCopyFailedLabel;
+      }
+    }
+
+    const passkeyName = asRecord(copy.passkeyName);
+    if (passkeyName) {
+      const title = pickString(passkeyName, "title");
+      if (title !== undefined) next.passkeyTitle = title;
+      const body = pickString(passkeyName, "body");
+      if (body !== undefined) next.passkeyBody = body;
+      const continueLabel = pickString(passkeyName, "continueLabel");
+      if (continueLabel !== undefined) next.passkeyContinue = continueLabel;
+      const cancelLabel = pickString(passkeyName, "cancelLabel");
+      if (cancelLabel !== undefined) next.passkeyCancel = cancelLabel;
+    }
+
+    const personalSign = asRecord(copy.personalSign);
+    if (personalSign) {
+      const title = pickString(personalSign, "title");
+      if (title !== undefined) next.signTitle = title;
+      const signLabel = pickString(personalSign, "signLabel");
+      if (signLabel !== undefined) next.signLabel = signLabel;
+      const rejectLabel = pickString(personalSign, "rejectLabel");
+      if (rejectLabel !== undefined) next.signReject = rejectLabel;
+    }
+
+    const typedData = asRecord(copy.typedData);
+    if (typedData) {
+      const title = pickString(typedData, "title");
+      if (title !== undefined) next.typedTitle = title;
+      const signLabel = pickString(typedData, "signLabel");
+      if (signLabel !== undefined) next.typedSignLabel = signLabel;
+      const rejectLabel = pickString(typedData, "rejectLabel");
+      if (rejectLabel !== undefined) next.typedReject = rejectLabel;
+    }
+
+    const sendTransaction = asRecord(copy.sendTransaction);
+    if (sendTransaction) {
+      const title = pickString(sendTransaction, "title");
+      if (title !== undefined) next.txTitle = title;
+      const signLabel = pickString(sendTransaction, "signLabel");
+      if (signLabel !== undefined) next.txSignLabel = signLabel;
+      const rejectLabel = pickString(sendTransaction, "rejectLabel");
+      if (rejectLabel !== undefined) next.txReject = rejectLabel;
+    }
+
+    const confirmTransfer = asRecord(copy.confirmTransfer);
+    if (confirmTransfer) {
+      const title = pickString(confirmTransfer, "title");
+      if (title !== undefined) next.confirmTransferTitle = title;
+      const body = pickString(confirmTransfer, "body");
+      if (body !== undefined) next.confirmTransferBody = body;
+      const confirmLabel = pickString(confirmTransfer, "confirmLabel");
+      if (confirmLabel !== undefined) next.confirmTransferConfirm = confirmLabel;
+      const rejectLabel = pickString(confirmTransfer, "rejectLabel");
+      if (rejectLabel !== undefined) next.confirmTransferReject = rejectLabel;
+    }
+
+    const transferTokens = asRecord(copy.transferTokens);
+    if (transferTokens) {
+      const title = pickString(transferTokens, "title");
+      if (title !== undefined) next.transferTokensTitle = title;
+      const sendLabel = pickString(transferTokens, "sendLabel");
+      if (sendLabel !== undefined) next.transferTokensSend = sendLabel;
+      const cancelLabel = pickString(transferTokens, "cancelLabel");
+      if (cancelLabel !== undefined) next.transferTokensCancel = cancelLabel;
+      const sentTitle = pickString(transferTokens, "sentTitle");
+      if (sentTitle !== undefined) next.transferTokensSentTitle = sentTitle;
+      const viewOnExplorerLabel = pickString(transferTokens, "viewOnExplorerLabel");
+      if (viewOnExplorerLabel !== undefined) {
+        next.transferTokensViewExplorer = viewOnExplorerLabel;
+      }
+      const doneLabel = pickString(transferTokens, "doneLabel");
+      if (doneLabel !== undefined) next.transferTokensDone = doneLabel;
+    }
+
+    const passkeyPrompt = asRecord(copy.passkeyPrompt);
+    if (passkeyPrompt) {
+      const unlock = asRecord(passkeyPrompt.unlock);
+      if (unlock) {
+        const title = pickString(unlock, "title");
+        if (title !== undefined) next.passkeyPromptUnlockTitle = title;
+      }
+      const create = asRecord(passkeyPrompt.create);
+      if (create) {
+        const title = pickString(create, "title");
+        if (title !== undefined) next.passkeyPromptCreateTitle = title;
+      }
+      const sign = asRecord(passkeyPrompt.sign);
+      if (sign) {
+        const title = pickString(sign, "title");
+        if (title !== undefined) next.passkeyPromptSignTitle = title;
+      }
+      const encrypt = asRecord(passkeyPrompt.encrypt);
+      if (encrypt) {
+        const title = pickString(encrypt, "title");
+        if (title !== undefined) next.passkeyPromptEncryptTitle = title;
+      }
+      const decrypt = asRecord(passkeyPrompt.decrypt);
+      if (decrypt) {
+        const title = pickString(decrypt, "title");
+        if (title !== undefined) next.passkeyPromptDecryptTitle = title;
+      }
+      const relayerAuth = asRecord(passkeyPrompt.relayerAuth);
+      if (relayerAuth) {
+        const title = pickString(relayerAuth, "title");
+        if (title !== undefined) next.passkeyPromptRelayerTitle = title;
+      }
+      const backup = asRecord(passkeyPrompt.backup);
+      if (backup) {
+        const title = pickString(backup, "title");
+        if (title !== undefined) next.passkeyPromptBackupTitle = title;
+      }
+    }
+
+    const credentialOffer = asRecord(copy.credentialOffer);
+    if (credentialOffer) {
+      const title = pickString(credentialOffer, "title");
+      if (title !== undefined) next.credOfferTitle = title;
+      const body = pickString(credentialOffer, "body");
+      if (body !== undefined) next.credOfferBody = body;
+      const acceptLabel = pickString(credentialOffer, "acceptLabel");
+      if (acceptLabel !== undefined) next.credOfferAccept = acceptLabel;
+      const rejectLabel = pickString(credentialOffer, "rejectLabel");
+      if (rejectLabel !== undefined) next.credOfferReject = rejectLabel;
+    }
+
+    const credentialPresentation = asRecord(copy.credentialPresentation);
+    if (credentialPresentation) {
+      const title = pickString(credentialPresentation, "title");
+      if (title !== undefined) next.credPresentTitle = title;
+      const body = pickString(credentialPresentation, "body");
+      if (body !== undefined) next.credPresentBody = body;
+      const shareLabel = pickString(credentialPresentation, "shareLabel");
+      if (shareLabel !== undefined) next.credPresentShare = shareLabel;
+      const rejectLabel = pickString(credentialPresentation, "rejectLabel");
+      if (rejectLabel !== undefined) next.credPresentReject = rejectLabel;
+    }
+
+    const credentials = asRecord(copy.credentials);
+    if (credentials) {
+      const tabLabel = pickString(credentials, "tabLabel");
+      if (tabLabel !== undefined) next.credTabLabel = tabLabel;
+      const emptyCountLabel = pickString(credentials, "emptyCountLabel");
+      if (emptyCountLabel !== undefined) next.credEmptyCount = emptyCountLabel;
+      const countLabel = pickString(credentials, "countLabel");
+      if (countLabel !== undefined) next.credCountLabel = countLabel;
+      const emptyBody = pickString(credentials, "emptyBody");
+      if (emptyBody !== undefined) next.credEmptyBody = emptyBody;
+      const refreshLabel = pickString(credentials, "refreshLabel");
+      if (refreshLabel !== undefined) next.credRefresh = refreshLabel;
+      const viewLabel = pickString(credentials, "viewLabel");
+      if (viewLabel !== undefined) next.credView = viewLabel;
+      const detailDescription = pickString(credentials, "detailDescription");
+      if (detailDescription !== undefined) next.credDetailDescription = detailDescription;
+      const claimsHeading = pickString(credentials, "claimsHeading");
+      if (claimsHeading !== undefined) next.credClaimsHeading = claimsHeading;
+      const closeLabel = pickString(credentials, "closeLabel");
+      if (closeLabel !== undefined) next.credClose = closeLabel;
+    }
+
+    const balances = asRecord(copy.balances);
+    if (balances) {
+      const tabLabel = pickString(balances, "tabLabel");
+      if (tabLabel !== undefined) next.balTabLabel = tabLabel;
+      const refreshLabel = pickString(balances, "refreshLabel");
+      if (refreshLabel !== undefined) next.balRefresh = refreshLabel;
+      const receiveLabel = pickString(balances, "receiveLabel");
+      if (receiveLabel !== undefined) next.receiveLabel = receiveLabel;
+      const receiveTitle = pickString(balances, "receiveTitle");
+      if (receiveTitle !== undefined) next.receiveTitle = receiveTitle;
+      const receiveBody = pickString(balances, "receiveBody");
+      if (receiveBody !== undefined) next.receiveBody = receiveBody;
+      const receiveAddressLabel = pickString(balances, "receiveAddressLabel");
+      if (receiveAddressLabel !== undefined) next.receiveAddressLabel = receiveAddressLabel;
+      const receiveQrAlt = pickString(balances, "receiveQrAlt");
+      if (receiveQrAlt !== undefined) next.receiveQrAlt = receiveQrAlt;
+      const receiveCopyLabel = pickString(balances, "receiveCopyLabel");
+      if (receiveCopyLabel !== undefined) next.receiveCopyLabel = receiveCopyLabel;
+      const receiveCopiedLabel = pickString(balances, "receiveCopiedLabel");
+      if (receiveCopiedLabel !== undefined) next.receiveCopiedLabel = receiveCopiedLabel;
+      const receiveCopyFailedLabel = pickString(balances, "receiveCopyFailedLabel");
+      if (receiveCopyFailedLabel !== undefined) {
+        next.receiveCopyFailedLabel = receiveCopyFailedLabel;
+      }
+      const receiveCloseLabel = pickString(balances, "receiveCloseLabel");
+      if (receiveCloseLabel !== undefined) next.receiveCloseLabel = receiveCloseLabel;
+      const sendLabel = pickString(balances, "sendLabel");
+      if (sendLabel !== undefined) next.sendLabel = sendLabel;
+    }
+
+    const createBackup = asRecord(copy.createBackup);
+    if (createBackup) {
+      const title = pickString(createBackup, "title");
+      if (title !== undefined) next.backupTitle = title;
+      const body = pickString(createBackup, "body");
+      if (body !== undefined) next.backupBody = body;
+      const continueLabel = pickString(createBackup, "continueLabel");
+      if (continueLabel !== undefined) next.backupContinue = continueLabel;
+      const cancelLabel = pickString(createBackup, "cancelLabel");
+      if (cancelLabel !== undefined) next.backupCancel = cancelLabel;
+    }
+
+    const restoreBackup = asRecord(copy.restoreBackup);
+    if (restoreBackup) {
+      const title = pickString(restoreBackup, "title");
+      if (title !== undefined) next.restoreTitle = title;
+      const body = pickString(restoreBackup, "body");
+      if (body !== undefined) next.restoreBody = body;
+      const restoreLabel = pickString(restoreBackup, "restoreLabel");
+      if (restoreLabel !== undefined) next.restoreLabel = restoreLabel;
+      const cancelLabel = pickString(restoreBackup, "cancelLabel");
+      if (cancelLabel !== undefined) next.restoreCancel = cancelLabel;
+    }
+  }
+
+  return next;
+}

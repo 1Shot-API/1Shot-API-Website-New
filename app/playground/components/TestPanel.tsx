@@ -13,7 +13,7 @@ import { WalletActions, type IWalletActionsProps } from "./WalletActions";
 /** Test mode: EIP-1193 actions with the branding wallet hidden. */
 export function TestPanel(props: IWalletActionsProps) {
   return (
-    <div className="mx-auto w-full max-w-2xl p-6">
+    <div className="mx-auto w-full max-w-2xl p-4 sm:p-6">
       <Card className="shadow-lg shadow-slate-200/50">
         <CardHeader className="border-b">
           <div className="flex items-center gap-2.5">
@@ -30,7 +30,7 @@ export function TestPanel(props: IWalletActionsProps) {
         <CardContent>
           <WalletActions {...props} />
         </CardContent>
-        <CardFooter className="text-muted-foreground bg-muted/50 justify-between text-xs">
+        <CardFooter className="text-muted-foreground bg-muted/50 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs">
           <span className="flex items-center gap-2">
             <span className="size-2 shrink-0 rounded-full bg-green-500" />
             Service Online: v1.0.4-stable
