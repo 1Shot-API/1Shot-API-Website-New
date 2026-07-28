@@ -567,9 +567,9 @@ function ArchitecturePanel() {
 
   const trustPoints = [
     "Signing Layer: PRF → HKDF → secp256k1 (and ed25519); signDigest; WebAuthn challenges via crypto.getRandomValues.",
-    "Branding Layer: consent UI, address/credential-id cache, encrypted backup ciphertext in Branding localStorage — no private keys.",
+    "Branding Layer: consent UI and robust mobile-optimized user-focus state handling, address/credential-id cache, user-friendly recovery flows — no private keys.",
     "Host Layer: addresses and signatures only. XSS in the Host cannot reach Signing postMessage — iframe isolation via the OWS three-layer stack.",
-    "Relayer may store encrypted OID4 credential blobs — not wallet private keys.",
+    "1Shot handles storing encrypted OID4 credentials - not wallet private keys.",
   ];
 
   const nativePoints = [
@@ -598,9 +598,6 @@ function ArchitecturePanel() {
       <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10 md:mb-14">
-            <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-              Three-layer model
-            </div>
             <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
               Host → Branding → Signing
             </h2>
@@ -661,9 +658,6 @@ function ArchitecturePanel() {
       <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10 md:mb-14">
-            <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-              How it works
-            </div>
             <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
               Integrate the hosted wallet — don’t rebuild PRF
             </h2>
@@ -701,15 +695,12 @@ function ArchitecturePanel() {
       <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10 md:mb-14">
-            <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-              Trust boundary
-            </div>
             <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
               Where keys live — and where they don’t
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              Only the Signing Layer derives and uses private keys. Branding is
-              UX. Host gets signatures.
+              The Signing Layer iframe derives and signs with keys client side.
+              1Shot can never access user private keys.
             </p>
           </div>
           <div className="grid lg:grid-cols-[1.3fr_1fr] gap-8 items-stretch">
@@ -736,9 +727,6 @@ function ArchitecturePanel() {
       <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-y border-slate-100">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
-            <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-              Native EVM, out of the box
-            </div>
             <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
               A real EVM key —{" "}
               <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
@@ -756,8 +744,8 @@ function ArchitecturePanel() {
             </p>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
               Sign as a standard EOA and broadcast via public RPCs. Gas
-              abstraction via the public relayer is complementary — Architecture
-              here is custody and Host integration.
+              abstraction comes built-in via the 1Shot public relayer so users
+              can transact with stablecoins they already have.
             </p>
           </div>
           <ul className="space-y-3">
@@ -778,9 +766,6 @@ function ArchitecturePanel() {
       <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10 md:mb-14">
-            <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-              Sequence flow
-            </div>
             <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
               Connect &amp; sign at a glance
             </h2>
@@ -791,12 +776,12 @@ function ArchitecturePanel() {
           </div>
 
           <div className="overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            <div className="min-w-[640px] rounded-3xl border border-slate-100 bg-slate-50/50 p-6 md:p-8">
+            <div className="min-w-[640px] rounded-3xl border border-[#239aaa] bg-white p-6 md:p-8 shadow-sm">
               <div className="grid grid-cols-3 gap-4 mb-8">
                 {lanes.map((lane) => (
                   <div
                     key={lane}
-                    className="text-center font-headline font-semibold text-sm text-slate-900"
+                    className="rounded-xl border border-slate-200 bg-slate-100 py-2.5 px-3 text-center font-headline text-sm font-semibold text-slate-900"
                   >
                     {lane}
                   </div>
@@ -818,7 +803,7 @@ function ArchitecturePanel() {
                           {Array.from({ length: m.from }).map((_, i) => (
                             <div key={i} />
                           ))}
-                          <div className="rounded-xl border border-cyan-200 bg-cyan-50 px-3 py-2 text-center text-xs font-semibold text-[#1d7f8d]">
+                          <div className="rounded-xl border border-cyan-300 bg-cyan-100 px-3 py-2 text-center text-xs font-semibold text-[#155e69]">
                             {m.label}
                           </div>
                           {Array.from({ length: 2 - m.from }).map((_, i) => (
@@ -835,26 +820,26 @@ function ArchitecturePanel() {
                           }}
                         >
                           <div
-                            className={`flex-1 h-px ${
+                            className={`flex-1 h-0.5 ${
                               m.tone === "reply"
-                                ? "bg-emerald-300"
-                                : "bg-slate-300"
+                                ? "bg-emerald-400"
+                                : "bg-slate-400"
                             }`}
                           />
                           <span
                             className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold ${
                               m.tone === "reply"
-                                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                                : "bg-white text-slate-700 border border-slate-200"
+                                ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
+                                : "bg-slate-100 text-slate-800 border border-slate-300"
                             }`}
                           >
                             {m.label}
                           </span>
                           <div
-                            className={`flex-1 h-px ${
+                            className={`flex-1 h-0.5 ${
                               m.tone === "reply"
-                                ? "bg-emerald-300"
-                                : "bg-slate-300"
+                                ? "bg-emerald-400"
+                                : "bg-slate-400"
                             }`}
                           />
                         </div>
@@ -880,7 +865,7 @@ function OwsTrustBoundaryDiagram() {
   const brandingItems = [
     { icon: "palette", label: "Consent & setStyle UI" },
     { icon: "badge", label: "Address / credential cache" },
-    { icon: "encrypted", label: "Backup ciphertext (local)" },
+    { icon: "encrypted", label: "Account Recovery Flows" },
   ];
   const hostItems = [
     { icon: "hub", label: "EIP-1193 results" },
@@ -1045,9 +1030,6 @@ function ComparePanel() {
     <section className="py-16 md:py-28 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
-          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
-            Comparison at a glance
-          </div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
             1Shotting the competition
           </h2>
