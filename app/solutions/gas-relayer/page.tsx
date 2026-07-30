@@ -7,9 +7,6 @@ import { JsonLd } from "../../components/JsonLd";
 import {
   SITE_NAME,
   SITE_URL,
-  SOCIAL_LINK_PREVIEW,
-  SOCIAL_LINK_PREVIEW_HEIGHT,
-  SOCIAL_LINK_PREVIEW_WIDTH,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
@@ -23,6 +20,9 @@ const PATH = "/solutions/gas-relayer";
 const TITLE = "1Shot API | Permissionless Gas Abstraction Relayer";
 const DESCRIPTION =
   "Permissionless gas abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet with no business account and no SDK integration.";
+const RELAYER_OG_IMAGE = "/images/preview/1Shot Relayer Link Preview.png";
+const RELAYER_OG_IMAGE_WIDTH = 1280;
+const RELAYER_OG_IMAGE_HEIGHT = 720;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: absoluteUrl(SOCIAL_LINK_PREVIEW),
-        width: SOCIAL_LINK_PREVIEW_WIDTH,
-        height: SOCIAL_LINK_PREVIEW_HEIGHT,
+        url: absoluteUrl(encodeURI(RELAYER_OG_IMAGE)),
+        width: RELAYER_OG_IMAGE_WIDTH,
+        height: RELAYER_OG_IMAGE_HEIGHT,
         alt: TITLE,
       },
     ],
@@ -56,7 +56,12 @@ export const metadata: Metadata = {
     ...TWITTER_CARD_BASE,
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: absoluteUrl(SOCIAL_LINK_PREVIEW), alt: TITLE }],
+    images: [
+      {
+        url: absoluteUrl(encodeURI(RELAYER_OG_IMAGE)),
+        alt: TITLE,
+      },
+    ],
   },
 };
 

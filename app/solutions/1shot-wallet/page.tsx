@@ -18,6 +18,8 @@ import {
   WALLET_FAQ,
   WALLET_KEYWORDS,
   WALLET_OG_IMAGE,
+  WALLET_OG_IMAGE_HEIGHT,
+  WALLET_OG_IMAGE_WIDTH,
   WALLET_PATH,
   WALLET_TITLE,
   WALLET_USE_CASES,
@@ -36,9 +38,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: absoluteUrl(WALLET_OG_IMAGE),
-        width: 1200,
-        height: 630,
+        url: absoluteUrl(encodeURI(WALLET_OG_IMAGE)),
+        width: WALLET_OG_IMAGE_WIDTH,
+        height: WALLET_OG_IMAGE_HEIGHT,
         alt: WALLET_TITLE,
       },
     ],
@@ -47,7 +49,12 @@ export const metadata: Metadata = {
     ...TWITTER_CARD_BASE,
     title: WALLET_TITLE,
     description: WALLET_DESCRIPTION,
-    images: [{ url: absoluteUrl(WALLET_OG_IMAGE), alt: WALLET_TITLE }],
+    images: [
+      {
+        url: absoluteUrl(encodeURI(WALLET_OG_IMAGE)),
+        alt: WALLET_TITLE,
+      },
+    ],
   },
 };
 
