@@ -88,6 +88,15 @@ export interface IStyleFormState {
   credClaimsHeading: string;
   credClose: string;
 
+  // Text — Delegations tab
+  delTabLabel: string;
+  delEmptyCount: string;
+  delCountLabel: string;
+  delEmptyBody: string;
+  delRefresh: string;
+  delCancel: string;
+  delNoMemo: string;
+
   // Text — Balances / Receive
   balTabLabel: string;
   balRefresh: string;
@@ -115,6 +124,14 @@ export interface IStyleFormState {
   transferTokensSentTitle: string;
   transferTokensViewExplorer: string;
   transferTokensDone: string;
+
+  // Text — EIP-7715 grant / cancel
+  grantPermissionTitle: string;
+  grantPermissionGrant: string;
+  grantPermissionReject: string;
+  cancelDelegationTitle: string;
+  cancelDelegationConfirm: string;
+  cancelDelegationReject: string;
 
   // Text — Passkey ceremony overlays
   passkeyPromptUnlockTitle: string;
@@ -221,6 +238,14 @@ export const ACME_PRESET: IStyleFormState = {
   credDetailDescription: "Full credential details and claims.",
   credClaimsHeading: "Claims",
   credClose: "Close",
+  delTabLabel: "Delegations",
+  delEmptyCount: "No spending permissions yet.",
+  delCountLabel: "{count} permission(s)",
+  delEmptyBody:
+    "Permissions granted to apps appear here. Refresh to sync from the vault.",
+  delRefresh: "Refresh",
+  delCancel: "Cancel",
+  delNoMemo: "No memo",
   balTabLabel: "Balances",
   balRefresh: "Refresh",
   receiveLabel: "Receive",
@@ -244,6 +269,12 @@ export const ACME_PRESET: IStyleFormState = {
   transferTokensSentTitle: "Transaction sent",
   transferTokensViewExplorer: "View on explorer",
   transferTokensDone: "Done",
+  grantPermissionTitle: "Grant spending permission",
+  grantPermissionGrant: "Grant",
+  grantPermissionReject: "Reject",
+  cancelDelegationTitle: "Cancel permission",
+  cancelDelegationConfirm: "Cancel permission",
+  cancelDelegationReject: "Keep",
   passkeyPromptUnlockTitle: "Unlock with passkey",
   passkeyPromptCreateTitle: "Create passkey",
   passkeyPromptSignTitle: "Confirm with passkey",
@@ -335,6 +366,14 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   credDetailDescription: "Full credential details and claims.",
   credClaimsHeading: "Claims",
   credClose: "Close",
+  delTabLabel: "Delegations",
+  delEmptyCount: "No spending permissions yet.",
+  delCountLabel: "{count} permission(s)",
+  delEmptyBody:
+    "Permissions granted to apps appear here. Refresh to sync from the vault.",
+  delRefresh: "Refresh",
+  delCancel: "Cancel",
+  delNoMemo: "No memo",
   balTabLabel: "Balances",
   balRefresh: "Refresh",
   receiveLabel: "Receive",
@@ -358,6 +397,12 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   transferTokensSentTitle: "Transaction sent",
   transferTokensViewExplorer: "View on explorer",
   transferTokensDone: "Done",
+  grantPermissionTitle: "Grant spending permission",
+  grantPermissionGrant: "Grant",
+  grantPermissionReject: "Reject",
+  cancelDelegationTitle: "Cancel permission",
+  cancelDelegationConfirm: "Cancel permission",
+  cancelDelegationReject: "Keep",
   passkeyPromptUnlockTitle: "Unlock with passkey",
   passkeyPromptCreateTitle: "Create passkey",
   passkeyPromptSignTitle: "Confirm with passkey",
@@ -472,6 +517,22 @@ export function buildSetStylePayload(
     copy.transferTokens = transferTokens;
   }
 
+  const grantExecutionPermission: Record<string, string> = {};
+  put(grantExecutionPermission, "title", form.grantPermissionTitle);
+  put(grantExecutionPermission, "grantLabel", form.grantPermissionGrant);
+  put(grantExecutionPermission, "rejectLabel", form.grantPermissionReject);
+  if (Object.keys(grantExecutionPermission).length > 0) {
+    copy.grantExecutionPermission = grantExecutionPermission;
+  }
+
+  const cancelDelegation: Record<string, string> = {};
+  put(cancelDelegation, "title", form.cancelDelegationTitle);
+  put(cancelDelegation, "confirmLabel", form.cancelDelegationConfirm);
+  put(cancelDelegation, "rejectLabel", form.cancelDelegationReject);
+  if (Object.keys(cancelDelegation).length > 0) {
+    copy.cancelDelegation = cancelDelegation;
+  }
+
   const passkeyPrompt: Record<string, Record<string, string>> = {};
   const unlock: Record<string, string> = {};
   put(unlock, "title", form.passkeyPromptUnlockTitle);
@@ -541,6 +602,16 @@ export function buildSetStylePayload(
   put(credentials, "claimsHeading", form.credClaimsHeading);
   put(credentials, "closeLabel", form.credClose);
   if (Object.keys(credentials).length > 0) copy.credentials = credentials;
+
+  const delegations: Record<string, string> = {};
+  put(delegations, "tabLabel", form.delTabLabel);
+  put(delegations, "emptyCountLabel", form.delEmptyCount);
+  put(delegations, "countLabel", form.delCountLabel);
+  put(delegations, "emptyBody", form.delEmptyBody);
+  put(delegations, "refreshLabel", form.delRefresh);
+  put(delegations, "cancelLabel", form.delCancel);
+  put(delegations, "noMemoLabel", form.delNoMemo);
+  if (Object.keys(delegations).length > 0) copy.delegations = delegations;
 
   const balances: Record<string, string> = {};
   put(balances, "tabLabel", form.balTabLabel);
@@ -783,6 +854,26 @@ export function parseSetStyleImportJson(json: string): IStyleFormState {
       if (doneLabel !== undefined) next.transferTokensDone = doneLabel;
     }
 
+    const grantExecutionPermission = asRecord(copy.grantExecutionPermission);
+    if (grantExecutionPermission) {
+      const title = pickString(grantExecutionPermission, "title");
+      if (title !== undefined) next.grantPermissionTitle = title;
+      const grantLabel = pickString(grantExecutionPermission, "grantLabel");
+      if (grantLabel !== undefined) next.grantPermissionGrant = grantLabel;
+      const rejectLabel = pickString(grantExecutionPermission, "rejectLabel");
+      if (rejectLabel !== undefined) next.grantPermissionReject = rejectLabel;
+    }
+
+    const cancelDelegation = asRecord(copy.cancelDelegation);
+    if (cancelDelegation) {
+      const title = pickString(cancelDelegation, "title");
+      if (title !== undefined) next.cancelDelegationTitle = title;
+      const confirmLabel = pickString(cancelDelegation, "confirmLabel");
+      if (confirmLabel !== undefined) next.cancelDelegationConfirm = confirmLabel;
+      const rejectLabel = pickString(cancelDelegation, "rejectLabel");
+      if (rejectLabel !== undefined) next.cancelDelegationReject = rejectLabel;
+    }
+
     const passkeyPrompt = asRecord(copy.passkeyPrompt);
     if (passkeyPrompt) {
       const unlock = asRecord(passkeyPrompt.unlock);
@@ -866,6 +957,24 @@ export function parseSetStyleImportJson(json: string): IStyleFormState {
       if (claimsHeading !== undefined) next.credClaimsHeading = claimsHeading;
       const closeLabel = pickString(credentials, "closeLabel");
       if (closeLabel !== undefined) next.credClose = closeLabel;
+    }
+
+    const delegations = asRecord(copy.delegations);
+    if (delegations) {
+      const tabLabel = pickString(delegations, "tabLabel");
+      if (tabLabel !== undefined) next.delTabLabel = tabLabel;
+      const emptyCountLabel = pickString(delegations, "emptyCountLabel");
+      if (emptyCountLabel !== undefined) next.delEmptyCount = emptyCountLabel;
+      const countLabel = pickString(delegations, "countLabel");
+      if (countLabel !== undefined) next.delCountLabel = countLabel;
+      const emptyBody = pickString(delegations, "emptyBody");
+      if (emptyBody !== undefined) next.delEmptyBody = emptyBody;
+      const refreshLabel = pickString(delegations, "refreshLabel");
+      if (refreshLabel !== undefined) next.delRefresh = refreshLabel;
+      const cancelLabel = pickString(delegations, "cancelLabel");
+      if (cancelLabel !== undefined) next.delCancel = cancelLabel;
+      const noMemoLabel = pickString(delegations, "noMemoLabel");
+      if (noMemoLabel !== undefined) next.delNoMemo = noMemoLabel;
     }
 
     const balances = asRecord(copy.balances);
