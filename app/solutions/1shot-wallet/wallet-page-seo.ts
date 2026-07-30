@@ -21,7 +21,10 @@ export const WALLET_KEYWORDS = [
   "white-label embedded wallet",
 ];
 
-export const WALLET_OG_IMAGE = "/images/blog/RIP-Embedded-Wallets.jpg";
+export const WALLET_OG_IMAGE =
+  "/images/preview/1Shot Wallet Link Preview.png";
+export const WALLET_OG_IMAGE_WIDTH = 1280;
+export const WALLET_OG_IMAGE_HEIGHT = 720;
 
 export type WalletFaqItem = {
   question: string;
