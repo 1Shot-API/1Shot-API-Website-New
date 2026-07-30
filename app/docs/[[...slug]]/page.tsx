@@ -54,6 +54,7 @@ function docMetaDescription(doc: DocPage): string {
   const flattened = doc.sections
     .flatMap((s) => [...(s.paragraphs ?? []), ...(s.bullets ?? [])])
     .join(" ")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
@@ -65,14 +66,14 @@ function docMetaDescription(doc: DocPage): string {
   return doc.title;
 }
 
-function renderParagraphWithLinks(paragraph: string) {
-  const regex = /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g;
+function renderParagraphWithLinks(paragraph: string): ReactNode {
+  const regex = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null = regex.exec(paragraph);
 
   while (match) {
-    const [fullMatch, inlineCode, label, href] = match;
+    const [fullMatch, inlineCode, boldText, label, href] = match;
     if (match.index > lastIndex) {
       nodes.push(paragraph.slice(lastIndex, match.index));
     }
@@ -84,6 +85,15 @@ function renderParagraphWithLinks(paragraph: string) {
         >
           {inlineCode}
         </code>,
+      );
+    } else if (boldText) {
+      nodes.push(
+        <strong
+          key={`bold-${match.index}`}
+          className="font-semibold text-slate-900"
+        >
+          {renderParagraphWithLinks(boldText)}
+        </strong>,
       );
     } else if (label && href) {
       const isExternalHref = /^https?:\/\//.test(href);
@@ -1613,6 +1623,29 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <Link
+                        href="/docs/quickstarts/1shot-wallet"
+                        className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all"
+                      >
+                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
+                          <Icon name="fingerprint" className="text-[20px]" />
+                        </div>
+                        <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
+                          1Shot Wallet
+                        </h3>
+                        <p className="text-sm text-slate-600 leading-relaxed mb-3">
+                          Embed a free, permissionless passkey wallet via iframe
+                          — no MAU fees, no browser extension.
+                        </p>
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
+                          Open path
+                          <Icon
+                            name="arrow_forward"
+                            className="text-base group-hover:translate-x-0.5 transition-transform"
+                          />
+                        </span>
+                      </Link>
+
+                      <Link
                         href="/docs/quickstarts/gas-sponsorship-eip7710"
                         className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all"
                       >
@@ -1630,29 +1663,6 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           Integrate the permissionless relayer with
                           EIP-7702/7710 permission contexts. No signups or
                           pre-funding needed.
-                        </p>
-                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
-                          Open path
-                          <Icon
-                            name="arrow_forward"
-                            className="text-base group-hover:translate-x-0.5 transition-transform"
-                          />
-                        </span>
-                      </Link>
-
-                      <Link
-                        href="/docs/quickstarts/1shot-wallet"
-                        className="group rounded-2xl border border-slate-200 bg-white p-5 hover:border-cyan-200 hover:shadow-sm transition-all"
-                      >
-                        <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
-                          <Icon name="fingerprint" className="text-[20px]" />
-                        </div>
-                        <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
-                          1Shot Wallet
-                        </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                          Embed a free, permissionless passkey wallet via iframe
-                          — no MAU fees, no browser extension.
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
                           Open path

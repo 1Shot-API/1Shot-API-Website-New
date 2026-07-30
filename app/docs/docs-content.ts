@@ -136,13 +136,13 @@ export const DOC_PAGES: Record<string, DocPage> = {
   "/docs": {
     title: "1Shot Documentation",
     description:
-      "Implementation docs for 1Shot Dev Platform, Public Relayer, skills, and integration quickstarts.",
+      "Developer documentation for 1Shot Wallet, Relayer, and Dev Platform.",
     category: "Documentation",
     sections: [
       {
         heading: "About these docs",
         paragraphs: [
-          "This is the main entry point for implementation docs across Dev Platform, Public Relayer, and agent-first workflows.",
+          "This documentation is the primary reference for integrating the 1Shot embedded wallet, permissionless relayer and self-service developer platform. You can also find the installation commands for the official 1Shot skills for agent-driven development.",
           "Use the paths below to jump directly to your build goal, then follow quick links for deeper reference pages.",
         ],
       },
@@ -150,7 +150,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
         heading: "How these docs are organized",
         bullets: [
           "Skills: implementation-first guidance optimized for coding agents.",
-          "Quickstarts: short, executable paths from setup to first successful call.",
+          "Quickstarts: Short integration paths for 1Shot Wallet and Relayer.",
           "Public Relayer: permissionless JSON-RPC integration for gas sponsorship.",
           "Dev Platform: authenticated API onboarding and core product primitives.",
           "1ShotPay Integration: passkey iframe wallet and server-hosted pay links for stablecoin checkout.",
