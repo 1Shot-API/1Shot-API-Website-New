@@ -10,6 +10,7 @@ import {
   HexString,
   PresentationRequestUri,
   type EVMTransactionHash,
+  type IOWSAnalyticsEvent,
 } from "@1shotapi/ows-types";
 import {
   createPublicClient,
@@ -24,6 +25,7 @@ import {
   type Hex,
 } from "viem";
 import { AppHeader } from "./components/AppHeader";
+import { AnalyticsPanel } from "./components/AnalyticsPanel";
 import { AppSidebar, type HostMode } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
 import { IssuerPanel } from "./components/IssuerPanel";
@@ -67,7 +69,7 @@ const ONE_USDC_ATOMS_HEX = HexString(`0x${(1_000_000).toString(16)}`);
  * Published `@1shotapi/ows-types` may not yet export `IExecutionPermissionResponse`.
  */
 interface ISessionExecutionPermission {
-  context: string;
+  context: HexString;
   chainId: string | number;
   to: string;
   permission: { type: string };
@@ -96,14 +98,25 @@ function isSessionExecutionPermission(
   if (value == null || typeof value !== "object") return false;
   const record = value as Record<string, unknown>;
   const permission = record.permission;
-  return (
-    typeof record.context === "string" &&
-    (typeof record.chainId === "string" || typeof record.chainId === "number") &&
-    typeof record.to === "string" &&
-    permission != null &&
-    typeof permission === "object" &&
-    typeof (permission as { type?: unknown }).type === "string"
+  const context = record.context;
+  if (
+    typeof context !== "string" ||
+    !context.startsWith("0x") ||
+    !(
+      typeof record.chainId === "string" || typeof record.chainId === "number"
+    ) ||
+    typeof record.to !== "string" ||
+    permission == null ||
+    typeof permission !== "object" ||
+    typeof (permission as { type?: unknown }).type !== "string"
+  ) {
+    return false;
+  }
+  // Brand after string validation — required by ows-types EIP-7715 params.
+  (record as { context: HexString }).context = HexString(
+    context as `0x${string}`,
   );
+  return true;
 }
 
 function normalizeChainIdHex(value: string): EVMChainId {
@@ -113,6 +126,7 @@ function normalizeChainIdHex(value: string): EVMChainId {
 /** MetaMask-like branding panel size (also default in ows-provider). */
 const WALLET_SIZE_X = 360;
 const WALLET_SIZE_Y = 600;
+const MAX_ANALYTICS_EVENTS = 50;
 
 export function WalletPlaygroundApp() {
   const flyoutContainerRef = useRef<HTMLDivElement | null>(null);
@@ -155,6 +169,9 @@ export function WalletPlaygroundApp() {
   const [loopbackOid4, setLoopbackOid4] = useState(false);
   const [styleForm, setStyleForm] = useState<IStyleFormState>(ACME_PRESET);
   const [styleConfiguratorTab, setStyleConfiguratorTab] = useState("basic");
+  const [analyticsEvents, setAnalyticsEvents] = useState<IOWSAnalyticsEvent[]>(
+    [],
+  );
 
   const reportStatus = useCallback((next: string, isError = false) => {
     setStatus(next);
@@ -243,6 +260,13 @@ export function WalletPlaygroundApp() {
           return;
         }
         proxyRef.current = proxy;
+
+        proxy.analytics.on((event) => {
+          console.info("[wallet-playground] analytics", event.name, event);
+          setAnalyticsEvents((prev) =>
+            [event, ...prev].slice(0, MAX_ANALYTICS_EVENTS),
+          );
+        });
 
         if (lastStyleRef.current) {
           await proxy.rpc("setStyle", lastStyleRef.current);
@@ -1087,6 +1111,12 @@ export function WalletPlaygroundApp() {
               onToggleWallet={handleToggleWallet}
             />
           )}
+          <div className="mx-auto w-full max-w-2xl px-4 pb-6 md:px-6">
+            <AnalyticsPanel
+              events={analyticsEvents}
+              onClear={() => setAnalyticsEvents([])}
+            />
+          </div>
           <div className="mt-auto hidden md:block">
             <Footer />
           </div>

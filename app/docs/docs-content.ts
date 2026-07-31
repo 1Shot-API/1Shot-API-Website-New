@@ -1134,7 +1134,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Use the [wallet playground](/playground) to exercise EIP-1193 flows and customize appearance with `setStyle` before shipping your integration.",
+          "Use the [wallet playground](/playground) to exercise EIP-1193 flows, customize appearance with `setStyle`, and inspect live Branding→Host `proxy.analytics` events (filter by `name`) before shipping your integration.",
         ],
       },
     ],
