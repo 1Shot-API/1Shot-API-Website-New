@@ -17,8 +17,8 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
-    "@1shotapi/ows-provider": "^0.2.0",
-    "@1shotapi/ows-types": "^0.1.2",
+    "@1shotapi/ows-provider": "^0.4.0",
+    "@1shotapi/ows-types": "^0.4.0",
     "@metamask/smart-accounts-kit": "^1.4.0",
     "@sd-jwt/sd-jwt-vc": "^0.20.0",
     "class-variance-authority": "^0.7.1",
@@ -27,9 +27,9 @@
     "lucide-react": "^1.24.0",
     "prismjs": "^1.30.0",
     "radix-ui": "^1.6.2",
-    "react": "^19.2.6",
+    "react": "^19.2.8",
     "react-colorful": "^5.8.0",
-    "react-dom": "^19.2.6",
+    "react-dom": "^19.2.8",
     "shadcn": "^4.13.0",
     "swagger-ui-react": "^5.32.5",
     "tailwind-merge": "^3.6.0",
@@ -43,10 +43,17 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-rsc": "latest",
-    "react-server-dom-webpack": "^19.2.6",
+    "react-server-dom-webpack": "^19.2.8",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.5.0",
     "vite": "latest",
     "wrangler": "latest"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "react-inspector": "^9.0.0",
+    "react-debounce-input": {
+      "react": "$react"
+    }
   }
 }

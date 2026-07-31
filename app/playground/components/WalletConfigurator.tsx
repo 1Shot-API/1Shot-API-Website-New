@@ -795,6 +795,54 @@ export function WalletConfigurator({
               </AccordionContent>
             </AccordionItem>
 
+            <AccordionItem value="delegations">
+              <AccordionTrigger>Delegations tab</AccordionTrigger>
+              <AccordionContent className="flex flex-col gap-3">
+                <TextField
+                  id="del-tab-label"
+                  label="Tab label"
+                  value={form.delTabLabel}
+                  onChange={(value) => patch("delTabLabel", value)}
+                />
+                <TextField
+                  id="del-empty-count"
+                  label="Empty count"
+                  value={form.delEmptyCount}
+                  onChange={(value) => patch("delEmptyCount", value)}
+                />
+                <TextField
+                  id="del-count-label"
+                  label="Count ({count})"
+                  value={form.delCountLabel}
+                  onChange={(value) => patch("delCountLabel", value)}
+                />
+                <BodyField
+                  id="del-empty-body"
+                  label="Empty body"
+                  value={form.delEmptyBody}
+                  onChange={(value) => patch("delEmptyBody", value)}
+                />
+                <TextField
+                  id="del-refresh"
+                  label="Refresh"
+                  value={form.delRefresh}
+                  onChange={(value) => patch("delRefresh", value)}
+                />
+                <TextField
+                  id="del-cancel"
+                  label="Cancel"
+                  value={form.delCancel}
+                  onChange={(value) => patch("delCancel", value)}
+                />
+                <TextField
+                  id="del-no-memo"
+                  label="No memo"
+                  value={form.delNoMemo}
+                  onChange={(value) => patch("delNoMemo", value)}
+                />
+              </AccordionContent>
+            </AccordionItem>
+
             <AccordionItem value="balances">
               <AccordionTrigger>Balances / Receive</AccordionTrigger>
               <AccordionContent className="flex flex-col gap-3">
@@ -911,6 +959,42 @@ export function WalletConfigurator({
                   label="Transfer cancel"
                   value={form.transferTokensCancel}
                   onChange={(value) => patch("transferTokensCancel", value)}
+                />
+                <TextField
+                  id="grant-permission-title"
+                  label="Grant permission title"
+                  value={form.grantPermissionTitle}
+                  onChange={(value) => patch("grantPermissionTitle", value)}
+                />
+                <TextField
+                  id="grant-permission-grant"
+                  label="Grant permission confirm"
+                  value={form.grantPermissionGrant}
+                  onChange={(value) => patch("grantPermissionGrant", value)}
+                />
+                <TextField
+                  id="grant-permission-reject"
+                  label="Grant permission reject"
+                  value={form.grantPermissionReject}
+                  onChange={(value) => patch("grantPermissionReject", value)}
+                />
+                <TextField
+                  id="cancel-delegation-title"
+                  label="Cancel permission title"
+                  value={form.cancelDelegationTitle}
+                  onChange={(value) => patch("cancelDelegationTitle", value)}
+                />
+                <TextField
+                  id="cancel-delegation-confirm"
+                  label="Cancel permission confirm"
+                  value={form.cancelDelegationConfirm}
+                  onChange={(value) => patch("cancelDelegationConfirm", value)}
+                />
+                <TextField
+                  id="cancel-delegation-reject"
+                  label="Cancel permission keep"
+                  value={form.cancelDelegationReject}
+                  onChange={(value) => patch("cancelDelegationReject", value)}
                 />
                 <TextField
                   id="transfer-tokens-sent-title"

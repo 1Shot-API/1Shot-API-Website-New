@@ -10,6 +10,7 @@ import {
   HexString,
   PresentationRequestUri,
   type EVMTransactionHash,
+  type IOWSAnalyticsEvent,
 } from "@1shotapi/ows-types";
 import {
   createPublicClient,
@@ -24,6 +25,7 @@ import {
   type Hex,
 } from "viem";
 import { AppHeader } from "./components/AppHeader";
+import { AnalyticsPanel } from "./components/AnalyticsPanel";
 import { AppSidebar, type HostMode } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
 import { IssuerPanel } from "./components/IssuerPanel";
@@ -32,6 +34,7 @@ import { VerifierPanel } from "./components/VerifierPanel";
 import { Footer } from "../components/Footer";
 import {
   DEFAULT_HOST_CHAIN_ID,
+  DEMO_EXECUTION_DELEGATEE,
   FOCUS_USDC_ARC,
   FOCUS_USDT_BASE,
   HOST_CHAINS,
@@ -58,6 +61,64 @@ import { ACME_PRESET, type IStyleFormState } from "./styleForm";
 
 const USDC_DECIMALS = 6;
 
+/** One USDC in atoms (6 decimals), as hex for EIP-7715 periodAmount. */
+const ONE_USDC_ATOMS_HEX = HexString(`0x${(1_000_000).toString(16)}`);
+
+/**
+ * Minimal shape for in-memory EIP-7715 grants.
+ * Published `@1shotapi/ows-types` may not yet export `IExecutionPermissionResponse`.
+ */
+interface ISessionExecutionPermission {
+  context: HexString;
+  chainId: string | number;
+  to: string;
+  permission: { type: string };
+}
+
+type SessionGrant = {
+  id: string;
+  response: ISessionExecutionPermission;
+};
+
+function truncateHex(value: string, head = 10, tail = 6): string {
+  if (value.length <= head + tail + 1) return value;
+  return `${value.slice(0, head)}…${value.slice(-tail)}`;
+}
+
+function grantSummary(response: ISessionExecutionPermission): string {
+  const permissionType = response.permission.type;
+  const chain = String(response.chainId);
+  const to = truncateHex(String(response.to));
+  return `${permissionType} · ${chain} · to ${to}`;
+}
+
+function isSessionExecutionPermission(
+  value: unknown,
+): value is ISessionExecutionPermission {
+  if (value == null || typeof value !== "object") return false;
+  const record = value as Record<string, unknown>;
+  const permission = record.permission;
+  const context = record.context;
+  if (
+    typeof context !== "string" ||
+    !context.startsWith("0x") ||
+    !(
+      typeof record.chainId === "string" || typeof record.chainId === "number"
+    ) ||
+    typeof record.to !== "string" ||
+    permission == null ||
+    typeof permission !== "object" ||
+    typeof (permission as { type?: unknown }).type !== "string"
+  ) {
+    return false;
+  }
+  // Brand after string validation — required by ows-types EIP-7715 params.
+  (record as { context: HexString }).context = HexString(
+    context as `0x${string}`,
+  );
+  return true;
+}
+
 function normalizeChainIdHex(value: string): EVMChainId {
   return EVMChainId(`0x${BigInt(value).toString(16)}`);
 }
@@ -65,12 +126,14 @@ function normalizeChainIdHex(value: string): EVMChainId {
 /** MetaMask-like branding panel size (also default in ows-provider). */
 const WALLET_SIZE_X = 360;
 const WALLET_SIZE_Y = 600;
+const MAX_ANALYTICS_EVENTS = 50;
 
 export function WalletPlaygroundApp() {
   const flyoutContainerRef = useRef<HTMLDivElement | null>(null);
   const proxyRef = useRef<OWSProxy | null>(null);
   /** Last setStyle payload from Design mode — re-applied after Test recreate. */
   const lastStyleRef = useRef<Record<string, unknown> | null>(null);
+  const grantSeqRef = useRef(0);
   const [previewMount, setPreviewMount] = useState<HTMLDivElement | null>(null);
 
   const [mode, setMode] = useState<HostMode>("test");
@@ -87,6 +150,10 @@ export function WalletPlaygroundApp() {
   const [usdcOutput, setUsdcOutput] = useState<string | null>(null);
   const [txHash, setTxHash] = useState<string | null>(null);
   const [txExplorerUrl, setTxExplorerUrl] = useState<string | null>(null);
+  const [sessionGrants, setSessionGrants] = useState<SessionGrant[]>([]);
+  const [delegationsOutput, setDelegationsOutput] = useState<string | null>(
+    null,
+  );
   const [walletVisible, setWalletVisible] = useState(false);
   const [account, setAccount] = useState<EVMAccountAddress | null>(null);
 
@@ -102,6 +169,9 @@ export function WalletPlaygroundApp() {
   const [loopbackOid4, setLoopbackOid4] = useState(false);
   const [styleForm, setStyleForm] = useState<IStyleFormState>(ACME_PRESET);
   const [styleConfiguratorTab, setStyleConfiguratorTab] = useState("basic");
+  const [analyticsEvents, setAnalyticsEvents] = useState<IOWSAnalyticsEvent[]>(
+    [],
+  );
 
   const reportStatus = useCallback((next: string, isError = false) => {
     setStatus(next);
@@ -190,6 +260,13 @@ export function WalletPlaygroundApp() {
           return;
         }
         proxyRef.current = proxy;
+
+        proxy.analytics.on((event) => {
+          console.info("[wallet-playground] analytics", event.name, event);
+          setAnalyticsEvents((prev) =>
+            [event, ...prev].slice(0, MAX_ANALYTICS_EVENTS),
+          );
+        });
 
         if (lastStyleRef.current) {
           await proxy.rpc("setStyle", lastStyleRef.current);
@@ -360,6 +437,163 @@ export function WalletPlaygroundApp() {
   const handleUsdcModeChange = (next: UsdcMode) => {
     setUsdcMode(next);
     clearUsdcOutputs();
+  };
+
+  const handleRequestDelegation = () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    setBusy(true);
+    setDelegationsOutput(null);
+    reportStatus("Requesting EIP-7715 execution permission…");
+    void (async () => {
+      try {
+        proxy.showWallet();
+        setWalletVisible(true);
+        const nextAccount = await resolveAccount(proxy);
+        const activeChain = await refreshChainFromWallet(proxy);
+        const meta = hostChainMeta(String(activeChain));
+        if (!meta) {
+          throw new Error(
+            `No USDC fixture for chain ${activeChain}. Switch to a listed chain.`,
+          );
+        }
+        const responses = await proxy.ethereum.request({
+          method: "wallet_requestExecutionPermissions",
+          params: [
+            {
+              chainId: activeChain,
+              from: nextAccount,
+              to: EVMAccountAddress(DEMO_EXECUTION_DELEGATEE),
+              permission: {
+                type: "erc20-token-periodic",
+                isAdjustmentAllowed: true,
+                data: {
+                  tokenAddress: meta.usdc,
+                  periodAmount: ONE_USDC_ATOMS_HEX,
+                  periodDuration: 86_400,
+                },
+              },
+            },
+          ],
+        });
+        const list = (Array.isArray(responses) ? responses : []).filter(
+          isSessionExecutionPermission,
+        );
+        if (list.length === 0) {
+          throw new Error("No valid permissions in wallet response.");
+        }
+        const next: SessionGrant[] = list.map((response) => {
+          grantSeqRef.current += 1;
+          return {
+            id: `grant-${grantSeqRef.current}`,
+            response,
+          };
+        });
+        setSessionGrants((prev) => [...next, ...prev]);
+        reportStatus(
+          next.length === 1
+            ? "Permission granted (kept in memory)."
+            : `${next.length} permissions granted (kept in memory).`,
+        );
+      } catch (error) {
+        reportStatus(
+          error instanceof Error
+            ? error.message
+            : "requestExecutionPermissions failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  const handleCancelDelegation = (id: string) => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    const grant = sessionGrants.find((entry) => entry.id === id);
+    if (!grant) {
+      reportStatus("Grant not found in session memory.", true);
+      return;
+    }
+    setBusy(true);
+    setDelegationsOutput(null);
+    reportStatus("Canceling EIP-7715 permission…");
+    void (async () => {
+      try {
+        proxy.showWallet();
+        setWalletVisible(true);
+        await proxy.ethereum.request({
+          method: "wallet_revokeExecutionPermission",
+          params: [{ permissionContext: grant.response.context }],
+        });
+        setSessionGrants((prev) => prev.filter((entry) => entry.id !== id));
+        reportStatus("Permission canceled on-chain and removed from memory.");
+      } catch (error) {
+        reportStatus(
+          error instanceof Error
+            ? error.message
+            : "revokeExecutionPermission failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  const handleGetSupportedPermissions = () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    setBusy(true);
+    reportStatus("Fetching supported execution permissions…");
+    void (async () => {
+      try {
+        const result = await proxy.ethereum.request({
+          method: "wallet_getSupportedExecutionPermissions",
+        });
+        setDelegationsOutput(JSON.stringify(result, null, 2));
+        reportStatus("Supported permissions loaded.");
+      } catch (error) {
+        reportStatus(
+          error instanceof Error
+            ? error.message
+            : "getSupportedExecutionPermissions failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  const handleGetGrantedPermissions = () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    setBusy(true);
+    reportStatus("Fetching granted execution permissions…");
+    void (async () => {
+      try {
+        const result = await proxy.ethereum.request({
+          method: "wallet_getGrantedExecutionPermissions",
+        });
+        setDelegationsOutput(JSON.stringify(result, null, 2));
+        reportStatus(
+          Array.isArray(result)
+            ? `${result.length} granted permission(s) from vault.`
+            : "Granted permissions loaded.",
+        );
+      } catch (error) {
+        reportStatus(
+          error instanceof Error
+            ? error.message
+            : "getGrantedExecutionPermissions failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
   };
 
   const handleSign = () => {
@@ -817,6 +1051,16 @@ export function WalletPlaygroundApp() {
     onUnfocusWallet: handleUnfocusWallet,
     onAddUsdcArc: handleAddUsdcArc,
     onAddUsdtBase: handleAddUsdtBase,
+    sessionGrants: sessionGrants.map((grant) => ({
+      id: grant.id,
+      summary: grantSummary(grant.response),
+      json: JSON.stringify(grant.response, null, 2),
+    })),
+    delegationsOutput,
+    onRequestDelegation: handleRequestDelegation,
+    onCancelDelegation: handleCancelDelegation,
+    onGetSupportedPermissions: handleGetSupportedPermissions,
+    onGetGrantedPermissions: handleGetGrantedPermissions,
   };
 
   return (
@@ -867,6 +1111,12 @@ export function WalletPlaygroundApp() {
               onToggleWallet={handleToggleWallet}
             />
           )}
+          <div className="mx-auto w-full max-w-2xl px-4 pb-6 md:px-6">
+            <AnalyticsPanel
+              events={analyticsEvents}
+              onClear={() => setAnalyticsEvents([])}
+            />
+          </div>
           <div className="mt-auto hidden md:block">
             <Footer />
           </div>

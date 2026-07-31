@@ -21,8 +21,8 @@ function TestPanelHeader({ className }: { className?: string }) {
         </h2>
       </div>
       <p className="text-muted-foreground mt-1.5 text-sm">
-        Exercise connect, personal_sign, chain switch, and ERC-20 reads. The
-        wallet flyout stays hidden until an action needs it.
+        Exercise connect, personal_sign, chain switch, ERC-20 reads, and EIP-7715
+        delegations. The wallet flyout stays hidden until an action needs it.
       </p>
     </div>
   );
