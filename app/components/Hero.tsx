@@ -16,9 +16,9 @@ export function Hero() {
               <span className="text-gradient">Smart Money</span>
             </h1>
             <p className="text-lg text-slate-600 max-w-lg mb-12 leading-relaxed font-body">
-            The enterprise stack for programmable stablecoins—embed
-            accounts, control permissions, and automate transactions without
-            custodians, paymasters, or platform rent.
+              The enterprise stack for programmable assets - let your users
+              hold and transact in crypto, stablecoins and RWAs without
+              custodians, paymasters or platform rent.
             </p>
             <div className="flex flex-wrap gap-5">
               <button
