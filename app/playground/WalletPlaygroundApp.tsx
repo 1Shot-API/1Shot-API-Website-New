@@ -1127,7 +1127,8 @@ export function WalletPlaygroundApp() {
           </div>
         </SidebarInset>
         {/* Flyout create() target — never reparented; non-design modes. */}
-        <div ref={flyoutContainerRef} aria-hidden="true" />
+        {/* DisplayHostHandler owns inert/aria-hidden while collapsed */}
+        <div ref={flyoutContainerRef} />
       </SidebarProvider>
     </TooltipProvider>
     </div>
