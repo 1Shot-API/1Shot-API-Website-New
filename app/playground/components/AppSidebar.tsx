@@ -1,4 +1,5 @@
 import {
+  BarChart3Icon,
   FlaskConicalIcon,
   PenLineIcon,
   ShieldCheckIcon,
@@ -19,7 +20,7 @@ import {
 } from "./ui/sidebar";
 import { cn } from "../lib/utils";
 
-export type HostMode = "test" | "design" | "issue" | "verify";
+export type HostMode = "test" | "design" | "analytics" | "issue" | "verify";
 
 export interface IAppSidebarProps {
   mode: HostMode;
@@ -46,6 +47,12 @@ const MAIN_OPERATION_ITEMS: NavItem[] = [
     description: "Live setStyle playground",
     icon: PenLineIcon,
   },
+  {
+    mode: "analytics",
+    label: "Analytics",
+    description: "Live proxy.analytics event stream",
+    icon: BarChart3Icon,
+  },
 ];
 
 const CREDENTIAL_ITEMS: NavItem[] = [
@@ -66,6 +73,8 @@ const CREDENTIAL_ITEMS: NavItem[] = [
 const MODE_HINTS: Record<HostMode, string> = {
   test: "Wallet stays hidden. Use actions below to exercise EIP-1193.",
   design: "Configurator on the left; wallet flyout stays open on the right.",
+  analytics:
+    "Events accumulate across tabs. Switch to Test or Credentials to generate traffic.",
   issue:
     "Send a KYC offer to the wallet, then switch to Verify Test Credential to present it.",
   verify:
