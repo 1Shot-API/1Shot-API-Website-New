@@ -301,11 +301,13 @@ export function WalletPlaygroundApp() {
           const readyMessage =
             mode === "design"
               ? `Design preview connected on ${defaultChain}. Changes apply automatically.`
-              : mode === "issue"
-                ? "Ready — send a demo KYC offer to the wallet."
-                : mode === "verify"
-                  ? "Ready — request a presentation (issue a credential first if needed)."
-                  : `Wallet connected on ${defaultChain}. Enter a message and click Sign.`;
+              : mode === "analytics"
+                ? "Live analytics — switch to Test or Credentials to generate events."
+                : mode === "issue"
+                  ? "Ready — send a demo KYC offer to the wallet."
+                  : mode === "verify"
+                    ? "Ready — request a presentation (issue a credential first if needed)."
+                    : `Wallet connected on ${defaultChain}. Enter a message and click Sign.`;
           reportStatus(readyMessage);
         } catch (error) {
           try {
@@ -313,11 +315,13 @@ export function WalletPlaygroundApp() {
             const readyMessage =
               mode === "design"
                 ? `Design preview connected on ${connectedChain}. Changes apply automatically.`
-                : mode === "issue"
-                  ? "Ready — send a demo KYC offer to the wallet."
-                  : mode === "verify"
-                    ? "Ready — request a presentation (issue a credential first if needed)."
-                    : `Wallet connected on ${connectedChain}. Enter a message and click Sign.`;
+                : mode === "analytics"
+                  ? "Live analytics — switch to Test or Credentials to generate events."
+                  : mode === "issue"
+                    ? "Ready — send a demo KYC offer to the wallet."
+                : mode === "verify"
+                  ? "Ready — request a presentation (issue a credential first if needed)."
+                  : `Wallet connected on ${connectedChain}. Enter a message and click Sign.`;
             reportStatus(readyMessage);
           } catch (refreshError) {
             reportStatus(
@@ -1082,6 +1086,13 @@ export function WalletPlaygroundApp() {
               onApplyStyle={handleApplyStyle}
               previewMountRef={setPreviewMount}
             />
+          ) : mode === "analytics" ? (
+            <div className="flex w-full flex-1 flex-col md:mx-auto md:max-w-2xl md:p-6">
+              <AnalyticsPanel
+                events={analyticsEvents}
+                onClear={() => setAnalyticsEvents([])}
+              />
+            </div>
           ) : mode === "issue" ? (
             <IssuerPanel
               ready={ready}
@@ -1111,12 +1122,6 @@ export function WalletPlaygroundApp() {
               onToggleWallet={handleToggleWallet}
             />
           )}
-          <div className="mx-auto w-full max-w-2xl px-4 pb-6 md:px-6">
-            <AnalyticsPanel
-              events={analyticsEvents}
-              onClear={() => setAnalyticsEvents([])}
-            />
-          </div>
           <div className="mt-auto hidden md:block">
             <Footer />
           </div>

@@ -49,6 +49,11 @@ export interface IStyleFormState {
   passkeyBody: string;
   passkeyContinue: string;
   passkeyCancel: string;
+  passkeyTermsPrefix: string;
+  passkeyTermsOfServiceLabel: string;
+  passkeyTermsJoiner: string;
+  passkeyPrivacyLabel: string;
+  passkeyTermsError: string;
 
   // Text — Personal sign
   signTitle: string;
@@ -211,6 +216,12 @@ export const ACME_PRESET: IStyleFormState = {
   passkeyBody: "Choose a name for this wallet passkey.",
   passkeyContinue: "Save name",
   passkeyCancel: "Cancel",
+  passkeyTermsPrefix: "I agree to the",
+  passkeyTermsOfServiceLabel: "Terms of Service",
+  passkeyTermsJoiner: "and",
+  passkeyPrivacyLabel: "Privacy Policy",
+  passkeyTermsError:
+    "Accept the Terms of Service and Privacy Policy to continue.",
   signTitle: "Approve signature",
   signLabel: "Sign",
   signReject: "Reject",
@@ -260,7 +271,7 @@ export const ACME_PRESET: IStyleFormState = {
   sendLabel: "Send",
   confirmTransferTitle: "Confirm transfer",
   confirmTransferBody:
-    "{domain} wants to send {amount} {tokenSymbol} ({tokenName}) to {receiver} on {chainName}.",
+    "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
   confirmTransferConfirm: "Confirm",
   confirmTransferReject: "Reject",
   transferTokensTitle: "Send",
@@ -346,6 +357,12 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   passkeyTitle: "Name your passkey",
   passkeyBody: "",
   passkeyContinue: "Continue",
+  passkeyTermsPrefix: "I agree to the",
+  passkeyTermsOfServiceLabel: "Terms of Service",
+  passkeyTermsJoiner: "and",
+  passkeyPrivacyLabel: "Privacy Policy",
+  passkeyTermsError:
+    "Accept the Terms of Service and Privacy Policy to continue.",
   signTitle: "Sign message",
   signLabel: "Sign",
   typedTitle: "Sign typed data",
@@ -388,7 +405,7 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   sendLabel: "Send",
   confirmTransferTitle: "Confirm transfer",
   confirmTransferBody:
-    "{domain} wants to send {amount} {tokenSymbol} ({tokenName}) to {receiver} on {chainName}.",
+    "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
   confirmTransferConfirm: "Confirm",
   confirmTransferReject: "Reject",
   transferTokensTitle: "Send",
@@ -475,6 +492,11 @@ export function buildSetStylePayload(
   put(passkeyName, "body", form.passkeyBody);
   put(passkeyName, "continueLabel", form.passkeyContinue);
   put(passkeyName, "cancelLabel", form.passkeyCancel);
+  put(passkeyName, "termsAcceptancePrefix", form.passkeyTermsPrefix);
+  put(passkeyName, "termsOfServiceLabel", form.passkeyTermsOfServiceLabel);
+  put(passkeyName, "termsAcceptanceJoiner", form.passkeyTermsJoiner);
+  put(passkeyName, "privacyPolicyLabel", form.passkeyPrivacyLabel);
+  put(passkeyName, "termsAcceptanceError", form.passkeyTermsError);
   if (Object.keys(passkeyName).length > 0) copy.passkeyName = passkeyName;
 
   const personalSign: Record<string, string> = {};
@@ -792,6 +814,26 @@ export function parseSetStyleImportJson(json: string): IStyleFormState {
       if (continueLabel !== undefined) next.passkeyContinue = continueLabel;
       const cancelLabel = pickString(passkeyName, "cancelLabel");
       if (cancelLabel !== undefined) next.passkeyCancel = cancelLabel;
+      const termsAcceptancePrefix = pickString(passkeyName, "termsAcceptancePrefix");
+      if (termsAcceptancePrefix !== undefined) {
+        next.passkeyTermsPrefix = termsAcceptancePrefix;
+      }
+      const termsOfServiceLabel = pickString(passkeyName, "termsOfServiceLabel");
+      if (termsOfServiceLabel !== undefined) {
+        next.passkeyTermsOfServiceLabel = termsOfServiceLabel;
+      }
+      const termsAcceptanceJoiner = pickString(passkeyName, "termsAcceptanceJoiner");
+      if (termsAcceptanceJoiner !== undefined) {
+        next.passkeyTermsJoiner = termsAcceptanceJoiner;
+      }
+      const privacyPolicyLabel = pickString(passkeyName, "privacyPolicyLabel");
+      if (privacyPolicyLabel !== undefined) {
+        next.passkeyPrivacyLabel = privacyPolicyLabel;
+      }
+      const termsAcceptanceError = pickString(passkeyName, "termsAcceptanceError");
+      if (termsAcceptanceError !== undefined) {
+        next.passkeyTermsError = termsAcceptanceError;
+      }
     }
 
     const personalSign = asRecord(copy.personalSign);
