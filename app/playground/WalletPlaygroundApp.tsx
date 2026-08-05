@@ -41,6 +41,11 @@ import {
   hostChainMeta,
   type UsdcMode,
 } from "./components/WalletActions";
+import {
+  DEFAULT_TYPED_DATA_JSON,
+  parseTypedDataJson,
+  type SignMode,
+} from "./constants/signDemo";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { TooltipProvider } from "./components/ui/tooltip";
 import { DEMO_ISSUER_PUBLIC_JWK } from "./oid4/demo-keys";
@@ -141,6 +146,8 @@ export function WalletPlaygroundApp() {
   const [busy, setBusy] = useState(false);
   const [chainId, setChainId] = useState<string>(DEFAULT_HOST_CHAIN_ID);
   const [message, setMessage] = useState("Hello from 1Shot Wallet");
+  const [signMode, setSignMode] = useState<SignMode>("message");
+  const [typedDataJson, setTypedDataJson] = useState(DEFAULT_TYPED_DATA_JSON);
   const [usdcMode, setUsdcMode] = useState<UsdcMode>("balance");
   const [usdcDestination, setUsdcDestination] = useState("");
   const [usdcAmount, setUsdcAmount] = useState("");
@@ -261,7 +268,13 @@ export function WalletPlaygroundApp() {
         }
         proxyRef.current = proxy;
 
-        proxy.analytics.on((event) => {
+        (
+          proxy as OWSProxy & {
+            analytics?: {
+              on: (handler: (event: IOWSAnalyticsEvent) => void) => void;
+            };
+          }
+        ).analytics?.on((event) => {
           console.info("[wallet-playground] analytics", event.name, event);
           setAnalyticsEvents((prev) =>
             [event, ...prev].slice(0, MAX_ANALYTICS_EVENTS),
@@ -307,7 +320,7 @@ export function WalletPlaygroundApp() {
                   ? "Ready — send a demo KYC offer to the wallet."
                   : mode === "verify"
                     ? "Ready — request a presentation (issue a credential first if needed)."
-                    : `Wallet connected on ${defaultChain}. Enter a message and click Sign.`;
+                    : `Wallet connected on ${defaultChain}. Enter a message or typed data payload and click Sign.`;
           reportStatus(readyMessage);
         } catch (error) {
           try {
@@ -321,7 +334,7 @@ export function WalletPlaygroundApp() {
                     ? "Ready — send a demo KYC offer to the wallet."
                 : mode === "verify"
                   ? "Ready — request a presentation (issue a credential first if needed)."
-                  : `Wallet connected on ${connectedChain}. Enter a message and click Sign.`;
+                  : `Wallet connected on ${connectedChain}. Enter a message or typed data payload and click Sign.`;
             reportStatus(readyMessage);
           } catch (refreshError) {
             reportStatus(
@@ -603,9 +616,48 @@ export function WalletPlaygroundApp() {
   const handleSign = () => {
     const proxy = proxyRef.current;
     if (!proxy) return;
-    const trimmed = message.trim();
-    if (!trimmed) {
-      reportStatus("Enter a message to sign.", true);
+
+    if (signMode === "message") {
+      const trimmed = message.trim();
+      if (!trimmed) {
+        reportStatus("Enter a message to sign.", true);
+        return;
+      }
+
+      setBusy(true);
+      setSignature(null);
+      reportStatus("Requesting accounts…");
+
+      void (async () => {
+        try {
+          const account = await resolveAccount(proxy);
+          reportStatus("Approve the passkey prompt to sign…");
+          const nextSignature = await proxy.ethereum.request({
+            method: "personal_sign",
+            params: [trimmed, account],
+          });
+          setSignature(nextSignature);
+          reportStatus(`Signed as ${account}`);
+        } catch (error) {
+          reportStatus(
+            error instanceof Error ? error.message : "Signing failed",
+            true,
+          );
+        } finally {
+          setBusy(false);
+        }
+      })();
+      return;
+    }
+
+    let typedData: Record<string, unknown>;
+    try {
+      typedData = parseTypedDataJson(typedDataJson);
+    } catch (error) {
+      reportStatus(
+        error instanceof Error ? error.message : "Invalid typed data JSON.",
+        true,
+      );
       return;
     }
 
@@ -618,8 +670,8 @@ export function WalletPlaygroundApp() {
         const account = await resolveAccount(proxy);
         reportStatus("Approve the passkey prompt to sign…");
         const nextSignature = await proxy.ethereum.request({
-          method: "personal_sign",
-          params: [trimmed, account],
+          method: "eth_signTypedData_v4",
+          params: [account, typedData],
         });
         setSignature(nextSignature);
         reportStatus(`Signed as ${account}`);
@@ -1031,6 +1083,8 @@ export function WalletPlaygroundApp() {
     account,
     chainId,
     message,
+    signMode,
+    typedDataJson,
     usdcMode,
     usdcDestination,
     usdcAmount,
@@ -1043,6 +1097,8 @@ export function WalletPlaygroundApp() {
     onChainChange: handleChainChange,
     onRefreshChain: handleRefreshChain,
     onMessageChange: setMessage,
+    onSignModeChange: setSignMode,
+    onTypedDataJsonChange: setTypedDataJson,
     onUsdcModeChange: handleUsdcModeChange,
     onUsdcDestinationChange: setUsdcDestination,
     onUsdcAmountChange: setUsdcAmount,

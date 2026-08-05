@@ -12,7 +12,9 @@ import {
   SelectValue,
 } from "./ui/select";
 import { Separator } from "./ui/separator";
+import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
 import { Textarea } from "./ui/textarea";
+import type { SignMode } from "../constants/signDemo";
 
 export const HOST_CHAINS = [
   {
@@ -67,6 +69,7 @@ export const DEMO_EXECUTION_DELEGATEE =
   "0x1111111111111111111111111111111111111111" as const;
 
 export type UsdcMode = "balance" | "send";
+export type { SignMode } from "../constants/signDemo";
 
 export function hostChainMeta(chainId: string) {
   return HOST_CHAINS.find((chain) => chain.value === chainId) ?? null;
@@ -78,6 +81,8 @@ export interface IWalletActionsProps {
   account: string | null;
   chainId: string;
   message: string;
+  signMode: SignMode;
+  typedDataJson: string;
   usdcMode: UsdcMode;
   usdcDestination: string;
   usdcAmount: string;
@@ -90,6 +95,8 @@ export interface IWalletActionsProps {
   onChainChange: (chainId: string) => void;
   onRefreshChain: () => void;
   onMessageChange: (message: string) => void;
+  onSignModeChange: (mode: SignMode) => void;
+  onTypedDataJsonChange: (json: string) => void;
   onUsdcModeChange: (mode: UsdcMode) => void;
   onUsdcDestinationChange: (address: string) => void;
   onUsdcAmountChange: (amount: string) => void;
@@ -143,6 +150,8 @@ export function WalletActions({
   account,
   chainId,
   message,
+  signMode,
+  typedDataJson,
   usdcMode,
   usdcDestination,
   usdcAmount,
@@ -155,6 +164,8 @@ export function WalletActions({
   onChainChange,
   onRefreshChain,
   onMessageChange,
+  onSignModeChange,
+  onTypedDataJsonChange,
   onUsdcModeChange,
   onUsdcDestinationChange,
   onUsdcAmountChange,
@@ -233,16 +244,50 @@ export function WalletActions({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <SectionLabel htmlFor="message-input">
-          Message to sign (EIP-191)
-        </SectionLabel>
-        <Textarea
-          id="message-input"
-          rows={3}
-          value={message}
-          disabled={!ready}
-          onChange={(event) => onMessageChange(event.target.value)}
-        />
+        <Tabs
+          value={signMode}
+          onValueChange={(value) => {
+            if (value === "message" || value === "typedData") {
+              onSignModeChange(value);
+            }
+          }}
+        >
+          <TabsList className="w-full">
+            <TabsTrigger value="message" className="flex-1">
+              Message
+            </TabsTrigger>
+            <TabsTrigger value="typedData" className="flex-1">
+              Typed Data (EIP-712)
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+        {signMode === "message" ? (
+          <>
+            <SectionLabel htmlFor="message-input">Message to sign</SectionLabel>
+            <Textarea
+              id="message-input"
+              rows={3}
+              value={message}
+              disabled={!ready}
+              onChange={(event) => onMessageChange(event.target.value)}
+            />
+          </>
+        ) : (
+          <>
+            <SectionLabel htmlFor="typed-data-input">
+              Typed Data JSON
+            </SectionLabel>
+            <Textarea
+              id="typed-data-input"
+              rows={3}
+              className="field-sizing-fixed resize-y overflow-auto font-mono text-xs"
+              spellCheck={false}
+              value={typedDataJson}
+              disabled={!ready}
+              onChange={(event) => onTypedDataJsonChange(event.target.value)}
+            />
+          </>
+        )}
       </div>
 
       <div className="border-border bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed p-3">
