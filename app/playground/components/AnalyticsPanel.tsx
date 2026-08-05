@@ -64,10 +64,14 @@ export function AnalyticsPanel({ events, onClear }: IAnalyticsPanelProps) {
         <div className="space-y-1.5">
           <CardTitle className="font-heading text-xl">Analytics</CardTitle>
           <CardDescription>
-            Live <code className="text-xs">proxy.analytics</code> events from
-            the Branding Layer. Narrow on <code className="text-xs">name</code>{" "}
-            (e.g. <code className="text-xs">PersonalSign</code>). Full rich
-            payloads are shown — OWS only types base fields.
+            Product telemetry from the embedded wallet to your host app when
+            users create accounts, sign messages or typed data, send
+            transactions, issue or present credentials, or grant permissions.
+            Each event reports success, user cancel, or failure (with timing and
+            error codes). Subscribe with{" "}
+            <code className="text-xs">proxy.analytics.on()</code> and forward
+            events to your own tools (GA4, Segment, a backend) if you need them
+            in production. Filter by name below while testing in the playground.
           </CardDescription>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
