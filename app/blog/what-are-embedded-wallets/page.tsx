@@ -18,8 +18,9 @@ const OG_IMAGE = "/images/preview/What-are-embedded-wallets.png";
 const OG_IMAGE_WIDTH = 1280;
 const OG_IMAGE_HEIGHT = 720;
 const HERO_IMAGE = "/images/blog/1Shot-Wallet-Demo.gif";
-const SEO_TITLE =
-  "Embedded Wallets Explained: What They Are, How They Work & Tradeoffs | 1Shot";
+const SEO_HEADLINE =
+  "Embedded Wallets Explained: What They Are, How They Work & Tradeoffs";
+const SEO_TITLE = `${SEO_HEADLINE} | 1Shot`;
 const SEO_DESCRIPTION =
   "Embedded wallets let customers receive and spend stablecoins inside your app without separate wallet software. Learn how they work, the tradeoffs of provider-managed keys, and how permissionless passkey wallets change the model.";
 const SEO_KEYWORDS = [
@@ -90,7 +91,7 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
 
   const articleJsonLd = {
     "@type": "BlogPosting",
-    headline: post.title,
+    headline: SEO_HEADLINE,
     description: SEO_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
@@ -178,7 +179,7 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
           <div className="mb-10 md:mb-12 w-full min-w-0 max-w-full">
             <img
               src={HERO_IMAGE}
-              alt="1Shot Wallet embedded in a web application"
+              alt="Demo of an embedded wallet inside a web application"
               className="w-full h-auto rounded-2xl border border-slate-200 shadow-sm"
               loading="lazy"
             />
@@ -189,6 +190,11 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Why Businesses Use Embedded Wallets
               </h2>
+              <p>
+                An embedded wallet is a blockchain wallet built directly into a
+                web or mobile app, so users can hold and spend digital assets
+                without installing separate wallet software.
+              </p>
               <p>
                 More and more businesses are starting to accept stablecoin
                 payments. Stablecoins allow them to receive payments from
@@ -411,7 +417,7 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
                 rather than as an account inside a proprietary wallet platform.
                 This is possible thanks to the recent widespread adoption of the{" "}
                 <a
-                  href="https://github.com/w3c/webauthn/blob/main/explainers/prf-extension.md"
+                  href="https://bitwarden.com/blog/prf-webauthn-and-its-role-in-passkeys/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"

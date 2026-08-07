@@ -10,7 +10,8 @@ function buildMarkdown(): string {
   const tutorial = absoluteUrl("/docs/tutorials/passkey-wallet-with-gas-sponsorship");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
   const playground = absoluteUrl("/playground");
-  const blog = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
+  const blogExplainer = absoluteUrl("/blog/what-are-embedded-wallets");
+  const blogAlternatives = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
   const home = absoluteUrl("/");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
   const agentSkills = absoluteUrl("/.well-known/agent-skills/index.json");
@@ -130,7 +131,7 @@ How 1Shot compares to common embedded-wallet vendors:
 | Turnkey | yes | yes | no | yes | API-driven | no |
 | **1Shot** | **no** | **no** | **yes** | **yes** | **yes** | **yes** |
 
-See also: [embedded wallet alternatives analysis](${blog}).
+See also: [What are embedded wallets?](${blogExplainer}) and [embedded wallet alternatives analysis](${blogAlternatives}).
 
 ## FAQ
 
@@ -146,7 +147,8 @@ ${faqBlock}
 ## Discover
 
 - [Home](${home})
-- [Embedded wallet alternatives blog](${blog})
+- [What are embedded wallets?](${blogExplainer})
+- [Embedded wallet alternatives blog](${blogAlternatives})
 - [Pair with the gas relayer](${gasRelayer})
 - [Agent Skills Index](${agentSkills})
 - [API Catalog (Linkset)](${apiCatalog})
