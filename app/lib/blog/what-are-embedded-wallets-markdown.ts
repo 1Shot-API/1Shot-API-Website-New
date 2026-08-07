@@ -118,7 +118,7 @@ Programmable permissions preserve the convenience and safety of an embedded expe
 
 ## The Consumer Wallet Endgame
 
-1Shot preserves the simplicity and utility of an embedded wallet while replacing dependence on a centralized key provider with open, permissionless, value-aligned infrastructure. Businesses still receive the seamless user experience that makes embedded wallets useful, while users retain control, portability, and a path to recovery that does not depend on one wallet company remaining online. This closes the gap between the convenience of embedded wallets and the permissionless architecture that gives blockchain technology its value.
+1Shot preserves the simplicity and utility of an embedded wallet while replacing dependence on a centralized key provider with open, permissionless, value-aligned infrastructure. Businesses still receive the seamless user experience that makes embedded wallets useful, while users retain control, portability, and a path to recovery that does not depend on one wallet company remaining online. This closes the gap between the convenience of embedded wallets and the permissionless architecture that gives blockchain technology its value. You can add an embedded wallet to your app in a few minutes with the [1Shot embedded wallet quickstart](${quickstart}).
 
 ## Frequently Asked Questions
 

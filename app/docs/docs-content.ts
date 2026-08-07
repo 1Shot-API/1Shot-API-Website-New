@@ -1099,7 +1099,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   "/docs/quickstarts/1shot-wallet": {
     title: "Quickstart: 1Shot Wallet",
     description:
-      "A fully non-custodial, permissionless embedded wallet for any onchain application.",
+      "A fully non-custodial, permissionless embedded wallet for any onchain application. Learn about what embedded wallets are and their benefits [here](/blog/what-are-embedded-wallets).",
     category: "Quickstart",
     sections: [
       {

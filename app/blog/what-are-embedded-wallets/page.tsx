@@ -477,7 +477,15 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
                 path to recovery that does not depend on one wallet company
                 remaining online. This closes the gap between the convenience of
                 embedded wallets and the permissionless architecture that gives
-                blockchain technology its value.
+                blockchain technology its value. You can add an embedded wallet
+                to your app in a few minutes with the{" "}
+                <Link
+                  href="/docs/quickstarts/1shot-wallet"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  1Shot embedded wallet quickstart
+                </Link>
+                .
               </p>
             </section>
 
