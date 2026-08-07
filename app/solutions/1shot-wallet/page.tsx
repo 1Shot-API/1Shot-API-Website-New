@@ -399,7 +399,14 @@ function EnterpriseUseCasesSection() {
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             Ship passkey-native accounts, stablecoin balances, and agent
             permissions without renting a closed user layer from a wallet
-            vendor.
+            vendor.{" "}
+            <Link
+              href="/blog/what-are-embedded-wallets"
+              className="inline-flex items-center gap-1 text-[#0c6bb8] font-semibold hover:text-[#0a5e9f] transition-colors"
+            >
+              Learn what an embedded wallet is.
+              <Icon name="open_in_new" className="text-base" />
+            </Link>
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
@@ -482,12 +489,12 @@ function FaqSection() {
             Embedded wallet questions from enterprise teams
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Evaluating a{" "}
+            Evaluating{" "}
             <Link
-              href="/blog/rip-embedded-wallets-stop-paying-privy"
+              href="/blog/what-are-embedded-wallets"
               className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
             >
-              Privy alternative
+              embedded wallets
             </Link>{" "}
             or planning a security review? Start here — then explore{" "}
             <a
@@ -725,8 +732,8 @@ function CtaSection() {
           Stop renting your user layer.
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
-          The first and only permissionless embedded wallet. Never pay for MAUs
-          or user ops again.
+          The first and only permissionless embedded wallet. Never worry about
+          hitting your user limit again.
         </p>
         <div className="flex flex-col items-center gap-8">
           <div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
@@ -738,10 +745,10 @@ function CtaSection() {
               <Icon name="open_in_new" className="text-base" />
             </Link>
             <Link
-              href="/blog/rip-embedded-wallets-stop-paying-privy"
+              href="/blog/what-are-embedded-wallets"
               className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
             >
-              Privy alternative analysis
+              What is an Embedded Wallet?
               <Icon name="arrow_forward" className="text-base" />
             </Link>
           </div>

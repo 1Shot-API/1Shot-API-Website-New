@@ -22,6 +22,15 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
+    slug: "what-are-embedded-wallets",
+    title: "What are Embedded Wallets?",
+    description:
+      "Embedded wallets let customers receive and spend stablecoins inside your app without separate wallet software. Learn how they work, the tradeoffs of provider-managed keys, and how permissionless passkey wallets change the model.",
+    date: "2026-08-07",
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
     slug: "introducing-agent-governance-discovery",
     title:
       "Introducing Agent Governance Discovery (AGD): Machine-Readable Policy Discovery for the Agentic Web",

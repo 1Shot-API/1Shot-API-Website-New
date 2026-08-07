@@ -10,6 +10,8 @@ const MARKDOWN_REWRITES: Record<string, string> = {
   "/solutions/devplatform": "/api/markdown/solutions/devplatform",
   "/solutions/gas-relayer": "/api/markdown/solutions/gas-relayer",
   "/solutions/1shot-wallet": "/api/markdown/solutions/1shot-wallet",
+  "/blog/what-are-embedded-wallets":
+    "/api/markdown/blog/what-are-embedded-wallets",
 };
 
 // RFC 8288 Link headers for agent discovery on the homepage.
@@ -82,6 +84,7 @@ export const config = {
     "/solutions/gas-relayer",
     "/solutions/1shot-wallet",
     "/solutions/webauthn-prf-wallet",
+    "/blog/what-are-embedded-wallets",
     "/1shotprompts",
     "/1shotprompts/:path*",
   ],
