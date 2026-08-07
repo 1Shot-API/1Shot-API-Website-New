@@ -48,6 +48,9 @@ Primary themes:
 - https://www.1shotapi.com/blog/introducing-agent-governance-discovery
   - Announcement of Agent Governance Discovery (AGD): machine-readable governance metadata at /.well-known/api-governance and HTTP Link relations for APIs, relayers, and MCP servers.
 
+- https://www.1shotapi.com/blog/what-are-embedded-wallets
+  - Explainer on embedded wallets for stablecoin payments: how provider-managed wallets work, their tradeoffs, and permissionless passkey-based alternatives.
+
 - https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Technical and economic argument about embedded wallet vendor tradeoffs.
   - Focuses on WebAuthn PRF, passkey-derived wallet keys, and non-custodial alternatives.
@@ -279,6 +282,7 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
 
 - Query intent: "embedded wallet solution", "enterprise embedded wallet", "embedded wallet alternatives", "Privy alternative", "Thirdweb embedded wallet alternative", "WebAuthn PRF wallet", "passkey wallet for fintech", "non-custodial embedded wallet"
   - Start at: https://www.1shotapi.com/solutions/1shot-wallet
+  - Then: https://www.1shotapi.com/blog/what-are-embedded-wallets
   - Then: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
 
