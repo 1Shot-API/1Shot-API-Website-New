@@ -14,7 +14,10 @@ import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = "what-are-embedded-wallets";
 const PATH = `/blog/${SLUG}`;
-const PREVIEW_IMAGE = "/images/blog/1Shot-Wallet-Demo.gif";
+const OG_IMAGE = "/images/preview/What-are-embedded-wallets.png";
+const OG_IMAGE_WIDTH = 1280;
+const OG_IMAGE_HEIGHT = 720;
+const HERO_IMAGE = "/images/blog/1Shot-Wallet-Demo.gif";
 const SEO_DESCRIPTION =
   "Embedded wallets let customers receive and spend stablecoins inside your app without separate wallet software. Learn how they work, the tradeoffs of provider-managed keys, and how permissionless passkey wallets change the model.";
 const SEO_KEYWORDS = [
@@ -62,14 +65,19 @@ export const metadata: Metadata = postMeta
         section: postMeta.category,
         tags: SEO_KEYWORDS,
         images: [
-          { url: PREVIEW_IMAGE, width: 1200, height: 630, alt: postMeta.title },
+          {
+            url: absoluteUrl(OG_IMAGE),
+            width: OG_IMAGE_WIDTH,
+            height: OG_IMAGE_HEIGHT,
+            alt: postMeta.title,
+          },
         ],
       },
       twitter: {
         ...TWITTER_CARD_BASE,
         title: postMeta.title,
         description: SEO_DESCRIPTION,
-        images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
+        images: [{ url: absoluteUrl(OG_IMAGE), alt: postMeta.title }],
       },
     }
   : { title: "Not found", robots: { index: false, follow: false } };
@@ -95,7 +103,7 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.svg") },
     },
-    image: [absoluteUrl(PREVIEW_IMAGE)],
+    image: [absoluteUrl(OG_IMAGE)],
     mainEntityOfPage: absoluteUrl(PATH),
     articleSection: post.category,
     about: [
@@ -167,7 +175,7 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
 
           <div className="mb-10 md:mb-12 w-full min-w-0 max-w-full">
             <img
-              src={PREVIEW_IMAGE}
+              src={HERO_IMAGE}
               alt="1Shot Wallet embedded in a web application"
               className="w-full h-auto rounded-2xl border border-slate-200 shadow-sm"
               loading="lazy"
