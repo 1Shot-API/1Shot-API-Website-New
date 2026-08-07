@@ -74,7 +74,7 @@ export const metadata: Metadata = postMeta
             url: absoluteUrl(OG_IMAGE),
             width: OG_IMAGE_WIDTH,
             height: OG_IMAGE_HEIGHT,
-            alt: postMeta.title,
+            alt: SEO_HEADLINE,
           },
         ],
       },
@@ -82,7 +82,7 @@ export const metadata: Metadata = postMeta
         ...TWITTER_CARD_BASE,
         title: SEO_TITLE,
         description: SEO_DESCRIPTION,
-        images: [{ url: absoluteUrl(OG_IMAGE), alt: postMeta.title }],
+        images: [{ url: absoluteUrl(OG_IMAGE), alt: SEO_HEADLINE }],
       },
     }
   : { title: "Not found", robots: { index: false, follow: false } };
@@ -134,7 +134,7 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
       {
         "@type": "ListItem",
         position: 3,
-        name: post.title,
+        name: SEO_HEADLINE,
         item: absoluteUrl(PATH),
       },
     ],
