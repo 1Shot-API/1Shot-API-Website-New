@@ -38,6 +38,35 @@ const SEO_KEYWORDS = [
   "treasury wallet",
 ];
 
+const BLOG_FAQ = [
+  {
+    question: "What is an embedded wallet?",
+    answer:
+      "An embedded wallet is a blockchain wallet built directly into a web or mobile app, so users can hold and spend digital assets without installing separate wallet software. To the customer, it appears as an ordinary account or balance within the application, while a provider or the app itself supplies the underlying wallet infrastructure.",
+  },
+  {
+    question: "How do embedded wallets work?",
+    answer:
+      "Most embedded wallet providers store or manage cryptographic keys using TPM or MPC infrastructure hosted in the cloud. The business integrates the provider's APIs into its product. When an authenticated customer requests a transaction, the application sends that request to the wallet provider, which uses its key infrastructure to authorize and sign the blockchain transaction. The business typically pays the provider for each wallet it creates and for each signing action.",
+  },
+  {
+    question: "Are embedded wallets custodial?",
+    answer:
+      "The custodial label alone is misleading. Many embedded wallets are described as non-custodial because the provider does not directly own or control the user's funds — but the provider still controls the infrastructure required to access and use the wallet. The provider can restrict access, and recovery can become difficult if it shuts down. The important questions are who controls the keys, who controls access, whether the wallet works outside the host application, and how the user recovers if a provider disappears.",
+  },
+  {
+    question: "What's the difference between an embedded wallet and MetaMask?",
+    answer:
+      "MetaMask is a browser extension wallet that users install separately and connect to many websites via the standard EIP-1193 interface. An embedded wallet is built directly into a single application's UI — users never download separate wallet software or manage recovery phrases in the traditional sense. Extension wallets prioritize portability across the open web; embedded wallets prioritize low-friction onboarding within one product.",
+  },
+  {
+    question:
+      "What is the difference between 1Shot and Privy, Dynamic, etc.?",
+    answer:
+      "Privy, Dynamic, Thirdweb, Turnkey, and similar vendors are hosted embedded wallet platforms: they store or manage keys in TPM/MPC cloud infrastructure, require API keys and vendor contracts, and typically charge per user or per signature. Accounts are often siloed per application. 1Shot takes a permissionless approach — keys are derived client-side from a passkey via WebAuthn PRF and live on the user's device, not inside a proprietary wallet platform. You embed the wallet as an iframe with no API key or subscription, users keep portable cross-app identity, and an outage or shutdown of the wallet provider does not strand their assets.",
+  },
+] as const;
+
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
@@ -138,9 +167,21 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
     ],
   };
 
+  const faqJsonLd = {
+    "@type": "FAQPage",
+    mainEntity: BLOG_FAQ.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <>
-      <JsonLd data={[articleJsonLd, breadcrumbJsonLd]} />
+      <JsonLd data={[articleJsonLd, breadcrumbJsonLd, faqJsonLd]} />
       <Nav />
       <main className="pt-20">
         <article className="max-w-3xl mx-auto px-5 sm:px-8 py-12 md:py-20">
@@ -465,6 +506,27 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
                 embedded wallets and the permissionless architecture that gives
                 blockchain technology its value.
               </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                Frequently Asked Questions
+              </h2>
+              <dl className="space-y-6">
+                {BLOG_FAQ.map((item) => (
+                  <div
+                    key={item.question}
+                    className="rounded-2xl border border-slate-100 bg-slate-50/60 p-5 md:p-6"
+                  >
+                    <dt className="font-headline text-base md:text-lg font-semibold text-slate-900 mb-2">
+                      {item.question}
+                    </dt>
+                    <dd className="text-slate-600 text-[15px] sm:text-base leading-relaxed">
+                      {item.answer}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </section>
 
             <p className="pt-2 border-t border-slate-100 text-slate-800 font-medium">
