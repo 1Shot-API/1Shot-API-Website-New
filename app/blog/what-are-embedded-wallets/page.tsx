@@ -23,7 +23,7 @@ const PATH = `/blog/${SLUG}`;
 const OG_IMAGE = "/images/preview/What-are-embedded-wallets.png";
 const OG_IMAGE_WIDTH = 1280;
 const OG_IMAGE_HEIGHT = 720;
-const HERO_IMAGE = "/images/blog/1Shot-Wallet-Demo.gif";
+const HERO_VIDEO = "/images/blog/1Shot-Wallet-Demo.mp4";
 const SEO_TITLE = `${SEO_HEADLINE} | 1Shot`;
 const SEO_KEYWORDS = [
   "embedded wallets",
@@ -191,11 +191,15 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
           </header>
 
           <div className="mb-10 md:mb-12 w-full min-w-0 max-w-full">
-            <img
-              src={HERO_IMAGE}
-              alt="Demo of an embedded wallet inside a web application"
+            <video
+              src={HERO_VIDEO}
               className="w-full h-auto rounded-2xl border border-slate-200 shadow-sm"
-              loading="lazy"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="Demo of an embedded wallet inside a web application"
             />
           </div>
 
