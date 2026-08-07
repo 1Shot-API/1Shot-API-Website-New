@@ -489,12 +489,12 @@ function FaqSection() {
             Embedded wallet questions from enterprise teams
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Evaluating a{" "}
+            Evaluating{" "}
             <Link
-              href="/blog/rip-embedded-wallets-stop-paying-privy"
+              href="/blog/what-are-embedded-wallets"
               className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
             >
-              Privy alternative
+              embedded wallets
             </Link>{" "}
             or planning a security review? Start here — then explore{" "}
             <a
