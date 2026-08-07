@@ -186,8 +186,13 @@ export default function RipEmbeddedWalletsBlogPage() {
                 passed.
               </p>
               <p>
-                Embedded wallets are that category, and the moment passed in the
-                summer of 2025.
+                <Link
+                  href="/blog/what-are-embedded-wallets"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  Embedded wallets
+                </Link>{" "}
+                are that category, and the moment passed in the summer of 2025.
               </p>
             </section>
 

@@ -18,6 +18,8 @@ const OG_IMAGE = "/images/preview/What-are-embedded-wallets.png";
 const OG_IMAGE_WIDTH = 1280;
 const OG_IMAGE_HEIGHT = 720;
 const HERO_IMAGE = "/images/blog/1Shot-Wallet-Demo.gif";
+const SEO_TITLE =
+  "Embedded Wallets Explained: What They Are, How They Work & Tradeoffs | 1Shot";
 const SEO_DESCRIPTION =
   "Embedded wallets let customers receive and spend stablecoins inside your app without separate wallet software. Learn how they work, the tradeoffs of provider-managed keys, and how permissionless passkey wallets change the model.";
 const SEO_KEYWORDS = [
@@ -38,7 +40,7 @@ const SEO_KEYWORDS = [
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
-      title: `${postMeta.title} | 1Shot API Blog`,
+      title: { absolute: SEO_TITLE },
       description: SEO_DESCRIPTION,
       keywords: SEO_KEYWORDS,
       category: "Embedded wallets",
@@ -55,7 +57,7 @@ export const metadata: Metadata = postMeta
         },
       },
       openGraph: {
-        title: postMeta.title,
+        title: SEO_TITLE,
         description: SEO_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
@@ -75,7 +77,7 @@ export const metadata: Metadata = postMeta
       },
       twitter: {
         ...TWITTER_CARD_BASE,
-        title: postMeta.title,
+        title: SEO_TITLE,
         description: SEO_DESCRIPTION,
         images: [{ url: absoluteUrl(OG_IMAGE), alt: postMeta.title }],
       },
@@ -184,6 +186,9 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
 
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                Why Businesses Use Embedded Wallets
+              </h2>
               <p>
                 More and more businesses are starting to accept stablecoin
                 payments. Stablecoins allow them to receive payments from
@@ -214,10 +219,14 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
               </p>
               <p>
                 Different types of wallets serve different purposes. Consumer
-                wallets are designed for individual users. Business wallets
-                support multiple users, roles, and approval processes. Treasury
-                wallets provide stronger security controls for holding larger
-                amounts and making fewer transactions.
+                embedded wallets are designed for individual users and are
+                perfect for fintech and neobank onboarding as well as gaming
+                and dApps. Business wallets support multiple users, roles, and
+                approval processes and are appropriate for managing funds within
+                the context of internal business operations. Treasury wallets
+                provide stronger security controls for holding larger amounts
+                and making fewer transactions and are intended to be used by
+                DAOs, stablecoin issuers, and licensed custodial services.
               </p>
             </section>
 
@@ -310,6 +319,90 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 A Permissionless Embedded Wallet
               </h2>
+              <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                <table className="min-w-full text-sm text-left">
+                  <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
+                        &nbsp;
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
+                        Traditional embedded wallet
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-4 py-3 font-headline font-semibold"
+                      >
+                        Permissionless embedded wallet
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th
+                        scope="row"
+                        className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap"
+                      >
+                        Key storage
+                      </th>
+                      <td className="px-4 py-3">Provider TPM/MPC cloud</td>
+                      <td className="px-4 py-3">
+                        User device (passkey / HSM)
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap"
+                      >
+                        Portability
+                      </th>
+                      <td className="px-4 py-3">Per-app wallet silo</td>
+                      <td className="px-4 py-3">Cross-app identity</td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap"
+                      >
+                        Provider dependency
+                      </th>
+                      <td className="px-4 py-3">High</td>
+                      <td className="px-4 py-3">Low</td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap"
+                      >
+                        Works outside host app
+                      </th>
+                      <td className="px-4 py-3">No</td>
+                      <td className="px-4 py-3">Yes</td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap"
+                      >
+                        Integration
+                      </th>
+                      <td className="px-4 py-3">
+                        API keys, vendor contract, per-wallet fees
+                      </td>
+                      <td className="px-4 py-3">
+                        iframe embed, no subscription required
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <p>
                 1Shot takes a radically different approach to the embedded
                 wallet product category. 1Shot separates the user&apos;s keys from
