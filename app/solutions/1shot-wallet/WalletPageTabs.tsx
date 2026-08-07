@@ -1111,6 +1111,13 @@ function ComparePanel() {
           >
             global wallets program
           </a>
+          . Learn{" "}
+          <a
+            href="/blog/what-are-embedded-wallets"
+            className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+          >
+            what embedded wallets are
+          </a>
           . For a deeper vendor and economics breakdown, see our{" "}
           <a
             href="/blog/rip-embedded-wallets-stop-paying-privy"
