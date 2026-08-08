@@ -65,6 +65,20 @@ export interface IStyleFormState {
   typedSignLabel: string;
   typedReject: string;
 
+  // Text — SIWE (EIP-4361)
+  siweTitle: string;
+  siweBody: string;
+  siweEstimatedChangesLabel: string;
+  siweNoChangesLabel: string;
+  siweNetworkLabel: string;
+  siweRequestFromLabel: string;
+  siweSigningInWithLabel: string;
+  siweMessageLabel: string;
+  siweUriLabel: string;
+  siweRejectLabel: string;
+  siweSignLabel: string;
+  siweSigningHint: string;
+
   // Text — Send transaction
   txTitle: string;
   txSignLabel: string;
@@ -228,6 +242,19 @@ export const ACME_PRESET: IStyleFormState = {
   typedTitle: "Approve typed data",
   typedSignLabel: "Sign",
   typedReject: "Reject",
+  siweTitle: "Sign-in request",
+  siweBody:
+    "A site wants you to sign in by proving you own this account. This will not spend tokens or change on-chain balances.",
+  siweEstimatedChangesLabel: "Estimated changes",
+  siweNoChangesLabel: "No changes",
+  siweNetworkLabel: "Network",
+  siweRequestFromLabel: "Request from",
+  siweSigningInWithLabel: "Signing in with",
+  siweMessageLabel: "Message",
+  siweUriLabel: "URI",
+  siweRejectLabel: "Cancel",
+  siweSignLabel: "Confirm",
+  siweSigningHint: "Confirm in the signing panel…",
   txTitle: "Approve transaction",
   txSignLabel: "Sign",
   txReject: "Reject",
@@ -367,6 +394,19 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   signLabel: "Sign",
   typedTitle: "Sign typed data",
   typedSignLabel: "Sign",
+  siweTitle: "Sign-in request",
+  siweBody:
+    "A site wants you to sign in by proving you own this account. This will not spend tokens or change on-chain balances.",
+  siweEstimatedChangesLabel: "Estimated changes",
+  siweNoChangesLabel: "No changes",
+  siweNetworkLabel: "Network",
+  siweRequestFromLabel: "Request from",
+  siweSigningInWithLabel: "Signing in with",
+  siweMessageLabel: "Message",
+  siweUriLabel: "URI",
+  siweRejectLabel: "Cancel",
+  siweSignLabel: "Confirm",
+  siweSigningHint: "Confirm in the signing panel…",
   txTitle: "Send transaction",
   txSignLabel: "Sign",
   credOfferTitle: "Accept credential offer?",
@@ -510,6 +550,21 @@ export function buildSetStylePayload(
   put(typedData, "signLabel", form.typedSignLabel);
   put(typedData, "rejectLabel", form.typedReject);
   if (Object.keys(typedData).length > 0) copy.typedData = typedData;
+
+  const siwe: Record<string, string> = {};
+  put(siwe, "title", form.siweTitle);
+  put(siwe, "body", form.siweBody);
+  put(siwe, "estimatedChangesLabel", form.siweEstimatedChangesLabel);
+  put(siwe, "noChangesLabel", form.siweNoChangesLabel);
+  put(siwe, "networkLabel", form.siweNetworkLabel);
+  put(siwe, "requestFromLabel", form.siweRequestFromLabel);
+  put(siwe, "signingInWithLabel", form.siweSigningInWithLabel);
+  put(siwe, "messageLabel", form.siweMessageLabel);
+  put(siwe, "uriLabel", form.siweUriLabel);
+  put(siwe, "rejectLabel", form.siweRejectLabel);
+  put(siwe, "signLabel", form.siweSignLabel);
+  put(siwe, "signingHint", form.siweSigningHint);
+  if (Object.keys(siwe).length > 0) copy.siwe = siwe;
 
   const sendTransaction: Record<string, string> = {};
   put(sendTransaction, "title", form.txTitle);
@@ -854,6 +909,40 @@ export function parseSetStyleImportJson(json: string): IStyleFormState {
       if (signLabel !== undefined) next.typedSignLabel = signLabel;
       const rejectLabel = pickString(typedData, "rejectLabel");
       if (rejectLabel !== undefined) next.typedReject = rejectLabel;
+    }
+
+    const siwe = asRecord(copy.siwe);
+    if (siwe) {
+      const title = pickString(siwe, "title");
+      if (title !== undefined) next.siweTitle = title;
+      const body = pickString(siwe, "body");
+      if (body !== undefined) next.siweBody = body;
+      const estimatedChangesLabel = pickString(siwe, "estimatedChangesLabel");
+      if (estimatedChangesLabel !== undefined) {
+        next.siweEstimatedChangesLabel = estimatedChangesLabel;
+      }
+      const noChangesLabel = pickString(siwe, "noChangesLabel");
+      if (noChangesLabel !== undefined) next.siweNoChangesLabel = noChangesLabel;
+      const networkLabel = pickString(siwe, "networkLabel");
+      if (networkLabel !== undefined) next.siweNetworkLabel = networkLabel;
+      const requestFromLabel = pickString(siwe, "requestFromLabel");
+      if (requestFromLabel !== undefined) {
+        next.siweRequestFromLabel = requestFromLabel;
+      }
+      const signingInWithLabel = pickString(siwe, "signingInWithLabel");
+      if (signingInWithLabel !== undefined) {
+        next.siweSigningInWithLabel = signingInWithLabel;
+      }
+      const messageLabel = pickString(siwe, "messageLabel");
+      if (messageLabel !== undefined) next.siweMessageLabel = messageLabel;
+      const uriLabel = pickString(siwe, "uriLabel");
+      if (uriLabel !== undefined) next.siweUriLabel = uriLabel;
+      const rejectLabel = pickString(siwe, "rejectLabel");
+      if (rejectLabel !== undefined) next.siweRejectLabel = rejectLabel;
+      const signLabel = pickString(siwe, "signLabel");
+      if (signLabel !== undefined) next.siweSignLabel = signLabel;
+      const signingHint = pickString(siwe, "signingHint");
+      if (signingHint !== undefined) next.siweSigningHint = signingHint;
     }
 
     const sendTransaction = asRecord(copy.sendTransaction);
