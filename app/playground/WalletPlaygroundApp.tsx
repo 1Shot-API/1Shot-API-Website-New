@@ -42,8 +42,11 @@ import {
   type UsdcMode,
 } from "./components/WalletActions";
 import {
+  buildSiwePersonalMessage,
+  buildSiweTypedData,
   DEFAULT_TYPED_DATA_JSON,
   parseTypedDataJson,
+  randomSiweNonce,
   type SignMode,
 } from "./constants/signDemo";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
@@ -202,6 +205,40 @@ export function WalletPlaygroundApp() {
     },
     [],
   );
+
+  useEffect(() => {
+    if (!ready) return;
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+
+    const onChainChanged = (next: unknown) => {
+      try {
+        setChainId(String(normalizeChainIdHex(String(next))));
+      } catch (error) {
+        console.error("[wallet-playground] chainChanged failed", error);
+      }
+    };
+    const onAccountsChanged = (accounts: unknown) => {
+      if (!Array.isArray(accounts)) return;
+      const first = accounts[0];
+      if (first == null || typeof first !== "string") {
+        setAccount(null);
+        return;
+      }
+      try {
+        setAccount(EVMAccountAddress(first as `0x${string}`));
+      } catch (error) {
+        console.error("[wallet-playground] accountsChanged failed", error);
+      }
+    };
+
+    proxy.ethereum.on("chainChanged", onChainChanged);
+    proxy.ethereum.on("accountsChanged", onAccountsChanged);
+    return () => {
+      proxy.ethereum.removeListener("chainChanged", onChainChanged);
+      proxy.ethereum.removeListener("accountsChanged", onAccountsChanged);
+    };
+  }, [ready, proxyRef]);
 
   // Credential demo URIs — wallet.1shotapi.com fetches these cross-origin.
   // On localhost, prefer NEXT_PUBLIC_OID4_PUBLIC_ORIGIN (ngrok) when set;
@@ -398,12 +435,50 @@ export function WalletPlaygroundApp() {
         method: "eth_requestAccounts",
       });
     }
-    const account = accounts[0];
-    if (!account) {
+    const nextAccount = accounts[0];
+    if (!nextAccount) {
       throw new Error("No account returned from wallet");
     }
-    setAccount(account);
-    return account;
+    setAccount(nextAccount);
+    return nextAccount;
+  };
+
+  const buildSiweParams = (
+    nextAccount: EVMAccountAddress,
+    chainIdHex: string,
+  ) => ({
+    domain: window.location.host,
+    address: String(nextAccount),
+    uri: window.location.origin,
+    chainId: Number(BigInt(chainIdHex)),
+    nonce: randomSiweNonce(),
+  });
+
+  const handleConnect = () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    setBusy(true);
+    reportStatus("Requesting accounts…");
+    void (async () => {
+      try {
+        const accounts = await proxy.ethereum.request({
+          method: "eth_requestAccounts",
+        });
+        const next = accounts[0];
+        if (!next) {
+          throw new Error("No account returned from wallet");
+        }
+        setAccount(next);
+        reportStatus(`Connected as ${next}`);
+      } catch (error) {
+        reportStatus(
+          error instanceof Error ? error.message : "Connect failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
   };
 
   const handleChainChange = (next: string) => {
@@ -684,6 +759,20 @@ export function WalletPlaygroundApp() {
         setBusy(false);
       }
     })();
+  };
+
+  const handleLoadSiwe = () => {
+    const address =
+      account ??
+      EVMAccountAddress("0x0000000000000000000000000000000000000001");
+    const params = buildSiweParams(address, chainId);
+    if (signMode === "message") {
+      setMessage(buildSiwePersonalMessage(params));
+      reportStatus("Loaded SIWE personal_sign message — click Sign to approve.");
+      return;
+    }
+    setTypedDataJson(JSON.stringify(buildSiweTypedData(params), null, 2));
+    reportStatus("Loaded SIWE typed data — click Sign to approve.");
   };
 
   const handleCheckUsdcBalance = () => {
@@ -1102,7 +1191,9 @@ export function WalletPlaygroundApp() {
     onUsdcModeChange: handleUsdcModeChange,
     onUsdcDestinationChange: setUsdcDestination,
     onUsdcAmountChange: setUsdcAmount,
+    onConnect: handleConnect,
     onSign: handleSign,
+    onLoadSiwe: handleLoadSiwe,
     walletVisible,
     onToggleWallet: handleToggleWallet,
     onUsdcAction: handleUsdcAction,

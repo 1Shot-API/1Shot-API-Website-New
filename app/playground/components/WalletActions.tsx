@@ -92,6 +92,7 @@ export interface IWalletActionsProps {
   usdcOutput: string | null;
   txHash: string | null;
   txExplorerUrl: string | null;
+  onConnect: () => void;
   onChainChange: (chainId: string) => void;
   onRefreshChain: () => void;
   onMessageChange: (message: string) => void;
@@ -101,6 +102,7 @@ export interface IWalletActionsProps {
   onUsdcDestinationChange: (address: string) => void;
   onUsdcAmountChange: (amount: string) => void;
   onSign: () => void;
+  onLoadSiwe: () => void;
   walletVisible: boolean;
   onToggleWallet: () => void;
   onUsdcAction: () => void;
@@ -161,6 +163,7 @@ export function WalletActions({
   usdcOutput,
   txHash,
   txExplorerUrl,
+  onConnect,
   onChainChange,
   onRefreshChain,
   onMessageChange,
@@ -170,6 +173,7 @@ export function WalletActions({
   onUsdcDestinationChange,
   onUsdcAmountChange,
   onSign,
+  onLoadSiwe,
   walletVisible,
   onToggleWallet,
   onUsdcAction,
@@ -204,6 +208,40 @@ export function WalletActions({
 
   return (
     <section className="flex flex-col gap-5" aria-label="Wallet actions">
+      <div className="border-border bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed p-3">
+        <div className="flex items-center gap-3">
+          <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
+            <WalletIcon className="size-[1.15rem]" />
+          </span>
+          <div className="leading-tight">
+            <p className="text-muted-foreground text-xs font-medium">
+              Connected Address
+            </p>
+            <p className="text-foreground font-mono text-sm">
+              {connectionLabel}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            className="border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
+            disabled={!ready || busy}
+            onClick={onConnect}
+          >
+            Connect
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={!ready}
+            onClick={onToggleWallet}
+          >
+            {walletVisible ? "Hide Wallet" : "Show Wallet"}
+          </Button>
+        </div>
+      </div>
+
       <div className="flex flex-col gap-1.5">
         <SectionLabel htmlFor="chain-select">Chain configuration</SectionLabel>
         <div className="flex items-center gap-2">
@@ -290,21 +328,7 @@ export function WalletActions({
         )}
       </div>
 
-      <div className="border-border bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed p-3">
-        <div className="flex items-center gap-3">
-          <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
-            <WalletIcon className="size-[1.15rem]" />
-          </span>
-          <div className="leading-tight">
-            <p className="text-muted-foreground text-xs font-medium">
-              Connected Address
-            </p>
-            <p className="text-foreground font-mono text-sm">
-              {connectionLabel}
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
           <Button
             type="button"
             className="border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
@@ -316,10 +340,10 @@ export function WalletActions({
           <Button
             type="button"
             variant="outline"
-            disabled={!ready}
-            onClick={onToggleWallet}
+            disabled={!ready || busy}
+            onClick={onLoadSiwe}
           >
-            {walletVisible ? "Hide Wallet" : "Show Wallet"}
+            SIWE
           </Button>
           <Button type="button" variant="outline" asChild>
             <a
@@ -331,7 +355,6 @@ export function WalletActions({
             </a>
           </Button>
         </div>
-      </div>
 
       <Separator />
 
