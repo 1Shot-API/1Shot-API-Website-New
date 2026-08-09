@@ -1916,7 +1916,7 @@ const signature = await walletClient.signMessage({
                       language="typescript"
                       code={`// Lock to one chain + asset (no user confirmation)
 await proxy.rpc("focusWallet", {
-  chainId: "0x4cef52", // Arc Testnet
+  chainId: "0x13b2", // Arc
   assetAddress: "0x3600000000000000000000000000000000000000", // USDC
 });
 proxy.showWallet();
