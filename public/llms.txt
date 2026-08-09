@@ -19,7 +19,6 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 - Gas abstraction quickstart (EIP-7710): https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
 - Public relayer API reference: https://www.1shotapi.com/docs/api-reference/public-relayer
 - Developer platform solution: https://www.1shotapi.com/solutions/devplatform
-- Conduit solution: https://www.1shotapi.com/solutions/conduit
 - Prompt library: https://www.1shotapi.com/1shotprompts (send `Accept: text/markdown` for agent-readable search/detail/function docs)
 
 ## 1Shot Prompts (markdown content negotiation)
