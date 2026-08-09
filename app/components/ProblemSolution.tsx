@@ -114,19 +114,19 @@ const quickLinks: QuickLink[] = [
     id: "wallet",
     href: "/solutions/1shot-wallet",
     title: "Embedded Wallets",
-    body: "Non-custodial passkey accounts inside your product.",
+    body: "Let your users seamlessly hold and use stablecoins in your product.",
   },
   {
     id: "gas",
     href: "/solutions/gas-relayer",
     title: "Gas Abstraction",
-    body: "Sponsored transactions on any supported EVM chain.",
+    body: "Remove the need for holding native gas tokens in your wallet, exchange, or agent.",
   },
   {
     id: "platform",
     href: "/solutions/devplatform",
     title: "Dev Platform",
-    body: "Server wallets and contract endpoints on demand.",
+    body: "Build custom, event-driven blockchain solutions with API-driven server keys.",
   },
 ];
 
