@@ -36,7 +36,6 @@ const STATIC_ROUTES: Array<{
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/solutions/gas-relayer", changeFrequency: "weekly", priority: 0.9 },
   { path: "/solutions/devplatform", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/solutions/conduit", changeFrequency: "weekly", priority: 0.9 },
   {
     path: "/solutions/1shot-wallet",
     changeFrequency: "weekly",

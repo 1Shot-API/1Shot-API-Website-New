@@ -10,6 +10,10 @@ import { FinalCta } from "./components/FinalCta";
 import { Footer } from "./components/Footer";
 import { JsonLd } from "./components/JsonLd";
 import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+} from "./lib/markdown/home-page-content";
+import {
   SITE_NAME,
   SITE_URL,
   SOCIAL_LINK_PREVIEW,
@@ -18,10 +22,6 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "./lib/site";
-
-const HOME_TITLE = "1Shot API — Web3 Infrastructure for Wallets and Agents";
-const HOME_DESCRIPTION =
-  "Ship embedded wallet experiences and gas abstraction with no API keys, no MAU fees and no per-user op metering.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },

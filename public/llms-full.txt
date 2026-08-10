@@ -39,9 +39,6 @@ Primary themes:
 - https://www.1shotapi.com/solutions/devplatform
   - Developer platform workflow and integration path.
 
-- https://www.1shotapi.com/solutions/conduit
-  - Additional product solution context.
-
 - https://www.1shotapi.com/blog
   - Blog index with product updates and technical notes.
 

@@ -1,9 +1,10 @@
-import { absoluteUrl } from "../../../../lib/site";
 import {
   WALLET_DESCRIPTION,
   WALLET_FAQ,
   WALLET_TITLE,
 } from "../../../../solutions/1shot-wallet/wallet-page-seo";
+import { markdownHead, markdownResponse } from "../../../../lib/markdown-response";
+import { absoluteUrl } from "../../../../lib/site";
 
 function buildMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
@@ -155,27 +156,10 @@ ${faqBlock}
 `;
 }
 
-function createMarkdownHeaders(markdown: string): HeadersInit {
-  return {
-    "Content-Type": "text/markdown; charset=utf-8",
-    "x-markdown-tokens": String(Math.ceil(markdown.length / 4)),
-    "Cache-Control": "public, max-age=0, s-maxage=3600, must-revalidate",
-    Vary: "Accept",
-  };
-}
-
 export async function GET(): Promise<Response> {
-  const markdown = buildMarkdown();
-  return new Response(markdown, {
-    status: 200,
-    headers: createMarkdownHeaders(markdown),
-  });
+  return markdownResponse(buildMarkdown());
 }
 
 export async function HEAD(): Promise<Response> {
-  const markdown = buildMarkdown();
-  return new Response(null, {
-    status: 200,
-    headers: createMarkdownHeaders(markdown),
-  });
+  return markdownHead(buildMarkdown());
 }

@@ -15,11 +15,29 @@ import {
   NetworkFeeCard,
 } from "../../components/HeroCards";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
+import {
+  GAS_RELAYER_COMPAT_HEADING,
+  GAS_RELAYER_COMPAT_BODY,
+  GAS_RELAYER_COMPAT_WALLETS,
+  GAS_RELAYER_DESCRIPTION,
+  GAS_RELAYER_FLOW_BODY,
+  GAS_RELAYER_FLOW_BULLETS,
+  GAS_RELAYER_FLOW_HEADING,
+  GAS_RELAYER_HERO_SUBCOPY,
+  GAS_RELAYER_PILLARS_HEADING,
+  GAS_RELAYER_PILLARS_SUBCOPY,
+  GAS_RELAYER_PRICING_BODY,
+  GAS_RELAYER_PRICING_HEADING,
+  GAS_RELAYER_STABLECOIN_BODY,
+  GAS_RELAYER_STABLECOIN_BULLETS,
+  GAS_RELAYER_STABLECOIN_HEADING,
+  GAS_RELAYER_TITLE,
+  RELAYER_PILLARS,
+} from "./gas-relayer-page-content";
 
 const PATH = "/solutions/gas-relayer";
-const TITLE = "1Shot API | Permissionless Gas Abstraction Relayer";
-const DESCRIPTION =
-  "Permissionless gas abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet with no business account and no SDK integration.";
+const TITLE = GAS_RELAYER_TITLE;
+const DESCRIPTION = GAS_RELAYER_DESCRIPTION;
 const RELAYER_OG_IMAGE = "/images/preview/1Shot Relayer Link Preview.png";
 const RELAYER_OG_IMAGE_WIDTH = 1280;
 const RELAYER_OG_IMAGE_HEIGHT = 720;
@@ -145,8 +163,7 @@ function HeroSection() {
               .
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl min-w-0 [overflow-wrap:anywhere]">
-              No API keys, no sdk, no paymasters, and no business signup. Fully
-              permissionless and 100% non-custodial. Agent ready out-of-the-box.
+              {GAS_RELAYER_HERO_SUBCOPY}
             </p>
             <div className="mb-10 flex flex-wrap gap-3">
               <Link
@@ -279,29 +296,6 @@ function HeroRelayerFlowCard() {
 }
 
 /* ----------------------------- Pillars ----------------------------- */
-
-const RELAYER_PILLARS = [
-  {
-    id: "no-sdk",
-    title: "No API keys, no SDK",
-    body: "Just point your app at relayer.1shotapi.com/relayers. No sdks, no paymasters, and no vendor sign-up - just enterprise-grade gas abstraction.",
-  },
-  {
-    id: "upgrade-transact",
-    title: "Upgrade + transact in one action",
-    body: "Upgrade any EOA into an EIP-7702 smart account and execute a gas-abstracted transaction in the same atomic call.",
-  },
-  {
-    id: "sponsor",
-    title: "Sponsor exactly what matters",
-    body: "Perform 7702 upgrades, token transfers, or DeFi trades — sponsor your users or let them pay in stablecoins they already hold.",
-  },
-  {
-    id: "non-custodial",
-    title: "Non-custodial by design",
-    body: "EIP-7710 delegations are sophistcated user intents bound by scope, amount, expiry and outcome conditions. Users stay in full control of their keys and assets; you only ever see what they explicitly delegate.",
-  },
-] as const;
 
 function PillarVisual({
   id,
@@ -457,13 +451,10 @@ function PillarsSection() {
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
-            The simplest path from &ldquo;user has no ETH&rdquo; to
-            &ldquo;transaction confirmed&rdquo;
+            {GAS_RELAYER_PILLARS_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Permissionless gas abstraction and intent execution built around
-            wallet standards that are already shipping — EIP-7702, EIP-7710, and
-            EIP-7715 — with the operational rigor to run in production.
+            {GAS_RELAYER_PILLARS_SUBCOPY}
           </p>
         </div>
 
@@ -503,21 +494,13 @@ function VisualSection() {
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="order-2 lg:order-1">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
-            The account abstraction endgame.
+            {GAS_RELAYER_FLOW_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
-            Save your team and your users money by upgrading to a smart account
-            with EIP-7702. Your user grants an EIP-7710 permission scoped to
-            your app from an EIP-7715 enabled wallet. Give the signed permission
-            context to an agent and it can execute transactions on behalf of the
-            user.
+            {GAS_RELAYER_FLOW_BODY}
           </p>
           <ul className="space-y-3 list-disc pl-5 marker:text-[#239aaa]">
-            {[
-              "Save up to 50% on gas costs compared to EIP-4337",
-              "No prefunding - pay only when a transaction is confirmed",
-              "Callable from any agentic environment with a simple POST request",
-            ].map((t) => (
+            {GAS_RELAYER_FLOW_BULLETS.map((t) => (
               <li
                 key={t}
                 className="text-slate-700 text-sm md:text-base leading-relaxed pl-1"
@@ -547,21 +530,13 @@ function CrossNetworkStablecoinSection() {
         </div>
         <div className="order-1 lg:order-2">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
-            Let users pay for transactions in stablecoins they already have
+            {GAS_RELAYER_STABLECOIN_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
-            Your users pick the token they want to pay with — USDC, USDT, USDG,
-            etc. We bridge, swap, and settle the gas fee under the hood, even
-            when the transaction is executing on a different network than the
-            payment token sits on.
+            {GAS_RELAYER_STABLECOIN_BODY}
           </p>
           <ul className="space-y-3 list-disc pl-5 marker:text-[#239aaa]">
-            {[
-              "Users never need native gas on the destination chain",
-              "Transparent fee quote shown in the currency they\u2019re paying with",
-              "Sub 200ms response time for fee quotes and transaction sumbission",
-              "SLAs available for high-volume integrations",
-            ].map((t) => (
+            {GAS_RELAYER_STABLECOIN_BULLETS.map((t) => (
               <li
                 key={t}
                 className="text-slate-700 text-sm md:text-base leading-relaxed pl-1"
@@ -584,14 +559,10 @@ function PricingSection() {
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
-            Transparent relayer pricing with no surprises
+            {GAS_RELAYER_PRICING_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-            Many providers tax growth with MAU-based pricing, charging you for
-            users even when they do not transact. 1Shot only charges when a
-            transaction is confirmed: flat $0.01 gas fee for any transaction
-            payload under $0.01, and a 20% gas premium when the gas fee is over
-            $0.01. No other charges or hidden fees.
+            {GAS_RELAYER_PRICING_BODY}
           </p>
         </div>
 
@@ -626,69 +597,57 @@ function PricingSection() {
 }
 
 function CompatibilitySection() {
-  const wallets: {
-    name: string;
-    tag: string;
-    logo?: string;
-    icon?: string;
-    iconBg?: string;
-    href?: string;
-  }[] = [
-    {
-      name: "OKX Wallet",
-      tag: "Smart account standard",
+  const walletLogos: Record<
+    string,
+    { logo: string; iconBg?: string }
+  > = {
+    "OKX Wallet": {
       logo: "/images/logos/wallets/okx-logo.svg",
       iconBg: "#9aed2c",
     },
-    {
-      name: "MetaMask",
-      tag: "EIP-7710 smart accounts",
+    MetaMask: {
       logo: "/images/logos/wallets/metamask.svg",
-      href: "https://eips.ethereum.org/EIPS/eip-7710",
     },
-  ];
+  };
 
   return (
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
-            Compatible with industry tested smart account wallets
+            {GAS_RELAYER_COMPAT_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Built on open standards. Contact us at info@1shotapi.com about
-            adding your wallet standard to the relayer.
+            {GAS_RELAYER_COMPAT_BODY}
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">
-          {wallets.map((w) => {
+          {GAS_RELAYER_COMPAT_WALLETS.map((w) => {
+            const branding = walletLogos[w.name];
             const content = (
               <>
                 <div
                   className={
-                    w.iconBg
+                    branding.iconBg
                       ? "w-12 h-12 rounded-xl border border-black/10 flex items-center justify-center shrink-0 overflow-hidden"
                       : "w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden"
                   }
-                  style={w.iconBg ? { backgroundColor: w.iconBg } : undefined}
+                  style={
+                    branding.iconBg
+                      ? { backgroundColor: branding.iconBg }
+                      : undefined
+                  }
                 >
-                  {w.logo ? (
-                    <img
-                      src={w.logo}
-                      alt={`${w.name} logo`}
-                      width={32}
-                      height={32}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-8 h-8 object-contain"
-                    />
-                  ) : (
-                    <Icon
-                      name={w.icon ?? "account_balance_wallet"}
-                      className="text-[#1d7f8d] text-[24px]"
-                    />
-                  )}
+                  <img
+                    src={branding.logo}
+                    alt={`${w.name} logo`}
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-8 h-8 object-contain"
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="font-headline text-base font-semibold text-slate-900">

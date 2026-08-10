@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
@@ -16,11 +15,29 @@ import {
 } from "../../lib/site";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
 import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
+import {
+  DEVPLATFORM_CTA_HEADING,
+  DEVPLATFORM_CTA_SUBCOPY,
+  DEVPLATFORM_DESCRIPTION,
+  DEVPLATFORM_HERO_SUBCOPY,
+  DEVPLATFORM_PILLARS,
+  DEVPLATFORM_PILLARS_HEADING,
+  DEVPLATFORM_PILLARS_SUBCOPY,
+  DEVPLATFORM_PRICING_HEADING,
+  DEVPLATFORM_PRICING_SUBCOPY,
+  DEVPLATFORM_PRICING_TIERS,
+  DEVPLATFORM_TITLE,
+  DEVPLATFORM_TX_BODY,
+  DEVPLATFORM_TX_BULLETS,
+  DEVPLATFORM_TX_HEADING,
+  DEVPLATFORM_WALLETS_BODY,
+  DEVPLATFORM_WALLETS_BULLETS,
+  DEVPLATFORM_WALLETS_HEADING,
+} from "./devplatform-page-content";
 
 const PATH = "/solutions/devplatform";
-const TITLE = "1Shot API | Self-service Web3 Platform";
-const DESCRIPTION =
-  "Institutional-grade server wallets, prebuilt smart-contract skills, a unified transaction dashboard, and real-time webhooks — all in one developer platform.";
+const TITLE = DEVPLATFORM_TITLE;
+const DESCRIPTION = DEVPLATFORM_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -126,9 +143,7 @@ function HeroSection() {
             — without the boilerplate.
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed">
-            Server wallets, prebuilt contract skills, a unified transaction
-            dashboard, and real-time webhooks. The full stack for teams building
-            agents, neobanks, and money flows on EVM.
+            {DEVPLATFORM_HERO_SUBCOPY}
           </p>
         </div>
 
@@ -216,58 +231,19 @@ function HeroSection() {
 /* ------------------------------ Pillars ------------------------------ */
 
 function PillarsSection() {
-  const pillars: { title: string; body: ReactNode }[] = [
-    {
-      title: "Import verified contracts or bring your own",
-      body: (
-        <>
-          Pull from the{" "}
-          <Link
-            href="/1shotprompts"
-            className="font-semibold text-[#239aaa] hover:underline"
-          >
-            1Shot Prompts
-          </Link>{" "}
-          library of pre-verified smart contracts, or generate endpoints for any
-          custom, unverified contract with or without an ABI.
-        </>
-      ),
-    },
-    {
-      title: "Unlimited team members",
-      body: "Invite your whole org at no extra cost. Role-based access, per-project permissions, and SSO-friendly auth out of the box.",
-    },
-    {
-      title: "Unified transaction history dashboard",
-      body: "Every API-driven tx across every chain in one view — status, gas, counterparties, and calldata. Export full transaction history.",
-    },
-    {
-      title: "Webhook events for real-time status",
-      body: "Subscribe to confirmations, failures, and mempool events. Signed payloads, automatic retries, and per-project delivery logs.",
-    },
-    {
-      title: "Most popular EVM chains supported",
-      body: "Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche, Linea, and more — with consistent APIs across every network.",
-    },
-    {
-      title: "Private x402 Facilitator",
-      body: "Facilitate x402 payments in any compatible token from relayer wallets you control with the fastest settlement times available.",
-    },
-  ];
   return (
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
-            A complete backend for any Web3 product
+            {DEVPLATFORM_PILLARS_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Batteries-included infrastructure so your team can focus on product
-            instead of plumbing.
+            {DEVPLATFORM_PILLARS_SUBCOPY}
           </p>
         </div>
         <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
-          {pillars.map((p) => (
+          {DEVPLATFORM_PILLARS.map((p) => (
             <article
               key={p.title}
               className="rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 py-7 sm:px-8 sm:py-8"
@@ -276,7 +252,22 @@ function PillarsSection() {
                 {p.title}
               </h3>
               <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed max-w-md">
-                {p.body}
+                {"promptsLink" in p && p.promptsLink ? (
+                  <>
+                    Pull from the{" "}
+                    <Link
+                      href="/1shotprompts"
+                      className="font-semibold text-[#239aaa] hover:underline"
+                    >
+                      1Shot Prompts
+                    </Link>{" "}
+                    library of pre-verified smart contracts, or generate
+                    endpoints for any custom, unverified contract with or
+                    without an ABI.
+                  </>
+                ) : (
+                  p.body
+                )}
               </p>
             </article>
           ))}
@@ -294,20 +285,13 @@ function WalletsMockSection() {
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="order-2 lg:order-1">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
-            Institutional-grade signing, managed for you
+            {DEVPLATFORM_WALLETS_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
-            Programmatic signing wallets across every supported chain, with
-            real-time balance tracking, role-scoped access, and keys secured in
-            Google KMS. Provision a wallet in seconds — no HSM operator
-            required.
+            {DEVPLATFORM_WALLETS_BODY}
           </p>
           <ul className="grid gap-3">
-            {[
-              "Per-project spending limits and approvers",
-              "Balance & asset-distribution analytics out of the box",
-              "Unlimited team members across your organization",
-            ].map((t) => (
+            {DEVPLATFORM_WALLETS_BULLETS.map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
                   <Icon name="check" className="text-[14px]" />
@@ -473,21 +457,13 @@ function TransactionsMockSection() {
         </div>
         <div>
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
-            Every API-driven tx, in one timeline
+            {DEVPLATFORM_TX_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
-            Drop into any environment and see throughput, success rate, and
-            average gas at a glance. Drill into a single transaction for full
-            metadata — block, gas limit, program interaction, and re-runnable
-            calldata.
+            {DEVPLATFORM_TX_BODY}
           </p>
           <ul className="grid gap-3">
-            {[
-              "Filter by status (success / pending / failed) or advanced rules",
-              "Attach semantically searchable memo fields to transactions for auditing and debugging",
-              "Signed webhook events for real-time confirmations and failures",
-              "Export history for finance and compliance workflows",
-            ].map((t) => (
+            {DEVPLATFORM_TX_BULLETS.map((t) => (
               <li key={t} className="flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-cyan-50 text-[#239aaa] flex items-center justify-center shrink-0 mt-0.5">
                   <Icon name="check" className="text-[14px]" />
@@ -671,74 +647,20 @@ function TxRow({
 /* ------------------------------ Pricing ------------------------------ */
 
 function PricingSection() {
-  const tiers: {
-    name: string;
-    price: string;
-    priceSuffix?: string;
-    tagline: string;
-    quota: string;
-    cta: string;
-    href: string;
-    highlighted?: boolean;
-    external?: boolean;
-  }[] = [
-    {
-      name: "Free",
-      price: "$0",
-      priceSuffix: "/mo",
-      tagline: "For experimenting and small projects",
-      quota: "100 reads & writes / month",
-      cta: "Start free",
-      href: "https://app.1shotapi.com",
-      external: true,
-    },
-    {
-      name: "Basic",
-      price: "$25",
-      priceSuffix: "/mo",
-      tagline: "For small teams shipping to production",
-      quota: "10,000 reads & writes / month",
-      cta: "Choose Basic",
-      href: "https://app.1shotapi.com",
-      external: true,
-    },
-    {
-      name: "Pro",
-      price: "$50",
-      priceSuffix: "/mo",
-      tagline: "For larger projects with real volume",
-      quota: "50,000 reads & writes / month",
-      cta: "Choose Pro",
-      href: "https://app.1shotapi.com",
-      highlighted: true,
-      external: true,
-    },
-    {
-      name: "Enterprise",
-      price: "Custom",
-      tagline: "Dedicated infra, SLAs, and white-glove support",
-      quota: "Unlimited volume & custom integrations",
-      cta: "Contact sales",
-      href: "mailto:sales@1shotapi.com",
-    },
-  ];
-
   return (
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white border-t border-slate-100">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
-            Simple, predictable pricing that scales with you
+            {DEVPLATFORM_PRICING_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Start free and upgrade when you need more throughput. Every plan
-            includes unlimited team members, every supported chain, and every
-            core feature.
+            {DEVPLATFORM_PRICING_SUBCOPY}
           </p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {tiers.map((t) => (
+          {DEVPLATFORM_PRICING_TIERS.map((t) => (
             <div
               key={t.name}
               className={`relative flex flex-col rounded-2xl border p-6 transition-colors ${
@@ -816,11 +738,10 @@ function CtaSection() {
           Start free
         </div>
         <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
-          Get started in under a minute.
+          {DEVPLATFORM_CTA_HEADING}
         </h2>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
-          Sign in, spin up a server wallet, import a contract skill, and start
-          sending real transactions — no call with sales required.
+          {DEVPLATFORM_CTA_SUBCOPY}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a

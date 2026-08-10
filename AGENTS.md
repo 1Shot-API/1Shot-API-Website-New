@@ -52,6 +52,15 @@ Production domain: `https://www.1shotapi.com` (override with `NEXT_PUBLIC_SITE_U
 - New solution/marketing routes: add `app/.../page.tsx` with proper `metadata` / JSON-LD where siblings do.
 - Cloudflare bindings: `import { env } from "cloudflare:workers"` in server code only.
 
+### Markdown / HTML alignment
+
+Routes listed in `proxy.ts` `MARKDOWN_REWRITES` (and the `/1shotprompts` prefix) serve agent-readable markdown when the client sends `Accept: text/markdown`. **Markdown and HTML must stay aligned.**
+
+- **Single source of truth:** put shared copy in `app/lib/markdown/*-content.ts`, `*-page-seo.ts`, or `app/lib/blog/*-markdown.ts` — not duplicated in `app/api/markdown/**/route.ts`.
+- **When changing marketing copy:** update the shared module first; verify with `curl -H 'Accept: text/markdown' <url>` against the browser page.
+- **1shotprompts:** markdown is generated dynamically from live prompt API data (`app/lib/prompts-markdown.ts`) — no static sync step.
+- **Docs (`/docs/*`):** HTML-only today; not subject to markdown sync until explicitly added to `proxy.ts` `MARKDOWN_REWRITES`. If docs markdown is added later, register paths in `proxy.ts` and add `app/api/markdown/docs/...` builders sourced from `app/docs/docs-content.ts`.
+
 ## SEO & discoverability checklist
 
 **When adding, renaming, or removing public routes, update all of the following that apply.** Missing updates are the most common source of SEO regressions.

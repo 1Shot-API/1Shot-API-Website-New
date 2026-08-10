@@ -10,17 +10,16 @@ const RAW_SITE_URL =
 export const SITE_URL = RAW_SITE_URL.replace(/\/$/, "");
 
 export const SITE_NAME = "1Shot API";
-export const SITE_TAGLINE = "Smart Tools for Smart Money";
+export const SITE_TAGLINE = "Embed Money, Not Middlemen";
 export const SITE_DESCRIPTION =
-  "The ultimate high-performance API for autonomous agents and intelligent wallets. Build institutional-grade Web3 products in a single shot.";
+  "Embed wallets and stablecoins in your app — no custodians, paymasters, or MAU fees. Permissionless embedded wallets, gas abstraction, and Web3 APIs from 1Shot.";
 
 // 1200x630 Open Graph image. SVG is rendered by Open Graph consumers (Facebook,
 // LinkedIn, Slack, Discord, iMessage). Twitter requires PNG/JPEG for large
 // cards; drop a `public/og/default.png` alongside this and update the path
 // here if you want perfect Twitter previews.
 export const DEFAULT_OG_IMAGE = "/og/default.svg";
-export const DEFAULT_OG_IMAGE_ALT =
-  "1Shot API — Smart Tools for Smart Money";
+export const DEFAULT_OG_IMAGE_ALT = `${SITE_NAME} — ${SITE_TAGLINE}`;
 
 /** Default PNG for Open Graph / Twitter (home, `/solutions/*`, etc.). */
 export const SOCIAL_LINK_PREVIEW = "/images/preview/Default-preview.png";
