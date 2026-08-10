@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
+import { TraditionalEmbeddedWalletDiagram } from "../../components/TraditionalEmbeddedWalletDiagram";
 import { JsonLd } from "../../components/JsonLd";
 import {
   SITE_NAME,
@@ -258,15 +259,13 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 How Most Embedded Wallets Work
               </h2>
+              <TraditionalEmbeddedWalletDiagram />
               <p>
                 Most established embedded-wallet providers use a similar
-                architecture.
-              </p>
-              <p>
-                The provider stores or manages the wallet&apos;s cryptographic
-                keys using a trusted platform module, or TPM, infrastructure or
-                multi-party computation, or MPC. This infrastructure is usually
-                hosted by a large cloud provider.
+                architecture. The provider stores or manages the wallet&apos;s
+                cryptographic keys using a trusted platform module, or TPM,
+                infrastructure or multi-party computation, or MPC. This
+                infrastructure is usually hosted by a large cloud provider.
               </p>
               <p>
                 The business integrates the wallet provider&apos;s APIs into
