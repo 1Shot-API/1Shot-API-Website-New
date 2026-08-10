@@ -1,9 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import {
+  HOME_HERO_HEADLINE,
+  HOME_HERO_SUBCOPY,
+} from "../lib/markdown/home-page-content";
 import { openSolutionsMenu } from "../lib/solutions-menu";
 import { EmbeddedWalletHero } from "../solutions/1shot-wallet/EmbeddedWalletHero";
 import { WalletHeroStage } from "./WalletHeroStage";
+
+const [heroLine1, heroLine2] = (() => {
+  const commaIndex = HOME_HERO_HEADLINE.indexOf(", ");
+  if (commaIndex === -1) {
+    return [HOME_HERO_HEADLINE, ""];
+  }
+  return [
+    `${HOME_HERO_HEADLINE.slice(0, commaIndex + 1)}`,
+    HOME_HERO_HEADLINE.slice(commaIndex + 2),
+  ];
+})();
 
 export function Hero() {
   return (
@@ -12,13 +27,16 @@ export function Hero() {
         <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
           <div className="z-10">
             <h1 className="text-6xl md:text-7xl font-semibold leading-[1.05] text-slate-900 mb-8 font-headline">
-              Embed Money, <br />
-              <span className="text-gradient">Not Middlemen</span>
+              {heroLine1}
+              {heroLine2 ? (
+                <>
+                  <br />
+                  <span className="text-gradient">{heroLine2}</span>
+                </>
+              ) : null}
             </h1>
             <p className="text-lg text-slate-600 max-w-lg mb-12 leading-relaxed font-body">
-              The enterprise stack for programmable assets - let your users
-              hold and transact in crypto, stablecoins and RWAs without
-              custodians, paymasters or platform rent.
+              {HOME_HERO_SUBCOPY}
             </p>
             <div className="flex flex-wrap gap-5">
               <button

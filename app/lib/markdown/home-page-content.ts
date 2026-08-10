@@ -1,10 +1,10 @@
-import { absoluteUrl } from "../site";
+import { absoluteUrl, SITE_DESCRIPTION, SITE_TAGLINE } from "../site";
 
-export const HOME_TITLE = "1Shot API — Web3 Infrastructure for Wallets and Agents";
-export const HOME_DESCRIPTION =
-  "Ship embedded wallet experiences and gas abstraction with no API keys, no MAU fees and no per-user op metering.";
+export const HOME_TITLE =
+  "1Shot API — Embedded Wallets & Stablecoins Without the Middlemen";
+export const HOME_DESCRIPTION = SITE_DESCRIPTION;
 
-export const HOME_HERO_HEADLINE = "Embed Money, Not Middlemen";
+export const HOME_HERO_HEADLINE = SITE_TAGLINE;
 export const HOME_HERO_SUBCOPY =
   "The enterprise stack for programmable assets - let your users hold and transact in crypto, stablecoins and RWAs without custodians, paymasters or platform rent.";
 
