@@ -74,9 +74,18 @@ Different types of wallets serve different purposes. Consumer embedded wallets a
 
 ## How Most Embedded Wallets Work
 
-Most established embedded-wallet providers use a similar architecture.
+**Traditional architecture (control flow):**
 
-The provider stores or manages the wallet's cryptographic keys using a trusted platform module, or TPM, infrastructure or multi-party computation, or MPC. This infrastructure is usually hosted by a large cloud provider.
+1. User → your frontend: login / authenticate
+2. Your backend → frontend: serves app & embedded wallet
+3. Your backend → wallet vendor: forward auth tokens & signature request
+4. Wallet vendor → cloud TPM/MPC/PKI: request signing
+
+**Where keys live:** vendor-managed cloud infrastructure (TPM, MPC, or PKI) — not on the user's device.
+
+Users authenticate in your app via the embedded wallet provider's SSO. Signing requests are relayed to cloud signing infrastructure based on the user's scope.
+
+Most established embedded-wallet providers use a similar architecture. The provider stores or manages the wallet's cryptographic keys using a trusted platform module, or TPM, infrastructure or multi-party computation, or MPC. This infrastructure is usually hosted by a large cloud provider.
 
 The business integrates the wallet provider's APIs into its product. When an authenticated customer requests a transaction, the application sends that request to the wallet provider. The provider then uses its key infrastructure to authorize and sign the blockchain transaction.
 
