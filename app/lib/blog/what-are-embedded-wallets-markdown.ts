@@ -111,13 +111,15 @@ The key questions are therefore not simply whether an embedded wallet is called 
 
 ## A Permissionless Embedded Wallet
 
-| | Traditional embedded wallet | Permissionless embedded wallet |
-| --- | --- | --- |
-| Key storage | Provider TPM/MPC cloud | User device (passkey / HSM) |
-| Portability | Per-app wallet silo | Cross-app identity |
-| Provider dependency | High | Low |
-| Works outside host app | No | Yes |
-| Integration | API keys, vendor contract, per-wallet fees | iframe embed, no subscription required |
+**Permissionless architecture (nested browser origins):**
+
+1. \`https://example.com\` — your app's frontend (Host Layer). Receives addresses and signatures only, never key material.
+2. \`https://wallet.1shotapi.com\` — wallet interface (Branding Layer), embedded in your app. UI/UX presentation and the EIP-1193 signing interface.
+3. \`https://wallet.1shotapi.com/signer\` — signing core (Signing Layer), embedded in the wallet interface. Pure JavaScript cryptographic signing and WebAuthn ceremonies.
+
+**Where keys live:** derived from the user's passkey inside the signing layer on the user's own device. No outer layer can reach them.
+
+Permissionless embedded wallets are enabled by the Webauthn PRF extension now supported by all major desktop and mobile browsers. Iframe and content security policy settings protect the keys from XSS when invoked.
 
 1Shot takes a radically different approach to the embedded wallet product category. 1Shot separates the user's keys from the wallet service provider. Keys are controlled by the user and exist client-side in their device's hardware security module rather than as an account inside a proprietary wallet platform. This is possible thanks to the recent widespread adoption of the [WebAuthn PRF extension](${prfExplainer}) for passkeys. Passkeys provide a familiar login experience without requiring seed phrases or separate wallet software while enabling full self-custody on any blockchain network. The wallet UI/UX is served as a simple, customizable iframe that can be embedded as-is in any web application without the need for API keys or business subscriptions.
 
@@ -126,6 +128,14 @@ As a result, an outage, account suspension, or shutdown of the wallet provider d
 Programmable permissions preserve the convenience and safety of an embedded experience. Users can authorize an application or agent to perform narrowly defined actions, with limits on assets, counterparties, transaction amounts, frequency, and duration. The application receives only the authority it needs, rather than control over the wallet itself.
 
 ## The Consumer Wallet Endgame
+
+| | Traditional embedded wallet | Permissionless embedded wallet |
+| --- | --- | --- |
+| Key storage | Provider TPM/MPC cloud | User device (passkey / HSM) |
+| Portability | Per-app wallet silo | Cross-app identity |
+| Provider dependency | High | Low |
+| Works outside host app | No | Yes |
+| Integration | API keys, vendor contract, per-wallet fees | iframe embed, no subscription required |
 
 1Shot preserves the simplicity and utility of an embedded wallet while replacing dependence on a centralized key provider with open, permissionless, value-aligned infrastructure. Businesses still receive the seamless user experience that makes embedded wallets useful, while users retain control, portability, and a path to recovery that does not depend on one wallet company remaining online. This closes the gap between the convenience of embedded wallets and the permissionless architecture that gives blockchain technology its value. You can add an embedded wallet to your app in a few minutes with the [1Shot embedded wallet quickstart](${quickstart}).
 
