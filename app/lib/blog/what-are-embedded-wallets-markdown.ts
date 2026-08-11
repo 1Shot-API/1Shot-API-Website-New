@@ -42,6 +42,7 @@ export function buildWhatAreEmbeddedWalletsMarkdown(): string {
   const wallet = absoluteUrl("/solutions/1shot-wallet");
   const quickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
   const alternatives = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
+  const onboarding = absoluteUrl("/blog/stablecoin-onboarding-conversion");
   const prfExplainer =
     "https://bitwarden.com/blog/prf-webauthn-and-its-role-in-passkeys/";
 
@@ -64,7 +65,7 @@ An embedded wallet is a blockchain wallet built directly into a web or mobile ap
 
 More and more businesses are starting to accept stablecoin payments. Stablecoins allow them to receive payments from customers around the world, settle transactions quickly, and avoid some of the cost and complexity of traditional payment systems.
 
-But customers need a blockchain wallet to receive, hold, or spend stablecoins. Requiring them to leave the business's application, download separate software, create a wallet, and learn how to use it creates substantial friction. As a result, many customers will abandon the process before completing a transaction.
+But customers need a blockchain wallet to receive, hold, or spend stablecoins. Requiring them to leave the business's application, download separate software, create a wallet, and learn how to use it creates substantial friction. As a result, many customers will [abandon the process before completing a transaction](${onboarding}).
 
 An embedded wallet solves this problem by building the wallet directly into the business's web or mobile application. Customers can receive and use stablecoins without downloading separate software or dealing with recovery phrases, blockchain addresses, and other unfamiliar concepts.
 
@@ -148,6 +149,7 @@ ${faqBlock}
 - [Explore the 1Shot Wallet](${wallet})
 - [Passkey wallet quickstart](${quickstart})
 - [Embedded wallet alternatives analysis](${alternatives})
+- [Why stablecoin onboarding loses most users](${onboarding})
 
 Canonical: ${page}
 `;

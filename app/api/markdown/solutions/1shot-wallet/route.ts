@@ -13,6 +13,7 @@ function buildMarkdown(): string {
   const playground = absoluteUrl("/playground");
   const blogExplainer = absoluteUrl("/blog/what-are-embedded-wallets");
   const blogAlternatives = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
+  const blogOnboarding = absoluteUrl("/blog/stablecoin-onboarding-conversion");
   const home = absoluteUrl("/");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
   const agentSkills = absoluteUrl("/.well-known/agent-skills/index.json");
@@ -150,6 +151,7 @@ ${faqBlock}
 - [Home](${home})
 - [What are embedded wallets?](${blogExplainer})
 - [Embedded wallet alternatives blog](${blogAlternatives})
+- [Why stablecoin onboarding loses most users](${blogOnboarding})
 - [Pair with the gas relayer](${gasRelayer})
 - [Agent Skills Index](${agentSkills})
 - [API Catalog (Linkset)](${apiCatalog})
