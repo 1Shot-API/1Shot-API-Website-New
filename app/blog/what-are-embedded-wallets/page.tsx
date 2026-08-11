@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { TraditionalEmbeddedWalletDiagram } from "../../components/TraditionalEmbeddedWalletDiagram";
+import { PermissionlessWalletDiagram } from "../../components/PermissionlessWalletDiagram";
 import { JsonLd } from "../../components/JsonLd";
 import {
   SITE_NAME,
@@ -342,6 +343,52 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 A Permissionless Embedded Wallet
               </h2>
+              <PermissionlessWalletDiagram />
+              <p>
+                1Shot takes a radically different approach to the embedded
+                wallet product category. 1Shot separates the user&apos;s keys from
+                the wallet service provider. Keys are controlled by the user and
+                exist client-side in their device&apos;s hardware security module
+                rather than as an account inside a proprietary wallet platform.
+                This is possible thanks to the recent widespread adoption of the{" "}
+                <a
+                  href="https://bitwarden.com/blog/prf-webauthn-and-its-role-in-passkeys/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  WebAuthn PRF extension
+                </a>{" "}
+                for passkeys. Passkeys provide a familiar login experience
+                without requiring seed phrases or separate wallet software while
+                enabling full self-custody on any blockchain network. The wallet
+                UI/UX is served as a simple, customizable iframe that can be
+                embedded as-is in any web application without the need for API
+                keys or business subscriptions.
+              </p>
+              <p>
+                As a result, an outage, account suspension, or shutdown of the
+                wallet provider does not strand the user&apos;s assets. The keys
+                continue to exist on the user&apos;s device, and the user can
+                recover control and access it through another compatible
+                interface. This gives businesses the convenience of an embedded
+                wallet without making continued access dependent on a single
+                provider&apos;s infrastructure.
+              </p>
+              <p>
+                Programmable permissions preserve the convenience and safety of
+                an embedded experience. Users can authorize an application or
+                agent to perform narrowly defined actions, with limits on assets,
+                counterparties, transaction amounts, frequency, and duration. The
+                application receives only the authority it needs, rather than
+                control over the wallet itself.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                The Consumer Wallet Endgame
+              </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
                 <table className="min-w-full text-sm text-left">
                   <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
@@ -426,51 +473,6 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
                   </tbody>
                 </table>
               </div>
-              <p>
-                1Shot takes a radically different approach to the embedded
-                wallet product category. 1Shot separates the user&apos;s keys from
-                the wallet service provider. Keys are controlled by the user and
-                exist client-side in their device&apos;s hardware security module
-                rather than as an account inside a proprietary wallet platform.
-                This is possible thanks to the recent widespread adoption of the{" "}
-                <a
-                  href="https://bitwarden.com/blog/prf-webauthn-and-its-role-in-passkeys/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
-                >
-                  WebAuthn PRF extension
-                </a>{" "}
-                for passkeys. Passkeys provide a familiar login experience
-                without requiring seed phrases or separate wallet software while
-                enabling full self-custody on any blockchain network. The wallet
-                UI/UX is served as a simple, customizable iframe that can be
-                embedded as-is in any web application without the need for API
-                keys or business subscriptions.
-              </p>
-              <p>
-                As a result, an outage, account suspension, or shutdown of the
-                wallet provider does not strand the user&apos;s assets. The keys
-                continue to exist on the user&apos;s device, and the user can
-                recover control and access it through another compatible
-                interface. This gives businesses the convenience of an embedded
-                wallet without making continued access dependent on a single
-                provider&apos;s infrastructure.
-              </p>
-              <p>
-                Programmable permissions preserve the convenience and safety of
-                an embedded experience. Users can authorize an application or
-                agent to perform narrowly defined actions, with limits on assets,
-                counterparties, transaction amounts, frequency, and duration. The
-                application receives only the authority it needs, rather than
-                control over the wallet itself.
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="font-headline text-xl font-semibold text-slate-900">
-                The Consumer Wallet Endgame
-              </h2>
               <p>
                 1Shot preserves the simplicity and utility of an embedded wallet
                 while replacing dependence on a centralized key provider with

@@ -56,8 +56,8 @@ export const HOME_FEATURES = [
     body: "Native EIP-7702 and EIP-7710 support for gasless transactions and delegated transaction execution. Built-in permission context storage.",
   },
   {
-    title: "Smart Contract Skills",
-    body: "Curated prompts allow agentic coding tools to build with smart contracts across a variety of blockchains while minimizing token usage and guessing solutions.",
+    title: "0 Fee On-Ramping",
+    body: "Let your users on-ramp from fiat to USDC with 0 fees via Circle. Built directly into the 1Shot embedded wallet, no separate developer account needed. (Coming soon)",
   },
   {
     title: "Built-in MEV Protection",

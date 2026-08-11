@@ -11,6 +11,7 @@ type Feature = {
   title: string;
   body: string;
   wide?: boolean;
+  comingSoon?: boolean;
 };
 
 const features: Feature[] = [
@@ -21,9 +22,10 @@ const features: Feature[] = [
   },
   {
     id: "smart-contract-skills",
-    title: "Smart Contract Skills",
-    body: "Curated prompts allow agentic coding tools to build with smart contracts across a variety of blockchains while minimizing token usage and guessing solutions.",
+    title: "0 Fee On-Ramping",
+    body: "Let your users on-ramp from fiat to USDC with 0 fees via Circle. Built directly into the 1Shot embedded wallet, no separate developer account needed.",
     wide: true,
+    comingSoon: true,
   },
   {
     id: "mev-protection",
@@ -89,9 +91,16 @@ export function FeatureGrid() {
                 isCompactFeature(feature.id) ? " pb-5 sm:pb-6" : " pb-0"
               }`}
             >
-              <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
-                {feature.title}
-              </h3>
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <h3 className="font-headline text-xl font-semibold text-slate-900">
+                  {feature.title}
+                </h3>
+                {feature.comingSoon ? (
+                  <span className="inline-flex items-center rounded-full border border-slate-200 bg-white/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-600">
+                    Coming soon
+                  </span>
+                ) : null}
+              </div>
               <p
                 className={`text-slate-600 text-sm md:text-[15px] leading-relaxed${
                   feature.wide ? " max-w-2xl" : " max-w-md"
@@ -101,7 +110,8 @@ export function FeatureGrid() {
               </p>
               <div
                 className={
-                  feature.id === "relayer-keys"
+                  feature.id === "relayer-keys" ||
+                  feature.id === "smart-contract-skills"
                     ? "relative mt-4 flex flex-1 items-center justify-center sm:mt-5"
                     : isCompactFeature(feature.id)
                       ? "relative mt-4 flex items-end justify-center sm:mt-5"
@@ -109,7 +119,8 @@ export function FeatureGrid() {
                 }
                 aria-hidden
               >
-                {feature.id === "relayer-keys" ? (
+                {feature.id === "relayer-keys" ||
+                feature.id === "smart-contract-skills" ? (
                   <FeatureVisual id={feature.id} />
                 ) : isCompactFeature(feature.id) ? (
                   <div className="w-full">
@@ -140,32 +151,36 @@ function FeatureVisual({ id }: { id: Feature["id"] }) {
 
     case "smart-contract-skills":
       return (
-        <div className="relative mx-auto w-full max-w-[300px]">
-          <div className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
-            <div className="flex items-center gap-1.5 border-b border-slate-100 px-3.5 py-2.5">
-              <span className="h-2 w-2 rounded-full bg-slate-200" />
-              <span className="h-2 w-2 rounded-full bg-slate-200" />
-              <span className="h-2 w-2 rounded-full bg-slate-200" />
-              <span className="ml-2 text-[10px] font-medium text-slate-400">
-                agent skill
-              </span>
-            </div>
-            <pre className="overflow-x-auto px-4 py-3.5 font-mono text-[11px] leading-5 sm:text-[12px]">
-              <code>
-                <span className="text-slate-400">prompt </span>
-                <span className="text-[#c2410c]">{"{"}</span>
-                {"\n"}
-                <span className="text-slate-800">{'  "chain": '}</span>
-                <span className="text-[#b45309]">&quot;base&quot;</span>
-                <span className="text-slate-800">,</span>
-                {"\n"}
-                <span className="text-slate-800">{'  "contract": '}</span>
-                <span className="text-[#b45309]">&quot;ERC20&quot;</span>
-                {"\n"}
-                <span className="text-[#c2410c]">{"}"}</span>
-              </code>
-            </pre>
-          </div>
+        <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-center gap-4 py-2 sm:gap-5 md:gap-6">
+          <img
+            src="/images/logos/platforms/circle-logo-stacked.svg"
+            alt="Circle"
+            width={84}
+            height={111}
+            className="h-[84px] w-auto shrink-0 sm:h-[96px] md:h-[108px]"
+          />
+          <Icon
+            name="add"
+            className="shrink-0 text-[24px] leading-none text-slate-400 sm:text-[28px]"
+          />
+          <img
+            src="/images/logos/platforms/USDC%20Lockup.svg"
+            alt="USDC"
+            width={180}
+            height={52}
+            className="h-12 w-auto shrink-0 sm:h-14 md:h-16"
+          />
+          <Icon
+            name="add"
+            className="shrink-0 text-[24px] leading-none text-slate-400 sm:text-[28px]"
+          />
+          <img
+            src="/images/logos/platforms/Arc_Logo_Black.svg"
+            alt="Arc"
+            width={140}
+            height={48}
+            className="h-11 w-auto shrink-0 sm:h-[52px] md:h-14"
+          />
         </div>
       );
 
