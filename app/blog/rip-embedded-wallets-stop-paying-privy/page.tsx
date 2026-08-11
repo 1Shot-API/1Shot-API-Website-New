@@ -750,6 +750,17 @@ export default function RipEmbeddedWalletsBlogPage() {
                 The infrastructure for doing embedded wallets right is already
                 in your users&apos; browsers. You just have to use it.
               </p>
+              <p>
+                Related:{" "}
+                <Link
+                  href="/blog/stablecoin-onboarding-conversion"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  why stablecoin onboarding loses most users before the first
+                  transaction
+                </Link>
+                .
+              </p>
             </section>
 
             <p className="pt-2 border-t border-slate-100 text-slate-800 font-medium">

@@ -12,6 +12,7 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 - Home: https://www.1shotapi.com/
 - Blog index: https://www.1shotapi.com/blog
 - Agent Governance Discovery (AGD) announcement: https://www.1shotapi.com/blog/introducing-agent-governance-discovery
+- Stablecoin onboarding conversion: https://www.1shotapi.com/blog/stablecoin-onboarding-conversion
 - What are embedded wallets?: https://www.1shotapi.com/blog/what-are-embedded-wallets
 - Embedded wallets analysis post: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
 - 1Shot Wallet solution (embedded wallet, Privy alternative, passkey wallet for enterprise): https://www.1shotapi.com/solutions/1shot-wallet

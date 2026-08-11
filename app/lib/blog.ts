@@ -22,6 +22,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
+    slug: "stablecoin-onboarding-conversion",
+    title:
+      "Why Stablecoin Onboarding Loses Most Users Before the First Transaction",
+    description:
+      "Roughly one in three fiat onramp attempts succeeds end to end globally. Learn where stablecoin onboarding breaks, why disconnected integrations make it worse, and what to measure before adding another wallet feature.",
+    date: "2026-08-11",
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
     slug: "what-are-embedded-wallets",
     title: "What are Embedded Wallets?",
     description:

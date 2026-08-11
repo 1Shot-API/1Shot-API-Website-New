@@ -227,8 +227,14 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
                 stablecoins. Requiring them to leave the business&apos;s
                 application, download separate software, create a wallet, and
                 learn how to use it creates substantial friction. As a result,
-                many customers will abandon the process before completing a
-                transaction.
+                many customers will{" "}
+                <Link
+                  href="/blog/stablecoin-onboarding-conversion"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  abandon the process before completing a transaction
+                </Link>
+                .
               </p>
               <p>
                 An embedded wallet solves this problem by building the wallet

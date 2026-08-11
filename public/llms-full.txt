@@ -45,6 +45,9 @@ Primary themes:
 - https://www.1shotapi.com/blog/introducing-agent-governance-discovery
   - Announcement of Agent Governance Discovery (AGD): machine-readable governance metadata at /.well-known/api-governance and HTTP Link relations for APIs, relayers, and MCP servers.
 
+- https://www.1shotapi.com/blog/stablecoin-onboarding-conversion
+  - Why stablecoin onboarding loses most users before the first transaction: onramp conversion data, funnel failure points, and metrics for the full signup-to-transaction path.
+
 - https://www.1shotapi.com/blog/what-are-embedded-wallets
   - Explainer on embedded wallets for stablecoin payments: how provider-managed wallets work, their tradeoffs, and permissionless passkey-based alternatives.
 
