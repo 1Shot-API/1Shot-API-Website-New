@@ -296,7 +296,7 @@ export function PermissionsCard({ compact = false }: { compact?: boolean }) {
                   >
                     <img
                       alt="Arc logo"
-                      src="/images/logos/networks/arc-network.jpg"
+                      src="/images/logos/networks/Arc_network.png"
                       width={20}
                       height={20}
                       loading="lazy"
