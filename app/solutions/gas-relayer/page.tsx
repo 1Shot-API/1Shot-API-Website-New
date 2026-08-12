@@ -43,7 +43,7 @@ const RELAYER_OG_IMAGE_WIDTH = 1280;
 const RELAYER_OG_IMAGE_HEIGHT = 720;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "permissionless gas abstraction",
