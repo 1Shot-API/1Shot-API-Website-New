@@ -1,635 +1,322 @@
-import type { Metadata } from "next";
-import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
-import { TWITTER_CARD_BASE, absoluteUrl } from "../lib/site";
+import { LegalDocumentShell } from "../components/LegalDocumentShell";
+import { LEGAL_ROUTES, legalPageMetadata } from "../lib/legal";
 
-const PATH = "/privacy-policy";
-const TITLE = "Privacy Policy";
-const DESCRIPTION =
-  "Learn how 1Shot API collects, uses, and protects your personal information.";
+const linkClassName = "text-[#239aaa] hover:underline";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: absoluteUrl(PATH),
-    type: "website",
-  },
-  twitter: { ...TWITTER_CARD_BASE, title: TITLE, description: DESCRIPTION },
-};
+export const metadata = legalPageMetadata(LEGAL_ROUTES.privacyPolicy);
 
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <Nav />
-      <main className="pt-20">
-        <article className="max-w-3xl mx-auto px-8 py-20">
-          <header className="mb-12 border-b border-slate-200 pb-8">
-            <div className="text-[10px] font-label font-bold uppercase tracking-widest text-[#239aaa] mb-3">
-              Legal
+      <LegalDocumentShell
+        heading="1Shot Privacy Policy"
+        effectiveDate="August 7, 2026"
+      >
+        <div className="prose-legal text-slate-700 leading-relaxed space-y-5">
+          <p>
+            This Privacy Policy explains how 1Shot API, Inc. (
+            <strong>&ldquo;1Shot,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo;</strong> or{" "}
+            <strong>&ldquo;our&rdquo;</strong>) handles personal information
+            across one ecosystem: websites and hosted public infrastructure;
+            registered Developer Services; and 1Shot wallet interfaces and
+            relayer-assisted transactions (collectively, the{" "}
+            <strong>&ldquo;Services&rdquo;</strong>).
+          </p>
+          <p>
+            The architecture and data relationship differ by service. The
+            consumer-facing 1ShotPay wallet is designed so that neither 1Shot
+            nor a cloud service acting for 1Shot can generate, possess,
+            reconstruct, decrypt, or independently use that wallet&apos;s private
+            signing key. Certain Developer Services separately use managed or
+            server-side key-management and signing systems under a developer
+            customer&apos;s authenticated instructions.
+          </p>
+
+          <Section title="1. Information We Handle" />
+
+          <Subsection title="1.1 Developer accounts and billing" />
+          <p>
+            For registered Developer Services, we may collect a name,
+            organization, email address, account and authentication information,
+            team roles, plan and checkout records, subscription and payment
+            status, and support communications. A payment processor may collect
+            payment credentials directly; 1Shot ordinarily receives a payment
+            token, status, and limited billing records.
+          </p>
+
+          <Subsection title="1.2 Developer instructions and configurations" />
+          <p>
+            We process data submitted through Developer Services, such as
+            API-key identifiers, contract addresses and ABIs, workflows,
+            webhooks, labels, instructions, transaction parameters, outputs,
+            managed-wallet or key-management references, signing requests and
+            results, access policies, and end-user data a customer directs us to
+            process.
+          </p>
+
+          <Subsection title="1.3 Wallet, passkey, and encrypted records" />
+          <p>
+            The Wallet Services may process a passkey credential identifier and
+            public key; public wallet addresses and keys; wallet settings;
+            delegation identifiers, scopes, limits, counterparties, and
+            revocation status; credential issuer or verifier origins; and
+            encrypted credential or delegation records.
+          </p>
+          <p>
+            We do not receive a device biometric template or the passkey&apos;s
+            private key. Supported credential and delegation records may be
+            encrypted on the user&apos;s device and stored as ciphertext in the
+            relayer. 1Shot cannot decrypt those records. We may process
+            non-content metadata needed to authenticate, store, retrieve, or
+            delete them.
+          </p>
+
+          <Subsection title="1.4 Transactions and product events" />
+          <p>
+            We process public wallet and contract addresses, chain identifiers,
+            transaction hashes and status, method identifiers, duration,
+            destination, error codes, and related fee or quote information.
+            Wallet product events may also identify the embedding host domain and
+            a credential issuer or verifier origin.
+          </p>
+          <p>
+            Wallet addresses, transaction hashes, host domains, and combined
+            event fields are pseudonymous and may be linked to public blockchain
+            activity. We do not describe them as anonymous merely because they
+            are not attached to a name.
+          </p>
+
+          <Subsection title="1.5 Technical and infrastructure data" />
+          <p>
+            1Shot and infrastructure providers may process IP address, request
+            time, browser or client type, operating system, requested page or
+            endpoint, response code, performance information, request or session
+            identifiers, security signals, and approximate region inferred from
+            IP address. Cloudflare processes requests as 1Shot&apos;s CDN and
+            security provider. Google Cloud hosts infrastructure and required
+            audit logs.
+          </p>
+          <p>
+            Infrastructure providers retain logs according to the applicable
+            service configuration, provider terms, security requirements, and
+            legal obligations. 1Shot does not intentionally maintain a separate
+            long-term Cloudflare HTTP request-log export. Provider defaults and
+            required audit-log periods may change.
+          </p>
+
+          <Subsection title="1.6 Public blockchain and third-party information" />
+          <p>
+            We read public blockchain information such as addresses, balances,
+            token transfers, transaction hashes, receipts, contract events, and
+            network status. We may receive or transmit information through RPC or
+            indexing services, embedding hosts, passkey providers, credential
+            issuers or verifiers, and services selected by the user.
+          </p>
+
+          <Subsection title="1.7 Cookies and device storage" />
+          <p>
+            Websites and Developer Services may use essential cookies or similar
+            technologies for authentication, security, and preferences. 1Shot
+            does not currently use the Services for cross-context behavioral
+            advertising. Nonessential cookies will not be added without any
+            legally required consent mechanism.
+          </p>
+          <p>
+            Wallet interfaces may use browser local storage or IndexedDB for
+            wallet state, preferences, credentials, delegations, and activity.
+            Device-stored information remains until the user or browser clears it
+            and is not centrally controlled by 1Shot. Because no uniform browser
+            signal is an accepted legal opt-out mechanism for all processing,
+            the Services do not presently respond to browser &ldquo;Do Not
+            Track&rdquo; signals; legally required preference signals will be
+            honored where applicable.
+          </p>
+
+          <Section title="2. How We Use Information" />
+          <p>
+            We use information to provide and authenticate the Services; operate
+            accounts, APIs, workflows, wallets, credentials, relayers, quotes,
+            and transactions; store and retrieve client-encrypted records;
+            provide support; calculate and reconcile fees; secure services and
+            prevent abuse; enforce permissions and ecosystem terms; improve
+            performance and user experience; communicate about services and legal
+            changes; comply with law; and establish or defend claims.
+          </p>
+          <p>
+            We do not sell personal information, share it for cross-context
+            behavioral advertising, or use client-encrypted content because we
+            cannot decrypt it.
+          </p>
+
+          <Section title="3. Our Privacy Roles" />
+          <p>
+            1Shot generally determines the purposes of processing for its
+            websites, direct wallet relationship, developer account
+            administration, billing, security, analytics, and legal compliance.
+          </p>
+          <p>
+            When a business customer directs 1Shot to process personal data
+            through the Developer Services, that customer may act as controller
+            or business and 1Shot as processor or service provider. 1Shot will
+            provide a DPA where required.
+          </p>
+          <p>
+            An embedding host independently determines its own collection and
+            use. Its terms and privacy notice govern that separate processing.
+            Public blockchains and some third-party services may independently
+            determine their processing.
+          </p>
+
+          <Section title="4. Legal Bases Outside the United States" />
+          <p>
+            Where required, we rely on performance of a contract; legitimate
+            interests in operating, securing, supporting, and improving the
+            Services; legal obligations; and consent for processing that requires
+            it. Consent may be withdrawn without affecting prior lawful
+            processing.
+          </p>
+
+          <Section title="5. How We Disclose Information" />
+          <p>
+            We disclose information to infrastructure and service providers that
+            support hosting, CDN and security, databases, logging,
+            communications, support, and payment processing. Current core
+            infrastructure includes Google Cloud and Cloudflare.
+          </p>
+          <p>
+            We disclose information to embedding hosts when necessary to operate
+            the embedded experience; to public blockchains and RPC or index
+            services to read state and submit transactions; and to
+            key-management providers, issuers, verifiers, integrations, or other
+            services used for the applicable service or selected interaction.
+            Those parties may independently apply their own terms and privacy
+            practices.
+          </p>
+          <p>
+            We may disclose information to comply with valid legal process;
+            protect users, rights, assets, and service security; investigate
+            fraud or abuse; or complete a merger, financing, acquisition,
+            reorganization, or sale subject to appropriate protections.
+          </p>
+
+          <Section title="6. Public Blockchain Records" />
+          <p>
+            Public blockchains are designed to preserve records. 1Shot cannot
+            alter or erase an address, transaction, smart-contract event, or
+            other record written to a public blockchain. A privacy request
+            applies to eligible information in systems 1Shot controls, not the
+            underlying blockchain or independent copies held by others.
+          </p>
+
+          <Section title="7. Retention" />
+          <p>
+            We retain personal information only for as long as reasonably
+            necessary to provide and secure the Services, maintain accounts and
+            configurations, complete transactions and support requests, comply
+            with legal, tax, accounting, and reporting obligations, enforce
+            agreements, and establish or defend legal claims. The period depends
+            on the type of information, the service and relationship, the
+            sensitivity of the information, operational and security needs, and
+            applicable law.
+          </p>
+          <p>
+            1Shot-controlled records are deleted, deidentified, or made
+            inaccessible when they are no longer reasonably needed for these
+            purposes, subject to legal exceptions and the time required for
+            ordinary system and backup deletion processes. Contract-acceptance,
+            billing, tax, security, dispute, and privacy-request records may be
+            kept longer than ordinary product analytics because they support
+            compliance and legal claims. Google Cloud, Cloudflare, and other
+            infrastructure providers retain logs according to the configured
+            service, provider requirements, security needs, and legal
+            obligations. Backup copies expire through ordinary rotation, so
+            deletion from backups may not be immediate.
+          </p>
+          <p>
+            Public blockchain records are outside 1Shot&apos;s deletion control.
+            Device-stored wallet information remains until cleared by the user
+            or browser.
+          </p>
+
+          <Section title="8. Security" />
+          <p>
+            Relayer information is stored in a MySQL database with access
+            limited to authorized personnel. We use administrative, technical,
+            and organizational safeguards appropriate to the information,
+            including access controls and encryption in transit. Client-encrypted
+            records are encrypted before upload and are not decryptable by 1Shot.
+          </p>
+          <p>
+            No method is perfectly secure. Users must protect devices, browser
+            profiles, passkeys, exports, and sessions and must not send a
+            private key or recovery secret to support.
+          </p>
+
+          <Section title="9. Rights and Requests" />
+          <p>
+            Depending on where a person lives, they may request access,
+            correction, deletion, portability, restriction, objection, appeal,
+            or withdrawal of consent and may complain to a regulator. 1Shot does
+            not sell personal information or use it for targeted advertising.
+          </p>
+          <p>
+            Requests may be sent to{" "}
+            <a href="mailto:info@1shotapi.com" className={linkClassName}>
+              info@1shotapi.com
+            </a>
+            . We may verify control of the relevant account, wallet, passkey, or
+            email without requesting unnecessary identity documents. Never send a
+            private key or secret.
+          </p>
+          <p>
+            We may deny or limit a request where permitted, including where we
+            cannot verify it, the information is exempt, retention is legally
+            required, or fulfillment would affect others&apos; rights. We cannot
+            delete public blockchain records or information controlled solely by
+            an embedding host.
+          </p>
+
+          <Section title="10. International Transfers" />
+          <p>
+            1Shot operates from the United States and providers may process
+            information in other countries. Where required, we use approved
+            transfer mechanisms such as standard contractual clauses and
+            supplementary safeguards.
+          </p>
+
+          <Section title="11. Children" />
+          <p>
+            The Services are not intended for anyone under 18. Wallet users must
+            also have reached the age of majority and have legal capacity where
+            they live. If we learn that a child provided personal information,
+            we will investigate and take appropriate deletion or restriction
+            steps, recognizing that 1Shot cannot remove public blockchain
+            records.
+          </p>
+
+          <Section title="12. Changes" />
+          <p>
+            We will post an updated policy and effective date and provide
+            additional notice of material changes where appropriate. The Privacy
+            Policy is a notice; continued use does not replace fresh consent
+            where consent is legally required for a changed processing activity.
+          </p>
+
+          <Section title="13. Contact" />
+          <address className="not-italic text-slate-700 space-y-1">
+            <div>1Shot API, Inc.</div>
+            <div>2108 N St #4922</div>
+            <div>Sacramento, CA 95816</div>
+            <div>United States</div>
+            <div className="mt-2">
+              <a href="mailto:info@1shotapi.com" className={linkClassName}>
+                info@1shotapi.com
+              </a>
             </div>
-            <h1 className="text-4xl md:text-5xl font-semibold text-slate-900 font-headline mb-4">
-              1Shot API, Inc. Privacy Policy
-            </h1>
-            <p className="text-sm text-slate-500">
-              Effective Date: December 17, 2025
-            </p>
-          </header>
-
-          <div className="prose-legal text-slate-700 leading-relaxed space-y-5">
-            <p>
-              This Privacy Policy describes how 1Shot API, Inc. ("1Shot API",
-              "we", "us", or "our") collects, uses, discloses, and retains
-              personal information when you:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                visit our websites, including{" "}
-                <a
-                  href="https://www.1shotapi.com"
-                  className="text-[#239aaa] hover:underline"
-                >
-                  https://www.1shotapi.com
-                </a>{" "}
-                and any 1ShotPay-branded sites we operate (the "Sites");
-              </li>
-              <li>
-                use our developer dashboard, APIs, SDKs, webhooks, and related
-                tools (the "1Shot API Service"); and/or
-              </li>
-              <li>
-                use 1ShotPay, including paylinks, QR codes, payment request
-                pages, Gift Cards, yield features, and related user experiences
-                and APIs (the "1ShotPay Service").
-              </li>
-            </ul>
-            <p>
-              The 1Shot API Service and the 1ShotPay Service are together
-              referred to as the "Services".
-            </p>
-            <p>
-              This Privacy Policy is incorporated by reference into, and should
-              be read together with, our Terms of Service for 1Shot API and any
-              supplemental terms that apply to 1ShotPay (collectively, the
-              "Terms"). If there is a conflict between this Privacy Policy and
-              the Terms regarding privacy, this Privacy Policy controls.
-              Capitalized terms not defined here have the meanings given in the
-              Terms.
-            </p>
-            <p>
-              1Shot API is a developer infrastructure company. We design the
-              Services to process only the information reasonably necessary to
-              operate a reliable onchain automation and payments platform. We do
-              not sell personal information or share personal information with
-              third parties for their independent marketing purposes.
-            </p>
-            <p>
-              If you have questions, contact us at{" "}
-              <a
-                href="mailto:info@1shotapi.com"
-                className="text-[#239aaa] hover:underline"
-              >
-                info@1shotapi.com
-              </a>
-              .
-            </p>
-
-            <Section title="1. Overview" />
-            <Subsection title="1.1 Audience and Scope" />
-            <ul className="list-disc pl-6 space-y-2">
-              <li>1Shot API is aimed at developers and businesses.</li>
-              <li>
-                1ShotPay is aimed at consumers and also may be used by
-                merchants, creators, and other payees to request or receive
-                payments.
-              </li>
-            </ul>
-            <p>Personal information is collected and used mainly for:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>creating and managing accounts;</li>
-              <li>
-                enabling payments, payment requests, Gift Cards, wallet
-                features, and optional yield features;
-              </li>
-              <li>
-                running, maintaining, and securing the Services and related
-                infrastructure;
-              </li>
-              <li>preventing fraud and abuse; and</li>
-              <li>
-                complying with legal obligations (including sanctions, export
-                controls, tax/accounting recordkeeping, and lawful requests).
-              </li>
-            </ul>
-
-            <Subsection title="1.2 No Sale of Personal Information" />
-            <p>
-              We do not sell personal information. We also do not share personal
-              information with third parties for their independent marketing
-              purposes.
-            </p>
-
-            <Section title="2. Information We Collect" />
-            <p>
-              The information we collect depends on whether you are using 1Shot
-              API (developer product), 1ShotPay (consumer product), or both.
-            </p>
-
-            <Subsection title="2.1 Account and Contact Information" />
-            <p>
-              When you create an account, request support, or contact us, you
-              may provide:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>name (optional) and/or username or handle;</li>
-              <li>email address;</li>
-              <li>
-                phone number (optional, if enabled for 1ShotPay account recovery
-                or security);
-              </li>
-              <li>
-                billing-related details (if you purchase a paid plan or pay
-                fees); and
-              </li>
-              <li>
-                any information you include in communications with us (support
-                requests, feedback, emails, or chats).
-              </li>
-            </ul>
-            <p>
-              If password-based login is used, we store a hashed version of the
-              password, not the plain text. When single sign-on is used, the
-              identity provider may share basic profile information such as name
-              and email.
-            </p>
-            <p>
-              You should not submit sensitive categories of data (such as
-              health, race, religion, or political opinions) through the
-              Services.
-            </p>
-
-            <Subsection title="2.2 Identity, Verification, and Compliance Information (If Applicable)" />
-            <p>
-              We may collect limited information to comply with law, enforce our
-              Terms, or mitigate fraud and abuse. Depending on the feature and
-              jurisdiction, this may include:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>sanctions screening results and related compliance flags;</li>
-              <li>
-                fraud and risk signals (for example, device risk indicators);
-                and
-              </li>
-              <li>information required to respond to legal requests.</li>
-            </ul>
-            <p className="bg-cyan-50/60 border-l-4 border-[#239aaa] p-4 rounded-r-lg text-slate-700">
-              <strong>Important:</strong> 1Shot API does not necessarily conduct
-              KYC for all users. Where identity verification is performed, it
-              may be performed by third-party service providers under their own
-              policies, and we may receive a confirmation or risk result rather
-              than full documentation.
-            </p>
-
-            <Subsection title="2.3 Technical and Usage Information" />
-            <p>
-              To run and secure the Services, we log certain technical
-              information when you use the Sites, dashboard, or APIs. This may
-              include:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>IP address, browser or client type, and timestamps;</li>
-              <li>
-                device identifiers and operating system information (where
-                available);
-              </li>
-              <li>pages viewed and actions taken in the Sites or apps;</li>
-              <li>
-                which endpoints are called and with what result (for example,
-                HTTP status codes);
-              </li>
-              <li>
-                API key or token identifiers (for example, key IDs, not full
-                secret values);
-              </li>
-              <li>
-                error messages, crash reports, and performance metrics; and
-              </li>
-              <li>
-                approximate location (such as country or region) inferred from
-                IP address.
-              </li>
-            </ul>
-            <p>
-              Approximate location may be used for security, abuse detection,
-              and compliance with sanctions/geofencing rules, not for precise
-              location tracking.
-            </p>
-
-            <Subsection title="2.4 Onchain, Payments, and Wallet Data" />
-            <p>
-              As an onchain automation and payments platform, the Services
-              process blockchain-related data, which may include:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                public wallet addresses and smart contract addresses used with
-                the Services;
-              </li>
-              <li>network/chain identifiers and related configuration;</li>
-              <li>
-                token/asset identifiers (for example, USDC and other supported
-                Digital Assets);
-              </li>
-              <li>
-                transaction hashes, receipts, logs, and confirmation status;
-              </li>
-              <li>
-                payment request details (for example, Paylinks/QR codes and
-                encoded parameters such as destination address, chain, asset,
-                and amount);
-              </li>
-              <li>
-                metadata you provide (for example, labels, notes, memos, or
-                descriptions); and
-              </li>
-              <li>webhook payloads and event notifications.</li>
-            </ul>
-            <p>
-              Much of this information is publicly available onchain. We may
-              index, display, or reference it for user experience, monitoring,
-              safety, support, and compliance purposes. We cannot alter or
-              delete public blockchain records.
-            </p>
-
-            <Subsection title="2.5 1Shot-Managed Wallets, Smart Accounts, and Signing Material" />
-            <p>
-              Some Services may involve the creation and operation of smart
-              accounts or other wallets that are orchestrated or managed through
-              our infrastructure. To sign and broadcast transactions from those
-              accounts, the system may generate and store private keys or
-              equivalent signing material.
-            </p>
-            <p>
-              Such signing material is used only to provide and secure the
-              Services, including executing transactions that you or your
-              integrations initiate. It is treated as highly sensitive and
-              protected with appropriate technical and organizational measures.
-              Access is limited to systems and personnel that need it to operate
-              or secure the Services.
-            </p>
-            <p className="bg-rose-50/60 border-l-4 border-rose-400 p-4 rounded-r-lg text-slate-700">
-              You should <strong>not</strong> send private keys, seed phrases,
-              or recovery phrases for your own self-custodial wallets to 1Shot
-              API, and such information should never be pasted into tickets,
-              chats, emails, or forms.
-            </p>
-
-            <Subsection title="2.6 Passkeys and Authentication Data (Including for 1ShotPay)" />
-            <p>
-              1ShotPay may support creating and accessing wallets using passkeys
-              (a passwordless authentication method that uses device-based
-              security like Face ID, fingerprint, or PIN). Passkeys generally
-              rely on cryptographic keys designed not to leave your device and
-              may be synced via your operating system or cloud keychain
-              provider.
-            </p>
-            <p>We may process:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                passkey credential identifiers and associated public keys;
-              </li>
-              <li>authentication events and security logs; and</li>
-              <li>
-                device and session information needed to operate passkey login.
-              </li>
-            </ul>
-            <p>We do not receive or store your passkey's private key.</p>
-
-            <Subsection title="2.7 Yield Feature Data (If You Opt In)" />
-            <p>
-              If you opt into yield features (for example, routing idle balances
-              to Aave or similar protocols), we may process information needed
-              to provide those features, such as:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>which yield option(s) you enable and related preferences;</li>
-              <li>
-                balances and transaction activity relevant to
-                deposits/withdrawals;
-              </li>
-              <li>
-                protocol interaction data (for example, onchain transactions
-                interacting with DeFi smart contracts); and
-              </li>
-              <li>
-                net yield rates displayed in the UI and related calculation
-                metadata.
-              </li>
-            </ul>
-
-            <Subsection title="2.8 Cookies and Similar Technologies" />
-            <p>
-              The Sites and dashboard may use cookies or similar technologies
-              to:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>keep you signed in and maintain session state;</li>
-              <li>remember preferences; and</li>
-              <li>
-                understand Service performance and reliability (for example,
-                basic analytics and error monitoring).
-              </li>
-            </ul>
-            <p>
-              Where required by law, we will obtain consent for non-essential
-              cookies. You can usually control cookies through your browser
-              settings.
-            </p>
-
-            <Section title="3. How We Use Information" />
-            <p>
-              We use the information described above for the following purposes:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                <strong>Operating the Services:</strong> creating accounts,
-                authenticating access (including passkeys), enabling payments
-                and payment requests, executing configured workflows and API
-                calls, maintaining logs, and providing dashboards and user
-                experiences.
-              </li>
-              <li>
-                <strong>Security and fraud prevention:</strong> protecting
-                wallets and signing infrastructure, detecting suspicious
-                activity, rate-limiting abusive traffic, enforcing technical and
-                usage limits, and investigating security incidents.
-              </li>
-              <li>
-                <strong>Communications:</strong> sending verification messages,
-                security alerts, product updates, billing notices, and
-                responding to support requests.
-              </li>
-              <li>
-                <strong>Product improvement:</strong> diagnosing errors,
-                monitoring reliability, understanding feature usage, and
-                improving functionality and performance.
-              </li>
-              <li>
-                <strong>Legal compliance and enforcement:</strong> complying
-                with applicable laws (including sanctions and export controls),
-                responding to lawful requests, maintaining records for
-                tax/accounting purposes, and enforcing our Terms.
-              </li>
-              <li>
-                <strong>Business operations:</strong> internal administration,
-                audits, reporting, and corporate governance.
-              </li>
-            </ul>
-            <p>
-              We do not use personal information to build behavioral advertising
-              profiles and we do not sell personal information.
-            </p>
-
-            <Section title="4. Legal Bases for Processing (EEA/UK)" />
-            <p>
-              For individuals in the European Economic Area ("EEA") or the
-              United Kingdom, we process personal data on the following legal
-              bases, as applicable:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                <strong>Performance of a contract:</strong> to provide the
-                Services and manage your account.
-              </li>
-              <li>
-                <strong>Legitimate interests:</strong> to operate a secure and
-                reliable platform, prevent abuse and fraud, and improve the
-                Services.
-              </li>
-              <li>
-                <strong>Compliance with legal obligations:</strong> such as
-                sanctions, export controls, and recordkeeping.
-              </li>
-              <li>
-                <strong>Consent:</strong> where required (for example, certain
-                marketing communications or non-essential cookies). You can
-                withdraw consent at any time.
-              </li>
-            </ul>
-
-            <Section title="5. How We Share Information" />
-            <p>We may share information in limited circumstances:</p>
-
-            <Subsection title="5.1 Service Providers" />
-            <p>
-              We use third-party providers for functions such as hosting,
-              infrastructure, analytics, error tracking, email delivery,
-              customer support tooling, and payment processing. These providers
-              are permitted to use personal information only to provide services
-              to 1Shot API and are contractually required to protect it.
-            </p>
-
-            <Subsection title="5.2 Third-Party Integrations and Links" />
-            <p>
-              If you choose to use third-party integrations (for example,
-              workflow tools, wallet providers, onramps/offramps, or DeFi
-              protocols), your interactions with those services are governed by
-              their terms and policies. We may transmit limited information as
-              needed to enable your requested integration (for example, routing
-              a request, displaying an onramp, or constructing a transaction for
-              signing).
-            </p>
-
-            <Subsection title="5.3 Business Transactions" />
-            <p>
-              If we are involved in a merger, acquisition, financing,
-              reorganization, or sale of assets, information may be transferred
-              as part of that transaction. Any successor will be asked to honor
-              this Privacy Policy or a substantially similar one.
-            </p>
-
-            <Subsection title="5.4 Legal and Safety" />
-            <p>
-              We may disclose information if required by law or valid legal
-              process, or if reasonably necessary to enforce legal rights,
-              respond to claims, investigate fraud, or protect the safety of
-              users or the public.
-            </p>
-            <p>
-              We do not share personal information with third parties for their
-              independent advertising or profiling.
-            </p>
-
-            <Section title="6. International Transfers" />
-            <p>
-              The Services are operated from the United States and may be
-              supported by infrastructure in other countries. When personal data
-              is transferred from regions with specific data-transfer rules
-              (such as the EEA or UK) to countries that may not have equivalent
-              protection, we use appropriate safeguards where required (for
-              example, standard contractual clauses and additional technical
-              measures).
-            </p>
-
-            <Section title="7. Retention" />
-            <p>
-              We retain information only as long as reasonably necessary for the
-              purposes described in this Privacy Policy, including:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                for as long as an account is active and for a reasonable period
-                afterward for dispute resolution, auditing, and security;
-              </li>
-              <li>
-                for periods required by law for tax, accounting, or regulatory
-                reasons; and
-              </li>
-              <li>
-                as long as reasonably necessary to investigate and prevent
-                abuse, fraud, or attacks.
-              </li>
-            </ul>
-            <p>
-              When information is no longer needed, we delete or anonymize it
-              where reasonably possible. Onchain data itself cannot be deleted
-              from public blockchains.
-            </p>
-
-            <Section title="8. Security" />
-            <p>
-              We maintain reasonable technical and organizational measures to
-              protect information processed by the Services, including
-              encryption in transit, access controls, and monitoring of critical
-              systems.
-            </p>
-            <p>
-              No system is perfectly secure. You are responsible for using
-              strong, unique passwords (if applicable), protecting your API keys
-              and device access, safeguarding your passkeys and wallet
-              credentials, and rotating credentials promptly if compromise is
-              suspected.
-            </p>
-
-            <Section title="9. Children" />
-            <p>
-              The Services are not intended for children under 18. We do not
-              knowingly collect personal information from individuals known to
-              be under 18. If we learn we have collected such information, we
-              will take reasonable steps to delete it. Concerns can be raised at{" "}
-              <a
-                href="mailto:info@1shotapi.com"
-                className="text-[#239aaa] hover:underline"
-              >
-                info@1shotapi.com
-              </a>
-              .
-            </p>
-
-            <Section title="10. Your Rights and Choices" />
-            <p>
-              Depending on where you live, you may have rights regarding your
-              personal information, including the right to:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>access the information held about you;</li>
-              <li>request correction of inaccurate information;</li>
-              <li>request deletion in certain circumstances;</li>
-              <li>restrict or object to certain processing; and</li>
-              <li>
-                receive a copy of your data in a portable format, where
-                applicable.
-              </li>
-            </ul>
-            <p>
-              Requests can be sent to{" "}
-              <a
-                href="mailto:info@1shotapi.com"
-                className="text-[#239aaa] hover:underline"
-              >
-                info@1shotapi.com
-              </a>
-              . We may need to verify your identity before fulfilling a request.
-              We may retain certain information as required by law or where
-              there is a compelling legitimate interest (for example, security
-              and fraud prevention).
-            </p>
-            <p>
-              Individuals in the EEA/UK also have the right to lodge a complaint
-              with their local data protection authority.
-            </p>
-
-            <Subsection title="10.1 U.S. State Privacy Disclosures (If Applicable)" />
-            <p>
-              If you are a resident of a U.S. state with a comprehensive privacy
-              law (for example, California, Colorado, Connecticut, Utah,
-              Virginia, and others), you may have additional rights, including
-              the right to appeal certain decisions. To exercise your rights,
-              contact{" "}
-              <a
-                href="mailto:info@1shotapi.com"
-                className="text-[#239aaa] hover:underline"
-              >
-                info@1shotapi.com
-              </a>
-              .
-            </p>
-            <p>
-              We do not sell personal information. We do not share personal
-              information for cross-context behavioral advertising.
-            </p>
-
-            <Section title="11. Do Not Track" />
-            <p>
-              There is no widely accepted standard for responding to "Do Not
-              Track" signals. The Sites do not currently respond to Do Not Track
-              signals. If standards emerge and we adopt them, we may update this
-              Privacy Policy.
-            </p>
-
-            <Section title="12. Changes to This Policy" />
-            <p>
-              We may update this Privacy Policy from time to time. The
-              "Effective Date" at the top reflects the latest revision. Where
-              changes are material, we may provide additional notice (for
-              example, by email or a notice in the dashboard or app).
-            </p>
-            <p>
-              Your continued use of the Services after an updated version takes
-              effect will be treated as acceptance of the updated Privacy
-              Policy.
-            </p>
-
-            <Section title="13. Contact" />
-            <p>
-              Questions, concerns, or requests regarding this Privacy Policy can
-              be sent to:
-            </p>
-            <p>
-              <strong>Email:</strong>{" "}
-              <a
-                href="mailto:info@1shotapi.com"
-                className="text-[#239aaa] hover:underline"
-              >
-                info@1shotapi.com
-              </a>
-            </p>
-            <div>
-              <strong>Postal address:</strong>
-              <address className="not-italic mt-1 text-slate-700">
-                1Shot API, Inc.
-                <br />
-                2108 N ST # 4922
-                <br />
-                Sacramento, CA 95816
-              </address>
-            </div>
-          </div>
-        </article>
-      </main>
+          </address>
+        </div>
+      </LegalDocumentShell>
       <Footer />
     </>
   );

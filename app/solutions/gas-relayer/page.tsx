@@ -15,6 +15,7 @@ import {
   NetworkFeeCard,
 } from "../../components/HeroCards";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
+import { PlansPurchaseLegalNotice } from "../../components/PlansPurchaseLegalNotice";
 import {
   GAS_RELAYER_COMPAT_HEADING,
   GAS_RELAYER_COMPAT_BODY,
@@ -590,6 +591,10 @@ function PricingSection() {
               Premium applied to the network gas cost.
             </p>
           </div>
+        </div>
+
+        <div className="mt-6">
+          <PlansPurchaseLegalNotice />
         </div>
       </div>
     </section>

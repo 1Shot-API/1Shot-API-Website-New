@@ -66,6 +66,18 @@ const STATIC_ROUTES: Array<{
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms-of-service", changeFrequency: "yearly", priority: 0.3 },
+  {
+    path: "/legal/public-infrastructure-terms",
+    changeFrequency: "yearly",
+    priority: 0.3,
+  },
+  { path: "/legal/developer-terms", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/legal/wallet-terms", changeFrequency: "yearly", priority: 0.3 },
+  {
+    path: "/legal/acceptable-use-policy",
+    changeFrequency: "yearly",
+    priority: 0.3,
+  },
 ];
 
 // Keep the prompt list bounded so a slow upstream page doesn't block
