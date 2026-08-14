@@ -1,10 +1,10 @@
 export const WALLET_PATH = "/solutions/1shot-wallet";
 
 export const WALLET_TITLE =
-  "Embedded Wallet for Enterprise | Non-Custodial Passkey Wallet | 1Shot API";
+  "Consumer Embedded Wallet for Fintech — Permissionless, Non-Custodial, No User Limits | 1Shot API";
 
 export const WALLET_DESCRIPTION =
-  "Enterprise embedded wallet infrastructure: non-custodial passkey custody via WebAuthn PRF, no MAU or user-op fees, portable accounts, EIP-1193, and verifiable credentials. A Privy alternative you own.";
+  "Embed a permissionless, non-custodial passkey wallet for consumer fintech use cases — no API keys, no MAU fees, no vendor lock-in. Built for onboarding end users, not treasury or internal corporate ops. Portable accounts and EIP-1193 out of the box.";
 
 export const WALLET_KEYWORDS = [
   "embedded wallet",

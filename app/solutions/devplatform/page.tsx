@@ -15,6 +15,7 @@ import {
 } from "../../lib/site";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
 import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
+import { PlansPurchaseLegalNotice } from "../../components/PlansPurchaseLegalNotice";
 import {
   DEVPLATFORM_CTA_HEADING,
   DEVPLATFORM_CTA_SUBCOPY,
@@ -701,6 +702,10 @@ function PricingSection() {
                   className="text-[16px] text-[#239aaa] mt-0.5 shrink-0"
                 />
                 <span className="leading-snug">{t.quota}</span>
+              </div>
+
+              <div className="mt-auto mb-4">
+                <PlansPurchaseLegalNotice />
               </div>
 
               <a

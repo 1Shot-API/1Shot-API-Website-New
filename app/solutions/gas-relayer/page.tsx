@@ -15,6 +15,7 @@ import {
   NetworkFeeCard,
 } from "../../components/HeroCards";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
+import { PlansPurchaseLegalNotice } from "../../components/PlansPurchaseLegalNotice";
 import {
   GAS_RELAYER_COMPAT_HEADING,
   GAS_RELAYER_COMPAT_BODY,
@@ -43,7 +44,7 @@ const RELAYER_OG_IMAGE_WIDTH = 1280;
 const RELAYER_OG_IMAGE_HEIGHT = 720;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "permissionless gas abstraction",
@@ -590,6 +591,10 @@ function PricingSection() {
               Premium applied to the network gas cost.
             </p>
           </div>
+        </div>
+
+        <div className="mt-6">
+          <PlansPurchaseLegalNotice />
         </div>
       </div>
     </section>

@@ -1,9 +1,9 @@
 import { absoluteUrl } from "../../lib/site";
 
 export const GAS_RELAYER_TITLE =
-  "1Shot API | Permissionless Gas Abstraction Relayer";
+  "Permissionless Gas Sponsorship for Smart Accounts — No API Keys, No Paymasters | 1Shot API";
 export const GAS_RELAYER_DESCRIPTION =
-  "Permissionless gas abstraction relayer built on EIP-7702 / 7710 / 7715. Sponsor transactions for any smart-account wallet with no business account and no SDK integration.";
+  "Sponsor smart-account transactions without users holding native gas — permissionless, non-custodial, and no API keys or SDK. Pay only when a transaction confirms; users can pay fees in stablecoins they already hold. Built on EIP-7702, EIP-7710, and EIP-7715.";
 
 export const GAS_RELAYER_HERO_SUBCOPY =
   "No API keys, no sdk, no paymasters, and no business signup. Fully permissionless and 100% non-custodial. Agent ready out-of-the-box.";

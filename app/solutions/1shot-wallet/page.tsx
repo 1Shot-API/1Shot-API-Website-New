@@ -27,7 +27,7 @@ import {
 } from "./wallet-page-seo";
 
 export const metadata: Metadata = {
-  title: WALLET_TITLE,
+  title: { absolute: WALLET_TITLE },
   description: WALLET_DESCRIPTION,
   keywords: WALLET_KEYWORDS,
   alternates: { canonical: WALLET_PATH },

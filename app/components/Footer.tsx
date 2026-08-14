@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FOOTER_LEGAL_LINKS } from "../lib/legal";
 
 type SocialLink = {
   label: string;
@@ -22,12 +23,32 @@ const socials: SocialLink[] = [
   { label: "Telegram", href: "https://t.me/oneshotapi", icon: "telegram" },
 ];
 
-const footerLinks = [
+const generalLinks = [
   { label: "Blog", href: "/blog" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms of Service", href: "/terms-of-service" },
   { label: "Email: info@1shotapi.com", href: "mailto:info@1shotapi.com" },
 ];
+
+const linkClassName =
+  "text-sm text-slate-500 hover:text-[#239aaa] hover:underline decoration-cyan-500/30 transition-all";
+
+function FooterLink({
+  label,
+  href,
+}: {
+  label: string;
+  href: string;
+}) {
+  const isExternal = /^(mailto:|tel:|https?:\/\/)/.test(href);
+  return isExternal ? (
+    <a className={linkClassName} href={href}>
+      {label}
+    </a>
+  ) : (
+    <Link className={linkClassName} href={href}>
+      {label}
+    </Link>
+  );
+}
 
 function SocialIcon({ name }: { name: SocialLink["icon"] }) {
   const common = {
@@ -79,30 +100,38 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-slate-50 w-full py-12 border-t border-slate-200/15">
-      <div className="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto">
-        <div className="mb-6 md:mb-0">
+      <div className="flex flex-col gap-10 px-8 max-w-7xl mx-auto md:flex-row md:justify-between md:items-start">
+        <div>
           <span className="text-lg font-bold text-slate-900">1Shot API</span>
           <p className="text-sm text-slate-500 mt-2">
             &copy; {year} 1Shot API, Inc. Smart tools for smart money.
           </p>
         </div>
-        <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">
-          {footerLinks.map((link) => {
-            const className =
-              "text-sm text-slate-500 hover:text-[#239aaa] hover:underline decoration-cyan-500/30 transition-all";
-            const isExternal = /^(mailto:|tel:|https?:\/\/)/.test(link.href);
-            return isExternal ? (
-              <a key={link.label} className={className} href={link.href}>
-                {link.label}
-              </a>
-            ) : (
-              <Link key={link.label} className={className} href={link.href}>
-                {link.label}
-              </Link>
-            );
-          })}
+
+        <div className="flex flex-col sm:flex-row gap-10 sm:gap-16">
+          <div className="flex flex-col gap-3">
+            {generalLinks.map((link) => (
+              <FooterLink key={link.label} label={link.label} href={link.href} />
+            ))}
+          </div>
+
+          <div>
+            <div className="text-xs font-label font-bold uppercase tracking-widest text-slate-400 mb-3">
+              Legal
+            </div>
+            <div className="flex flex-col gap-3">
+              {FOOTER_LEGAL_LINKS.map((link) => (
+                <FooterLink
+                  key={link.path}
+                  label={link.footerLabel ?? link.title}
+                  href={link.path}
+                />
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="flex space-x-3 mt-6 md:mt-0">
+
+        <div className="flex space-x-3">
           {socials.map((social) => (
             <a
               key={social.label}
