@@ -173,6 +173,11 @@
       "opsz" 24;
   }
 
+  /* Hide ligature text (e.g. "expand_more") until the icon font is ready. */
+  html:not(.material-symbols-loaded) .material-symbols-outlined {
+    visibility: hidden;
+  }
+
   .swagger-ui .topbar {
     display: none;
   }

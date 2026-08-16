@@ -149,18 +149,23 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         />
-        {/* Material Symbols stylesheet for icon rendering. Keep attributes
-            identical between SSR and hydration to avoid mismatch warnings. */}
+        {/* Material Symbols icon font — use display=block (not swap) so ligature
+            names like "expand_more" stay hidden until glyphs are ready. */}
         <link
           rel="preload"
           as="style"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
           media="all"
           data-font="material-symbols"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var r=document.documentElement;function markLoaded(){r.classList.add("material-symbols-loaded")}if(!("fonts"in document)||!document.fonts.load){markLoaded();return}var spec='400 24px "Material Symbols Outlined"';if(document.fonts.check(spec)){markLoaded();return}document.fonts.load(spec).then(markLoaded).catch(markLoaded);setTimeout(markLoaded,4e3)})();`,
+          }}
         />
         <JsonLd data={[ORGANIZATION_JSONLD, WEBSITE_JSONLD]} />
         <Analytics ga4Id="G-EDEV8QK0H0" />
