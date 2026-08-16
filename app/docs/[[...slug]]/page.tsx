@@ -615,7 +615,6 @@ export default async function DocsPage({ params }: RouteParams) {
     path === "/docs/dev-platform/get-started/error-handling";
   const isDevPlatformApiKeysEnvironmentsPage =
     path === "/docs/dev-platform/get-started/api-keys-environments";
-  const is1ShotPayOverviewPage = path === "/docs/1shotpay/overview";
   const devPlatformOverviewQuickLinks = [
     {
       label: "Server Wallets",
@@ -811,27 +810,6 @@ export default async function DocsPage({ params }: RouteParams) {
             </header>
 
             <div className="space-y-8 text-slate-700 leading-relaxed">
-              {is1ShotPayOverviewPage ? (
-                <section className="space-y-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5">
-                  <h2 className="font-headline text-2xl font-semibold text-slate-900">
-                    Building with a coding agent?
-                  </h2>
-                  <p>
-                    Install the{" "}
-                    <code className="text-sm bg-cyan-100/80 px-1.5 py-0.5 rounded">
-                      1shot-api
-                    </code>{" "}
-                    skill so your agent gets step-by-step TypeScript guidance
-                    for 1ShotPay — including client iframe integration, server
-                    pay links, and related 1Shot API patterns.
-                  </p>
-                  <CopyCommandRow
-                    label="Install 1shot-api skill"
-                    command="npx skills add 1Shot-API/skills/1shot-api -y"
-                  />
-                </section>
-              ) : null}
-
               {is1ShotWalletQuickstartPage ? (
                 <section className="space-y-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5">
                   <h2 className="font-headline text-2xl font-semibold text-slate-900">

@@ -34,14 +34,6 @@ const solutions: SolutionItem[] = [
     href: "/solutions/devplatform",
     icon: "dashboard",
   },
-  {
-    label: "1ShotPay",
-    description:
-      "Turn-key merchant stablecoin wallet for accepting online or in-person payments.",
-    href: "https://1shotpay.com",
-    icon: "payments",
-    external: true,
-  },
 ];
 
 type NavLink = {
