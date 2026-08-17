@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ContractDescriptionModel } from "../lib/prompts";
 import { PROMPTS_PAGE_SIZE } from "../lib/prompts";
 import { CHAIN_INFO, getChainInfo, maskAddress } from "../lib/chains";
+import { Icon } from "../components/Icon";
 
 type Props = {
   initialPrompts: ContractDescriptionModel[];
@@ -145,9 +146,10 @@ export function PromptsGallery({
       <section className="px-8 pb-12 -mt-8 relative z-20">
         <div className="max-w-7xl mx-auto bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100 p-6 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
           <div className="w-full lg:max-w-sm relative shrink-0">
-            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
-              search
-            </span>
+            <Icon
+              name="search"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+            />
             <input
               type="text"
               value={searchQuery}
@@ -258,9 +260,7 @@ export function PromptsGallery({
                       disabled={!hasPrev || isFetching}
                       ariaLabel="Previous page"
                     >
-                      <span className="material-symbols-outlined text-base">
-                        arrow_back
-                      </span>
+                      <Icon name="arrow_back" className="text-base" />
                       <span>Previous</span>
                     </PageButton>
                     <div className="px-4 py-2 text-sm font-bold text-slate-700 bg-slate-50 rounded-lg border border-slate-100">
@@ -272,9 +272,7 @@ export function PromptsGallery({
                       ariaLabel="Next page"
                     >
                       <span>Next</span>
-                      <span className="material-symbols-outlined text-base">
-                        arrow_forward
-                      </span>
+                      <Icon name="arrow_forward" className="text-base" />
                     </PageButton>
                   </div>
                 </nav>
@@ -355,13 +353,10 @@ function ChainDropdown({
         ) : (
           <span>Chain</span>
         )}
-        <span
-          className={`material-symbols-outlined text-base transition-transform ${
-            open ? "rotate-180" : ""
-          }`}
-        >
-          expand_more
-        </span>
+        <Icon
+          name="expand_more"
+          className={`text-base transition-transform ${open ? "rotate-180" : ""}`}
+        />
       </button>
       {open && (
         <div className="absolute right-0 top-full mt-2 w-60 bg-white border border-slate-200 rounded-xl shadow-xl shadow-slate-900/10 z-40 p-2 max-h-72 overflow-y-auto">
@@ -501,9 +496,7 @@ function PromptCard({ prompt }: { prompt: ContractDescriptionModel }) {
         </div>
         <span className="flex items-center gap-1 text-[#239aaa] font-bold text-sm group-hover:gap-2 transition-all">
           View Details
-          <span className="material-symbols-outlined text-sm">
-            arrow_forward
-          </span>
+          <Icon name="arrow_forward" className="text-sm" />
         </span>
       </div>
     </a>

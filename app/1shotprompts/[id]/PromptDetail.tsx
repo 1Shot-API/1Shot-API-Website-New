@@ -7,6 +7,8 @@ import type {
 } from "../../lib/prompts";
 import { isReadFunction } from "../../lib/prompts";
 import { getChainInfo, maskAddress } from "../../lib/chains";
+import { Icon } from "../../components/Icon";
+import type { IconName } from "../../lib/icon-map";
 
 type Props = {
   prompt: ContractDescriptionModel;
@@ -84,9 +86,7 @@ export function PromptDetail({ prompt, abi }: Props) {
           <a href="/1shotprompts" className="hover:text-[#239aaa]">
             1Shot Prompts
           </a>
-          <span className="material-symbols-outlined text-sm">
-            chevron_right
-          </span>
+          <Icon name="chevron_right" className="text-sm" />
           <span className="text-[#239aaa] font-semibold">{prompt.name}</span>
         </nav>
 
@@ -123,9 +123,10 @@ export function PromptDetail({ prompt, abi }: Props) {
                   className="text-slate-500 hover:text-[#239aaa] transition-colors"
                   aria-label="Copy contract address"
                 >
-                  <span className="material-symbols-outlined text-lg">
-                    {copied ? "check" : "content_copy"}
-                  </span>
+                  <Icon
+                    name={copied ? "check" : "content_copy"}
+                    className="text-lg"
+                  />
                 </button>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wide bg-cyan-50 text-[#239aaa]">
                   {chainInfo.logo && (
@@ -169,9 +170,7 @@ export function PromptDetail({ prompt, abi }: Props) {
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-lg border border-slate-200 text-slate-700 font-headline font-semibold hover:bg-slate-50 transition-colors flex items-center gap-2"
               >
-                <span className="material-symbols-outlined text-lg">
-                  open_in_new
-                </span>
+                <Icon name="open_in_new" className="text-lg" />
                 Explorer
               </a>
             )}
@@ -227,9 +226,10 @@ export function PromptDetail({ prompt, abi }: Props) {
 
             <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100">
               <div className="relative mb-4">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-base">
-                  search
-                </span>
+                <Icon
+                  name="search"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base"
+                />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -287,9 +287,10 @@ export function PromptDetail({ prompt, abi }: Props) {
                     Foundational semantic layer for AI interpretation.
                   </p>
                 </div>
-                <span className="material-symbols-outlined text-[#239aaa] bg-cyan-50 p-2 rounded-full">
-                  psychology
-                </span>
+                <Icon
+                  name="psychology"
+                  className="text-[#239aaa] bg-cyan-50 p-2 rounded-full"
+                />
               </div>
               <div className="rounded-xl p-6 bg-slate-50 border-l-4 border-[#239aaa] text-slate-700 leading-relaxed whitespace-pre-line">
                 {prompt.description ||
@@ -326,7 +327,7 @@ function SidebarButton({
 }: {
   active: boolean;
   onClick: () => void;
-  icon: string;
+  icon: IconName;
   label: string;
   count: number;
 }) {
@@ -341,7 +342,7 @@ function SidebarButton({
       }`}
     >
       <div className="flex items-center gap-3">
-        <span className="material-symbols-outlined text-[20px]">{icon}</span>
+        <Icon name={icon} className="text-[20px]" />
         <span className="font-headline text-sm">{label}</span>
       </div>
       <span
@@ -405,7 +406,7 @@ function ParamList({
   emptyLabel,
 }: {
   title: string;
-  icon: string;
+  icon: IconName;
   params: {
     name: string;
     description?: string;
@@ -425,9 +426,7 @@ function ParamList({
           {params.map((p, idx) => (
             <div key={`${p.name}-${idx}`} className="flex items-start gap-4">
               <div className="bg-slate-50 p-2 rounded-md text-[#239aaa] shrink-0">
-                <span className="material-symbols-outlined text-[18px]">
-                  {icon}
-                </span>
+                <Icon name={icon} className="text-[18px]" />
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
@@ -492,9 +491,10 @@ function AbiModal({ abi, onClose }: { abi: unknown[]; onClose: () => void }) {
               onClick={copy}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-semibold border border-slate-200 hover:bg-slate-50 text-slate-700"
             >
-              <span className="material-symbols-outlined text-sm">
-                {copied ? "check" : "content_copy"}
-              </span>
+              <Icon
+                name={copied ? "check" : "content_copy"}
+                className="text-sm"
+              />
               {copied ? "Copied" : "Copy"}
             </button>
             <button
@@ -503,7 +503,7 @@ function AbiModal({ abi, onClose }: { abi: unknown[]; onClose: () => void }) {
               className="p-1.5 rounded-md hover:bg-slate-100 text-slate-600"
               aria-label="Close"
             >
-              <span className="material-symbols-outlined">close</span>
+              <Icon name="close" />
             </button>
           </div>
         </header>

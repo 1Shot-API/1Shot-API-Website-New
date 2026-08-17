@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Icon } from "../../components/Icon";
 
 type OpenRpcSchema = {
   openrpc?: string;
@@ -188,9 +189,7 @@ export function OpenRpcRenderer({ specUrl }: OpenRpcRendererProps) {
                     </p>
                   ) : null}
                 </div>
-                <span className="material-symbols-outlined text-slate-400">
-                  expand_more
-                </span>
+                <Icon name="expand_more" className="text-slate-400" />
               </div>
             </summary>
             <div className="px-5 pb-5 space-y-4">
