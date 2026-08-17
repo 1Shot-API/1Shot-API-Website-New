@@ -11,7 +11,7 @@ export default function PublicInfrastructureTermsPage() {
   return (
     <>
       <LegalDocumentShell
-        heading="1Shot Public Infrastructure Terms"
+        heading={LEGAL_ROUTES.publicInfrastructureTerms.heading}
         effectiveDate="August 7, 2026"
       >
         <div className="prose-legal text-slate-700 leading-relaxed space-y-5">
@@ -53,8 +53,8 @@ export default function PublicInfrastructureTermsPage() {
             >
               Developer Terms
             </Link>
-            . A person who creates or uses a 1ShotPay wallet is also governed
-            by the{" "}
+            . A person who creates or uses a wallet through a 1Shot-provided
+            wallet interface is also governed by the{" "}
             <Link href={LEGAL_ROUTES.walletTerms.path} className={linkClassName}>
               Wallet End User Terms
             </Link>
