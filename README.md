@@ -47,7 +47,9 @@ app/
     SdkPreview.tsx      Terminal-style SDK code sample
     FinalCta.tsx        Bottom call-to-action
     Footer.tsx          Footer
-    Icon.tsx            Material Symbols wrapper
+    Icon.tsx            Lucide icon wrapper (maps Material-style names via lib/icon-map.ts)
+  lib/
+    icon-map.ts         Material-style name → Lucide component registry
 public/
   favicon.svg
   images/
