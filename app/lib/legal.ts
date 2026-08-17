@@ -20,18 +20,19 @@ export const LEGAL_ROUTES = {
   },
   publicInfrastructureTerms: {
     path: "/legal/public-infrastructure-terms",
-    title: "Public Infrastructure Terms",
-    heading: "Public Infrastructure Terms",
+    title: "1Shot Public Infrastructure Terms",
+    heading: "1Shot Public Infrastructure Terms",
     description:
       "The terms that govern use of 1Shot API public infrastructure services.",
     footerLabel: "Public Infrastructure Terms",
   },
   walletTerms: {
     path: "/legal/wallet-terms",
-    title: "1ShotPay Wallet and Payment Terms of Service",
-    heading: "1ShotPay Wallet and Payment Terms of Service",
+    title: "1Shot Wallet End User Terms of Service",
+    heading: "1Shot Wallet End User Terms of Service",
     description:
-      "The terms that govern use of 1ShotPay wallet and payment services.",
+      "The terms that govern creation and use of a non-custodial wallet through 1Shot-provided wallet interfaces.",
+    footerLabel: "Wallet Terms",
   },
   acceptableUsePolicy: {
     path: "/legal/acceptable-use-policy",
@@ -73,6 +74,7 @@ export function legalPageMetadata(route: LegalRoute): Metadata {
 export const FOOTER_LEGAL_LINKS = [
   LEGAL_ROUTES.developerTerms,
   LEGAL_ROUTES.publicInfrastructureTerms,
+  LEGAL_ROUTES.walletTerms,
   LEGAL_ROUTES.acceptableUsePolicy,
   LEGAL_ROUTES.privacyPolicy,
 ] as const;
