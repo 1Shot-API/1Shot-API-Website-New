@@ -702,9 +702,7 @@ export default async function DocsPage({ params }: RouteParams) {
               <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 {group.title}
               </h3>
-              <span className="material-symbols-outlined text-[16px] text-slate-400">
-                expand_more
-              </span>
+              <Icon name="expand_more" className="text-[16px] text-slate-400" />
             </summary>
             <ul className="space-y-1 mt-1.5">
               {group.links.map((link) => {
@@ -742,9 +740,7 @@ export default async function DocsPage({ params }: RouteParams) {
               <span className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa]">
                 Docs Navigation
               </span>
-              <span className="material-symbols-outlined text-slate-500">
-                expand_more
-              </span>
+              <Icon name="expand_more" className="text-slate-500" />
             </summary>
             <div className="mt-4 border-t border-slate-200 pt-4">{docsNav}</div>
           </details>

@@ -110,7 +110,7 @@ function HeroSection() {
       />
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
-          <span className="material-symbols-outlined text-sm">smart_toy</span>
+          <Icon name="smart_toy" className="text-sm" />
           Agentic Web3 · EIP-7710 / 7715
         </div>
         <h1 className="font-headline text-4xl md:text-6xl font-semibold text-slate-900 mb-6">
@@ -139,9 +139,7 @@ function HeroSection() {
             className="bg-white text-slate-700 border border-slate-200 font-semibold px-6 py-3 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-2"
           >
             Read the standard
-            <span className="material-symbols-outlined text-base">
-              open_in_new
-            </span>
+            <Icon name="open_in_new" className="text-base" />
           </a>
         </div>
       </div>
@@ -186,9 +184,7 @@ function ValuePropsSection() {
               className="rounded-2xl border border-slate-100 bg-slate-50/60 p-6"
             >
               <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-cyan-50 text-[#239aaa] mb-5">
-                <span className="material-symbols-outlined text-[22px]">
-                  {p.icon}
-                </span>
+                <Icon name={p.icon} className="text-[22px]" />
               </div>
               <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
                 {p.title}
@@ -266,9 +262,7 @@ function ComponentsSection() {
                   {c.kicker}
                 </div>
                 <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-50 text-[#239aaa] mb-4">
-                  <span className="material-symbols-outlined text-[24px]">
-                    {c.icon}
-                  </span>
+                  <Icon name={c.icon} className="text-[24px]" />
                 </div>
                 <h3 className="font-headline text-xl md:text-2xl font-semibold text-slate-900 leading-tight">
                   {c.title}
@@ -284,9 +278,10 @@ function ComponentsSection() {
                       key={b}
                       className="flex items-start gap-3 text-sm text-slate-600"
                     >
-                      <span className="material-symbols-outlined text-[#239aaa] text-[18px] shrink-0 mt-0.5">
-                        check_circle
-                      </span>
+                      <Icon
+                        name="check_circle"
+                        className="text-[#239aaa] text-[18px] shrink-0 mt-0.5"
+                      />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -702,7 +697,7 @@ function StandardsCallout() {
       <div className="max-w-5xl mx-auto grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-5 border border-white/10">
-            <span className="material-symbols-outlined text-sm">hub</span>
+            <Icon name="hub" className="text-sm" />
             Built on open standards
           </div>
           <h2 className="font-headline text-2xl md:text-3xl font-semibold mb-4">
@@ -723,9 +718,7 @@ function StandardsCallout() {
             className="inline-flex items-center justify-between gap-4 px-5 py-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
           >
             <span className="font-mono text-sm font-semibold">EIP-7715</span>
-            <span className="material-symbols-outlined text-base text-slate-400">
-              open_in_new
-            </span>
+            <Icon name="open_in_new" className="text-base text-slate-400" />
           </a>
           <a
             href="https://eips.ethereum.org/EIPS/eip-7710"
@@ -734,9 +727,7 @@ function StandardsCallout() {
             className="inline-flex items-center justify-between gap-4 px-5 py-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
           >
             <span className="font-mono text-sm font-semibold">EIP-7710</span>
-            <span className="material-symbols-outlined text-base text-slate-400">
-              open_in_new
-            </span>
+            <Icon name="open_in_new" className="text-base text-slate-400" />
           </a>
         </div>
       </div>

@@ -6,12 +6,14 @@ import {
   OPEN_SOLUTIONS_MENU_EVENT,
   openSolutionsMenu,
 } from "../lib/solutions-menu";
+import { Icon } from "./Icon";
+import type { IconName } from "../lib/icon-map";
 
 type SolutionItem = {
   label: string;
   description: string;
   href: string;
-  icon: string;
+  icon: IconName;
   external?: boolean;
 };
 
@@ -148,13 +150,12 @@ export function Nav() {
                   className="text-slate-600 font-semibold font-headline hover:text-[#239aaa] transition-colors inline-flex items-center gap-1"
                 >
                   {link.label}
-                  <span
-                    className={`material-symbols-outlined text-[18px] transition-transform ${
+                  <Icon
+                    name="expand_more"
+                    className={`text-[18px] transition-transform ${
                       solutionsOpen ? "rotate-180" : ""
                     }`}
-                  >
-                    expand_more
-                  </span>
+                  />
                 </button>
                 {solutionsOpen && (
                   <div
@@ -165,17 +166,16 @@ export function Nav() {
                       const innerContent = (
                         <>
                           <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-50 text-[#239aaa] group-hover:bg-[#239aaa] group-hover:text-white transition-colors">
-                            <span className="material-symbols-outlined text-[20px]">
-                              {item.icon}
-                            </span>
+                            <Icon name={item.icon} className="text-[20px]" />
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className="flex items-center gap-1.5 text-slate-900 font-semibold font-headline">
                               {item.label}
                               {item.external && (
-                                <span className="material-symbols-outlined text-[14px] text-slate-400">
-                                  open_in_new
-                                </span>
+                                <Icon
+                                  name="open_in_new"
+                                  className="text-[14px] text-slate-400"
+                                />
                               )}
                             </span>
                             <span className="block text-sm text-slate-500 leading-snug mt-0.5">
@@ -253,9 +253,10 @@ export function Nav() {
           onClick={() => setMobileOpen((v) => !v)}
           className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:text-[#239aaa] hover:bg-slate-100 transition-colors active:scale-95"
         >
-          <span className="material-symbols-outlined text-[28px]">
-            {mobileOpen ? "close" : "menu"}
-          </span>
+          <Icon
+            name={mobileOpen ? "close" : "menu"}
+            className="text-[28px]"
+          />
         </button>
       </div>
 
@@ -282,13 +283,12 @@ export function Nav() {
                       className="w-full flex items-center justify-between text-slate-700 font-semibold font-headline py-3 hover:text-[#239aaa] transition-colors"
                     >
                       <span>{link.label}</span>
-                      <span
-                        className={`material-symbols-outlined text-[22px] transition-transform ${
+                      <Icon
+                        name="expand_more"
+                        className={`text-[22px] transition-transform ${
                           mobileSolutionsOpen ? "rotate-180" : ""
                         }`}
-                      >
-                        expand_more
-                      </span>
+                      />
                     </button>
                     {mobileSolutionsOpen && (
                       <div className="pb-2 pl-2">
@@ -296,17 +296,16 @@ export function Nav() {
                           const content = (
                             <>
                               <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-50 text-[#239aaa]">
-                                <span className="material-symbols-outlined text-[18px]">
-                                  {item.icon}
-                                </span>
+                                <Icon name={item.icon} className="text-[18px]" />
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="flex items-center gap-1.5 text-slate-900 font-semibold font-headline text-sm">
                                   {item.label}
                                   {item.external && (
-                                    <span className="material-symbols-outlined text-[12px] text-slate-400">
-                                      open_in_new
-                                    </span>
+                                    <Icon
+                                      name="open_in_new"
+                                      className="text-[12px] text-slate-400"
+                                    />
                                   )}
                                 </span>
                                 <span className="block text-xs text-slate-500 leading-snug mt-0.5">

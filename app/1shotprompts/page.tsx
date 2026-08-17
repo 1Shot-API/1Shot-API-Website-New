@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
+import { Icon } from "../components/Icon";
 import { JsonLd } from "../components/JsonLd";
 import {
   SOCIAL_LINK_PREVIEW,
@@ -79,9 +80,7 @@ export default async function PromptsGalleryPage() {
           />
           <div className="relative z-10 max-w-7xl mx-auto flex flex-col items-center text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 text-[#239aaa] font-bold text-xs uppercase tracking-widest mb-6 border border-cyan-100">
-              <span className="material-symbols-outlined text-sm">
-                auto_awesome
-              </span>
+              <Icon name="auto_awesome" className="text-sm" />
               Curated Library
             </div>
             <h1 className="font-headline text-5xl md:text-7xl font-semibold text-slate-900 mb-6 max-w-4xl">
