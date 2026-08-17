@@ -11,7 +11,7 @@ export default function DeveloperTermsPage() {
   return (
     <>
       <LegalDocumentShell
-        heading="1Shot Developer Terms of Service"
+        heading={LEGAL_ROUTES.developerTerms.heading}
         effectiveDate="August 7, 2026"
       >
         <div className="prose-legal text-slate-700 leading-relaxed space-y-5">
@@ -153,7 +153,7 @@ export default function DeveloperTermsPage() {
 
           <Section title="6. Wallet Architectures, Managed Signing, and Delegations" />
           <p>
-            The consumer-facing 1ShotPay wallet is designed as a non-custodial
+            The 1Shot embedded wallet is designed as a non-custodial end-user
             wallet and is governed by the Wallet End User Terms. Certain
             Developer Services may separately provide managed or server-side
             wallets, relayer wallets, or signing functionality through which
@@ -161,7 +161,7 @@ export default function DeveloperTermsPage() {
             cryptographic signing material and process signing requests initiated
             through a Customer business account (
             <strong>&ldquo;Managed Signing Services&rdquo;</strong>). Managed
-            Signing Services are not the consumer 1ShotPay wallet and must not be
+            Signing Services are not the 1Shot embedded wallet and must not be
             described by Customer as having the same key-control architecture.
           </p>
           <p>

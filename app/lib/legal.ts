@@ -12,8 +12,8 @@ export type LegalRoute = {
 export const LEGAL_ROUTES = {
   developerTerms: {
     path: "/legal/developer-terms",
-    title: "Developer Terms of Service",
-    heading: "Developer Terms of Service",
+    title: "1Shot Developer Terms of Service",
+    heading: "1Shot Developer Terms of Service",
     description:
       "The terms that govern your access to and use of the 1Shot API developer platform.",
     footerLabel: "Developer Terms",
