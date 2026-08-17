@@ -8,7 +8,7 @@ export default function AcceptableUsePolicyPage() {
   return (
     <>
       <LegalDocumentShell
-        heading="1Shot Acceptable Use Policy"
+        heading={LEGAL_ROUTES.acceptableUsePolicy.heading}
         effectiveDate="August 7, 2026"
       >
         <div className="prose-legal text-slate-700 leading-relaxed space-y-5">

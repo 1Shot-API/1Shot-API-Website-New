@@ -36,8 +36,8 @@ export const LEGAL_ROUTES = {
   },
   acceptableUsePolicy: {
     path: "/legal/acceptable-use-policy",
-    title: "Acceptable Use Policy",
-    heading: "Acceptable Use Policy",
+    title: "1Shot Acceptable Use Policy",
+    heading: "1Shot Acceptable Use Policy",
     description:
       "Rules and restrictions for acceptable use of 1Shot API services.",
     footerLabel: "Acceptable Use Policy",
