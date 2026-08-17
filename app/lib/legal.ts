@@ -44,8 +44,8 @@ export const LEGAL_ROUTES = {
   },
   privacyPolicy: {
     path: "/privacy-policy",
-    title: "Privacy Policy",
-    heading: "1Shot API, Inc. Privacy Policy",
+    title: "1Shot Privacy Policy",
+    heading: "1Shot Privacy Policy",
     description:
       "Learn how 1Shot API collects, uses, and protects your personal information.",
     footerLabel: "Privacy Policy",

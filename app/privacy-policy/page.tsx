@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <LegalDocumentShell
-        heading="1Shot Privacy Policy"
+        heading={LEGAL_ROUTES.privacyPolicy.heading}
         effectiveDate="August 7, 2026"
       >
         <div className="prose-legal text-slate-700 leading-relaxed space-y-5">
@@ -18,15 +18,16 @@ export default function PrivacyPolicyPage() {
             This Privacy Policy explains how 1Shot API, Inc. (
             <strong>&ldquo;1Shot,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo;</strong> or{" "}
             <strong>&ldquo;our&rdquo;</strong>) handles personal information
-            across one ecosystem: websites and hosted public infrastructure;
-            registered Developer Services; and 1Shot wallet interfaces and
-            relayer-assisted transactions (collectively, the{" "}
+            across one ecosystem: websites, including any 1ShotPay-branded
+            pages still operated during product wind-down; hosted public
+            infrastructure; registered Developer Services; and 1Shot wallet
+            interfaces and relayer-assisted transactions (collectively, the{" "}
             <strong>&ldquo;Services&rdquo;</strong>).
           </p>
           <p>
             The architecture and data relationship differ by service. The
-            consumer-facing 1ShotPay wallet is designed so that neither 1Shot
-            nor a cloud service acting for 1Shot can generate, possess,
+            non-custodial 1Shot wallet interface is designed so that neither
+            1Shot nor a cloud service acting for 1Shot can generate, possess,
             reconstruct, decrypt, or independently use that wallet&apos;s private
             signing key. Certain Developer Services separately use managed or
             server-side key-management and signing systems under a developer
