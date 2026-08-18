@@ -205,6 +205,9 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
 
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                Why embedded UX can hide provider dependence
+              </h2>
               <p>
                 If an embedded wallet disappears with its provider, it was
                 never truly the user&apos;s wallet. One of the most important
@@ -276,10 +279,6 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                   What happens during an outage or service termination?
                 </li>
                 <li>
-                  Can the enterprise migrate without asking users to create new
-                  wallets?
-                </li>
-                <li>
                   Do changes in provider pricing affect users who already hold
                   assets or the business&apos;s ability to allow new signups?
                 </li>
@@ -330,9 +329,26 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
               <p>
                 <strong className="text-slate-900">Third</strong>, the
                 provider&apos;s economics can shape the enterprise&apos;s business
-                model and margins. Fees based on wallet creation, active users, or
-                signatures can make successful adoption more expensive.
+                model and margins. Fees based on wallet creation, active user tier
+                limits, or signatures can make successful adoption more expensive.
               </p>
+              <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-5 md:p-6">
+                <p className="text-[10px] font-label font-bold uppercase tracking-[0.2em] text-[#239aaa] mb-3">
+                  A failure mode teams miss
+                </p>
+                <p className="text-slate-600 text-[15px] sm:text-base leading-relaxed">
+                  Consider a hypothetical DeFi strategy curator platform called
+                  Hypothiq. After receiving widespread earned media coverage,
+                  Hypothiq experiences a sudden surge of new signups. However,
+                  the team forgot to upgrade its embedded wallet provider account
+                  to the next usage tier. New users now hit the provider&apos;s
+                  account limit and cannot create wallets, preventing them from
+                  using the product. Existing users are unaffected, so the team
+                  may not realize for days or weeks that its fastest period of
+                  growth is being constrained by a commercial limit imposed by a
+                  third-party dependency.
+                </p>
+              </div>
               <p>
                 <strong className="text-slate-900">Finally</strong>, users may
                 reasonably question whether &ldquo;self-custody&rdquo; means
@@ -347,8 +363,13 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 Self-custody should survive the service provider
               </h2>
               <p>
-                A durable embedded wallet separates the wallet from the service
-                used to create or access it.
+                Teams that want to avoid Hypothiq-style growth leaks evaluate
+                wallet architecture with the same rigor they apply to wallet
+                vendors.
+              </p>
+              <p>
+                A business&apos;s embedded wallet decision extends beyond
+                integration time and login options.
               </p>
               <p>
                 Keys should remain under the user&apos;s control if a wallet is
@@ -377,35 +398,12 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
 
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                What enterprises should evaluate
-              </h2>
-              <p>
-                An embedded wallet decision should extend beyond integration time
-                and login options.
-              </p>
-              <p>
-                Enterprises should evaluate who controls the wallet, what
-                infrastructure each signature requires, whether users can move
-                between compatible applications, and what happens if the original
-                provider is no longer available.
-              </p>
-              <p>
-                The better question is, &ldquo;Who owns and controls the wallet
-                after it is created?&rdquo;
-              </p>
-              <p>
-                The answer determines whether the user has durable control or
-                merely provider-dependent access.
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="font-headline text-xl font-semibold text-slate-900">
                 1Shot is built for durable user control
               </h2>
               <p>
-                A durable wallet architecture separates a seamless product
-                experience from permanent provider dependence.
+                Who owns and controls the wallet after it is created? A durable
+                wallet architecture separates a seamless product experience from
+                permanent provider dependence.
               </p>
               <p>
                 1Shot separates the end-user wallet from the service provider.

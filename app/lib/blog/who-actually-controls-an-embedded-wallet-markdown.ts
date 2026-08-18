@@ -67,6 +67,8 @@ description: ${SEO_DESCRIPTION}
 
 ${SEO_DESCRIPTION}
 
+## Why embedded UX can hide provider dependence
+
 If an embedded wallet disappears with its provider, it was never truly the user's wallet. One of the most important questions enterprises should ask is what happens when the provider becomes unavailable.
 
 [Embedded wallets](${embeddedWallets}) have made blockchain applications substantially easier to use. A user can create an account inside an application without installing a separate wallet, recording a seed phrase, or learning how public and private keys work.
@@ -90,7 +92,6 @@ Enterprises should therefore ask a second set of questions:
 - Can users access the same address and assets without the original application?
 - Does every signature depend on the provider's infrastructure?
 - What happens during an outage or service termination?
-- Can the enterprise migrate without asking users to create new wallets?
 - Do changes in provider pricing affect users who already hold assets or the business's ability to allow new signups?
 - Is the wallet compatible with other applications and interfaces?
 
@@ -100,19 +101,29 @@ The answers determine whether the wallet is truly part of the user's digital ide
 
 A wallet can outlast the application that created it. It may hold money, credentials, permissions, and transaction history long after the user leaves the product.
 
-Replacing an analytics tool may disrupt reporting, but replacing a wallet provider can affect access to assets users already own. For enterprises, this dependency creates several distinct risks: the provider becomes part of the critical path; switching costs increase over time; provider economics can shape margins; and users may question whether self-custody means anything if access still depends on one company's infrastructure.
+Replacing an analytics tool may disrupt reporting, but replacing a wallet provider can affect access to assets users already own. For enterprises, this dependency creates several distinct risks.
+
+**First**, the provider becomes part of the application's critical path. An outage can prevent users from transacting even when the blockchain remains operational.
+
+**Second**, switching costs increase over time. The more users and assets tied to a proprietary signing system, the harder it becomes to change providers.
+
+**Third**, the provider's economics can shape the enterprise's business model and margins. Fees based on wallet creation, active user tier limits, or signatures can make successful adoption more expensive.
+
+### A failure mode teams miss
+
+Consider a hypothetical DeFi strategy curator platform called Hypothiq. After receiving widespread earned media coverage, Hypothiq experiences a sudden surge of new signups. However, the team forgot to upgrade its embedded wallet provider account to the next usage tier. New users now hit the provider's account limit and cannot create wallets, preventing them from using the product. Existing users are unaffected, so the team may not realize for days or weeks that its fastest period of growth is being constrained by a commercial limit imposed by a third-party dependency.
+
+**Finally**, users may reasonably question whether "self-custody" means anything if access still depends on a single company's infrastructure.
+
+Convenience should not require that tradeoff.
 
 ## Self-custody should survive the service provider
 
-A durable embedded wallet separates the wallet from the service used to create or access it. Keys should remain under the user's control. Authentication should rely on established web standards and device security rather than a proprietary signing environment. The wallet should be portable and retain the same address and assets across compatible applications.
-
-## What enterprises should evaluate
-
-An embedded wallet decision should extend beyond integration time and login options. The better question is: who owns and controls the wallet after it is created?
+Teams that want to avoid Hypothiq-style growth leaks evaluate wallet architecture with the same rigor they apply to wallet vendors. A business's embedded wallet decision extends beyond integration time and login options. Keys should remain under the user's control. Authentication should rely on established web standards and device security rather than a proprietary signing environment. The wallet should be portable and retain the same address and assets across compatible applications.
 
 ## 1Shot is built for durable user control
 
-1Shot separates the end-user wallet from the service provider through the [WebAuthn PRF extension](${webauthnPrf}). Users retain control of their keys, addresses, and assets through browser-native infrastructure rather than a proprietary, cloud-hosted signing platform.
+Who owns and controls the wallet after it is created? A durable wallet architecture separates a seamless product experience from permanent provider dependence. 1Shot separates the end-user wallet from the service provider through the [WebAuthn PRF extension](${webauthnPrf}). Users retain control of their keys, addresses, and assets through browser-native infrastructure rather than a proprietary, cloud-hosted signing platform.
 
 Learn more: [1Shot Wallet](${wallet})
 

@@ -275,7 +275,7 @@ export function EmbeddedWalletControlComparisonDiagram() {
             fontSize="11.5"
             fontWeight="600"
           >
-            Every signature depends on the provider
+            Wallets created in the cloud
           </text>
           <text
             x={570}
@@ -285,7 +285,7 @@ export function EmbeddedWalletControlComparisonDiagram() {
             fontSize="11.5"
             fontWeight="600"
           >
-            Wallet connects without the original app or vendor
+            Wallets created on the user&apos;s device
           </text>
         </svg>
       </div>
