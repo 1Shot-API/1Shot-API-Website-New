@@ -365,11 +365,8 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
               <p>
                 Teams that want to avoid Hypothiq-style growth leaks evaluate
                 wallet architecture with the same rigor they apply to wallet
-                vendors.
-              </p>
-              <p>
-                A business&apos;s embedded wallet decision extends beyond
-                integration time and login options.
+                vendors. A business&apos;s embedded wallet decision extends
+                beyond integration time and login options.
               </p>
               <p>
                 Keys should remain under the user&apos;s control if a wallet is
