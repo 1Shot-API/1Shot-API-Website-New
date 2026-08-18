@@ -339,9 +339,16 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
               <p>
                 The key questions are therefore not simply whether an embedded
                 wallet is called custodial or non-custodial. The important
-                questions are who controls the keys, who controls access,
-                whether the wallet works outside the host application, and how
-                the user recovers the wallet if one of the providers disappears.
+                questions are{" "}
+                <Link
+                  href="/blog/who-actually-controls-an-embedded-wallet"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  who controls the wallet
+                </Link>
+                , who controls access, whether the wallet works outside the host
+                application, and how the user recovers the wallet if one of the
+                providers disappears.
               </p>
             </section>
 

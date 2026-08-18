@@ -67,7 +67,7 @@ export default function BlogIndexPage() {
               Blog
             </div>
             <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-900 mb-4">
-              Updates from 1Shot
+              Insights from 1Shot
             </h1>
             <p className="text-slate-600 text-lg leading-relaxed">
               Case studies, launches, and technical deep dives.
