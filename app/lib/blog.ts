@@ -25,8 +25,8 @@ export const BLOG_POSTS: BlogListItem[] = [
     slug: "who-actually-controls-an-embedded-wallet",
     title: "Who Actually Controls an Embedded Wallet?",
     description:
-      "Some embedded wallets leave continued access dependent on a proprietary provider. A durable self-custodial wallet remains accessible across applications and blockchain infrastructure if the original provider becomes unavailable.",
-    date: "2026-08-17",
+      "Enterprises should evaluate embedded wallets across three connected dimensions: genuine self-custody, access that survives the provider, and economics that support growth rather than tax it.",
+    date: "2026-08-18",
     category: "Technical",
     author: DEFAULT_AUTHOR,
   },

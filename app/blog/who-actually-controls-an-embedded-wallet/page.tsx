@@ -206,36 +206,53 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                Why embedded UX can hide provider dependence
+                Convenience is not the same as control
               </h2>
               <p>
                 If an embedded wallet disappears with its provider, it was
-                never truly the user&apos;s wallet. One of the most important
-                questions enterprises should ask is what happens when the
-                provider becomes unavailable.
+                never truly the user&apos;s wallet. Before choosing a provider,
+                enterprises should ask whether the wallet is genuinely
+                non-custodial, whether users will retain access if the provider
+                becomes unavailable, and whether the service&apos;s economics
+                align with the business.
               </p>
               <p>
+                Embedded wallets have made blockchain applications substantially
+                easier to use. A user can create an account inside an
+                application without installing a separate wallet, recording a
+                seed phrase, or learning how public and private keys work.
+              </p>
+              <p>
+                Our{" "}
                 <Link
                   href={EMBEDDED_WALLETS_POST}
                   className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
                 >
-                  Embedded wallets
+                  embedded-wallet overview
                 </Link>{" "}
-                have made blockchain applications substantially easier to use. A
-                user can create an account inside an application without
-                installing a separate wallet, recording a seed phrase, or
-                learning how public and private keys work.
+                explains the category and its high-level tradeoffs; this article
+                goes deeper on operational continuity—what must remain available
+                for users to keep signing and accessing assets if the original
+                provider is no longer in the loop.
               </p>
               <p>
                 But a simple interface does not necessarily mean the underlying
                 wallet is independent of the provider that created it.
               </p>
               <p>
-                Many provider-managed embedded wallets rely on proprietary,
-                cloud-hosted cryptographic infrastructure to authorize
-                transactions. The user may be described as controlling the
-                account, but continued access still depends on the provider&apos;s
-                servers, policies, pricing, and continued operation.
+                Some provider-managed embedded wallets rely on proprietary,{" "}
+                <a
+                  href="https://docs.privy.io/security/wallet-infrastructure/architecture"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  cloud-hosted cryptographic infrastructure
+                </a>{" "}
+                to authorize transactions. The user may be described as
+                controlling the account, but continued access still depends on
+                the provider&apos;s servers, policies, pricing, and continued
+                operation.
               </p>
               <p>
                 That distinction matters because nominal ownership means little
@@ -245,80 +262,166 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
 
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                Custody and continued access are different questions
+                Is the wallet genuinely non-custodial?
               </h2>
               <p>
-                Enterprises often begin their wallet evaluation with custody.
-                Who holds the key? Can the provider move the user&apos;s assets?
-                Does the user control transaction approval?
+                A wallet is genuinely non-custodial only when the user controls
+                transaction approval and the provider cannot move assets
+                independently. Enterprises should begin by asking who holds the
+                key, who can move assets, and who approves transactions.
               </p>
               <p>
-                Those are necessary questions, but they do not fully address
+                These are necessary questions, but they do not fully address
                 operational control.
               </p>
               <p>
-                A wallet can be described as self-custodial while still requiring
-                a particular provider to reconstruct credentials, coordinate
-                signatures, or approve access. If that service becomes
-                unavailable, the user may still own the assets onchain while
-                losing the practical ability to access or recover them.
+                A wallet can be described as self-custodial while still
+                requiring a particular provider to reconstruct credentials,
+                coordinate signatures, or approve access. If that service
+                becomes unavailable, the user may still own the assets onchain
+                while losing the practical ability to access or recover them.
               </p>
               <p>
-                Enterprises should therefore ask a second set of questions:
+                MPC is not itself the source of lock-in. The mechanical question
+                is where the signing participants live and whether the user can
+                satisfy the quorum independently. Web3Auth, for example,
+                describes a{" "}
+                <a
+                  href="https://web3auth.io/mpc.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  self-custodial MPC model
+                </a>{" "}
+                in which users can sign without the server, while its own
+                comparison explains that{" "}
+                <a
+                  href="https://blog.web3auth.io/mpc-embedded-wallet-comparison/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  server-only MPC
+                </a>{" "}
+                executes signing across provider-hosted nodes. Privy documents a
+                separate{" "}
+                <a
+                  href="https://docs.privy.io/security/wallet-infrastructure/architecture"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  2-of-2 key-share architecture
+                </a>{" "}
+                in which its API and TEE participate in each signature; Turnkey
+                uses a{" "}
+                <a
+                  href="https://docs.turnkey.com/security/non-custodial-key-mgmt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  secure-enclave model
+                </a>{" "}
+                in which encrypted private keys are decrypted and used only
+                inside the enclave under policy. The label matters less than
+                the actual signing path.
               </p>
-              <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
-                <li>
-                  Can users access the same address and assets without the
-                  original application?
-                </li>
-                <li>
-                  Does every signature depend on the provider&apos;s
-                  infrastructure?
-                </li>
-                <li>
-                  What happens during an outage or service termination?
-                </li>
-                <li>
-                  Do changes in provider pricing affect users who already hold
-                  assets or the business&apos;s ability to allow new signups?
-                </li>
-                <li>
-                  Is the wallet compatible with other applications and
-                  interfaces?
-                </li>
-              </ul>
-              <p>
-                The answers determine whether the wallet is truly part of the
-                user&apos;s digital identity or simply an account inside one
-                company&apos;s system.
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <EmbeddedWalletControlComparisonDiagram />
             </section>
 
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                Vendor dependency becomes product risk
+                Will users retain access if the provider disappears?
               </h2>
+              <EmbeddedWalletControlComparisonDiagram />
               <p>
-                A wallet can outlast the application that created it. It may
-                hold money, credentials, permissions, and transaction history
-                long after the user leaves the product. This persistence makes
-                wallet infrastructure more consequential than most software
-                components.
+                Durability is the practical test of user control. Users should
+                retain the same address, assets, and usable signing path if the
+                provider suffers an outage, changes ownership, or shuts down.
+              </p>
+              <p>
+                Some architectures provide meaningful escape hatches.{" "}
+                <a
+                  href="https://docs.privy.io/wallets/wallets/export"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  Privy documents private-key export
+                </a>
+                , as{" "}
+                <a
+                  href="https://docs.turnkey.com/api-reference/activities/export-private-key"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  does Turnkey
+                </a>
+                , while Privy also offers{" "}
+                <a
+                  href="https://docs.privy.io/wallets/advanced-topics/new-devices/cloud-recovery"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  cloud recovery
+                </a>{" "}
+                for some on-device configurations. Those features can improve
+                recovery and cross-application portability, but they reduce
+                dependency only if users can exercise them without provider
+                cooperation, preserve the same address, and restore a usable
+                signing path before an outage or termination.
+              </p>
+              <p>
+                Because a wallet can outlast the application that created it,
+                choosing wallet infrastructure is not a one-time integration
+                decision. A wallet may hold funds, credentials, permissions, and
+                transaction history long after the user leaves the product. This
+                persistence turns provider dependency into an ongoing
+                operational risk.
               </p>
               <p>
                 Replacing an analytics tool may disrupt reporting, but replacing
                 a wallet provider can affect access to assets users already own.
-                For enterprises, this dependency creates several distinct risks.
+                When account access, user growth, and transaction volume all
+                depend on a third party, the enterprise gives up both margin and
+                part of the customer relationship.
+              </p>
+              <p>
+                Ownership changes are not hypothetical. Web3Auth&apos;s 2025{" "}
+                <a
+                  href="https://web3auth.io/docs/change-of-ownership"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  change-of-ownership notice
+                </a>{" "}
+                moved the service under Consensys, and Stripe now identifies{" "}
+                <a
+                  href="https://stripe.com/en-br/newsroom/news/aws-stripe-agentcore-privy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  Privy as a Stripe company
+                </a>
+                . An acquisition may strengthen a provider, but enterprises still
+                need to know whether contracts, data handling, export rights,
+                and the signing path survive a change in control.
+              </p>
+              <p>
+                Together, these dependencies create four risks: service
+                continuity, switching costs, commercial exposure, and user
+                trust.
               </p>
               <p>
                 <strong className="text-slate-900">First</strong>, the provider
-                becomes part of the application&apos;s critical path. An outage
-                can prevent users from transacting even when the blockchain
-                remains operational.
+                becomes part of the application&apos;s critical path. A provider
+                outage can prevent users from transacting even when the
+                blockchain remains operational.
               </p>
               <p>
                 <strong className="text-slate-900">Second</strong>, switching
@@ -326,11 +429,18 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 proprietary signing system, the harder it becomes to change
                 providers.
               </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                Are the provider&apos;s economics aligned with the business?
+              </h2>
               <p>
-                <strong className="text-slate-900">Third</strong>, the
-                provider&apos;s economics can shape the enterprise&apos;s business
-                model and margins. Fees based on wallet creation, active user tier
-                limits, or signatures can make successful adoption more expensive.
+                Economic alignment means the provider gets paid for the value it
+                adds without turning wallet creation, user growth, or routine
+                signing into recurring tolls. Fees tied to wallet creation,
+                active-user tiers, or signatures can make adoption more expensive
+                without creating corresponding value.
               </p>
               <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-5 md:p-6">
                 <p className="text-[10px] font-label font-bold uppercase tracking-[0.2em] text-[#239aaa] mb-3">
@@ -360,13 +470,53 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
 
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                Self-custody should survive the service provider
+                What enterprises should require
               </h2>
               <p>
-                Teams that want to avoid Hypothiq-style growth leaks evaluate
-                wallet architecture with the same rigor they apply to wallet
-                vendors. A business&apos;s embedded wallet decision extends
-                beyond integration time and login options.
+                Enterprises should convert these three principles into concrete,
+                testable requirements before selecting a provider:
+              </p>
+              <ul className="list-disc pl-6 space-y-2 marker:text-[#239aaa]">
+                <li>
+                  Can users access the same address and assets without the
+                  original application?
+                </li>
+                <li>
+                  Does every signature depend on the provider&apos;s
+                  infrastructure?
+                </li>
+                <li>
+                  What happens during an outage or service termination?
+                </li>
+                <li>
+                  Do changes in provider pricing affect users who already hold
+                  assets or the business&apos;s ability to allow new signups?
+                </li>
+                <li>
+                  Is the wallet compatible with other applications and
+                  interfaces?
+                </li>
+                <li>
+                  What SLA and remedy apply if the signing path fails?
+                </li>
+                <li>
+                  Who controls recovery data, logs, subprocessors, incident
+                  notice, and retention?
+                </li>
+                <li>
+                  Can the provider demonstrate export, recovery, and migration in
+                  a test environment rather than only through a support process?
+                </li>
+              </ul>
+              <p>
+                The answers determine whether the wallet is truly part of the
+                user&apos;s digital identity or simply an account inside one
+                company&apos;s system.
+              </p>
+              <p>
+                Together, these requirements preserve user control without
+                forcing the enterprise to rent access to its own users through
+                account, user, or signing fees.
               </p>
               <p>
                 Keys should remain under the user&apos;s control if a wallet is
@@ -379,23 +529,23 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 access.
               </p>
               <p>
-                This architecture gives applications the UX benefits of an
-                embedded wallet while preserving the property that makes
-                self-custody valuable. The user&apos;s control does not end when
-                the vendor relationship does.
+                This architecture preserves the UX benefits of an embedded wallet
+                without sacrificing self-custody or durability. Users remain in
+                control after the vendor relationship ends, and enterprises keep
+                a direct relationship with them.
               </p>
               <p>
-                For enterprises, separating the wallet from the service provider
-                creates a stronger foundation for onboarding, payments,
-                automation, and other financial products without placing a
-                proprietary intermediary between users and every future
-                transaction.
+                Providers can still add value through onboarding, payments,
+                automation, and other financial infrastructure without becoming
+                permanent intermediaries between enterprises and their users.
+                Enterprises should pay for the value a provider creates, not for
+                control over the wallet or continued access to the customer.
               </p>
             </section>
 
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                1Shot is built for durable user control
+                How 1Shot answers the three tests
               </h2>
               <p>
                 Who owns and controls the wallet after it is created? A durable
@@ -403,14 +553,19 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 permanent provider dependence.
               </p>
               <p>
-                1Shot separates the end-user wallet from the service provider.
-                Users retain control of their keys, addresses, and assets through
-                infrastructure based on existing web standards and device
-                security. The wallet is not inherently tied to a proprietary,
-                cloud-hosted signing platform.
+                <Link
+                  href={WALLET_PAGE}
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  1Shot separates the end-user wallet
+                </Link>{" "}
+                from the service provider. Users retain control of their keys,
+                addresses, and assets through infrastructure based on existing
+                web standards and device security. The wallet is not inherently
+                tied to a proprietary, cloud-hosted signing platform.
               </p>
               <p>
-                1Shot achieves this through an architecture built around the{" "}
+                This architecture is built around the{" "}
                 <a
                   href="https://github.com/w3c/webauthn/blob/main/explainers/prf-extension.md"
                   target="_blank"
@@ -419,23 +574,16 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 >
                   WebAuthn PRF extension
                 </a>
-                . The extension allows a compatible authenticator to produce
-                deterministic cryptographic output that 1Shot uses to derive a
-                blockchain signing key inside the user&apos;s browser. When
-                passkey synchronization and PRF support are available, users can
-                access the same account across compatible devices without relying
-                on a centralized signing provider.
+                , which allows a compatible authenticator to produce
+                deterministic cryptographic output used to derive a blockchain
+                signing key inside the user&apos;s browser. When passkey
+                synchronization and PRF support are available, users can access
+                the same account across compatible devices without relying on a
+                centralized signing provider.
               </p>
               <p>
-                1Shot packages this browser-native capability into a
-                customizable{" "}
-                <Link
-                  href={WALLET_PAGE}
-                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
-                >
-                  embedded wallet
-                </Link>{" "}
-                interface that developers can integrate without a business
+                Developers can integrate that browser-native capability through
+                a customizable embedded-wallet interface without a business
                 account, API key, MAU fee, signing fee, or user limit. See the{" "}
                 <Link
                   href={WALLET_QUICKSTART}
