@@ -413,9 +413,8 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 and the signing path survive a change in control.
               </p>
               <p>
-                Together, these dependencies create four risks: service
-                continuity, switching costs, commercial exposure, and user
-                trust.
+                For enterprises, provider dependence creates two immediate
+                operational risks: service continuity and switching costs.
               </p>
               <p>
                 <strong className="text-slate-900">First</strong>, the provider
@@ -428,6 +427,11 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 costs increase over time. The more users and assets tied to a
                 proprietary signing system, the harder it becomes to change
                 providers.
+              </p>
+              <p>
+                Beyond continuity and portability, enterprises need to ask a
+                third question: whether the provider&apos;s economics support
+                growth or quietly tax it.
               </p>
             </section>
 
@@ -460,9 +464,8 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 </p>
               </div>
               <p>
-                <strong className="text-slate-900">Finally</strong>, users may
-                reasonably question whether &ldquo;self-custody&rdquo; means
-                anything if access still depends on a single company&apos;s
+                Users may reasonably question whether &ldquo;self-custody&rdquo;
+                means anything if access still depends on a single company&apos;s
                 infrastructure.
               </p>
               <p>Convenience should not require that tradeoff.</p>

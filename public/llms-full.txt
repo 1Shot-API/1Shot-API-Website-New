@@ -52,7 +52,7 @@ Primary themes:
   - Explainer on embedded wallets for stablecoin payments: how provider-managed wallets work, their tradeoffs, and permissionless passkey-based alternatives.
 
 - https://www.1shotapi.com/blog/who-actually-controls-an-embedded-wallet
-  - Enterprise guide to embedded wallet control: custody vs continued access, provider dependency risks, and evaluation criteria for durable self-custodial wallets.
+  - Enterprise guide to evaluating embedded wallets across three tests: genuine non-custody, access that survives the provider, and economics aligned with growth.
 
 - https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Technical and economic argument about embedded wallet vendor tradeoffs.
