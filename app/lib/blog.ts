@@ -9,9 +9,18 @@ export type BlogListItem = {
   title: string;
   description: string;
   date: string; // ISO YYYY-MM-DD
+  modifiedDate?: string; // ISO YYYY-MM-DD — content refresh date
+  seoCategory?: string; // topical label for JSON-LD / OG section override
   category?: string;
   author?: BlogAuthor;
 };
+
+import {
+  SEO_DESCRIPTION,
+  SEO_HEADLINE,
+  SEO_CATEGORY,
+  WHO_CONTROLS_EMBEDDED_WALLET_SLUG,
+} from "./blog/who-actually-controls-an-embedded-wallet-markdown";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
   name: "The 1Shot API Team",
@@ -22,11 +31,12 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
-    slug: "who-actually-controls-an-embedded-wallet",
-    title: "Who Actually Controls an Embedded Wallet?",
-    description:
-      "Enterprises should evaluate embedded wallets across three connected dimensions: genuine self-custody, access that survives the provider, and economics that support growth rather than tax it.",
+    slug: WHO_CONTROLS_EMBEDDED_WALLET_SLUG,
+    title: SEO_HEADLINE,
+    description: SEO_DESCRIPTION,
     date: "2026-08-18",
+    modifiedDate: "2026-08-18",
+    seoCategory: SEO_CATEGORY,
     category: "Technical",
     author: DEFAULT_AUTHOR,
   },

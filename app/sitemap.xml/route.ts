@@ -126,7 +126,7 @@ export async function GET(): Promise<Response> {
 
   const blogEntries: SitemapEntry[] = BLOG_POSTS.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.modifiedDate ?? post.date),
     changeFrequency: "monthly",
     priority: 0.7,
   }));

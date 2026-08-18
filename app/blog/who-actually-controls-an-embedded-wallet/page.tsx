@@ -13,8 +13,14 @@ import {
 } from "../../lib/site";
 import {
   BLOG_FAQ,
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  SEO_CATEGORY,
   SEO_DESCRIPTION,
   SEO_HEADLINE,
+  SEO_KEYWORDS,
   SEO_TITLE_TAG,
   WHO_CONTROLS_EMBEDDED_WALLET_SLUG,
 } from "../../lib/blog/who-actually-controls-an-embedded-wallet-markdown";
@@ -23,34 +29,21 @@ import { getPostBySlug } from "../../lib/blog";
 const SLUG = WHO_CONTROLS_EMBEDDED_WALLET_SLUG;
 const PATH = `/blog/${SLUG}`;
 const PREVIEW_IMAGE = "/images/blog/Who-Controls-The-Wallet.jpg";
-const OG_IMAGE_WIDTH = 1280;
-const OG_IMAGE_HEIGHT = 731;
 const WALLET_PAGE = "/solutions/1shot-wallet";
 const EMBEDDED_WALLETS_POST = "/blog/what-are-embedded-wallets";
 const RIP_EMBEDDED_WALLETS_POST = "/blog/rip-embedded-wallets-stop-paying-privy";
 const STABLECOIN_ONBOARDING_POST = "/blog/stablecoin-onboarding-conversion";
 const WALLET_QUICKSTART = "/docs/quickstarts/1shot-wallet";
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
-const SEO_KEYWORDS = [
-  "embedded wallet control",
-  "embedded wallet provider dependency",
-  "self-custodial embedded wallet",
-  "WebAuthn PRF wallet",
-  "passkey wallet",
-  "non-custodial embedded wallet",
-  "wallet vendor lock-in",
-  "enterprise wallet evaluation",
-  "proprietary signing infrastructure",
-  "wallet portability",
-];
 
 const postMeta = getPostBySlug(SLUG);
+const modifiedTime = postMeta?.modifiedDate ?? postMeta?.date;
 export const metadata: Metadata = postMeta
   ? {
       title: { absolute: SEO_TITLE },
       description: SEO_DESCRIPTION,
-      keywords: SEO_KEYWORDS,
-      category: "Embedded wallets",
+      keywords: [...SEO_KEYWORDS],
+      category: SEO_CATEGORY,
       alternates: { canonical: PATH },
       robots: {
         index: true,
@@ -69,16 +62,16 @@ export const metadata: Metadata = postMeta
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
-        modifiedTime: postMeta.date,
+        modifiedTime,
         authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
-        section: postMeta.category,
-        tags: SEO_KEYWORDS,
+        section: postMeta.seoCategory ?? SEO_CATEGORY,
+        tags: [...SEO_KEYWORDS],
         images: [
           {
-            url: absoluteUrl(PREVIEW_IMAGE),
+            url: absoluteUrl(OG_IMAGE),
             width: OG_IMAGE_WIDTH,
             height: OG_IMAGE_HEIGHT,
-            alt: SEO_HEADLINE,
+            alt: OG_IMAGE_ALT,
           },
         ],
       },
@@ -86,7 +79,7 @@ export const metadata: Metadata = postMeta
         ...TWITTER_CARD_BASE,
         title: SEO_HEADLINE,
         description: SEO_DESCRIPTION,
-        images: [{ url: absoluteUrl(PREVIEW_IMAGE), alt: SEO_HEADLINE }],
+        images: [{ url: absoluteUrl(OG_IMAGE), alt: OG_IMAGE_ALT }],
       },
     }
   : { title: "Not found", robots: { index: false, follow: false } };
@@ -101,7 +94,7 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
     description: SEO_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.modifiedDate ?? post.date,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
       ? { "@type": "Person", name: post.author.name, url: post.author.url }
@@ -112,15 +105,17 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.svg") },
     },
-    image: [absoluteUrl(PREVIEW_IMAGE)],
+    image: [absoluteUrl(OG_IMAGE)],
     mainEntityOfPage: absoluteUrl(PATH),
-    articleSection: post.category,
+    articleSection: post.seoCategory ?? SEO_CATEGORY,
     about: [
       { "@type": "Thing", name: "Embedded wallets" },
       { "@type": "Thing", name: "Self-custody" },
       { "@type": "Thing", name: "WebAuthn PRF" },
       { "@type": "Thing", name: "Wallet provider dependency" },
       { "@type": "Thing", name: "Enterprise wallet evaluation" },
+      { "@type": "Thing", name: "Wallet economics" },
+      { "@type": "Thing", name: "Vendor lock-in" },
     ],
     inLanguage: "en-US",
   };

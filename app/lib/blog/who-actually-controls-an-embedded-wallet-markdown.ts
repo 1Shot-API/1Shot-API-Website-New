@@ -10,7 +10,32 @@ export const SEO_HEADLINE = "Who Actually Controls an Embedded Wallet?";
 export const SEO_TITLE_TAG = "Embedded Wallet Control: Provider Dependency";
 
 export const SEO_DESCRIPTION =
-  "Enterprises should evaluate embedded wallets across three connected dimensions: genuine self-custody, access that survives the provider, and economics that support growth rather than tax it.";
+  "Before choosing an embedded wallet provider, test three things: genuine non-custody, access that survives an outage, and economics that won't tax user growth.";
+
+export const SEO_CATEGORY = "Embedded wallets";
+
+export const OG_IMAGE = "/images/preview/Who-controls-embedded-wallet.png";
+export const OG_IMAGE_WIDTH = 1280;
+export const OG_IMAGE_HEIGHT = 720;
+export const OG_IMAGE_ALT =
+  "Provider-dependent vs user-controlled embedded wallet access";
+
+export const SEO_KEYWORDS = [
+  "embedded wallet control",
+  "embedded wallet provider dependency",
+  "self-custodial embedded wallet",
+  "WebAuthn PRF wallet",
+  "passkey wallet",
+  "non-custodial embedded wallet",
+  "wallet vendor lock-in",
+  "enterprise wallet evaluation",
+  "proprietary signing infrastructure",
+  "wallet portability",
+  "embedded wallet economics",
+  "embedded wallet MAU fees",
+  "wallet signing path",
+  "enterprise embedded wallet evaluation",
+] as const;
 
 export const BLOG_FAQ = [
   {
