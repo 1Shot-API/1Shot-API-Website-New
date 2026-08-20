@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
+import {
+  subscribeWalletAnalytics,
+  type WalletAnalyticsSurface,
+} from "../../lib/wallet-analytics";
 
 const WALLET_URL = "https://wallet.1shotapi.com/";
 const WALLET_SIZE_X = 360;
@@ -11,6 +15,7 @@ const LOAD_TIMEOUT_MS = 7000;
 type LoadState = "loading" | "ready" | "error";
 
 type EmbeddedWalletHeroProps = {
+  analyticsSurface: WalletAnalyticsSurface;
   tagline?: string;
   radius?: string;
 };
@@ -45,6 +50,7 @@ function WalletSkeleton() {
 }
 
 export function EmbeddedWalletHero({
+  analyticsSurface,
   tagline = "Permissionless Embedded Wallet",
   radius,
 }: EmbeddedWalletHeroProps) {
@@ -80,6 +86,7 @@ export function EmbeddedWalletHero({
 
     let cancelled = false;
     let proxy: OWSProxy | null = null;
+    let unsubscribeAnalytics: (() => void) | null = null;
     const timeoutId = window.setTimeout(() => {
       if (!cancelled && loadStateRef.current === "loading") {
         setLoadState("error");
@@ -113,6 +120,15 @@ export function EmbeddedWalletHero({
           return;
         }
 
+        unsubscribeAnalytics = subscribeWalletAnalytics(proxy, analyticsSurface);
+
+        if (cancelled) {
+          unsubscribeAnalytics();
+          unsubscribeAnalytics = null;
+          proxy.destroy();
+          return;
+        }
+
         setLoadState("ready");
         loadStateRef.current = "ready";
       } catch (error) {
@@ -132,10 +148,12 @@ export function EmbeddedWalletHero({
     return () => {
       cancelled = true;
       window.clearTimeout(timeoutId);
+      unsubscribeAnalytics?.();
+      unsubscribeAnalytics = null;
       proxy?.destroy();
       container.replaceChildren();
     };
-  }, [sessionKey, tagline, radius]);
+  }, [analyticsSurface, sessionKey, tagline, radius]);
 
   return (
     <div className="embedded-wallet-host relative flex w-full min-w-0 max-w-full justify-center">

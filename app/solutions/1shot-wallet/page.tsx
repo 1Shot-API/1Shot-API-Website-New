@@ -191,7 +191,7 @@ function HeroSection() {
         </div>
 
         <div className="relative w-full min-w-0 max-w-full">
-          <EmbeddedWalletHero />
+          <EmbeddedWalletHero analyticsSurface="wallet_page" />
         </div>
       </div>
     </section>
