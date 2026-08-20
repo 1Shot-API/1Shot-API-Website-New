@@ -1,52 +1,48 @@
 import { Icon } from "./Icon";
 import { PermissionsCard } from "./HeroCards";
+import {
+  HOME_FEATURES,
+  HOME_FEATURES_HEADING,
+  HOME_FEATURES_SUBCOPY,
+} from "../lib/markdown/home-page-content";
 
 type Feature = {
   id:
     | "account-abstraction"
-    | "smart-contract-skills"
     | "mev-protection"
     | "relayer-keys"
     | "analytics";
   title: string;
   body: string;
   wide?: boolean;
-  comingSoon?: boolean;
 };
 
 const features: Feature[] = [
   {
     id: "account-abstraction",
-    title: "Account Abstraction",
-    body: "Native EIP-7702 and EIP-7710 support for gasless transactions and delegated transaction execution. Built-in permission context storage.",
-  },
-  {
-    id: "smart-contract-skills",
-    title: "0 Fee On-Ramping",
-    body: "Let your users on-ramp from fiat to USDC with 0 fees via Circle. Built directly into the 1Shot embedded wallet, no separate developer account needed.",
-    wide: true,
-    comingSoon: true,
+    title: HOME_FEATURES[0].title,
+    body: HOME_FEATURES[0].body,
   },
   {
     id: "mev-protection",
-    title: "Built-in MEV Protection",
-    body: "Transactions are automatically routed through the optimal MEV-protected RPC providers.",
+    title: HOME_FEATURES[1].title,
+    body: HOME_FEATURES[1].body,
   },
   {
     id: "relayer-keys",
-    title: "Relayer Key Management",
-    body: "1Shot API relayer keys are hosted in Google KMS and provide low-latency transaction relaying for your user and agent-facing applications.",
+    title: HOME_FEATURES[2].title,
+    body: HOME_FEATURES[2].body,
+    wide: true,
   },
   {
     id: "analytics",
-    title: "Real-time Analytics",
-    body: "Full historical visibility into your function calls, gas usage, and transaction status.",
+    title: HOME_FEATURES[3].title,
+    body: HOME_FEATURES[3].body,
   },
 ];
 
 const FEATURE_GRADIENT_CLASS: Record<Feature["id"], string> = {
   "account-abstraction": "use-case-hero-gradient",
-  "smart-contract-skills": "use-case-automate-gradient",
   "mev-protection": "use-case-identity-gradient",
   "relayer-keys": "feature-gradient-relayer",
   analytics: "feature-gradient-analytics",
@@ -71,11 +67,10 @@ export function FeatureGrid() {
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mx-auto mb-8 md:mb-10 text-center">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-4">
-            Engineered for Performance
+            {HOME_FEATURES_HEADING}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            The full-stack platform for building sovereign agents, smart wallets,
-            neobanks, and unstoppable money flows.
+            {HOME_FEATURES_SUBCOPY}
           </p>
         </div>
 
@@ -95,11 +90,6 @@ export function FeatureGrid() {
                 <h3 className="font-headline text-xl font-semibold text-slate-900">
                   {feature.title}
                 </h3>
-                {feature.comingSoon ? (
-                  <span className="inline-flex items-center rounded-full border border-slate-200 bg-white/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-600">
-                    Coming soon
-                  </span>
-                ) : null}
               </div>
               <p
                 className={`text-slate-600 text-sm md:text-[15px] leading-relaxed${
@@ -110,8 +100,7 @@ export function FeatureGrid() {
               </p>
               <div
                 className={
-                  feature.id === "relayer-keys" ||
-                  feature.id === "smart-contract-skills"
+                  feature.id === "relayer-keys"
                     ? "relative mt-4 flex flex-1 items-center justify-center sm:mt-5"
                     : isCompactFeature(feature.id)
                       ? "relative mt-4 flex items-end justify-center sm:mt-5"
@@ -119,8 +108,7 @@ export function FeatureGrid() {
                 }
                 aria-hidden
               >
-                {feature.id === "relayer-keys" ||
-                feature.id === "smart-contract-skills" ? (
+                {feature.id === "relayer-keys" ? (
                   <FeatureVisual id={feature.id} />
                 ) : isCompactFeature(feature.id) ? (
                   <div className="w-full">
@@ -146,41 +134,6 @@ function FeatureVisual({ id }: { id: Feature["id"] }) {
       return (
         <div className="relative mx-auto w-full max-w-[280px]">
           <PermissionsCard compact />
-        </div>
-      );
-
-    case "smart-contract-skills":
-      return (
-        <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-center gap-4 py-2 sm:gap-5 md:gap-6">
-          <img
-            src="/images/logos/platforms/circle-logo-stacked.svg"
-            alt="Circle"
-            width={84}
-            height={111}
-            className="h-[84px] w-auto shrink-0 sm:h-[96px] md:h-[108px]"
-          />
-          <Icon
-            name="add"
-            className="shrink-0 text-[24px] leading-none text-slate-400 sm:text-[28px]"
-          />
-          <img
-            src="/images/logos/platforms/USDC%20Lockup.svg"
-            alt="USDC"
-            width={180}
-            height={52}
-            className="h-12 w-auto shrink-0 sm:h-14 md:h-16"
-          />
-          <Icon
-            name="add"
-            className="shrink-0 text-[24px] leading-none text-slate-400 sm:text-[28px]"
-          />
-          <img
-            src="/images/logos/platforms/Arc_Logo_Black.svg"
-            alt="Arc"
-            width={140}
-            height={48}
-            className="h-11 w-auto shrink-0 sm:h-[52px] md:h-14"
-          />
         </div>
       );
 

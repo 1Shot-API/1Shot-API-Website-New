@@ -104,7 +104,9 @@ export function Footer() {
         <div>
           <span className="text-lg font-bold text-slate-900">1Shot API</span>
           <p className="text-sm text-slate-500 mt-2">
-            &copy; {year} 1Shot API, Inc. Smart tools for smart money.
+            &copy; {year} 1Shot API, Inc.
+            <br />
+            Embed money, not middlemen.
           </p>
         </div>
 

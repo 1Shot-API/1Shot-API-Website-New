@@ -60,16 +60,16 @@ export default function BlogIndexPage() {
     <>
       <JsonLd data={BLOG_JSONLD} />
       <Nav />
-      <main className="pt-20">
+      <main className="site-main">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 py-16 md:py-24">
           <header className="mb-14">
-            <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            <div className="content-page-eyebrow">
               Blog
             </div>
-            <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-900 mb-4">
+            <h1 className="content-page-title">
               Insights from 1Shot
             </h1>
-            <p className="text-slate-600 text-lg leading-relaxed">
+            <p className="content-page-intro">
               Case studies, launches, and technical deep dives.
             </p>
           </header>

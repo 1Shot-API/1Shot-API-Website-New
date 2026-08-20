@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import {
+  HOME_DEV_PATHS,
+  HOME_ROUTES,
+  HOME_SDK_CHECK_ITEMS,
+  HOME_TECH_HEADING,
+  HOME_TECH_INTRO,
+} from "../lib/markdown/home-page-content";
 import { Icon } from "./Icon";
-
-const checkItems = [
-  "First-class support for ERC-7702 and EIP-7710",
-  "Unified transaction history and error visibility",
-  "Multi-chain reads and writes",
-];
 
 type Line = {
   n: string;
@@ -197,20 +199,51 @@ export function SdkPreview() {
   const lines = activeTab === "sdk" ? sdkLines : mcpLines;
 
   return (
-    <section className="py-14 md:py-20 px-5 sm:px-8">
-      <div className="max-w-6xl mx-auto bg-slate-50 rounded-[3rem] px-6 sm:px-8 py-12 md:py-16 border border-slate-100 relative overflow-hidden">
+    <section className="py-14 md:py-20 px-5 sm:px-8 bg-slate-50/50 border-b border-slate-100">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-3xl mx-auto mb-8 md:mb-10 text-center">
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-4">
+            {HOME_TECH_HEADING}
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            {HOME_TECH_INTRO}
+          </p>
+        </div>
+
+        <div className="mb-10 md:mb-12 grid gap-4 md:gap-5 sm:grid-cols-3">
+          {HOME_DEV_PATHS.map((path) => (
+            <Link
+              key={path.title}
+              href={path.href}
+              className="group flex min-h-[160px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] bg-white px-6 py-7 sm:px-8 sm:py-8 transition-transform hover:-translate-y-1 shadow-sm shadow-slate-200/40"
+            >
+              <h3 className="flex items-center gap-2 font-headline text-lg font-semibold text-slate-900 mb-2">
+                {path.title}
+                <Icon
+                  name="arrow_forward"
+                  className="text-[18px] leading-none text-[#239aaa] -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                />
+              </h3>
+              <p className="text-slate-600 text-sm leading-relaxed">{path.body}</p>
+            </Link>
+          ))}
+        </div>
+
+        <p className="mb-10 md:mb-12 text-center">
+          <Link
+            href={HOME_ROUTES.embeddedWalletArticle}
+            className="text-sm font-semibold text-[#239aaa] hover:underline"
+          >
+            Learn what an embedded wallet is →
+          </Link>
+        </p>
+
+      <div className="bg-slate-50 rounded-[3rem] px-6 sm:px-8 py-12 md:py-16 border border-slate-100 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-100/30 blur-[100px] rounded-full -mr-48 -mt-48" />
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div>
-          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-8">
-            Developer Experience <br /> Redefined.
-          </h2>
-          <p className="text-slate-600 mb-10 text-lg leading-relaxed">
-            We spent 10,000 hours optimizing our Web3 tools so you can build
-            your core product in 10 minutes. No boilerplate, no nonsense.
-          </p>
           <ul className="space-y-6">
-            {checkItems.map((text) => (
+            {HOME_SDK_CHECK_ITEMS.map((text) => (
               <li key={text} className="flex items-center space-x-4">
                 <Icon name="check_circle" className="text-[#239aaa]" />
                 <span className="text-slate-700 font-semibold">{text}</span>
@@ -321,6 +354,7 @@ export function SdkPreview() {
             </div>
           </div>
         </div>
+      </div>
       </div>
       </div>
     </section>

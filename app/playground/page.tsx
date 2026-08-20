@@ -44,8 +44,8 @@ export default function PlaygroundPage() {
   return (
     <>
       <Nav />
-      <main className="pt-[4.5rem] sm:pt-20">
-        <div className="min-h-[calc(100dvh-4.5rem)] sm:min-h-[calc(100dvh-5rem)]">
+      <main className="site-main">
+        <div className="min-h-[calc(100dvh-var(--site-header-height))]">
           <WalletPlaygroundApp />
         </div>
       </main>
