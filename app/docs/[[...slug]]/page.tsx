@@ -1964,6 +1964,40 @@ await proxy.rpc("unfocusWallet");`}
                       .
                     </p>
                   </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-semibold text-slate-900">
+                      Analytics &amp; Observability
+                    </h2>
+                    <p>
+                      The Branding Layer publishes product telemetry to your Host
+                      over{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        proxy.analytics
+                      </code>{" "}
+                      when users create accounts, sign, send transactions, issue
+                      or present credentials, or grant delegations. Subscribe
+                      after{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        OWSProxy.create()
+                      </code>{" "}
+                      and forward events to GA4, Segment, PostHog, or your own
+                      backend — omit wallet addresses and transaction hashes
+                      from third-party analytics.
+                    </p>
+                    <p>
+                      The 1Shot marketing site uses the same client-side pattern
+                      on the homepage, wallet page, and playground. See{" "}
+                      <a
+                        href="/docs/embedded-wallet/analytics"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        Embedded Wallet: Analytics
+                      </a>{" "}
+                      for the full subscribe → forward → GA4 portal setup
+                      procedure.
+                    </p>
+                  </section>
                 </>
               ) : null}
 
