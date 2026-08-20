@@ -14,10 +14,10 @@ export const HOME_HERO_HEADLINE = HOME_HERO_HEADLINE_LINES.join(" ");
 export const HOME_HERO_SUBCOPY =
   "Give every user a self-custodial stablecoin account with passkey onboarding and gas abstraction built in. No seed phrases, gas tokens, MAU fees, or wallet vendor lock-in.";
 
-export const HOME_HERO_TRUST_CUE =
-  "Infrastructure powering OKX Wallet's Gas Station";
-
-export const HOME_JOURNEY_HEADING = "From signup to usable stablecoins";
+export const HOME_JOURNEY_EYEBROW = "How it works";
+export const HOME_JOURNEY_HEADING_BEFORE = "From signup to ";
+export const HOME_JOURNEY_HEADING_ACCENT = "usable stablecoins";
+export const HOME_JOURNEY_HEADING = `${HOME_JOURNEY_HEADING_BEFORE}${HOME_JOURNEY_HEADING_ACCENT}`;
 export const HOME_JOURNEY_INTRO =
   "One embedded experience instead of separate wallet, gas, and payment infrastructure.";
 
@@ -77,7 +77,7 @@ export const HOME_BENEFITS = [
   },
 ] as const;
 
-export const HOME_OKX_EYEBROW = "Customer story";
+export const HOME_OKX_EYEBROW = "Proven in production";
 export const HOME_OKX_SECTION_HEADING =
   "Production infrastructure, proven at wallet scale";
 export const HOME_OKX_CARD_HEADLINE =
@@ -99,9 +99,6 @@ export const HOME_PLATFORM_STATS = [
   },
   { value: "$0", label: "MAU fees for 1Shot Wallet" },
 ] as const;
-
-export const HOME_PLATFORM_STATS_QUALIFIER =
-  "Production figures from the OKX Wallet Gas Station implementation.";
 
 export const HOME_USE_CASES_EYEBROW = "Multiple Verticals";
 export const HOME_USE_CASES_HEADING =
@@ -133,6 +130,7 @@ export const HOME_USE_CASES = [
   },
 ] as const;
 
+export const HOME_TECH_EYEBROW = "Open infrastructure";
 export const HOME_TECH_HEADING =
   "Open embedded wallet infrastructure, built for you";
 export const HOME_TECH_INTRO =
@@ -176,11 +174,56 @@ export const HOME_DEV_PATHS = [
   },
 ] as const;
 
-export const HOME_SDK_CHECK_ITEMS = [
-  "First-class support for EIP-7702 and EIP-7710",
-  "Unified transaction history and error visibility",
-  "Multi-chain reads and writes",
-] as const;
+export const HOME_EMBEDDED_WALLET_ARTICLE_LINK =
+  "Learn what an embedded wallet is";
+
+export type HomeOwsProxyLine = {
+  text: string;
+  tone?: "comment" | "keyword" | "string" | "dim";
+};
+
+export const HOME_OWS_PROXY_LINES: HomeOwsProxyLine[] = [
+  {
+    text: 'import { OWSProxy } from "@1shotapi/ows-provider";',
+    tone: "keyword",
+  },
+  { text: "" },
+  {
+    text: "// No dev accounts or API key, just use the wallet iframe",
+    tone: "comment",
+  },
+  {
+    text: 'const WALLET_URL = "https://wallet.1shotapi.com/";',
+    tone: "string",
+  },
+  { text: "" },
+  { text: "const container = document.getElementById(", tone: "dim" },
+  { text: '  "wallet-container"', tone: "string" },
+  { text: ")!;", tone: "dim" },
+  { text: "const proxy = await OWSProxy.create(", tone: "keyword" },
+  { text: "  container,", tone: "dim" },
+  { text: "  WALLET_URL,", tone: "dim" },
+  { text: ");", tone: "dim" },
+  { text: "" },
+  { text: "// Optional theming", tone: "comment" },
+  { text: 'await proxy.rpc("setStyle", {', tone: "keyword" },
+  { text: '  copy: { productName: "Acme Wallet" },', tone: "dim" },
+  { text: '  theme: { primary: "#239aaa" },', tone: "dim" },
+  { text: "});", tone: "dim" },
+  { text: "" },
+  { text: "proxy.showWallet();", tone: "keyword" },
+  { text: "" },
+  {
+    text: "const accounts = await proxy.ethereum.request({",
+    tone: "keyword",
+  },
+  { text: '  method: "eth_requestAccounts",', tone: "string" },
+  { text: "});", tone: "dim" },
+];
+
+export const HOME_OWS_PROXY_CODE_SAMPLE = HOME_OWS_PROXY_LINES.map(
+  (line) => line.text,
+).join("\n");
 
 export const ONESHOT_MCP_CONFIG_JSON = `{
   "mcpServers": {
@@ -208,6 +251,23 @@ export const HOME_ROUTES = {
   wallet: "/solutions/1shot-wallet",
   gasRelayer: "/solutions/gas-relayer",
 } as const;
+
+const GAS_ABSTRACTION_TRUST_POINT_INDEX = 2;
+
+function formatArchitectureTrustPoint(
+  point: (typeof HOME_ARCHITECTURE_TRUST_POINTS)[number],
+  index: number,
+): string {
+  const title =
+    "href" in point
+      ? `**[${point.title}](${absoluteUrl(point.href)})**`
+      : `**${point.title}**`;
+  const kmsNote =
+    index === GAS_ABSTRACTION_TRUST_POINT_INDEX
+      ? `\n  - ${HOME_EVIDENCE_KMS}`
+      : "";
+  return `- ${title} — ${point.body}${kmsNote}`;
+}
 
 export function buildHomepageMarkdown(): string {
   const docs = absoluteUrl("/docs");
@@ -242,13 +302,15 @@ export function buildHomepageMarkdown(): string {
       `- **[${card.title}](${absoluteUrl(card.href)})** — ${card.body} Flow: ${card.flow}.`,
   ).join("\n");
 
-  const devPaths = HOME_DEV_PATHS.map(
-    (card) =>
-      `- **[${card.title}](${absoluteUrl(card.href)})** — ${card.body}`,
-  ).join("\n");
+  const devPathLinks = [
+    ...HOME_DEV_PATHS.map(
+      (path) => `- [${path.title}](${absoluteUrl(path.href)})`,
+    ),
+    `- [${HOME_EMBEDDED_WALLET_ARTICLE_LINK}](${embeddedWalletArticle})`,
+  ].join("\n");
 
   const architecturePoints = HOME_ARCHITECTURE_TRUST_POINTS.map(
-    (point) => `- **${point.title}** — ${point.body}`,
+    formatArchitectureTrustPoint,
   ).join("\n");
 
   const stats = HOME_PLATFORM_STATS.map(
@@ -256,14 +318,13 @@ export function buildHomepageMarkdown(): string {
       `- ${s.value} ${s.label}${"detail" in s ? ` — ${s.detail}` : ""}`,
   ).join("\n");
 
+  // Agent-only appendix; not rendered on HTML homepage.
   return `---
 title: ${HOME_TITLE}
 description: ${HOME_DESCRIPTION}
 ---
 
 # ${HOME_HERO_HEADLINE}
-
-${HOME_DESCRIPTION}
 
 *${HOME_HERO_EYEBROW}*
 
@@ -272,7 +333,8 @@ ${HOME_HERO_SUBCOPY}
 - [See the Wallet](${playground})
 - [Talk to Us](${HOME_ROUTES.contact})
 - [Developers: Read the quickstart](${quickstart})
-- [${HOME_HERO_TRUST_CUE}](${okxCase})
+
+*${HOME_JOURNEY_EYEBROW}*
 
 ## ${HOME_JOURNEY_HEADING}
 
@@ -311,23 +373,19 @@ ${stats}
 
 ${useCases}
 
+*${HOME_TECH_EYEBROW}*
+
 ## ${HOME_TECH_HEADING}
 
 ${HOME_TECH_INTRO}
 
-${devPaths}
-
-[Learn what an embedded wallet is](${embeddedWalletArticle})
-
 ${architecturePoints}
 
-- ${HOME_EVIDENCE_KMS}
-
-### Plug the 1Shot MCP into your coding agent
-
-\`\`\`json
-${ONESHOT_MCP_CONFIG_JSON}
+\`\`\`typescript
+${HOME_OWS_PROXY_CODE_SAMPLE}
 \`\`\`
+
+${devPathLinks}
 
 ## ${HOME_CTA_HEADING}
 

@@ -1,48 +1,9 @@
-type TerminalLine = {
-  text: string;
-  tone?: "comment" | "keyword" | "string" | "dim";
-};
+import {
+  HOME_OWS_PROXY_LINES,
+  type HomeOwsProxyLine,
+} from "../lib/markdown/home-page-content";
 
-const OWS_PROXY_LINES: TerminalLine[] = [
-  {
-    text: 'import { OWSProxy } from "@1shotapi/ows-provider";',
-    tone: "keyword",
-  },
-  { text: "" },
-  {
-    text: "// No dev accounts or API key, just use the wallet iframe",
-    tone: "comment",
-  },
-  {
-    text: 'const WALLET_URL = "https://wallet.1shotapi.com/";',
-    tone: "string",
-  },
-  { text: "" },
-  { text: "const container = document.getElementById(", tone: "dim" },
-  { text: '  "wallet-container"', tone: "string" },
-  { text: ")!;", tone: "dim" },
-  { text: "const proxy = await OWSProxy.create(", tone: "keyword" },
-  { text: "  container,", tone: "dim" },
-  { text: "  WALLET_URL,", tone: "dim" },
-  { text: ");", tone: "dim" },
-  { text: "" },
-  { text: "// Optional theming", tone: "comment" },
-  { text: 'await proxy.rpc("setStyle", {', tone: "keyword" },
-  { text: '  copy: { productName: "Acme Wallet" },', tone: "dim" },
-  { text: '  theme: { primary: "#239aaa" },', tone: "dim" },
-  { text: "});", tone: "dim" },
-  { text: "" },
-  { text: "proxy.showWallet();", tone: "keyword" },
-  { text: "" },
-  {
-    text: "const accounts = await proxy.ethereum.request({",
-    tone: "keyword",
-  },
-  { text: '  method: "eth_requestAccounts",', tone: "string" },
-  { text: "});", tone: "dim" },
-];
-
-function toneClass(tone?: TerminalLine["tone"]) {
+function toneClass(tone?: HomeOwsProxyLine["tone"]) {
   switch (tone) {
     case "comment":
       return "text-slate-500";
@@ -64,7 +25,7 @@ function OwsProxyCode({
 }) {
   return (
     <code className={className}>
-      {OWS_PROXY_LINES.map((line, index) => (
+      {HOME_OWS_PROXY_LINES.map((line, index) => (
         <div key={index} className={`whitespace-pre ${toneClass(line.tone)}`}>
           {line.text || "\u00a0"}
         </div>

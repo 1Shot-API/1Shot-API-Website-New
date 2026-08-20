@@ -3,6 +3,7 @@ import {
   HOME_OKX_BODY,
   HOME_OKX_CARD_HEADLINE,
   HOME_OKX_CASE_STUDY_CTA,
+  HOME_OKX_EYEBROW,
   HOME_PLATFORM_STATS,
   HOME_ROUTES,
 } from "../lib/markdown/home-page-content";
@@ -75,7 +76,7 @@ export function OKXCustomerSpotlight() {
   return (
     <section className="home-section border-b border-[var(--color-border)] bg-[var(--color-surface-neutral)]">
       <div className="home-container">
-        <SectionEyebrow>Proven in production</SectionEyebrow>
+        <SectionEyebrow>{HOME_OKX_EYEBROW}</SectionEyebrow>
         <AccentHeading
           before="Production infrastructure,"
           accent="proven at wallet scale"

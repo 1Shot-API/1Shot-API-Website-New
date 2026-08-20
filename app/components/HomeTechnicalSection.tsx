@@ -4,8 +4,10 @@ import Link from "next/link";
 import {
   HOME_ARCHITECTURE_TRUST_POINTS,
   HOME_DEV_PATHS,
+  HOME_EMBEDDED_WALLET_ARTICLE_LINK,
   HOME_EVIDENCE_KMS,
   HOME_ROUTES,
+  HOME_TECH_EYEBROW,
   HOME_TECH_INTRO,
 } from "../lib/markdown/home-page-content";
 import { trackHomeCta } from "../lib/home-analytics";
@@ -20,7 +22,7 @@ import {
 const TECHNICAL_LINKS = [
   ...HOME_DEV_PATHS.map(({ title, href }) => ({ title, href })),
   {
-    title: "Learn what an embedded wallet is",
+    title: HOME_EMBEDDED_WALLET_ARTICLE_LINK,
     href: HOME_ROUTES.embeddedWalletArticle,
   },
 ] as const;
@@ -30,7 +32,7 @@ export function HomeTechnicalSection() {
     <section className="home-section border-b border-[var(--color-border)] bg-[var(--color-surface-brand)]">
       <div className="home-container">
         <div className="mb-8 max-w-3xl md:mb-10">
-          <SectionEyebrow>Open infrastructure</SectionEyebrow>
+          <SectionEyebrow>{HOME_TECH_EYEBROW}</SectionEyebrow>
           <AccentHeading
             before="Open embedded wallet infrastructure,"
             accent="built for you."
