@@ -423,7 +423,7 @@ function EnterpriseUseCasesSection() {
           {WALLET_USE_CASES.map((item) => (
             <article
               key={item.id}
-              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8 ${USE_CASE_GRADIENT_CLASS[item.id]}${
+              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8 ${USE_CASE_GRADIENT_CLASS[item.id]}${
                 item.id === "automate" ? " pb-6 sm:pb-8" : " pb-0"
               }`}
             >
