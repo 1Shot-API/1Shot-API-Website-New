@@ -324,42 +324,104 @@ export function WalletConfigurator({
             value={form.tagline}
             onChange={(value) => patch("tagline", value)}
           />
-          <fieldset className="grid gap-2">
-            <legend className="text-sm font-medium">
-              Allowed chains
-            </legend>
-            <p className="text-muted-foreground text-xs">
-              Leave all unchecked to allow every catalog network. Checking any
-              restricts the wallet Network dropdown via{" "}
-              <code className="text-[0.7rem]">setStyle.allowedChains</code>.
-            </p>
-            <div className="grid max-h-48 gap-1.5 overflow-y-auto rounded-md border p-2">
-              {CATALOG_CHAIN_OPTIONS.map((chain) => {
-                const checked = form.allowedChainIds.includes(chain.chainId);
-                return (
-                  <label
-                    key={chain.chainId}
-                    className="flex cursor-pointer items-center gap-2 text-sm"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => {
-                        const nextIds = checked
-                          ? form.allowedChainIds.filter(
-                              (id) => id !== chain.chainId,
-                            )
-                          : [...form.allowedChainIds, chain.chainId];
-                        patchDiscrete("allowedChainIds", nextIds);
-                      }}
-                    />
-                    <span>{chain.label}</span>
-                    <span className="text-muted-foreground font-mono text-[0.7rem]">
-                      {chain.chainId}
-                    </span>
-                  </label>
-                );
-              })}
+          <fieldset className="grid gap-3 rounded-lg border p-3">
+            <legend className="px-1 text-sm font-medium">Features</legend>
+            <div className="flex items-center justify-between gap-3">
+              <div className="grid gap-0.5">
+                <Label htmlFor="style-hide-close" className="cursor-pointer">
+                  Hide Close Box
+                </Label>
+                <p className="text-muted-foreground text-xs">
+                  Hides the chrome Close (X). Use for Inline hosts where hide
+                  is a no-op.
+                </p>
+              </div>
+              <Switch
+                id="style-hide-close"
+                checked={form.hideCloseBox}
+                onCheckedChange={(checked) =>
+                  patchDiscrete("hideCloseBox", checked)
+                }
+              />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <div className="grid gap-0.5">
+                <Label
+                  htmlFor="style-disable-credentials"
+                  className="cursor-pointer"
+                >
+                  Disable Credentials
+                </Label>
+                <p className="text-muted-foreground text-xs">
+                  Hides the Credentials tab. Host credential flows still work.
+                </p>
+              </div>
+              <Switch
+                id="style-disable-credentials"
+                checked={form.disableCredentials}
+                onCheckedChange={(checked) =>
+                  patchDiscrete("disableCredentials", checked)
+                }
+              />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <div className="grid gap-0.5">
+                <Label
+                  htmlFor="style-disable-delegations"
+                  className="cursor-pointer"
+                >
+                  Disable Delegations
+                </Label>
+                <p className="text-muted-foreground text-xs">
+                  Hides the Delegations tab. Host delegation flows still work.
+                </p>
+              </div>
+              <Switch
+                id="style-disable-delegations"
+                checked={form.disableDelegations}
+                onCheckedChange={(checked) =>
+                  patchDiscrete("disableDelegations", checked)
+                }
+              />
+            </div>
+            <div className="grid gap-2">
+              <p className="text-sm font-medium">Allowed chains</p>
+              <p className="text-muted-foreground text-xs">
+                Leave all unchecked to allow every catalog network. Checking any
+                restricts the wallet Network dropdown via{" "}
+                <code className="text-[0.7rem]">
+                  setStyle.features.allowedChains
+                </code>
+                .
+              </p>
+              <div className="grid max-h-48 gap-1.5 overflow-y-auto rounded-md border p-2">
+                {CATALOG_CHAIN_OPTIONS.map((chain) => {
+                  const checked = form.allowedChainIds.includes(chain.chainId);
+                  return (
+                    <label
+                      key={chain.chainId}
+                      className="flex cursor-pointer items-center gap-2 text-sm"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => {
+                          const nextIds = checked
+                            ? form.allowedChainIds.filter(
+                                (id) => id !== chain.chainId,
+                              )
+                            : [...form.allowedChainIds, chain.chainId];
+                          patchDiscrete("allowedChainIds", nextIds);
+                        }}
+                      />
+                      <span>{chain.label}</span>
+                      <span className="text-muted-foreground font-mono text-[0.7rem]">
+                        {chain.chainId}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
           </fieldset>
         </TabsContent>
@@ -533,6 +595,18 @@ export function WalletConfigurator({
                   label="Cancel"
                   value={form.setupCancel}
                   onChange={(value) => patch("setupCancel", value)}
+                />
+                <TextField
+                  id="setup-passkey-timeout"
+                  label="Passkey timeout error"
+                  value={form.setupPasskeyTimeoutError}
+                  onChange={(value) => patch("setupPasskeyTimeoutError", value)}
+                />
+                <TextField
+                  id="setup-passkey-failed"
+                  label="Passkey failed error"
+                  value={form.setupPasskeyFailedError}
+                  onChange={(value) => patch("setupPasskeyFailedError", value)}
                 />
               </AccordionContent>
             </AccordionItem>

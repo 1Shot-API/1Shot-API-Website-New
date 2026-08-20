@@ -21,6 +21,7 @@ export const HOST_CHAINS = [
     label: "Arc Testnet",
     logo: "/images/logos/networks/Arc_network.png",
     usdc: "0x3600000000000000000000000000000000000000",
+    tokenSymbol: "USDC",
     blockExplorerUrl: "https://testnet.arcscan.app",
   },
   {
@@ -28,6 +29,7 @@ export const HOST_CHAINS = [
     label: "Sepolia",
     logo: "/images/logos/networks/ethereum-eth-logo.png",
     usdc: "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+    tokenSymbol: "USDC",
     blockExplorerUrl: "https://sepolia.etherscan.io",
   },
   {
@@ -35,6 +37,7 @@ export const HOST_CHAINS = [
     label: "Base Sepolia",
     logo: "/images/logos/networks/coinbase-base-logo.png",
     usdc: "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    tokenSymbol: "USDC",
     blockExplorerUrl: "https://sepolia.basescan.org",
   },
   {
@@ -42,7 +45,16 @@ export const HOST_CHAINS = [
     label: "Base",
     logo: "/images/logos/networks/coinbase-base-logo.png",
     usdc: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    tokenSymbol: "USDC",
     blockExplorerUrl: "https://basescan.org",
+  },
+  {
+    value: "0x1237",
+    label: "Robinhood",
+    logo: undefined,
+    usdc: "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+    tokenSymbol: "USDG",
+    blockExplorerUrl: "https://robinhoodchain.blockscout.com",
   },
 ] as const;
 
@@ -264,7 +276,7 @@ export function WalletActions({
   onGetGrantedPermissions,
 }: IWalletActionsProps) {
   const [taskTab, setTaskTab] = useState<TestTaskTab>("signing");
-
+  const tokenSymbol = hostChainMeta(chainId)?.tokenSymbol ?? "USDC";
   const connectionLabel = account
     ? truncateAddress(account)
     : ready
@@ -536,14 +548,16 @@ export function WalletActions({
               >
                 <SelectTrigger
                   id="usdc-mode-select"
-                  aria-label="USDC action"
+                  aria-label={`${tokenSymbol} action`}
                   className="w-full sm:min-w-48 sm:w-auto"
                 >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="balance">Check USDC Balance</SelectItem>
-                  <SelectItem value="send">Send USDC</SelectItem>
+                  <SelectItem value="balance">
+                    Check {tokenSymbol} Balance
+                  </SelectItem>
+                  <SelectItem value="send">Send {tokenSymbol}</SelectItem>
                 </SelectContent>
               </Select>
               <Button
@@ -552,7 +566,9 @@ export function WalletActions({
                 disabled={usdcActionDisabled}
                 onClick={onUsdcAction}
               >
-                {usdcMode === "send" ? "Send USDC" : "Execute Read Call"}
+                {usdcMode === "send"
+                  ? `Send ${tokenSymbol}`
+                  : "Execute Read Call"}
               </Button>
             </div>
 
@@ -574,7 +590,9 @@ export function WalletActions({
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="usdc-amount-input">Amount (USDC)</Label>
+                  <Label htmlFor="usdc-amount-input">
+                    Amount ({tokenSymbol})
+                  </Label>
                   <Input
                     id="usdc-amount-input"
                     spellCheck={false}
