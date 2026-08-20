@@ -329,6 +329,134 @@ export function PermissionsCard({ compact = false }: { compact?: boolean }) {
   );
 }
 
+type SurfaceMetric = {
+  surface: string;
+  events: number;
+  delta: string;
+  trend: "up" | "down" | "flat";
+  highlighted?: boolean;
+};
+
+const surfaceMetrics: SurfaceMetric[] = [
+  {
+    surface: "homepage",
+    events: 84,
+    delta: "+23.5%",
+    trend: "up",
+    highlighted: true,
+  },
+  { surface: "checkout", events: 12, delta: "+8.1%", trend: "up" },
+  { surface: "playground", events: 31, delta: "-4.2%", trend: "down" },
+  { surface: "wallet_page", events: 19, delta: "0.0%", trend: "flat" },
+];
+
+function ObservabilityWorldMap() {
+  return (
+    <svg
+      viewBox="0 0 360 180"
+      className="h-full w-full"
+      aria-hidden
+      role="img"
+    >
+      <rect width="360" height="180" fill="#f1f5f9" rx="8" />
+      {/* Simplified landmasses — decorative only */}
+      <ellipse cx="95" cy="72" rx="52" ry="36" fill="#dbeafe" />
+      <ellipse cx="95" cy="118" rx="28" ry="22" fill="#bfdbfe" />
+      <ellipse cx="185" cy="58" rx="34" ry="28" fill="#dbeafe" />
+      <ellipse cx="168" cy="98" rx="22" ry="30" fill="#93c5fd" />
+      <ellipse cx="255" cy="72" rx="48" ry="34" fill="#bfdbfe" />
+      <ellipse cx="285" cy="118" rx="36" ry="24" fill="#dbeafe" />
+      <ellipse cx="318" cy="58" rx="18" ry="20" fill="#93c5fd" />
+    </svg>
+  );
+}
+
+export function ObservabilityDashboardCard() {
+  return (
+    <div
+      className="relative w-full max-w-[440px] overflow-hidden rounded-[1.25rem] border border-slate-200 bg-white shadow-[0_24px_48px_-20px_rgba(15,23,42,0.18)]"
+      aria-hidden
+    >
+      <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5">
+        <div className="min-w-0">
+          <h3 className="font-headline text-sm font-semibold leading-snug text-slate-900 sm:text-base">
+            Wallet events by{" "}
+            <span className="inline-flex items-center gap-0.5">
+              host surface
+              <Icon name="expand_more" className="text-[18px] text-slate-400" />
+            </span>
+          </h3>
+        </div>
+        <div className="flex shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-1">
+          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white">
+            <Icon name="check" className="text-[12px]" />
+          </span>
+          <Icon name="expand_more" className="text-[16px] text-slate-400" />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-0 sm:grid-cols-[1.05fr_1fr]">
+        <div className="relative min-h-[140px] border-b border-slate-100 p-3 sm:min-h-[168px] sm:border-b-0 sm:border-r">
+          <ObservabilityWorldMap />
+          <div className="absolute bottom-3 right-3 flex flex-col overflow-hidden rounded-md border border-slate-200 bg-white text-[10px] text-slate-500 shadow-sm">
+            <span className="border-b border-slate-100 px-1.5 py-0.5">+</span>
+            <span className="px-1.5 py-0.5">−</span>
+          </div>
+        </div>
+
+        <div className="p-3 sm:p-4">
+          <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-2 text-[10px] font-label font-bold uppercase tracking-wider text-slate-400">
+            <span>Surface</span>
+            <span className="text-right">Events</span>
+            <span className="w-12 text-right" aria-hidden />
+          </div>
+          <ul className="space-y-2">
+            {surfaceMetrics.map((row) => (
+              <li
+                key={row.surface}
+                className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 text-xs"
+              >
+                <span className="truncate font-medium capitalize text-slate-800">
+                  {row.surface.replace("_", " ")}
+                  {row.highlighted ? (
+                    <span className="mt-0.5 block h-0.5 w-8 rounded-full bg-[#4285F4]" />
+                  ) : null}
+                </span>
+                <span className="tabular-nums font-semibold text-slate-900">
+                  {row.events}
+                </span>
+                <span
+                  className={`w-12 text-right text-[11px] font-medium tabular-nums ${
+                    row.trend === "up"
+                      ? "text-emerald-600"
+                      : row.trend === "down"
+                        ? "text-rose-500"
+                        : "text-slate-400"
+                  }`}
+                >
+                  {row.trend === "up" ? "↑" : row.trend === "down" ? "↓" : "—"}{" "}
+                  {row.delta}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500 sm:px-5">
+        <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1">
+          Last 7 days
+          <Icon name="expand_more" className="text-[16px] text-slate-400" />
+        </span>
+        <span className="font-medium text-[#1d7f8d]">
+          View events
+          <Icon name="chevron_right" className="ml-0.5 inline text-[16px] align-middle" />
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function SendMoneyCard() {
   return (
     <div className="relative w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-slate-200 p-7">
