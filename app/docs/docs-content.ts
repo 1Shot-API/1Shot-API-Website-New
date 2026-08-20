@@ -79,6 +79,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     title: "Embedded Wallet",
     links: [
       { label: "Architecture", href: "/docs/embedded-wallet/architecture" },
+      { label: "Customization", href: "/docs/embedded-wallet/customization" },
       { label: "Analytics", href: "/docs/embedded-wallet/analytics" },
     ],
   },
@@ -725,7 +726,14 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Use the [wallet playground](/playground) to exercise EIP-1193 flows, customize appearance with `setStyle`, and inspect live Branding→Host `proxy.analytics` events (filter by `name`) before shipping your integration.",
+          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, and inspect live Branding→Host `proxy.analytics` events before shipping your integration.",
+        ],
+      },
+      {
+        heading: "Customization",
+        paragraphs: [
+          "Brand the embedded wallet from your Host app with `proxy.rpc(\"setStyle\", options)` — theme colors, product name and tagline, consent modal copy, feature flags, and dark mode. Options are partially merged, so you can call `setStyle` again when your app theme changes.",
+          "The marketing site homepage and wallet page embeds, plus the playground **Design** mode, all use the same API. See [Embedded Wallet: Customization](/docs/embedded-wallet/customization) for the full `theme`, `copy`, and `features` reference.",
         ],
       },
       {
@@ -743,6 +751,144 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       "Placeholder for the Open Wallet Standard three-layer stack — Host, Branding, and Signing — used by the 1Shot embedded wallet. Content coming soon.",
     category: "Embedded Wallet",
     sections: [],
+  },
+  "/docs/embedded-wallet/customization": {
+    title: "Embedded Wallet: Customization",
+    description:
+      "Brand the 1Shot embedded wallet from your Host with setStyle — theme tokens, product copy, feature flags, and dark mode via a single partial-merge RPC.",
+    category: "Embedded Wallet",
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "The 1Shot Wallet Branding Layer (`wallet.1shotapi.com`) exposes a Host-only custom RPC — **`setStyle`** — for product branding without forking wallet CSS or touching the Signing Layer. Your Host calls it through `proxy.rpc(\"setStyle\", options)` after `OWSProxy.create()`.",
+          "Each call **partially merges** into the current style state, so you can set an initial theme at embed time and update colors or copy later (for example when the user toggles light/dark mode in your app). The RPC returns `{ ok: true, productName: string }` with the resolved product name. Unknown top-level keys are rejected (Zod `.strict()`).",
+        ],
+      },
+      {
+        heading: "When and how to call setStyle",
+        paragraphs: [
+          "Call `setStyle` after the proxy handshake completes and before the user sees wallet UI you care about branding — typically before `proxy.showWallet()` on flyout hosts. **Inline embeds** (homepage-style previews) call `setStyle` immediately after `OWSProxy.create()`, as in the marketing site [`EmbeddedWalletHero`](https://github.com/1Shot-API/embedded-wallet).",
+          "Re-call `setStyle` whenever your Host theme changes; the playground **Design** mode applies changes live and re-applies the last payload when the iframe is recreated.",
+        ],
+        codeBlocks: [
+          {
+            label: "Minimal branding",
+            language: "typescript",
+            code: `const proxy = await OWSProxy.create(container, "https://wallet.1shotapi.com/");
+
+await proxy.rpc("setStyle", {
+  copy: {
+    productName: "Acme Wallet",
+    tagline: "Powered by 1Shot",
+  },
+  theme: {
+    primary: "oklch(0.45 0.18 250)",
+    radius: "0.625rem",
+  },
+});
+
+proxy.showWallet();`,
+          },
+          {
+            label: "Marketing site embed (homepage / wallet page)",
+            language: "typescript",
+            code: `await proxy.rpc("setStyle", {
+  copy: {
+    productName: "1Shot Wallet",
+    tagline: "The ultimate embedded wallet.",
+  },
+  theme: {
+    primary: "#239aaa",
+    radius: "2rem",
+  },
+});`,
+          },
+        ],
+        notes: [
+          "Presentation (`showWallet` / `hideWallet`, inline vs flyout) is separate from branding — configure shell behavior through `OWSProxy.create` options, not `setStyle`.",
+        ],
+      },
+      {
+        heading: "theme tokens",
+        paragraphs: [
+          "Map Host-provided colors and typography to Branding Layer CSS variables. Values are any valid CSS color or length string (hex, oklch, rem, etc.).",
+        ],
+        bullets: [
+          "`theme.primary` → `--primary`",
+          "`theme.primaryForeground` → `--primary-foreground`",
+          "`theme.background` / `theme.foreground` → page colors",
+          "`theme.muted` / `theme.mutedForeground` → secondary surfaces and text",
+          "`theme.border`, `theme.accent`, `theme.accentForeground` → chrome and highlights",
+          "`theme.radius` → `--radius` (e.g. `\"0.625rem\"`, `\"2rem\"`)",
+          "`theme.fontSans` → `--font-sans`",
+          "`dark: true` → toggles `html.dark` on the Branding document",
+        ],
+      },
+      {
+        heading: "features flags",
+        paragraphs: [
+          "Optional booleans and allowlists that change wallet chrome without hiding Host-driven flows.",
+        ],
+        bullets: [
+          "`features.hideCloseBox` — hide the flyout Close (×) control; default `false`. Use for inline hosts (browser extension side panel, fixed embeds).",
+          "`features.disableCredentials` — hide the Credentials tab; default `false`. Host OID4 RPC flows still work.",
+          "`features.disableDelegations` — hide the Delegations tab; default `false`. Host delegation flows still work.",
+          "`features.allowedChains` — hex chain id strings (`\"0x1\"`, `\"0x2105\"`, …) restricting the Network dropdown; omit or `[]` for all enabled catalog chains.",
+        ],
+      },
+      {
+        heading: "copy overrides",
+        paragraphs: [
+          "Override user-facing strings across connect, setup, signing consent, credentials, and advanced flows. Keys are grouped by surface — you only need to set the strings your product exposes.",
+          "Some credential copy supports **template placeholders** substituted at runtime: `{issuerName}`, `{issuerId}`, `{verifierName}`, `{verifierId}`, `{credentialType}`, `{credentialIssuer}`, `{count}`.",
+          "Optional nested **`copy.passkeyPrompt.*`** overrides Signing Layer Confirm/Cancel copy during export/import private key ceremonies (for example `copy.passkeyPrompt.exportPrivateKey.title`).",
+          "For the exhaustive key list (every modal label and error string), see [1shot-wallet SKILL.md](/.well-known/skills/1shot-wallet/SKILL.md).",
+        ],
+        bullets: [
+          "**Product chrome** — `copy.productName`, `copy.tagline`",
+          "**Connect & setup** — `copy.connect.*`, `copy.walletSetup.*`, `copy.passkeyName.*`",
+          "**Signing consent** — `copy.personalSign.*`, `copy.typedData.*`",
+          "**Credentials** — `copy.credentialOffer.*`, `copy.credentialPresentation.*`, `copy.credentials.*` (tab, list, detail, errors)",
+          "**Advanced** — `copy.exportPrivateKey.*`, `copy.importPrivateKey.*`, `copy.advancedOptions.*`",
+        ],
+      },
+      {
+        heading: "Reference implementations",
+        paragraphs: [
+          "**Marketing site** — [`EmbeddedWalletHero`](https://github.com/1Shot-API/embedded-wallet) on the homepage and [1Shot Wallet solution page](/solutions/1shot-wallet) sets `productName`, `tagline`, `theme.primary`, and optional `theme.radius` after create.",
+          "**Playground Design mode** — [/playground](/playground) exposes a live `WalletConfigurator` backed by `styleForm.ts`: tweak theme, copy, and features, then export/import JSON for your Host `setStyle` payload.",
+        ],
+      },
+      {
+        heading: "What not to do",
+        bullets: [
+          "Do **not** embed `https://wallet.1shotapi.com/signer/` from the Host — always Host → Branding → Signing.",
+          "Do **not** inject CSS into the wallet iframe from the Host page — use `setStyle` tokens and copy only.",
+          "Do **not** rely on undocumented keys — they fail validation on strict `setStyle` schemas.",
+        ],
+      },
+      {
+        heading: "Test before production",
+        paragraphs: [
+          "Open the [wallet playground](/playground), switch to **Design** mode, and iterate on theme and copy with live preview. Export the JSON payload and paste it into your Host integration. Pair with the [1Shot Wallet quickstart](/docs/quickstarts/1shot-wallet) for EIP-1193 connect and send flows.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground (Design mode)",
+            description:
+              "Live setStyle configurator with export/import JSON and inline preview.",
+            href: "/playground",
+          },
+          {
+            title: "1Shot Wallet quickstart",
+            description:
+              "Embed OWSProxy, apply setStyle, and connect via EIP-1193.",
+            href: "/docs/quickstarts/1shot-wallet",
+          },
+        ],
+      },
+    ],
   },
   "/docs/embedded-wallet/analytics": {
     title: "Embedded Wallet: Analytics",

@@ -1945,12 +1945,9 @@ await proxy.rpc("unfocusWallet");`}
                       >
                         wallet playground
                       </a>{" "}
-                      to try EIP-1193 flows (connect, sign, send), preview{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
-                        setStyle
-                      </code>{" "}
-                      theming and copy, and explore OID4 credential demos before
-                      shipping your integration.
+                      to try EIP-1193 flows (connect, sign, send), preview
+                      branding in <strong>Design</strong> mode, and explore OID4
+                      credential demos before shipping your integration.
                     </p>
                     <p>
                       When you are ready to add gas abstraction, continue with
@@ -1962,6 +1959,49 @@ await proxy.rpc("unfocusWallet");`}
                         Gas Abstraction quickstart
                       </a>
                       .
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-semibold text-slate-900">
+                      Customization
+                    </h2>
+                    <p>
+                      Brand the embedded wallet from your Host with{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        proxy.rpc(&quot;setStyle&quot;, options)
+                      </code>{" "}
+                      — theme colors, product name and tagline, consent modal
+                      copy, feature flags, and dark mode. Options are partially
+                      merged, so you can call{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        setStyle
+                      </code>{" "}
+                      again when your app theme changes.
+                    </p>
+                    <p>
+                      The marketing site homepage and wallet page embeds, plus
+                      the playground <strong>Design</strong> mode, all use the
+                      same API. See{" "}
+                      <a
+                        href="/docs/embedded-wallet/customization"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        Embedded Wallet: Customization
+                      </a>{" "}
+                      for the full{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        theme
+                      </code>
+                      ,{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        copy
+                      </code>
+                      , and{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        features
+                      </code>{" "}
+                      reference.
                     </p>
                   </section>
 
