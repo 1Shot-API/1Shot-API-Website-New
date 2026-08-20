@@ -1,3 +1,4 @@
+import { WORLD_LAND_PATHS } from "../lib/world-map";
 import { Icon } from "./Icon";
 
 type Token = {
@@ -350,23 +351,67 @@ const surfaceMetrics: SurfaceMetric[] = [
   { surface: "wallet_page", events: 19, delta: "0.0%", trend: "flat" },
 ];
 
+// Event volume by region, mirroring the surface table beside the map.
+const REGION_VOLUME = [
+  { cx: 74, cy: 52, r: 13 },
+  { cx: 187, cy: 45, r: 8 },
+  { cx: 258, cy: 74, r: 7 },
+  { cx: 134, cy: 105, r: 5 },
+  { cx: 292, cy: 90, r: 5 },
+];
+
+// Crop the empty polar bands: inhabited land spans y ≈ 6 (Greenland) to
+// y ≈ 146 (Tierra del Fuego), and Antarctica is excluded from the path data.
+const MAP_TOP = 4;
+const MAP_HEIGHT = 144;
+const MAP_BOTTOM = MAP_TOP + MAP_HEIGHT;
+
 function ObservabilityWorldMap() {
   return (
     <svg
-      viewBox="0 0 360 180"
+      viewBox={`0 ${MAP_TOP} 360 ${MAP_HEIGHT}`}
       className="h-full w-full"
       aria-hidden
       role="img"
     >
-      <rect width="360" height="180" fill="#f1f5f9" rx="8" />
-      {/* Simplified landmasses — decorative only */}
-      <ellipse cx="95" cy="72" rx="52" ry="36" fill="#dbeafe" />
-      <ellipse cx="95" cy="118" rx="28" ry="22" fill="#bfdbfe" />
-      <ellipse cx="185" cy="58" rx="34" ry="28" fill="#dbeafe" />
-      <ellipse cx="168" cy="98" rx="22" ry="30" fill="#93c5fd" />
-      <ellipse cx="255" cy="72" rx="48" ry="34" fill="#bfdbfe" />
-      <ellipse cx="285" cy="118" rx="36" ry="24" fill="#dbeafe" />
-      <ellipse cx="318" cy="58" rx="18" ry="20" fill="#93c5fd" />
+      <defs>
+        <clipPath id="obs-map-frame">
+          <rect y={MAP_TOP} width="360" height={MAP_HEIGHT} rx="8" />
+        </clipPath>
+      </defs>
+
+      <g clipPath="url(#obs-map-frame)">
+        <rect y={MAP_TOP} width="360" height={MAP_HEIGHT} fill="#eaf0f7" />
+
+        <g stroke="#dbe4ef" strokeWidth="0.5">
+          {[30, 60, 90, 120].map((y) => (
+            <line key={`lat-${y}`} x1="0" y1={y} x2="360" y2={y} />
+          ))}
+          {[60, 120, 180, 240, 300].map((x) => (
+            <line key={`lon-${x}`} x1={x} y1={MAP_TOP} x2={x} y2={MAP_BOTTOM} />
+          ))}
+        </g>
+
+        <g fill="#d3e0f2" stroke="#b7cbe6" strokeWidth="0.4">
+          {WORLD_LAND_PATHS.map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </g>
+
+        <g fill="#4285F4" stroke="#4285F4">
+          {REGION_VOLUME.map((region) => (
+            <circle
+              key={`${region.cx}-${region.cy}`}
+              cx={region.cx}
+              cy={region.cy}
+              r={region.r}
+              fillOpacity="0.26"
+              strokeOpacity="0.5"
+              strokeWidth="0.8"
+            />
+          ))}
+        </g>
+      </g>
     </svg>
   );
 }
