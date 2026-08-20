@@ -12,6 +12,7 @@ import { RelayerFeeDataCommandRow } from "../components/RelayerFeeDataCommandRow
 import { RelayerEstimateCommandRow } from "../components/RelayerEstimateCommandRow";
 import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
 import { HighlightedCodeBlock } from "../components/HighlightedCodeBlock";
+import { DocNoteBlock } from "../components/DocNoteBlock";
 import { RelayerDelegationBuilder } from "../components/RelayerDelegationBuilder";
 import { RelayerStatusLookup } from "../components/RelayerStatusLookup";
 import { OpenApiRenderer } from "../components/OpenApiRenderer";
@@ -1480,6 +1481,11 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       section.codeBlocks,
                       `${section.heading}-code`,
                     )}
+                    {section.notes?.map((note, idx) => (
+                      <DocNoteBlock key={`${section.heading}-note-${idx}`}>
+                        {renderParagraphWithLinks(note)}
+                      </DocNoteBlock>
+                    ))}
                     {section.trailParagraphs?.map((paragraph, idx) => (
                       <p key={`${section.heading}-trail-${idx}`}>
                         {renderParagraphWithLinks(paragraph)}
@@ -1939,12 +1945,9 @@ await proxy.rpc("unfocusWallet");`}
                       >
                         wallet playground
                       </a>{" "}
-                      to try EIP-1193 flows (connect, sign, send), preview{" "}
-                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
-                        setStyle
-                      </code>{" "}
-                      theming and copy, and explore OID4 credential demos before
-                      shipping your integration.
+                      to try EIP-1193 flows (connect, sign, send), preview
+                      branding in <strong>Design</strong> mode, and explore OID4
+                      credential demos before shipping your integration.
                     </p>
                     <p>
                       When you are ready to add gas abstraction, continue with
@@ -1956,6 +1959,83 @@ await proxy.rpc("unfocusWallet");`}
                         Gas Abstraction quickstart
                       </a>
                       .
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-semibold text-slate-900">
+                      Customization
+                    </h2>
+                    <p>
+                      Brand the embedded wallet from your Host with{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        proxy.rpc(&quot;setStyle&quot;, options)
+                      </code>{" "}
+                      — theme colors, product name and tagline, consent modal
+                      copy, feature flags, and dark mode. Options are partially
+                      merged, so you can call{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        setStyle
+                      </code>{" "}
+                      again when your app theme changes.
+                    </p>
+                    <p>
+                      The marketing site homepage and wallet page embeds, plus
+                      the playground <strong>Design</strong> mode, all use the
+                      same API. See{" "}
+                      <a
+                        href="/docs/embedded-wallet/customization"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        Embedded Wallet: Customization
+                      </a>{" "}
+                      for the full{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        theme
+                      </code>
+                      ,{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        copy
+                      </code>
+                      , and{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        features
+                      </code>{" "}
+                      reference.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-semibold text-slate-900">
+                      Analytics &amp; Observability
+                    </h2>
+                    <p>
+                      The Branding Layer publishes product telemetry to your Host
+                      over{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        proxy.analytics
+                      </code>{" "}
+                      when users create accounts, sign, send transactions, issue
+                      or present credentials, or grant delegations. Subscribe
+                      after{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        OWSProxy.create()
+                      </code>{" "}
+                      and forward events to GA4, Segment, PostHog, or your own
+                      backend — omit wallet addresses and transaction hashes
+                      from third-party analytics.
+                    </p>
+                    <p>
+                      The 1Shot marketing site uses the same client-side pattern
+                      on the homepage, wallet page, and playground. See{" "}
+                      <a
+                        href="/docs/embedded-wallet/analytics"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        Embedded Wallet: Analytics
+                      </a>{" "}
+                      for the full subscribe → forward → GA4 portal setup
+                      procedure.
                     </p>
                   </section>
                 </>
@@ -2023,22 +2103,9 @@ await proxy.rpc("unfocusWallet");`}
                     {isDevPlatformSmartContractsPage &&
                     section.heading === "Smart Contract Methods" &&
                     section.paragraphs?.length ? (
-                      <div className="overflow-hidden rounded-xl border border-blue-200 bg-blue-50/40">
-                        <div className="flex items-center gap-2 border-b border-blue-200 bg-blue-100/70 px-4 py-2">
-                          <Icon
-                            name="info"
-                            className="text-[18px] text-blue-600"
-                          />
-                          <span className="text-sm font-semibold text-slate-900">
-                            Note
-                          </span>
-                        </div>
-                        <div className="px-4 py-4">
-                          <p>
-                            {renderParagraphWithLinks(section.paragraphs[0])}
-                          </p>
-                        </div>
-                      </div>
+                      <DocNoteBlock>
+                        {renderParagraphWithLinks(section.paragraphs[0])}
+                      </DocNoteBlock>
                     ) : null}
                     {section.paragraphs?.map((paragraph, idx) =>
                       isDevPlatformSmartContractsPage &&
@@ -2053,6 +2120,11 @@ await proxy.rpc("unfocusWallet");`}
                       section.codeBlocks,
                       `${section.heading}-code`,
                     )}
+                    {section.notes?.map((note, idx) => (
+                      <DocNoteBlock key={`${section.heading}-note-${idx}`}>
+                        {renderParagraphWithLinks(note)}
+                      </DocNoteBlock>
+                    ))}
                     {section.trailParagraphs?.map((paragraph, idx) => (
                       <p key={`${section.heading}-trail-${idx}`}>
                         {renderParagraphWithLinks(paragraph)}

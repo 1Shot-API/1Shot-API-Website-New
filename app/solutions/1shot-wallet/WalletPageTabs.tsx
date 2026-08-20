@@ -1,9 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Icon } from "../../components/Icon";
 import { OwsProxyTerminal } from "../../components/OwsProxyTerminal";
-import { NetworkFeeCard, PermissionsCard } from "../../components/HeroCards";
+import {
+  NetworkFeeCard,
+  ObservabilityDashboardCard,
+  PermissionsCard,
+} from "../../components/HeroCards";
 
 type TabId = "features" | "architecture" | "compare";
 
@@ -151,7 +156,14 @@ function FeaturesPanel() {
     bullets: string[];
     reverse?: boolean;
     bg: string;
-    accent?: "terminal" | "credentials" | "permissions" | "networkFee" | "card";
+    accent?:
+      | "terminal"
+      | "credentials"
+      | "permissions"
+      | "networkFee"
+      | "observability"
+      | "card";
+    docHref?: string;
   }[] = [
     {
       eyebrow: "Permissionless Integration",
@@ -205,6 +217,20 @@ function FeaturesPanel() {
       bg: "bg-slate-50",
       accent: "networkFee",
     },
+    {
+      eyebrow: "Observability",
+      icon: "insights",
+      title: "Observability with the tools you already use.",
+      body: "The wallet reports every step users take back to your app, so wallet activity lands in the analytics tools your team already trusts. No separate vendor dashboard to learn, and no waiting on us for reporting.",
+      bullets: [
+        "See where users succeed, cancel, or hit errors — account setup, approvals, and payments",
+        "Works with Google Analytics, Segment, PostHog, or your own reporting",
+        "Stay on top of the most important interactions users make with their wallet to inform product decisions.",
+      ],
+      bg: "bg-white",
+      accent: "observability",
+      docHref: "/docs/embedded-wallet/analytics",
+    },
   ];
 
   return (
@@ -232,6 +258,16 @@ function FeaturesPanel() {
                   </li>
                 ))}
               </ul>
+              {f.docHref ? (
+                <p className="mt-6">
+                  <Link
+                    href={f.docHref}
+                    className="text-sm font-semibold text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                  >
+                    Embedded Wallet: Analytics →
+                  </Link>
+                </p>
+              ) : null}
             </div>
             <div
               className={`relative min-w-0 ${f.reverse ? "lg:order-1" : ""}`}
@@ -247,6 +283,10 @@ function FeaturesPanel() {
               ) : f.accent === "networkFee" ? (
                 <div className="flex justify-center lg:justify-start">
                   <NetworkFeeCard />
+                </div>
+              ) : f.accent === "observability" ? (
+                <div className="flex justify-center lg:justify-start">
+                  <ObservabilityDashboardCard />
                 </div>
               ) : (
                 <div
@@ -308,7 +348,7 @@ function CredentialsWalletMockup() {
         })}
       </div>
 
-      <div className="relative h-[32rem] overflow-hidden rounded-[1.75rem] border border-[#239aaa] bg-slate-100 shadow-xl">
+      <div className="relative h-[32rem] overflow-hidden rounded-[1.75rem] border border-[var(--color-border)] bg-slate-100 shadow-xl">
         {/* Blurred wallet chrome behind the modal */}
         <div
           aria-hidden

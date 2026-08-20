@@ -75,12 +75,14 @@ export const GAS_RELAYER_COMPAT_WALLETS = [
   },
 ] as const;
 
+export const GAS_RELAYER_CTA_HEADING =
+  "Give agents an intent, not your keys.";
+export const GAS_RELAYER_CTA_SUBCOPY =
+  "Point at relayer.1shotapi.com/relayers, provide a delegation, and start executing.";
+
 export function buildGasRelayerMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/gas-sponsorship-eip7710");
   const overview = absoluteUrl("/docs/relayer/get-started/overview");
-  const firstCall = absoluteUrl("/docs/relayer/get-started/first-json-rpc-call");
-  const permissions = absoluteUrl("/docs/relayer/get-started/permission-context");
-  const errors = absoluteUrl("/docs/relayer/get-started/error-handling");
   const apiRef = absoluteUrl("/docs/api-reference/public-relayer");
   const openrpc = absoluteUrl("/openrpc/openrpc.json");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
@@ -150,15 +152,11 @@ ${GAS_RELAYER_COMPAT_BODY}
 
 ${compat}
 
-## Your users shouldn't need ETH to use your app
+## ${GAS_RELAYER_CTA_HEADING}
 
-Point at \`relayer.1shotapi.com\`, grant a permission, and start sponsoring. No business contract required.
+${GAS_RELAYER_CTA_SUBCOPY}
 
 - [Read the gas sponsorship quickstart](${quickstart})
-- [Public relayer overview](${overview})
-- [First JSON-RPC call](${firstCall})
-- [Permission context](${permissions})
-- [Error handling](${errors})
 
 ## Discover
 

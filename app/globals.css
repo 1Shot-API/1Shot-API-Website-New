@@ -60,7 +60,7 @@
     --color-border-strong: #b8c7d1;
     --color-focus: #0e7490;
     --color-code: #111827;
-    --color-heading-accent: #4c7c83;
+    --color-heading-accent: #239aaa;
     --page-warm-white: var(--color-page);
     --panel-radius: 1rem;
     --panel-shadow: 0 12px 32px rgb(15 23 42 / 0.08);
@@ -181,28 +181,40 @@
     background-color: var(--color-page);
   }
 
-  .home-benefits-section__background {
-    position: absolute;
-    inset: 0;
-    background-image: url("/images/artwork/background7.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    pointer-events: none;
-  }
-
   .home-use-cases-section {
     background-color: var(--color-page);
   }
 
-  .home-use-cases-section__background {
-    position: absolute;
-    inset: 0;
-    background-image: url("/images/artwork/background8.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    pointer-events: none;
+  .home-use-case-card__content {
+    display: grid;
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .home-use-case-card__description {
+    min-height: 0;
+    overflow: hidden;
+    align-self: start;
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-use-case-card__description {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .home-use-case-card:hover .home-use-case-card__description,
+    .home-use-case-card:focus-visible .home-use-case-card__description {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-use-case-card__description {
+      transition: none;
+    }
   }
 
   .final-cta-section {
@@ -249,16 +261,6 @@
     border-radius: var(--panel-radius);
     border: 1px solid var(--color-border);
     background-color: var(--color-surface);
-  }
-
-  .technical-dot-field {
-    background-image: radial-gradient(
-      circle,
-      rgb(35 154 170 / 0.05) 1px,
-      transparent 1px
-    );
-    background-size: 14px 14px;
-    pointer-events: none;
   }
 
   .btn-primary {
@@ -383,6 +385,13 @@
     color: var(--color-heading-accent);
   }
 
+  /* The accent clears AA large-text contrast on the page, white, and neutral
+     surfaces, but lands at 2.97:1 on the brand tint. Sections painted with
+     --color-surface-brand step down to the darker palette accent. */
+  .home-section--on-brand .heading-accent {
+    color: var(--color-action);
+  }
+
   .section-eyebrow {
     margin-bottom: 0.75rem;
     color: var(--color-link);
@@ -500,11 +509,8 @@
     min-height: 5rem;
     padding: 1.25rem clamp(0.75rem, 3vw, 2rem);
     border-radius: 0.75rem;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-surface-brand) 72%, white) 0%,
-      color-mix(in srgb, var(--color-supporting-blue) 22%, white) 100%
-    );
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-neutral);
   }
 
   .onramp-partner-marks__item {
@@ -564,18 +570,6 @@
     letter-spacing: 0.14em;
     line-height: 1.25;
     text-transform: uppercase;
-  }
-
-  .product-panel.product-panel--tone-a {
-    background: #f1f6f7;
-  }
-
-  .product-panel.product-panel--tone-b {
-    background: var(--color-surface-brand);
-  }
-
-  .product-panel.product-panel--tone-c {
-    background: #e3eef0;
   }
 
   .site-main a:visited {
@@ -650,6 +644,10 @@
   .product-scene__wallet .embedded-wallet-frame {
     flex-shrink: 0;
     transform-origin: top center;
+    /* Fallback first: browsers without container query units drop the cqw
+       declaration below and render the frame at its intrinsic 360px, clipped
+       by the shell, rather than collapsing to scale(0). */
+    transform: scale(1);
     transform: scale(calc(100cqw / 360px));
   }
 

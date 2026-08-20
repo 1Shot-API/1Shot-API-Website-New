@@ -29,7 +29,7 @@ const TECHNICAL_LINKS = [
 
 export function HomeTechnicalSection() {
   return (
-    <section className="home-section border-b border-[var(--color-border)] bg-[var(--color-surface-brand)]">
+    <section className="home-section home-section--on-brand border-b border-[var(--color-border)] bg-[var(--color-surface-brand)]">
       <div className="home-container">
         <div className="mb-8 max-w-3xl md:mb-10">
           <SectionEyebrow>{HOME_TECH_EYEBROW}</SectionEyebrow>
@@ -45,7 +45,7 @@ export function HomeTechnicalSection() {
         </div>
 
         <div className="home-technical-bleed">
-          <div className="home-technical-card overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-neutral)]">
+          <div className="home-technical-card overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]">
             <div className="grid min-w-0 items-stretch lg:grid-cols-2">
               <div className="min-w-0 divide-y divide-[var(--color-border)]">
                 {HOME_ARCHITECTURE_TRUST_POINTS.map((point, index) => (
@@ -95,7 +95,7 @@ export function HomeTechnicalSection() {
               </div>
             </div>
 
-            <div className="divide-y divide-[var(--color-border)] border-t border-[var(--color-border)] bg-white md:flex md:divide-x md:divide-y-0">
+            <div className="divide-y divide-[var(--color-border)] border-t border-[var(--color-border)] bg-[var(--color-surface)] md:flex md:divide-x md:divide-y-0">
               {TECHNICAL_LINKS.map((path) => (
                 <Link
                   key={path.title}

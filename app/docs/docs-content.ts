@@ -26,6 +26,8 @@ export type DocSection = {
   }>;
   /** Linked callouts (e.g. next-step docs); shown after paragraphs and bullets. */
   cards?: Array<{ title: string; description: string; href: string }>;
+  /** Styled note callouts after `codeBlocks` (e.g. tips that refer to the sample above). */
+  notes?: string[];
   /** Prose after `codeBlocks` (e.g. notes that refer to the sample above). */
   trailParagraphs?: string[];
 };
@@ -71,6 +73,14 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
         label: "Gas Abstraction (EIP-7710)",
         href: "/docs/quickstarts/gas-sponsorship-eip7710",
       },
+    ],
+  },
+  {
+    title: "Embedded Wallet",
+    links: [
+      { label: "Architecture", href: "/docs/embedded-wallet/architecture" },
+      { label: "Customization", href: "/docs/embedded-wallet/customization" },
+      { label: "Analytics", href: "/docs/embedded-wallet/analytics" },
     ],
   },
   {
@@ -716,7 +726,356 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Use the [wallet playground](/playground) to exercise EIP-1193 flows, customize appearance with `setStyle`, and inspect live Branding→Host `proxy.analytics` events (filter by `name`) before shipping your integration.",
+          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, and inspect live Branding→Host `proxy.analytics` events before shipping your integration.",
+        ],
+      },
+      {
+        heading: "Customization",
+        paragraphs: [
+          "Brand the embedded wallet from your Host app with `proxy.rpc(\"setStyle\", options)` — theme colors, product name and tagline, consent modal copy, feature flags, and dark mode. Options are partially merged, so you can call `setStyle` again when your app theme changes.",
+          "The marketing site homepage and wallet page embeds, plus the playground **Design** mode, all use the same API. See [Embedded Wallet: Customization](/docs/embedded-wallet/customization) for the full `theme`, `copy`, and `features` reference.",
+        ],
+      },
+      {
+        heading: "Analytics & Observability",
+        paragraphs: [
+          "The Branding Layer publishes product telemetry to your Host app over `proxy.analytics` when users create accounts, sign messages, send transactions, issue or present credentials, or grant delegations. Forward those events to GA4, Segment, PostHog, or your own backend — omit wallet addresses and transaction hashes from third-party analytics.",
+          "The 1Shot marketing site uses the same client-side pattern on the homepage, wallet page, and playground. See [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics) for the full subscribe → forward → GA4 portal setup procedure.",
+        ],
+      },
+    ],
+  },
+  "/docs/embedded-wallet/architecture": {
+    title: "Embedded Wallet: Architecture",
+    description:
+      "Placeholder for the Open Wallet Standard three-layer stack — Host, Branding, and Signing — used by the 1Shot embedded wallet. Content coming soon.",
+    category: "Embedded Wallet",
+    sections: [],
+  },
+  "/docs/embedded-wallet/customization": {
+    title: "Embedded Wallet: Customization",
+    description:
+      "Brand the 1Shot embedded wallet from your Host with setStyle — theme tokens, product copy, feature flags, and dark mode via a single partial-merge RPC.",
+    category: "Embedded Wallet",
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "The 1Shot Wallet Branding Layer (`wallet.1shotapi.com`) exposes a Host-only custom RPC — **`setStyle`** — for product branding without forking wallet CSS or touching the Signing Layer. Your Host calls it through `proxy.rpc(\"setStyle\", options)` after `OWSProxy.create()`.",
+          "Each call **partially merges** into the current style state, so you can set an initial theme at embed time and update colors or copy later (for example when the user toggles light/dark mode in your app). The RPC returns `{ ok: true, productName: string }` with the resolved product name. Unknown top-level keys are rejected (Zod `.strict()`).",
+        ],
+      },
+      {
+        heading: "When and how to call setStyle",
+        paragraphs: [
+          "Call `setStyle` after the proxy handshake completes and before the user sees wallet UI you care about branding — typically before `proxy.showWallet()` on flyout hosts. **Inline embeds** (homepage-style previews) call `setStyle` immediately after `OWSProxy.create()`, as in the marketing site [`EmbeddedWalletHero`](https://github.com/1Shot-API/embedded-wallet).",
+          "Re-call `setStyle` whenever your Host theme changes; the playground **Design** mode applies changes live and re-applies the last payload when the iframe is recreated.",
+        ],
+        codeBlocks: [
+          {
+            label: "Minimal branding",
+            language: "typescript",
+            code: `const proxy = await OWSProxy.create(container, "https://wallet.1shotapi.com/");
+
+await proxy.rpc("setStyle", {
+  copy: {
+    productName: "Acme Wallet",
+    tagline: "Powered by 1Shot",
+  },
+  theme: {
+    primary: "oklch(0.45 0.18 250)",
+    radius: "0.625rem",
+  },
+});
+
+proxy.showWallet();`,
+          },
+          {
+            label: "Marketing site embed (homepage / wallet page)",
+            language: "typescript",
+            code: `await proxy.rpc("setStyle", {
+  copy: {
+    productName: "1Shot Wallet",
+    tagline: "The ultimate embedded wallet.",
+  },
+  theme: {
+    primary: "#239aaa",
+    radius: "2rem",
+  },
+});`,
+          },
+        ],
+        notes: [
+          "Presentation (`showWallet` / `hideWallet`, inline vs flyout) is separate from branding — configure shell behavior through `OWSProxy.create` options, not `setStyle`.",
+        ],
+      },
+      {
+        heading: "theme tokens",
+        paragraphs: [
+          "Map Host-provided colors and typography to Branding Layer CSS variables. Values are any valid CSS color or length string (hex, oklch, rem, etc.).",
+        ],
+        bullets: [
+          "`theme.primary` → `--primary`",
+          "`theme.primaryForeground` → `--primary-foreground`",
+          "`theme.background` / `theme.foreground` → page colors",
+          "`theme.muted` / `theme.mutedForeground` → secondary surfaces and text",
+          "`theme.border`, `theme.accent`, `theme.accentForeground` → chrome and highlights",
+          "`theme.radius` → `--radius` (e.g. `\"0.625rem\"`, `\"2rem\"`)",
+          "`theme.fontSans` → `--font-sans`",
+          "`dark: true` → toggles `html.dark` on the Branding document",
+        ],
+      },
+      {
+        heading: "features flags",
+        paragraphs: [
+          "Optional booleans and allowlists that change wallet chrome without hiding Host-driven flows.",
+        ],
+        bullets: [
+          "`features.hideCloseBox` — hide the flyout Close (×) control; default `false`. Use for inline hosts (browser extension side panel, fixed embeds).",
+          "`features.disableCredentials` — hide the Credentials tab; default `false`. Host OID4 RPC flows still work.",
+          "`features.disableDelegations` — hide the Delegations tab; default `false`. Host delegation flows still work.",
+          "`features.allowedChains` — hex chain id strings (`\"0x1\"`, `\"0x2105\"`, …) restricting the Network dropdown; omit or `[]` for all enabled catalog chains.",
+        ],
+      },
+      {
+        heading: "copy overrides",
+        paragraphs: [
+          "Override user-facing strings across connect, setup, signing consent, credentials, and advanced flows. Keys are grouped by surface — you only need to set the strings your product exposes.",
+          "Some credential copy supports **template placeholders** substituted at runtime: `{issuerName}`, `{issuerId}`, `{verifierName}`, `{verifierId}`, `{credentialType}`, `{credentialIssuer}`, `{count}`.",
+          "Optional nested **`copy.passkeyPrompt.*`** overrides Signing Layer Confirm/Cancel copy during export/import private key ceremonies (for example `copy.passkeyPrompt.exportPrivateKey.title`).",
+          "For the exhaustive key list (every modal label and error string), see [1shot-wallet SKILL.md](/.well-known/skills/1shot-wallet/SKILL.md).",
+        ],
+        bullets: [
+          "**Product chrome** — `copy.productName`, `copy.tagline`",
+          "**Connect & setup** — `copy.connect.*`, `copy.walletSetup.*`, `copy.passkeyName.*`",
+          "**Signing consent** — `copy.personalSign.*`, `copy.typedData.*`",
+          "**Credentials** — `copy.credentialOffer.*`, `copy.credentialPresentation.*`, `copy.credentials.*` (tab, list, detail, errors)",
+          "**Advanced** — `copy.exportPrivateKey.*`, `copy.importPrivateKey.*`, `copy.advancedOptions.*`",
+        ],
+      },
+      {
+        heading: "Reference implementations",
+        paragraphs: [
+          "**Marketing site** — [`EmbeddedWalletHero`](https://github.com/1Shot-API/embedded-wallet) on the homepage and [1Shot Wallet solution page](/solutions/1shot-wallet) sets `productName`, `tagline`, `theme.primary`, and optional `theme.radius` after create.",
+          "**Playground Design mode** — [/playground](/playground) exposes a live `WalletConfigurator` backed by `styleForm.ts`: tweak theme, copy, and features, then export/import JSON for your Host `setStyle` payload.",
+        ],
+      },
+      {
+        heading: "What not to do",
+        bullets: [
+          "Do **not** embed `https://wallet.1shotapi.com/signer/` from the Host — always Host → Branding → Signing.",
+          "Do **not** inject CSS into the wallet iframe from the Host page — use `setStyle` tokens and copy only.",
+          "Do **not** rely on undocumented keys — they fail validation on strict `setStyle` schemas.",
+        ],
+      },
+      {
+        heading: "Test before production",
+        paragraphs: [
+          "Open the [wallet playground](/playground), switch to **Design** mode, and iterate on theme and copy with live preview. Export the JSON payload and paste it into your Host integration. Pair with the [1Shot Wallet quickstart](/docs/quickstarts/1shot-wallet) for EIP-1193 connect and send flows.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground (Design mode)",
+            description:
+              "Live setStyle configurator with export/import JSON and inline preview.",
+            href: "/playground",
+          },
+          {
+            title: "1Shot Wallet quickstart",
+            description:
+              "Embed OWSProxy, apply setStyle, and connect via EIP-1193.",
+            href: "/docs/quickstarts/1shot-wallet",
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/embedded-wallet/analytics": {
+    title: "Embedded Wallet: Analytics",
+    description:
+      "Forward embedded wallet product telemetry from proxy.analytics to GA4 or your analytics stack — subscribe in the Host, filter PII, and configure Google Analytics.",
+    category: "Embedded Wallet",
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "The 1Shot Wallet Branding Layer (`wallet.1shotapi.com`) publishes **product analytics events** to your Host app over Postmate (`ows:analytics`). Your Host receives the full payload through `proxy.analytics.on()` after you create an `OWSProxy` — the same integration surface any customer uses.",
+          "At the wire layer this is vendor-agnostic: you choose whether to forward events to Google Analytics 4, Segment, PostHog, a first-party API, or all of the above. The sections below document a complete **GA4** integration you can copy, including the PII-safe parameter policy used on [www.1shotapi.com](https://www.1shotapi.com).",
+        ],
+      },
+      {
+        heading: "Subscribe in your Host app",
+        paragraphs: [
+          "Subscribe once after `OWSProxy.create()` succeeds. You do not need a separate handler per event name — every product event flows through the same listener. Call the returned unsubscribe function (or rely on `proxy.destroy()`) before tearing down the embed.",
+        ],
+        codeBlocks: [
+          {
+            label: "Minimal subscription",
+            language: "typescript",
+            code: `import { OWSProxy } from "@1shotapi/ows-provider";
+
+const container = document.getElementById("wallet-container")!;
+const proxy = await OWSProxy.create(container, "https://wallet.1shotapi.com/");
+
+const unsubscribe = proxy.analytics.on((event) => {
+  console.info(event.name, event);
+  // Forward to your analytics vendor here
+});
+
+// On teardown:
+unsubscribe();
+proxy.destroy();`,
+          },
+          {
+            label: "Optional helper (mirrors 1Shot marketing site)",
+            language: "typescript",
+            code: `function subscribeWalletAnalytics(
+  proxy: OWSProxy,
+  onEvent: (event: IOWSAnalyticsEvent) => void,
+): () => void {
+  return proxy.analytics.on(onEvent);
+}
+
+// After create:
+const unsubscribe = subscribeWalletAnalytics(proxy, (event) => {
+  trackWalletAnalyticsEvent(event, "checkout"); // your surface label
+});`,
+          },
+        ],
+        notes: [
+          "You can also narrow with `proxy.analytics.on(\"PersonalSign\", listener)` when you only care about one name, but a single catch-all listener is enough for GA4.",
+        ],
+      },
+      {
+        heading: "Event catalog (27 names)",
+        paragraphs: [
+          "Each event includes base fields: `eventId`, `timestamp`, `hostDomain`, and `name`. The wallet attaches additional fields depending on the action (for example `durationMs`, `chainId`, `errorCode`). Narrow on `event.name` in your forwarder.",
+        ],
+        bullets: [
+          "**Account** — `AccountCreated`, `AccountCreateFailed`, `AccountCreateCancelled` (`accountAddress`, `errorCode` on failures)",
+          "**EIP-191 (personal_sign)** — `PersonalSign`, `PersonalSignFailed`, `PersonalSignCancelled` (`messageLength`, `durationMs`, `errorCode`)",
+          "**EIP-712 (typed data)** — `TypedSign`, `TypedSignFailed`, `TypedSignCancelled` (`primaryType`, `durationMs`, `errorCode`)",
+          "**Send** — `TransactionSubmitted`, `TransactionSubmitFailed`, `TransactionSubmitCancelled` (`chainId`, `to`, `txHash`, `methodId`, `durationMs`, `errorCode`)",
+          "**Credentials (OID4)** — `CredentialIssued`, `CredentialIssueFailed`, `CredentialIssueCancelled`, `CredentialPresented`, `CredentialPresentFailed`, `CredentialPresentCancelled` (`issuerOrigin`, `verifierOrigin`, `durationMs`, `errorCode`)",
+          "**Delegations (EIP-7715)** — `DelegationCreated`, `DelegationCreateFailed`, `DelegationCreateCancelled`, `DelegationCancelled`, `DelegationCancelFailed`, `DelegationCancelAborted` (`chainId`, `txHash` on revoke success, `durationMs`, `errorCode`)",
+        ],
+      },
+      {
+        heading: "PII-safe forwarding",
+        paragraphs: [
+          "Wallet events can include on-chain identifiers. Third-party analytics (including GA4) should not receive values you could tie to a specific user or wallet.",
+          "**Forward:** host context you define (for example `wallet_surface` = `checkout`), `host_domain` from `event.hostDomain`, timing (`duration_ms`), chain (`chain_id`), failure codes (`error_code`), message metadata (`message_length`, `primary_type`, `method_id`), and credential party origins (`issuer_origin`, `verifier_origin`).",
+          "**Do not forward:** `accountAddress`, `to`, `txHash`.",
+        ],
+      },
+      {
+        heading: "GA4 event naming and parameters",
+        paragraphs: [
+          "Map each wallet `event.name` to a GA4 custom event: `wallet_{snake_case(name)}`. Example: `PersonalSign` → `wallet_personal_sign`, `TransactionSubmitFailed` → `wallet_transaction_submit_failed`. All 27 names fit GA4's 40-character event name limit.",
+          "Attach parameters using snake_case. At minimum send `event_category: \"wallet\"`, `wallet_event_name` (original name), `host_domain`, and a host-defined `wallet_surface` (or equivalent) so you can segment embed locations in reports.",
+        ],
+        codeBlocks: [
+          {
+            label: "GA4 forwarder (reference implementation)",
+            language: "typescript",
+            code: `import type { IOWSAnalyticsEvent } from "@1shotapi/ows-types";
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+const WALLET_FIELD_TO_GA_PARAM: Record<string, string> = {
+  durationMs: "duration_ms",
+  chainId: "chain_id",
+  errorCode: "error_code",
+  messageLength: "message_length",
+  primaryType: "primary_type",
+  methodId: "method_id",
+  issuerOrigin: "issuer_origin",
+  verifierOrigin: "verifier_origin",
+};
+
+function walletEventToGaEventName(name: string): string {
+  return \`wallet_\${name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase()}\`;
+}
+
+function trackWalletAnalyticsEvent(
+  event: IOWSAnalyticsEvent,
+  surface: string,
+): void {
+  if (typeof window.gtag !== "function") return;
+
+  const params: Record<string, string | number | boolean> = {
+    event_category: "wallet",
+    wallet_surface: surface,
+    wallet_event_name: event.name,
+    host_domain: String(event.hostDomain),
+  };
+
+  for (const [key, gaKey] of Object.entries(WALLET_FIELD_TO_GA_PARAM)) {
+    const value = event[key];
+    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+      params[gaKey] = value;
+    }
+  }
+
+  window.gtag("event", walletEventToGaEventName(event.name), params);
+}`,
+          },
+        ],
+        trailParagraphs: [
+          "The live marketing site implementation lives in `app/lib/wallet-analytics.ts` and uses `wallet_surface` values `homepage`, `wallet_page`, and `playground`.",
+        ],
+      },
+      {
+        heading: "Load GA4 in your app",
+        paragraphs: [
+          "Load the gtag snippet once site-wide with your measurement ID (`G-XXXXXXXXXX`). Guard `trackWalletAnalyticsEvent` with `typeof window.gtag === \"function\"` so local dev without GA does not throw.",
+          "On the 1Shot marketing site, GA4 is loaded from `app/components/Analytics.tsx` via `NEXT_PUBLIC_GA4_MEASUREMENT_ID` (or an inline measurement ID in `app/layout.tsx`).",
+        ],
+        leadingCodeBlocks: [
+          {
+            label: "Environment variable",
+            language: "bash",
+            code: "NEXT_PUBLIC_GA4_MEASUREMENT_ID=G-XXXXXXXXXX",
+          },
+        ],
+      },
+      {
+        heading: "Configure Google Analytics 4",
+        paragraphs: [
+          "GA4 collects custom event names automatically — you do not pre-register each `wallet_*` event. Configure the portal so reports break out the parameters you care about.",
+        ],
+        orderedBullets: [
+          "**Verify hits** — Open GA4 **Admin → DebugView**. Install the [Google Analytics Debugger](https://chrome.google.com/webstore/detail/google-analytics-debugger/jnkmfdileelhofjcijamephohjechhna) Chrome extension (or enable `debug_mode` temporarily). Trigger wallet actions in your app and confirm events such as `wallet_personal_sign` and `wallet_account_created` appear with `wallet_surface` and other params.",
+          "**Register custom dimensions** — **Admin → Data display → Custom definitions → Create custom dimension** (scope: Event). Register at least: `wallet_surface`, `wallet_event_name`, `host_domain`, `chain_id`, `error_code`, `duration_ms`. Parameter names must match what your forwarder sends.",
+          "**Mark key events (optional)** — **Admin → Data display → Events**. After events appear (often 24–48 hours in this list; DebugView is immediate), toggle **Mark as key event** for outcomes you track as conversions, for example `wallet_account_created` or `wallet_transaction_submitted`.",
+          "**Build Explore reports** — Use **Explore → Free form** or **Funnel exploration**. Filter event names to `wallet_*` or break down by the `wallet_surface` custom dimension to compare embed locations.",
+        ],
+        notes: [
+          "**Realtime** updates in seconds; the main **Events** report can lag 24–48 hours. Custom dimensions apply to hits collected after registration.",
+        ],
+      },
+      {
+        heading: "Test before production",
+        paragraphs: [
+          "Use the [wallet playground](/playground) **Analytics** mode to inspect the live `proxy.analytics` stream (filter by `name`) while exercising connect, sign, send, credential, and delegation flows. The marketing playground also forwards the same events to GA4 using the reference forwarder above.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground",
+            description:
+              "Live proxy.analytics panel plus EIP-1193, setStyle, and credential demos.",
+            href: "/playground",
+          },
+          {
+            title: "1Shot Wallet quickstart",
+            description:
+              "Embed OWSProxy, connect via EIP-1193, and link gas abstraction next.",
+            href: "/docs/quickstarts/1shot-wallet",
+          },
         ],
       },
     ],
@@ -798,6 +1157,9 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   }
 }`,
           },
+        ],
+        notes: [
+          "**Optional webhook callback:** Include `destinationUrl` in your send request (as in the example above) to receive real-time status pushes from the relayer instead of polling `relayer_getStatus`. On every status change, the relayer POSTs Ed25519-signed JSON to your URL. Verify each event using the public key from the relayer JWKS endpoint — [mainnet JWKS](https://relayer.1shotapi.com/.well-known/jwks.json) or [testnet JWKS](https://relayer.1shotapi.dev/.well-known/jwks.json). See [Webhook verification](/docs/relayer/get-started/error-handling) and the [public-relayer skill](/.well-known/agent-skills/public-relayer/SKILL.md) for payload shape and verification steps.",
         ],
       },
       {

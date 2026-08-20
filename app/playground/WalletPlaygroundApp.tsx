@@ -28,6 +28,7 @@ import { AppHeader } from "./components/AppHeader";
 import { AnalyticsPanel } from "./components/AnalyticsPanel";
 import { AppSidebar, type HostMode } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
+import { trackWalletAnalyticsEvent } from "../lib/wallet-analytics";
 import { IssuerPanel } from "./components/IssuerPanel";
 import { TestPanel } from "./components/TestPanel";
 import { VerifierPanel } from "./components/VerifierPanel";
@@ -304,17 +305,12 @@ export function WalletPlaygroundApp() {
         }
         proxyRef.current = proxy;
 
-        (
-          proxy as OWSProxy & {
-            analytics?: {
-              on: (handler: (event: IOWSAnalyticsEvent) => void) => void;
-            };
-          }
-        ).analytics?.on((event) => {
+        proxy.analytics.on((event) => {
           console.info("[wallet-playground] analytics", event.name, event);
           setAnalyticsEvents((prev) =>
             [event, ...prev].slice(0, MAX_ANALYTICS_EVENTS),
           );
+          trackWalletAnalyticsEvent(event, "playground");
         });
 
         if (lastStyleRef.current) {

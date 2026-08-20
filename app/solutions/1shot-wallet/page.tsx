@@ -10,10 +10,13 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
+import { FinalCtaShell } from "../../components/FinalCtaShell";
+import { AccentHeading } from "../../components/home/HomePrimitives";
 import { InstallCommand } from "./InstallCommand";
 import { EmbeddedWalletHero } from "./EmbeddedWalletHero";
 import { WalletPageTabs } from "./WalletPageTabs";
 import {
+  WALLET_CTA_SUBCOPY,
   WALLET_DESCRIPTION,
   WALLET_FAQ,
   WALLET_KEYWORDS,
@@ -147,7 +150,7 @@ function HeroSection() {
       />
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center">
         <div className="min-w-0 w-full max-w-full">
-          <h1 className="font-headline w-full min-w-0 text-[24px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-6 leading-[1.12] sm:leading-[1.05] [overflow-wrap:normal] [word-break:normal] [hyphens:none]">
+          <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] max-w-4xl">
             The{" "}
             <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               permissionless
@@ -188,7 +191,7 @@ function HeroSection() {
         </div>
 
         <div className="relative w-full min-w-0 max-w-full">
-          <EmbeddedWalletHero />
+          <EmbeddedWalletHero analyticsSurface="wallet_page" />
         </div>
       </div>
     </section>
@@ -420,7 +423,7 @@ function EnterpriseUseCasesSection() {
           {WALLET_USE_CASES.map((item) => (
             <article
               key={item.id}
-              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8 ${USE_CASE_GRADIENT_CLASS[item.id]}${
+              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8 ${USE_CASE_GRADIENT_CLASS[item.id]}${
                 item.id === "automate" ? " pb-6 sm:pb-8" : " pb-0"
               }`}
             >
@@ -726,48 +729,39 @@ function SkillInstallDemoSection() {
 
 function CtaSection() {
   return (
-    <section className="py-16 md:py-28 px-5 sm:px-8 bg-slate-900 text-white">
-      <div className="max-w-4xl mx-auto text-center">
-        <Link
-          href="/playground"
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 text-cyan-300 font-bold text-xs tracking-wide sm:tracking-widest mb-6 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-        >
-          <Icon name="arrow_forward" className="text-sm" />
-          See it in action
-        </Link>
-        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
-          Stop renting your user layer.
-        </h2>
-        <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
-          The first and only permissionless embedded wallet. Never worry about
-          hitting your user limit again.
-        </p>
-        <div className="flex flex-col items-center gap-8">
-          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
-            <Link
-              href="/docs/quickstarts/1shot-wallet"
-              className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors inline-flex items-center justify-center gap-2"
-            >
-              Read the quickstart
-              <Icon name="open_in_new" className="text-base" />
-            </Link>
-            <Link
-              href="/blog/what-are-embedded-wallets"
-              className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
-            >
-              What is an Embedded Wallet?
-              <Icon name="arrow_forward" className="text-base" />
-            </Link>
-          </div>
-          <div className="flex w-full flex-col items-center">
-            <InstallCommand
-              variant="dark"
-              label="Install the 1Shot Wallet skill"
-              centered
-            />
-          </div>
-        </div>
-      </div>
-    </section>
+    <FinalCtaShell
+      heading={
+        <AccentHeading
+          before="Stop renting "
+          accent="your user layer."
+          className="mb-4"
+        />
+      }
+      subcopy={WALLET_CTA_SUBCOPY}
+      actions={
+        <>
+          <Link
+            href="/docs/quickstarts/1shot-wallet"
+            className="btn-primary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+          >
+            Read the quickstart
+            <Icon name="open_in_new" className="text-base" />
+          </Link>
+          <Link
+            href="/blog/what-are-embedded-wallets"
+            className="btn-secondary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+          >
+            What is an Embedded Wallet?
+            <Icon name="arrow_forward" className="text-base" />
+          </Link>
+        </>
+      }
+      footer={
+        <InstallCommand
+          centered
+          label="Install the 1Shot Wallet skill"
+        />
+      }
+    />
   );
 }

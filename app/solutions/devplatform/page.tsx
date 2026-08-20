@@ -13,11 +13,12 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
+import { FinalCtaShell } from "../../components/FinalCtaShell";
+import { AccentHeading } from "../../components/home/HomePrimitives";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
 import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
 import { PlansPurchaseLegalNotice } from "../../components/PlansPurchaseLegalNotice";
 import {
-  DEVPLATFORM_CTA_HEADING,
   DEVPLATFORM_CTA_SUBCOPY,
   DEVPLATFORM_DESCRIPTION,
   DEVPLATFORM_HERO_SUBCOPY,
@@ -736,37 +737,35 @@ function PricingSection() {
 
 function CtaSection() {
   return (
-    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-900 text-white">
-      <div className="max-w-4xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-6 border border-white/10">
-          <Icon name="dashboard" className="text-sm" />
-          Start free
-        </div>
-        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
-          {DEVPLATFORM_CTA_HEADING}
-        </h2>
-        <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
-          {DEVPLATFORM_CTA_SUBCOPY}
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+    <FinalCtaShell
+      heading={
+        <AccentHeading
+          before="Get started "
+          accent="in under a minute."
+          className="mb-4"
+        />
+      }
+      subcopy={DEVPLATFORM_CTA_SUBCOPY}
+      actions={
+        <>
           <a
             href="https://app.1shotapi.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#239aaa] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors inline-flex items-center justify-center gap-2"
+            className="btn-primary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
           >
             Launch the dashboard
             <Icon name="arrow_outward" className="text-base" />
           </a>
           <Link
             href="/docs/dev-platform/get-started/overview"
-            className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
+            className="btn-secondary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
           >
             Read the docs
             <Icon name="open_in_new" className="text-base" />
           </Link>
-        </div>
-      </div>
-    </section>
+        </>
+      }
+    />
   );
 }
