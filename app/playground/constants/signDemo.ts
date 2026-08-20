@@ -1,4 +1,4 @@
-export type SignMode = "message" | "typedData";
+export type SignMode = "message" | "typedData" | "siwe";
 
 export const DEFAULT_EIP712_TYPED_DATA = {
   domain: {

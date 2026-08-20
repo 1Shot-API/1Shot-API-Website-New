@@ -43,7 +43,6 @@ import {
 } from "./components/WalletActions";
 import {
   buildSiwePersonalMessage,
-  buildSiweTypedData,
   DEFAULT_TYPED_DATA_JSON,
   parseTypedDataJson,
   randomSiweNonce,
@@ -454,6 +453,21 @@ export function WalletPlaygroundApp() {
     nonce: randomSiweNonce(),
   });
 
+  const handleSignModeChange = useCallback(
+    (mode: SignMode) => {
+      setSignMode(mode);
+      if (mode === "siwe") {
+        const address =
+          account ??
+          EVMAccountAddress("0x0000000000000000000000000000000000000001");
+        const params = buildSiweParams(address, chainId);
+        setMessage(buildSiwePersonalMessage(params));
+        reportStatus("SIWE message loaded — click Sign to approve.");
+      }
+    },
+    [account, chainId, reportStatus],
+  );
+
   const handleConnect = () => {
     const proxy = proxyRef.current;
     if (!proxy) return;
@@ -499,25 +513,6 @@ export function WalletPlaygroundApp() {
         await refreshChainFromWallet(proxy).catch(() => undefined);
         reportStatus(
           error instanceof Error ? error.message : "Chain switch failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleRefreshChain = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    void (async () => {
-      try {
-        const next = await refreshChainFromWallet(proxy);
-        reportStatus(`Chain synced: ${next}`);
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "Failed to refresh chain",
           true,
         );
       } finally {
@@ -692,7 +687,7 @@ export function WalletPlaygroundApp() {
     const proxy = proxyRef.current;
     if (!proxy) return;
 
-    if (signMode === "message") {
+    if (signMode === "message" || signMode === "siwe") {
       const trimmed = message.trim();
       if (!trimmed) {
         reportStatus("Enter a message to sign.", true);
@@ -759,20 +754,6 @@ export function WalletPlaygroundApp() {
         setBusy(false);
       }
     })();
-  };
-
-  const handleLoadSiwe = () => {
-    const address =
-      account ??
-      EVMAccountAddress("0x0000000000000000000000000000000000000001");
-    const params = buildSiweParams(address, chainId);
-    if (signMode === "message") {
-      setMessage(buildSiwePersonalMessage(params));
-      reportStatus("Loaded SIWE personal_sign message — click Sign to approve.");
-      return;
-    }
-    setTypedDataJson(JSON.stringify(buildSiweTypedData(params), null, 2));
-    reportStatus("Loaded SIWE typed data — click Sign to approve.");
   };
 
   const handleCheckUsdcBalance = () => {
@@ -1184,16 +1165,14 @@ export function WalletPlaygroundApp() {
     txHash,
     txExplorerUrl,
     onChainChange: handleChainChange,
-    onRefreshChain: handleRefreshChain,
     onMessageChange: setMessage,
-    onSignModeChange: setSignMode,
+    onSignModeChange: handleSignModeChange,
     onTypedDataJsonChange: setTypedDataJson,
     onUsdcModeChange: handleUsdcModeChange,
     onUsdcDestinationChange: setUsdcDestination,
     onUsdcAmountChange: setUsdcAmount,
     onConnect: handleConnect,
     onSign: handleSign,
-    onLoadSiwe: handleLoadSiwe,
     walletVisible,
     onToggleWallet: handleToggleWallet,
     onUsdcAction: handleUsdcAction,

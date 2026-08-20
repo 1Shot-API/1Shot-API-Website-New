@@ -16,14 +16,13 @@ function TestPanelHeader({ className }: { className?: string }) {
     <div className={cn(className)}>
       <div className="flex items-center gap-2.5">
         <SquareTerminalIcon className="text-primary size-6 shrink-0" />
-        <h2 className="font-heading text-2xl font-semibold">
-          Wallet Integration Test
+        <h2 className="font-heading text-xl font-semibold sm:text-2xl">
+          Wallet Playground
         </h2>
       </div>
       <p className="text-muted-foreground mt-1.5 text-sm">
-        Exercise connect (`eth_requestAccounts`), personal_sign, eth_signTypedData_v4,
-        SIWE, chain switch, ERC-20 reads, and EIP-7715 delegations. The wallet flyout
-        stays hidden until an action needs it.
+        Try out the 1Shot Embedded Wallet functionality. The wallet stays hidden
+        until its needed.
       </p>
     </div>
   );
@@ -67,7 +66,7 @@ export function TestPanel(props: IWalletActionsProps) {
     <div className="flex w-full flex-1 flex-col md:mx-auto md:max-w-2xl md:p-6">
       <div className="bg-background flex min-h-0 flex-1 flex-col md:hidden">
         <TestPanelHeader className="border-border border-b px-4 py-4" />
-        <div className="min-h-0 flex-1 px-4 py-4">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
           <WalletActions {...props} />
         </div>
         <TestPanelFooter className="border-border border-t px-4 py-3" />
