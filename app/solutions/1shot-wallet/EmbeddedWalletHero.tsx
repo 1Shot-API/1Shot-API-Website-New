@@ -6,6 +6,7 @@ import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 const WALLET_URL = "https://wallet.1shotapi.com/";
 const WALLET_SIZE_X = 360;
 const WALLET_SIZE_Y = 600;
+const LOAD_TIMEOUT_MS = 7000;
 
 type LoadState = "loading" | "ready" | "error";
 
@@ -14,11 +15,41 @@ type EmbeddedWalletHeroProps = {
   radius?: string;
 };
 
+function WalletSkeleton() {
+  return (
+    <div
+      aria-hidden
+      className="absolute inset-0 flex flex-col bg-[var(--color-page)] px-6 pb-7 pt-8"
+    >
+      <div className="mb-8 flex items-center gap-3">
+        <div className="h-10 w-10 rounded-xl bg-[var(--color-surface-brand-strong)]" />
+        <div className="space-y-2">
+          <div className="h-3 w-24 rounded-full bg-slate-200" />
+          <div className="h-2.5 w-16 rounded-full bg-slate-100" />
+        </div>
+      </div>
+      <div className="mb-3 h-3 w-20 rounded-full bg-slate-200" />
+      <div className="mb-8 h-10 w-40 rounded-xl bg-slate-100" />
+      <div className="grid grid-cols-2 gap-3">
+        <div className="h-24 rounded-2xl bg-[var(--color-surface-brand)]" />
+        <div className="h-24 rounded-2xl bg-[var(--color-surface-neutral)]" />
+      </div>
+      <div className="mt-6 space-y-3">
+        <div className="h-14 rounded-xl bg-slate-100" />
+        <div className="h-14 rounded-xl bg-slate-100" />
+        <div className="h-14 rounded-xl bg-slate-100" />
+      </div>
+      <div className="mt-auto h-12 rounded-xl bg-[var(--color-surface-brand-strong)]" />
+    </div>
+  );
+}
+
 export function EmbeddedWalletHero({
   tagline = "Permissionless Embedded Wallet",
   radius,
 }: EmbeddedWalletHeroProps) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const loadStateRef = useRef<LoadState>("loading");
   const [loadState, setLoadState] = useState<LoadState>("loading");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
@@ -36,6 +67,7 @@ export function EmbeddedWalletHero({
 
   const retry = useCallback(() => {
     setLoadState("loading");
+    loadStateRef.current = "loading";
     setErrorMessage(null);
     setSessionKey((key) => key + 1);
   }, []);
@@ -48,10 +80,18 @@ export function EmbeddedWalletHero({
 
     let cancelled = false;
     let proxy: OWSProxy | null = null;
+    const timeoutId = window.setTimeout(() => {
+      if (!cancelled && loadStateRef.current === "loading") {
+        setLoadState("error");
+        loadStateRef.current = "error";
+        setErrorMessage("Live preview is taking longer than expected.");
+      }
+    }, LOAD_TIMEOUT_MS);
 
     void (async () => {
       container.replaceChildren();
       setLoadState("loading");
+      loadStateRef.current = "loading";
       setErrorMessage(null);
 
       try {
@@ -74,11 +114,13 @@ export function EmbeddedWalletHero({
         }
 
         setLoadState("ready");
+        loadStateRef.current = "ready";
       } catch (error) {
         if (cancelled) {
           return;
         }
         setLoadState("error");
+        loadStateRef.current = "error";
         setErrorMessage(
           error instanceof Error
             ? error.message
@@ -89,41 +131,59 @@ export function EmbeddedWalletHero({
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timeoutId);
       proxy?.destroy();
       container.replaceChildren();
     };
   }, [sessionKey, tagline, radius]);
 
   return (
-    <div className="relative flex w-full min-w-0 max-w-full items-center justify-center">
+    <div className="embedded-wallet-host relative flex w-full min-w-0 max-w-full justify-center">
       <div
-        className="relative h-[600px] w-[360px] shrink-0 overflow-hidden rounded-2xl border-2 border-[#239aaa] shadow-2xl shadow-slate-900/10"
+        className="embedded-wallet-frame relative h-[600px] w-[360px] shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-page)] shadow-[var(--panel-shadow)]"
         aria-label="1Shot Wallet live preview"
       >
-        <div ref={mountRef} className="absolute inset-0" />
+        <div
+          ref={mountRef}
+          className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${
+            loadState === "ready" ? "opacity-100" : "opacity-0"
+          }`}
+        />
 
-        {loadState === "loading" ? (
-          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-white/90 px-6 text-center shadow-2xl shadow-slate-900/10">
-            <p className="text-sm font-medium text-slate-600">
-              Connecting to wallet…
-            </p>
+        <div
+          className={`absolute inset-0 z-10 transition-opacity duration-300 motion-reduce:transition-none ${
+            loadState === "ready"
+              ? "pointer-events-none opacity-0"
+              : "opacity-100"
+          }`}
+        >
+          <WalletSkeleton />
+          <div
+            className="absolute inset-x-0 bottom-8 text-center"
+            aria-live="polite"
+          >
+            {loadState === "loading" ? (
+              <p className="text-sm font-medium text-slate-500">
+                Connecting to wallet…
+              </p>
+            ) : null}
           </div>
-        ) : null}
+        </div>
 
         {loadState === "error" ? (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 rounded-2xl bg-white px-6 text-center shadow-2xl shadow-slate-900/10">
+          <div className="absolute inset-x-6 bottom-8 z-20 flex flex-col items-center justify-center gap-3 rounded-xl border border-[var(--color-border)] bg-white px-5 py-4 text-center shadow-[var(--panel-shadow)]">
             <p className="text-sm font-medium text-slate-700">
               Could not load the wallet preview.
             </p>
             {errorMessage ? (
-              <p className="text-xs text-slate-500 [overflow-wrap:anywhere]">
+              <p className="sr-only">
                 {errorMessage}
               </p>
             ) : null}
             <button
               type="button"
               onClick={retry}
-              className="rounded-lg bg-[#239aaa] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1d7f8d]"
+              className="btn-secondary min-h-10 px-4 py-2 text-sm"
             >
               Retry
             </button>

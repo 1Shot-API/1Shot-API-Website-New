@@ -58,17 +58,14 @@ export function Nav() {
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
   const solutionsRef = useRef<HTMLDivElement>(null);
 
-  // Lock body scroll while the mobile menu is open; close on resize to desktop.
+  // Close the mobile menu when resizing to desktop.
   useEffect(() => {
     if (!mobileOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const onResize = () => {
       if (window.innerWidth >= 768) setMobileOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("resize", onResize);
     };
   }, [mobileOpen]);
@@ -128,18 +125,24 @@ export function Nav() {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm shadow-cyan-900/5 transition-all">
-      <div className="flex justify-between items-center px-6 md:px-8 py-4 max-w-7xl mx-auto">
+    <nav className="site-nav fixed inset-x-0 top-0 z-50 border-b border-[var(--color-border)]">
+      <div className="home-container flex h-[var(--site-header-bar-height)] items-center justify-between px-5 md:px-5">
         <Link
           href="/"
-          className="text-2xl font-geist font-semibold text-[#239aaa] tracking-tighter shrink-0"
+          className="block shrink-0"
           onClick={closeAll}
           aria-label="1Shot API — home"
         >
-          1Shot API
+          <img
+            src="/images/header-logo.png"
+            alt="1Shot API"
+            width={135}
+            height={36}
+            className="h-9 w-auto"
+          />
         </Link>
 
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden items-center gap-8 md:flex">
           {links.map((link) =>
             link.children ? (
               <div key={link.label} ref={solutionsRef} className="relative">
@@ -148,7 +151,7 @@ export function Nav() {
                   onClick={() => setSolutionsOpen((v) => !v)}
                   aria-expanded={solutionsOpen}
                   aria-haspopup="menu"
-                  className="text-slate-600 font-semibold font-headline hover:text-[#239aaa] transition-colors inline-flex items-center gap-1"
+                  className="site-nav-link gap-1"
                 >
                   {link.label}
                   <Icon
@@ -161,12 +164,12 @@ export function Nav() {
                 {solutionsOpen && (
                   <div
                     role="menu"
-                    className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[28rem] bg-white rounded-2xl border border-slate-100 shadow-xl shadow-cyan-900/5 p-2 animate-[slide-down_0.18s_ease-out]"
+                    className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[28rem] rounded-2xl border border-[var(--color-border)] bg-white p-2 shadow-[var(--panel-shadow)] animate-[slide-down_0.18s_ease-out]"
                   >
                     {link.children.map((item) => {
                       const innerContent = (
                         <>
-                          <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-cyan-50 text-[#239aaa] group-hover:bg-[#239aaa] group-hover:text-white transition-colors">
+                          <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--color-surface-brand)] text-[var(--color-action)] group-hover:bg-[var(--color-action)] group-hover:text-white transition-colors">
                             <Icon name={item.icon} className="text-[20px]" />
                           </span>
                           <span className="min-w-0 flex-1">
@@ -217,7 +220,7 @@ export function Nav() {
             ) : link.external ? (
               <a
                 key={link.label}
-                className="text-slate-600 font-semibold font-headline hover:text-[#239aaa] transition-colors"
+                className="site-nav-link"
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -227,7 +230,7 @@ export function Nav() {
             ) : (
               <Link
                 key={link.label}
-                className="text-slate-600 font-semibold font-headline hover:text-[#239aaa] transition-colors"
+                className="site-nav-link"
                 href={link.href ?? "#"}
               >
                 {link.label}
@@ -236,23 +239,13 @@ export function Nav() {
           )}
         </div>
 
-        <div className="hidden md:flex items-center space-x-4">
-          <button
-            type="button"
-            onClick={openSolutionsMenu}
-            className="bg-[#239aaa] text-white font-semibold font-headline px-6 py-2 rounded-lg hover:bg-[#1d7f8d] transition-all active:scale-95 inline-block"
-          >
-            Get Started
-          </button>
-        </div>
-
         <button
           type="button"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           onClick={() => setMobileOpen((v) => !v)}
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:text-[#239aaa] hover:bg-slate-100 transition-colors active:scale-95"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-[var(--color-surface-brand)] hover:text-[var(--color-action)] active:scale-95"
         >
           <Icon
             name={mobileOpen ? "close" : "menu"}
@@ -267,11 +260,11 @@ export function Nav() {
             type="button"
             aria-label="Close menu"
             onClick={() => setMobileOpen(false)}
-            className="md:hidden fixed inset-x-0 top-[68px] bottom-0 bg-slate-900/30 backdrop-blur-sm"
+            className="fixed inset-x-0 bottom-0 top-[var(--site-header-height)] bg-slate-900/30 backdrop-blur-sm md:hidden"
           />
           <div
             id="mobile-nav"
-            className="md:hidden absolute top-full left-0 right-0 bg-white border-t border-slate-100 shadow-lg shadow-cyan-900/5 animate-[slide-down_0.2s_ease-out] max-h-[calc(100vh-68px)] overflow-y-auto"
+            className="absolute left-0 right-0 top-full max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-t border-[var(--color-border)] bg-[var(--color-page)] shadow-[var(--panel-shadow)] animate-[slide-down_0.2s_ease-out] md:hidden"
           >
             <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col">
               {links.map((link) =>
@@ -281,7 +274,7 @@ export function Nav() {
                       type="button"
                       onClick={() => setMobileSolutionsOpen((v) => !v)}
                       aria-expanded={mobileSolutionsOpen}
-                      className="w-full flex items-center justify-between text-slate-700 font-semibold font-headline py-3 hover:text-[#239aaa] transition-colors"
+                      className="site-nav-link w-full justify-between border-b border-slate-100 py-3"
                     >
                       <span>{link.label}</span>
                       <Icon
@@ -296,7 +289,7 @@ export function Nav() {
                         {link.children.map((item) => {
                           const content = (
                             <>
-                              <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-cyan-50 text-[#239aaa]">
+                              <span className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[var(--color-surface-brand)] text-[var(--color-action)]">
                                 <Icon name={item.icon} className="text-[18px]" />
                               </span>
                               <span className="min-w-0 flex-1">
@@ -347,7 +340,7 @@ export function Nav() {
                     key={link.label}
                     href={link.href}
                     onClick={closeAll}
-                    className="text-slate-700 font-semibold font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
+                    className="site-nav-link border-b border-slate-100 py-3"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -358,21 +351,12 @@ export function Nav() {
                     key={link.label}
                     href={link.href ?? "#"}
                     onClick={closeAll}
-                    className="text-slate-700 font-semibold font-headline py-3 border-b border-slate-100 hover:text-[#239aaa] transition-colors"
+                    className="site-nav-link border-b border-slate-100 py-3"
                   >
                     {link.label}
                   </Link>
                 ),
               )}
-              <div className="flex flex-col gap-3 mt-5 mb-2">
-                <button
-                  type="button"
-                  onClick={openSolutionsMenu}
-                  className="text-center bg-[#239aaa] text-white font-semibold font-headline py-3 rounded-lg hover:bg-[#1d7f8d] transition-colors"
-                >
-                  Get Started
-                </button>
-              </div>
             </div>
           </div>
         </>

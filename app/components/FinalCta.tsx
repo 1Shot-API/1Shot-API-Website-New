@@ -1,31 +1,52 @@
 "use client";
 
-import { openSolutionsMenu } from "../lib/solutions-menu";
+import Link from "next/link";
+import {
+  HOME_CTA_SUBCOPY,
+  HOME_ROUTES,
+} from "../lib/markdown/home-page-content";
+import { trackHomeCta } from "../lib/home-analytics";
+import {
+  AccentHeading,
+  Style2Field,
+} from "./home/HomePrimitives";
 
 export function FinalCta() {
   return (
-    <section className="py-14 md:py-20 text-center px-5 sm:px-8 relative overflow-hidden">
-      <div className="absolute inset-0 bg-cyan-50/30 -z-10" />
-      <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight leading-tight mb-8">
-        Ready to&nbsp;<span className="text-gradient">1Shot Web3?</span>
-      </h2>
-      <p className="text-slate-500 max-w-xl mx-auto mb-10 text-lg">
-        Join thousands of developers building the future of autonomous finance.
-      </p>
-      <div className="flex flex-col md:flex-row justify-center gap-5">
-        <button
-          type="button"
-          onClick={openSolutionsMenu}
-          className="bg-[#239aaa] text-white px-12 py-5 rounded-xl font-bold text-xl shadow-lg shadow-slate-900/10 hover:bg-[#1d7f8d] hover:-translate-y-0.5 transition-all inline-block"
-        >
-          Get Started
-        </button>
-        <a
-          href="mailto:info@1shotapi.com"
-          className="bg-white text-slate-900 border border-slate-200 px-12 py-5 rounded-xl font-bold text-xl hover:bg-slate-50 transition-all inline-block"
-        >
-          Talk to Sales
-        </a>
+    <section className="home-section final-cta-section overflow-hidden bg-[var(--color-page)]">
+      <div className="final-cta-bleed">
+        <Style2Field variant="cta" className="px-6 py-12 sm:px-12 sm:py-16">
+          <div className="home-container">
+            <div className="mx-auto max-w-2xl rounded-2xl border border-[var(--color-border)] bg-[var(--color-page)] px-6 py-10 text-center sm:px-10">
+            <AccentHeading
+              before="Put a stablecoin wallet"
+              accent="inside your product"
+              after="."
+              lineBreakBeforeAccent
+              className="mb-4"
+            />
+            <p className="mb-8 text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg">
+              {HOME_CTA_SUBCOPY}
+            </p>
+            <div className="flex w-full flex-col gap-3 sm:mx-auto sm:max-w-md sm:flex-row sm:justify-center">
+              <a
+                href={HOME_ROUTES.contact}
+                className="btn-primary w-full sm:w-auto"
+                onClick={() => trackHomeCta("talk_to_us_click", "final_cta")}
+              >
+                Talk to Us
+              </a>
+              <Link
+                href={HOME_ROUTES.playground}
+                className="btn-secondary w-full sm:w-auto"
+                onClick={() => trackHomeCta("see_wallet_click", "final_cta")}
+              >
+                See the Wallet
+              </Link>
+            </div>
+            </div>
+          </div>
+        </Style2Field>
       </div>
     </section>
   );

@@ -1,84 +1,183 @@
-import { absoluteUrl, SITE_DESCRIPTION, SITE_TAGLINE } from "../site";
+import { absoluteUrl, SITE_TAGLINE } from "../site";
 
 export const HOME_TITLE =
-  "1Shot API — Embedded Wallets & Stablecoins Without the Middlemen";
-export const HOME_DESCRIPTION = SITE_DESCRIPTION;
+  "Embedded Stablecoin Wallet Infrastructure | 1Shot API";
+export const HOME_DESCRIPTION =
+  "Add self-custodial stablecoin accounts to your product with passkey onboarding, gas abstraction, and no MAU fees. See 1Shot Wallet or talk to our team.";
 
-export const HOME_HERO_HEADLINE = SITE_TAGLINE;
+export const HOME_HERO_EYEBROW = SITE_TAGLINE;
+export const HOME_HERO_HEADLINE_LINES = [
+  "Embed stablecoins",
+  "in your product.",
+] as const;
+export const HOME_HERO_HEADLINE = HOME_HERO_HEADLINE_LINES.join(" ");
 export const HOME_HERO_SUBCOPY =
-  "The enterprise stack for programmable assets - let your users hold and transact in crypto, stablecoins and RWAs without custodians, paymasters or platform rent.";
+  "Give every user a self-custodial stablecoin account with passkey onboarding and gas abstraction built in. No seed phrases, gas tokens, MAU fees, or wallet vendor lock-in.";
 
-export const HOME_PLATFORM_STATS_HEADING = "Infinite Scale Without the Wallet Tax";
-export const HOME_PLATFORM_STATS = [
-  { value: "3M+", label: "wallet users" },
-  { value: "180+", label: "countries supported" },
-  { value: "12", label: "supported chains" },
-  { value: "$0", label: "MAU fees charged" },
+export const HOME_HERO_TRUST_CUE =
+  "Infrastructure powering OKX Wallet's Gas Station";
+
+export const HOME_JOURNEY_HEADING = "From signup to usable stablecoins";
+export const HOME_JOURNEY_INTRO =
+  "One embedded experience instead of separate wallet, gas, and payment infrastructure.";
+
+export const HOME_JOURNEY_STEPS = [
+  {
+    title: "Create",
+    body: "Create a passkey-native wallet without a seed phrase.",
+  },
+  {
+    title: "Fund",
+    body: "Bring stablecoins into the account through your product's funding flow.",
+  },
+  {
+    title: "Transact",
+    body: "Let users send, spend, or interact onchain without managing native gas.",
+  },
+  {
+    title: "Withdraw",
+    body: "Move stablecoins to the user's next destination without leaving your product experience.",
+  },
 ] as const;
 
+export const HOME_ONRAMP_BADGE = "Coming soon";
+export const HOME_ONRAMP_TITLE = "USDC on-ramping";
+export const HOME_ONRAMP_BODY =
+  "A funding path that brings USDC into the embedded account without sending users to a separate wallet or exchange.";
+export const HOME_EVIDENCE_CIRCLE = "USDC on-ramp provided through Circle";
+export const HOME_EVIDENCE_ARC = "Transactions settle on Arc";
+export const HOME_EVIDENCE_KMS = "Relayer keys protected by Google Cloud KMS";
+
+export const HOME_BENEFITS_EYEBROW = "Full-stack Features";
+export const HOME_BENEFITS_HEADING = "Built for stablecoin payments";
+export const HOME_BENEFITS = [
+  {
+    title: "Built for stablecoin payments",
+    body: "Let users hold, send, and spend stablecoins without leaving your product.",
+  },
+  {
+    title: "No seed phrases",
+    body: "Passkey-native onboarding feels like a normal application account.",
+  },
+  {
+    title: "Self-custodial by design",
+    body: "Users own their keys instead of depending on a centralized account provider.",
+  },
+  {
+    title: "Gas abstraction built in",
+    body: "Sponsor transactions or let users pay network fees in stablecoins they already hold.",
+  },
+  {
+    title: "No wallet tax",
+    body: "No MAU tiers or signature fees as your user base grows.",
+  },
+  {
+    title: "White-label experience",
+    body: "Match the wallet to your product's name, colors, and customer experience.",
+  },
+] as const;
+
+export const HOME_OKX_EYEBROW = "Customer story";
 export const HOME_OKX_SECTION_HEADING =
-  "Enterprise-Grade Performance for Everyone";
-export const HOME_OKX_TITLE =
+  "Production infrastructure, proven at wallet scale";
+export const HOME_OKX_CARD_HEADLINE =
   "From EIP to 3M Users — How OKX Wallet Launched the Gas Station";
 export const HOME_OKX_BODY =
   "OKX Wallet partnered with 1Shot API on their new EIP-7702 wallet standard to enable multi-chain gas abstraction, letting users pay for transactions in the most popular stablecoins.";
+export const HOME_OKX_CASE_STUDY_CTA = "Read the full case study →";
 
-export const HOME_PROBLEM_HEADING =
-  "Web3 Infrastructure Doesn't Need to Be Complicated";
-export const HOME_PROBLEM_SUBCOPY =
-  "1Shot API consolidated everything you need into a single, high-performance execution layer.";
-
-export const HOME_SOLUTION_CARDS = [
+export const HOME_PLATFORM_STATS = [
+  { value: "3M+", label: "users in OKX Wallet's audience" },
   {
-    title: "Embedded Wallets",
+    value: "12",
+    label: "networks supported for OKX Wallet's Gas Station",
+  },
+  {
+    value: "3 stablecoins",
+    label: "gas payment",
+    detail: "USDC · USDT · USDG",
+  },
+  { value: "$0", label: "MAU fees for 1Shot Wallet" },
+] as const;
+
+export const HOME_PLATFORM_STATS_QUALIFIER =
+  "Production figures from the OKX Wallet Gas Station implementation.";
+
+export const HOME_USE_CASES_EYEBROW = "Multiple Verticals";
+export const HOME_USE_CASES_HEADING =
+  "Embedded wallets for products that move money";
+export const HOME_USE_CASES = [
+  {
+    title: "Fintechs and neobanks",
     href: "/solutions/1shot-wallet",
-    body: "Let your users seamlessly hold and use stablecoins in your product.",
+    body: "Add a self-custodial stablecoin account to an existing financial experience.",
+    flow: "Sign up → Wallet → Stablecoin balance",
   },
   {
-    title: "Gas Abstraction",
+    title: "Payments and payouts",
+    href: "/solutions/1shot-wallet",
+    body: "Let users receive, hold, and move stablecoins with gas handled in the background.",
+    flow: "Receive → Hold → Send",
+  },
+  {
+    title: "Marketplaces",
+    href: "/solutions/1shot-wallet",
+    body: "Give buyers and sellers an embedded balance and a simpler way to transact.",
+    flow: "Buyer → Embedded balance → Seller",
+  },
+  {
+    title: "Wallets and exchanges",
     href: "/solutions/gas-relayer",
-    body: "Remove the need for holding native gas tokens in your wallet, exchange, or agent.",
-  },
-  {
-    title: "Dev Platform",
-    href: "/solutions/devplatform",
-    body: "Build custom, event-driven blockchain solutions with API-driven server keys.",
+    body: "Add stablecoin gas payment and scalable transaction execution to the wallet experience.",
+    flow: "Stablecoin → Gas abstraction → Network",
   },
 ] as const;
 
-export const HOME_FEATURES_HEADING = "Engineered for Performance";
-export const HOME_FEATURES_SUBCOPY =
-  "The full-stack platform for building sovereign agents, smart wallets, neobanks, and unstoppable money flows.";
+export const HOME_TECH_HEADING =
+  "Open embedded wallet infrastructure, built for you";
+export const HOME_TECH_INTRO =
+  "Passkey-derived accounts, open wallet standards, and production transaction infrastructure give your team control without forcing users to think about keys, gas, or blockchain plumbing.";
 
-export const HOME_FEATURES = [
+export const HOME_ARCHITECTURE_TRUST_POINTS = [
   {
-    title: "Account Abstraction",
-    body: "Native EIP-7702 and EIP-7710 support for gasless transactions and delegated transaction execution. Built-in permission context storage.",
+    title: "Keys stay on the user's device",
+    body: "Passkey-derived signing runs in the isolated OWS Signing layer. Raw key material never reaches your Host app.",
   },
   {
-    title: "0 Fee On-Ramping",
-    body: "Let your users on-ramp from fiat to USDC with 0 fees via Circle. Built directly into the 1Shot embedded wallet, no separate developer account needed. (Coming soon)",
+    title: "1Shot cannot access user keys",
+    body: "Your branding and host layers receive addresses and signatures only — never private keys or seed material.",
   },
   {
-    title: "Built-in MEV Protection",
-    body: "Transactions are automatically routed through the optimal MEV-protected RPC providers.",
+    title: "Gas abstraction at production scale",
+    body: "Stablecoin gas payment and delegated execution through the permissionless relayer — proven in OKX Wallet's Gas Station.",
+    href: "/solutions/gas-relayer",
   },
   {
-    title: "Relayer Key Management",
-    body: "1Shot API relayer keys are hosted in Google KMS and provide low-latency transaction relaying for your user and agent-facing applications.",
-  },
-  {
-    title: "Real-time Analytics",
-    body: "Full historical visibility into your function calls, gas usage, and transaction status.",
+    title: "No wallet tax or vendor lock-in",
+    body: "No MAU tiers or per-signature metering on the wallet layer. Embed permissionlessly with open wallet standards.",
   },
 ] as const;
 
-export const HOME_SDK_HEADING = "Developer Experience Redefined.";
-export const HOME_SDK_SUBCOPY =
-  "We spent 10,000 hours optimizing our Web3 tools so you can build your core product in 10 minutes. No boilerplate, no nonsense.";
+export const HOME_DEV_PATHS = [
+  {
+    title: "Evaluate 1Shot Wallet",
+    href: "/solutions/1shot-wallet",
+    body: "See how passkey-native, self-custodial accounts embed in your product.",
+  },
+  {
+    title: "Explore gas abstraction",
+    href: "/solutions/gas-relayer",
+    body: "Learn how stablecoin gas payment and delegated execution scale in production.",
+  },
+  {
+    title: "Start building",
+    href: "/docs/quickstarts/1shot-wallet",
+    body: "Follow the wallet quickstart and wire the playground into your stack.",
+  },
+] as const;
 
 export const HOME_SDK_CHECK_ITEMS = [
-  "First-class support for ERC-7702 and EIP-7710",
+  "First-class support for EIP-7702 and EIP-7710",
   "Unified transaction history and error visibility",
   "Multi-chain reads and writes",
 ] as const;
@@ -96,16 +195,31 @@ export const ONESHOT_MCP_CONFIG_JSON = `{
   }
 }`;
 
-export const HOME_CTA_HEADING = "Ready to 1Shot Web3?";
+export const HOME_CTA_HEADING = "Put a stablecoin wallet inside your product.";
 export const HOME_CTA_SUBCOPY =
-  "Join thousands of developers building the future of autonomous finance.";
+  "See the experience or talk to us about your integration.";
+
+export const HOME_ROUTES = {
+  playground: "/playground",
+  quickstart: "/docs/quickstarts/1shot-wallet",
+  contact: "mailto:info@1shotapi.com",
+  okxCaseStudy: "/blog/okx-wallet-gas-station",
+  embeddedWalletArticle: "/blog/what-are-embedded-wallets",
+  wallet: "/solutions/1shot-wallet",
+  gasRelayer: "/solutions/gas-relayer",
+} as const;
 
 export function buildHomepageMarkdown(): string {
   const docs = absoluteUrl("/docs");
-  const gasRelayer = absoluteUrl("/solutions/gas-relayer");
+  const gasRelayer = absoluteUrl(HOME_ROUTES.gasRelayer);
   const devPlatform = absoluteUrl("/solutions/devplatform");
-  const passkeyWallet = absoluteUrl("/solutions/1shot-wallet");
-  const okxCase = absoluteUrl("/blog/okx-wallet-gas-station");
+  const passkeyWallet = absoluteUrl(HOME_ROUTES.wallet);
+  const playground = absoluteUrl(HOME_ROUTES.playground);
+  const quickstart = absoluteUrl(HOME_ROUTES.quickstart);
+  const okxCase = absoluteUrl(HOME_ROUTES.okxCaseStudy);
+  const embeddedWalletArticle = absoluteUrl(
+    HOME_ROUTES.embeddedWalletArticle,
+  );
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
   const openrpc = absoluteUrl("/openrpc/openrpc.json");
   const openapi = absoluteUrl("/openapi/m2mGatewaySpec.yaml");
@@ -115,17 +229,31 @@ export function buildHomepageMarkdown(): string {
   const sitemap = absoluteUrl("/sitemap.xml");
   const sitemapAi = absoluteUrl("/sitemap-ai.xml");
 
-  const solutionCards = HOME_SOLUTION_CARDS.map(
+  const journeySteps = HOME_JOURNEY_STEPS.map(
+    (step) => `- **${step.title}** — ${step.body}`,
+  ).join("\n");
+
+  const benefits = HOME_BENEFITS.map(
+    (b) => `- **${b.title}** — ${b.body}`,
+  ).join("\n");
+
+  const useCases = HOME_USE_CASES.map(
+    (card) =>
+      `- **[${card.title}](${absoluteUrl(card.href)})** — ${card.body} Flow: ${card.flow}.`,
+  ).join("\n");
+
+  const devPaths = HOME_DEV_PATHS.map(
     (card) =>
       `- **[${card.title}](${absoluteUrl(card.href)})** — ${card.body}`,
   ).join("\n");
 
-  const features = HOME_FEATURES.map(
-    (f) => `- **${f.title}** — ${f.body}`,
+  const architecturePoints = HOME_ARCHITECTURE_TRUST_POINTS.map(
+    (point) => `- **${point.title}** — ${point.body}`,
   ).join("\n");
 
   const stats = HOME_PLATFORM_STATS.map(
-    (s) => `- ${s.value} ${s.label}`,
+    (s) =>
+      `- ${s.value} ${s.label}${"detail" in s ? ` — ${s.detail}` : ""}`,
   ).join("\n");
 
   return `---
@@ -133,52 +261,67 @@ title: ${HOME_TITLE}
 description: ${HOME_DESCRIPTION}
 ---
 
-# ${HOME_TITLE}
+# ${HOME_HERO_HEADLINE}
 
 ${HOME_DESCRIPTION}
 
-## ${HOME_HERO_HEADLINE}
+*${HOME_HERO_EYEBROW}*
 
 ${HOME_HERO_SUBCOPY}
 
-- [Get Started](https://app.1shotapi.com)
-- [View Docs](${docs})
+- [See the Wallet](${playground})
+- [Talk to Us](${HOME_ROUTES.contact})
+- [Developers: Read the quickstart](${quickstart})
+- [${HOME_HERO_TRUST_CUE}](${okxCase})
 
-## ${HOME_PLATFORM_STATS_HEADING}
+## ${HOME_JOURNEY_HEADING}
 
-${stats}
+${HOME_JOURNEY_INTRO}
+
+${journeySteps}
+
+**${HOME_ONRAMP_BADGE}**
+
+**${HOME_ONRAMP_TITLE}:** ${HOME_ONRAMP_BODY}
+
+- ${HOME_EVIDENCE_CIRCLE}
+- ${HOME_EVIDENCE_ARC}
+
+## ${HOME_BENEFITS_HEADING}
+
+*${HOME_BENEFITS_EYEBROW}*
+
+${benefits}
 
 ## ${HOME_OKX_SECTION_HEADING}
 
-### ${HOME_OKX_TITLE}
+*${HOME_OKX_EYEBROW}*
+
+### ${HOME_OKX_CARD_HEADLINE}
 
 ${HOME_OKX_BODY}
 
-Powered by our [permissionless gas abstraction relayer](${gasRelayer}).
+Powered by our [permissionless gas abstraction relayer](${gasRelayer}). [${HOME_OKX_CASE_STUDY_CTA}](${okxCase})
 
-- 3M+ wallet users
-- 12 supported chains
-- 0 ETH needed for gas
+${stats}
 
-[Read the full case study](${okxCase})
+## ${HOME_USE_CASES_HEADING}
 
-## ${HOME_PROBLEM_HEADING}
+*${HOME_USE_CASES_EYEBROW}*
 
-${HOME_PROBLEM_SUBCOPY}
+${useCases}
 
-${solutionCards}
+## ${HOME_TECH_HEADING}
 
-## ${HOME_FEATURES_HEADING}
+${HOME_TECH_INTRO}
 
-${HOME_FEATURES_SUBCOPY}
+${devPaths}
 
-${features}
+[Learn what an embedded wallet is](${embeddedWalletArticle})
 
-## ${HOME_SDK_HEADING}
+${architecturePoints}
 
-${HOME_SDK_SUBCOPY}
-
-${HOME_SDK_CHECK_ITEMS.map((item) => `- ${item}`).join("\n")}
+- ${HOME_EVIDENCE_KMS}
 
 ### Plug the 1Shot MCP into your coding agent
 
@@ -190,8 +333,8 @@ ${ONESHOT_MCP_CONFIG_JSON}
 
 ${HOME_CTA_SUBCOPY}
 
-- [Get Started for Free](https://app.1shotapi.com)
-- [Talk to Sales](mailto:info@1shotapi.com)
+- [Talk to Us](${HOME_ROUTES.contact})
+- [See the Wallet](${playground})
 
 ## Discover
 

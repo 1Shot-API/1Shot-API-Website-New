@@ -126,7 +126,7 @@ export function DesignPanel({
 
   return (
     <div className="flex min-h-[calc(100dvh-12rem)] flex-col lg:h-[calc(100svh-8.5rem)]">
-      <div className="border-border bg-background sticky top-[calc(4.5rem+3.5rem)] z-30 flex shrink-0 gap-2 border-b px-4 py-3 max-lg:shadow-sm sm:top-[calc(5rem+3.5rem)] lg:hidden">
+      <div className="border-border bg-background sticky top-[calc(var(--site-header-height)+3.5rem)] z-30 flex shrink-0 gap-2 border-b px-4 py-3 max-lg:shadow-sm lg:hidden">
         <Button
           type="button"
           variant={mobilePane === "configure" ? "default" : "outline"}

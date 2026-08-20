@@ -2,60 +2,62 @@
 
 import Link from "next/link";
 import {
-  HOME_HERO_HEADLINE,
+  HOME_HERO_EYEBROW,
+  HOME_HERO_HEADLINE_LINES,
   HOME_HERO_SUBCOPY,
+  HOME_ROUTES,
 } from "../lib/markdown/home-page-content";
-import { openSolutionsMenu } from "../lib/solutions-menu";
+import { trackHomeCta } from "../lib/home-analytics";
 import { EmbeddedWalletHero } from "../solutions/1shot-wallet/EmbeddedWalletHero";
+import { AccentHeading, SectionEyebrow } from "./home/HomePrimitives";
 import { WalletHeroStage } from "./WalletHeroStage";
-
-const [heroLine1, heroLine2] = (() => {
-  const commaIndex = HOME_HERO_HEADLINE.indexOf(", ");
-  if (commaIndex === -1) {
-    return [HOME_HERO_HEADLINE, ""];
-  }
-  return [
-    `${HOME_HERO_HEADLINE.slice(0, commaIndex + 1)}`,
-    HOME_HERO_HEADLINE.slice(commaIndex + 2),
-  ];
-})();
 
 export function Hero() {
   return (
-    <section className="relative w-full overflow-hidden hero-gradient">
-      <div className="relative min-h-[78vh] flex items-center px-5 sm:px-8 max-w-7xl mx-auto pb-10 md:pb-14">
-        <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
-          <div className="z-10">
-            <h1 className="text-6xl md:text-7xl font-semibold leading-[1.05] text-slate-900 mb-8 font-headline">
-              {heroLine1}
-              {heroLine2 ? (
-                <>
-                  <br />
-                  <span className="text-gradient">{heroLine2}</span>
-                </>
-              ) : null}
-            </h1>
-            <p className="text-lg text-slate-600 max-w-lg mb-12 leading-relaxed font-body">
+    <section className="relative w-full overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-page)]">
+      <div className="home-container px-5 sm:px-8">
+        <div className="grid items-center gap-8 pt-10 pb-0 md:pt-14 lg:min-h-[calc(100vh-var(--site-header-height))] lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:items-stretch lg:gap-8 lg:py-0 xl:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
+          <div className="relative z-10 flex min-w-0 flex-col justify-center lg:pr-6 lg:py-16">
+            <SectionEyebrow>{HOME_HERO_EYEBROW}</SectionEyebrow>
+            <AccentHeading
+              as="h1"
+              before={HOME_HERO_HEADLINE_LINES[0]}
+              accent={HOME_HERO_HEADLINE_LINES[1].replace(".", "")}
+              after="."
+              lineBreakBeforeAccent
+              className="mb-6 max-w-xl text-[2.5rem] leading-[1.05] sm:text-[3rem] lg:text-[3.25rem] xl:text-[3.5rem]"
+            />
+            <p className="mb-7 max-w-lg text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg sm:leading-[1.6]">
               {HOME_HERO_SUBCOPY}
             </p>
-            <div className="flex flex-wrap gap-5">
-              <button
-                type="button"
-                onClick={openSolutionsMenu}
-                className="bg-[#239aaa] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-slate-900/10 hover:bg-[#1d7f8d] hover:-translate-y-0.5 transition-all inline-block"
-              >
-                Get Started
-              </button>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
-                href="/docs"
-                className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all inline-block"
+                href={HOME_ROUTES.playground}
+                className="btn-primary w-full sm:w-auto"
+                onClick={() => trackHomeCta("see_wallet_click", "hero")}
               >
-                View Docs
+                See the Wallet
               </Link>
+              <a
+                href={HOME_ROUTES.contact}
+                className="btn-secondary w-full sm:w-auto"
+                onClick={() => trackHomeCta("talk_to_us_click", "hero")}
+              >
+                Talk to Us
+              </a>
             </div>
+            <p className="mt-4">
+              <Link
+                href={HOME_ROUTES.quickstart}
+                className="btn-text"
+                onClick={() => trackHomeCta("quickstart_click", "hero")}
+              >
+                Developers: Read the quickstart →
+              </Link>
+            </p>
           </div>
 
-          <div className="relative min-w-0 flex items-center justify-center">
+          <div className="hero-product-bleed relative min-w-0">
             <WalletHeroStage>
               <EmbeddedWalletHero
                 tagline="The ultimate embedded wallet."

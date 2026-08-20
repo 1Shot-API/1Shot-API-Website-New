@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Icon } from "../../components/Icon";
+import { OwsProxyTerminal } from "../../components/OwsProxyTerminal";
 import { NetworkFeeCard, PermissionsCard } from "../../components/HeroCards";
 
 type TabId = "features" | "architecture" | "compare";
@@ -76,7 +77,7 @@ export function WalletPageTabs() {
 
   return (
     <div className="bg-white">
-      <div className="sticky top-[68px] z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <div className="sticky top-[var(--site-header-height)] z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div
             role="tablist"
@@ -427,95 +428,6 @@ function CredentialsWalletMockup() {
             )}
           </div>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function OwsProxyTerminal() {
-  const lines: {
-    text: string;
-    tone?: "comment" | "keyword" | "string" | "dim";
-  }[] = [
-    {
-      text: 'import { OWSProxy } from "@1shotapi/ows-provider";',
-      tone: "keyword",
-    },
-    { text: "" },
-    {
-      text: "// No dev accounts or API key, just use the wallet iframe",
-      tone: "comment",
-    },
-    {
-      text: 'const WALLET_URL = "https://wallet.1shotapi.com/";',
-      tone: "string",
-    },
-    { text: "" },
-    { text: "const container = document.getElementById(", tone: "dim" },
-    { text: '  "wallet-container"', tone: "string" },
-    { text: ")!;", tone: "dim" },
-    { text: "const proxy = await OWSProxy.create(", tone: "keyword" },
-    { text: "  container,", tone: "dim" },
-    { text: "  WALLET_URL,", tone: "dim" },
-    { text: ");", tone: "dim" },
-    { text: "" },
-    { text: "// Optional theming", tone: "comment" },
-    { text: 'await proxy.rpc("setStyle", {', tone: "keyword" },
-    { text: '  copy: { productName: "Acme Wallet" },', tone: "dim" },
-    { text: '  theme: { primary: "#239aaa" },', tone: "dim" },
-    { text: "});", tone: "dim" },
-    { text: "" },
-    { text: "proxy.showWallet();", tone: "keyword" },
-    { text: "" },
-    {
-      text: "const accounts = await proxy.ethereum.request({",
-      tone: "keyword",
-    },
-    { text: '  method: "eth_requestAccounts",', tone: "string" },
-    { text: "});", tone: "dim" },
-  ];
-
-  const toneClass = (tone?: (typeof lines)[number]["tone"]) => {
-    switch (tone) {
-      case "comment":
-        return "text-slate-500";
-      case "keyword":
-        return "text-cyan-100";
-      case "string":
-        return "text-emerald-300/90";
-      case "dim":
-        return "text-slate-300";
-      default:
-        return "text-slate-200";
-    }
-  };
-
-  return (
-    <div className="relative">
-      <div
-        aria-hidden
-        className="absolute -inset-3 rounded-[2rem] bg-cyan-400/10 blur-2xl"
-      />
-      <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 shadow-2xl shadow-cyan-950/20">
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-red-400/80" />
-            <span className="h-3 w-3 rounded-full bg-amber-300/80" />
-            <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
-          </div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500 truncate">
-            embed-wallet.ts
-          </div>
-        </div>
-        <pre className="overflow-x-auto p-4 sm:p-5 font-mono text-[11px] sm:text-[12px] leading-relaxed">
-          <code>
-            {lines.map((line, i) => (
-              <div key={i} className={`whitespace-pre ${toneClass(line.tone)}`}>
-                {line.text || "\u00A0"}
-              </div>
-            ))}
-          </code>
-        </pre>
       </div>
     </div>
   );

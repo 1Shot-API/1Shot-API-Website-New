@@ -733,8 +733,12 @@ export default async function DocsPage({ params }: RouteParams) {
     <>
       <JsonLd data={[articleJsonLd, breadcrumbJsonLd]} />
       <Nav />
-      <main className="pt-20 bg-white">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 md:py-16 grid lg:grid-cols-[260px_1fr] gap-10">
+      <main className="site-main bg-white">
+        <div
+          className={`max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[260px_1fr] gap-10 ${
+            isDocsHome ? "py-16 md:py-24" : "py-12 md:py-16"
+          }`}
+        >
           <details className="lg:hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
             <summary className="cursor-pointer list-none flex items-center justify-between">
               <span className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa]">
@@ -745,7 +749,7 @@ export default async function DocsPage({ params }: RouteParams) {
             <div className="mt-4 border-t border-slate-200 pt-4">{docsNav}</div>
           </details>
 
-          <aside className="hidden lg:block lg:sticky lg:top-24 self-start h-fit rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+          <aside className="site-sticky-top hidden lg:block lg:sticky self-start h-fit rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
             <h2 className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-4">
               Docs
             </h2>
@@ -765,14 +769,32 @@ export default async function DocsPage({ params }: RouteParams) {
                   />
                 </div>
               ) : null}
-              <p className="text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+              <p
+                className={
+                  isDocsHome
+                    ? "content-page-eyebrow"
+                    : "text-[10px] font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3"
+                }
+              >
                 {doc.category}
               </p>
-              <h1 className="font-headline text-3xl sm:text-4xl font-semibold text-slate-900 mb-3 leading-tight">
+              <h1
+                className={
+                  isDocsHome
+                    ? "content-page-title"
+                    : "font-headline text-3xl sm:text-4xl font-semibold text-slate-900 mb-3 leading-tight"
+                }
+              >
                 {doc.title}
               </h1>
               {doc.description || doc.descriptionEmphasisLines?.length ? (
-                <div className="space-y-3 text-slate-600 text-lg leading-relaxed">
+                <div
+                  className={
+                    isDocsHome
+                      ? "content-page-intro space-y-3"
+                      : "space-y-3 text-slate-600 text-lg leading-relaxed"
+                  }
+                >
                   {doc.description ? (
                     <p>{renderParagraphWithLinks(doc.description)}</p>
                   ) : null}

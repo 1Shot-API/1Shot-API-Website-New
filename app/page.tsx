@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { HomePlatformStats } from "./components/HomePlatformStats";
+import { HomeProductJourney } from "./components/HomeProductJourney";
+import { HomeEnterpriseBenefits } from "./components/HomeEnterpriseBenefits";
 import { OKXCustomerSpotlight } from "./components/OKXCustomerSpotlight";
-import { ProblemSolution } from "./components/ProblemSolution";
-import { FeatureGrid } from "./components/FeatureGrid";
-import { SdkPreview } from "./components/SdkPreview";
+import { HomeUseCases } from "./components/HomeUseCases";
+import { HomeTechnicalSection } from "./components/HomeTechnicalSection";
 import { FinalCta } from "./components/FinalCta";
 import { Footer } from "./components/Footer";
 import { JsonLd } from "./components/JsonLd";
@@ -68,13 +68,13 @@ export default function HomePage() {
     <>
       <JsonLd data={HOMEPAGE_JSONLD} />
       <Nav />
-      <main className="pt-20">
+      <main className="site-main">
         <Hero />
-        <HomePlatformStats />
+        <HomeProductJourney />
+        <HomeEnterpriseBenefits />
         <OKXCustomerSpotlight />
-        <FeatureGrid />
-        <ProblemSolution />
-        <SdkPreview />
+        <HomeUseCases />
+        <HomeTechnicalSection />
         <FinalCta />
       </main>
       <Footer />
