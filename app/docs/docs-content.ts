@@ -41,6 +41,8 @@ export type DocPage = {
   description: string;
   category: string;
   sections: DocSection[];
+  /** When true, page is routable but excluded from sitemap and marked noindex. */
+  draft?: boolean;
   /** Optional labeled lines under the hero description (e.g. environment endpoints). */
   descriptionEmphasisLines?: DocDescriptionEmphasisLine[];
   /** Optional logo or illustration shown above the category label on the doc page. */
@@ -122,7 +124,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
   "/docs": {
     title: "1Shot Documentation",
     description:
-      "Developer documentation for 1Shot Wallet, Relayer, and Dev Platform.",
+      "Developer docs for 1Shot Wallet, the permissionless Public Relayer, and the Dev Platform — quickstarts, skills, API references, and tutorials.",
     category: "Documentation",
     sections: [
       {
@@ -346,6 +348,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
   "/docs/dev-platform/get-started/first-request": {
     title: "Dev Platform: First Request",
     description: "Quick verification call to confirm credentials and connectivity.",
+    draft: true,
     category: "Dev Platform",
     sections: [
       {
@@ -396,6 +399,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
   "/docs/dev-platform/get-started/x402-facilitator": {
     title: "Dev Platform: x402 Facilitator",
     description: "Integrate x402 payment facilitation via the Dev Platform.",
+    draft: true,
     category: "Dev Platform",
     sections: [
       {
@@ -519,7 +523,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
   "/docs/relayer/get-started/permission-context": {
     title: "Public Relayer: Permission Context",
     description:
-      "Format signed EIP-7710 delegations for the relayer `permissionContext` field.",
+      "Format signed EIP-7710 delegations as JSON for the relayer permissionContext field — use toRelayerJson(), not encodeDelegations().",
     category: "Public Relayer",
     sections: [
       {
@@ -603,7 +607,8 @@ export const DOC_PAGES: Record<string, DocPage> = {
   },
   "/docs/relayer/get-started/error-handling": {
     title: "Public Relayer: Error Handling",
-    description: "Handle JSON-RPC and relayer-level execution errors safely.",
+    description:
+      "Handle Public Relayer JSON-RPC and execution errors — error codes, retry guidance, quote expiry loops, and Ed25519 webhook verification.",
     category: "Public Relayer",
     sections: [
       {
@@ -675,7 +680,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   "/docs/quickstarts/1shot-wallet": {
     title: "Quickstart: 1Shot Wallet",
     description:
-      "A fully non-custodial, permissionless embedded wallet for any onchain application. Learn about what embedded wallets are and their benefits [here](/blog/what-are-embedded-wallets).",
+      "Embed a non-custodial, permissionless passkey wallet with @1shotapi/ows-provider — no API keys, EIP-1193 support, and built-in gas abstraction.",
     category: "Quickstart",
     sections: [
       {
@@ -683,6 +688,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         paragraphs: [
           "1Shot Wallet is free and permissionless: embed `https://wallet.1shotapi.com/` with `@1shotapi/ows-provider` — no developer account or API keys required. Gas abstraction is built in; see [Supported Networks](/docs/relayer/get-started/overview) for available stablecoins that cover gas.",
           "Users unlock the same account across different apps with their passkey, without installing a browser extension. Built around the WebAuthn PRF extension, 1Shot Wallet will never charge for MAUs or signing operations.",
+          "New to embedded wallets? Read [What Are Embedded Wallets?](/blog/what-are-embedded-wallets) for an overview of benefits and architecture.",
         ],
       },
       {
@@ -717,7 +723,8 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   },
   "/docs/quickstarts/gas-sponsorship-eip7710": {
     title: "Quickstart: Gas Abstraction (EIP-7710)",
-    description: "Run a minimal gas-sponsorship flow through the public relayer.",
+    description:
+      "Run a minimal EIP-7710 gas abstraction flow through the permissionless Public Relayer — fee-first executions, delegation signing, and JSON-RPC send.",
     category: "Quickstart",
     descriptionEmphasisLines: [
       {
@@ -1024,7 +1031,8 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   },
   "/docs/api-reference/dev-platform": {
     title: "Dev Platform API Reference",
-    description: "OpenAPI-based reference for authenticated Dev Platform endpoints.",
+    description:
+      "OpenAPI reference for the authenticated 1Shot Dev Platform — server wallets, smart contract methods, authentication, webhooks, and x402 facilitation.",
     category: "API Reference",
     sections: [],
   },
@@ -1068,7 +1076,8 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   },
   "/docs/tutorials": {
     title: "Tutorials",
-    description: "Longer, guided integration walkthroughs that combine multiple surfaces.",
+    description:
+      "Guided integration walkthroughs that combine 1Shot Wallet, the Public Relayer, and Dev Platform — from gas abstraction to end-to-end checkout flows.",
     category: "Tutorial",
     sections: [
       {
@@ -1090,7 +1099,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   "/docs/tutorials/gas-abstraction-walkthrough": {
     title: "Tutorial: Gas Abstraction Walkthrough",
     description:
-      "Video walkthrough for implementing gas abstraction with the 1Shot Public Relayer.",
+      "Video walkthrough and implementation guide for gas abstraction with the 1Shot Public Relayer — EIP-7710 delegations, fee payments, and JSON-RPC send.",
     category: "Tutorial",
     sections: [
       {
@@ -1112,6 +1121,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
     title: "Tutorial: Passkey Wallet + Gas Abstraction",
     description:
       "Combine WebAuthn PRF wallet architecture with relayer-based gas sponsorship.",
+    draft: true,
     category: "Tutorial",
     sections: [
       {
@@ -1134,6 +1144,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   "/docs/tutorials/agent-permission-execution": {
     title: "Tutorial: Agent Permission + Execution",
     description: "Build an agentic execution flow with signed permission contexts.",
+    draft: true,
     category: "Tutorial",
     sections: [
       {
@@ -1156,6 +1167,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   "/docs/tutorials/end-to-end-checkout": {
     title: "Tutorial: End-to-End Checkout",
     description: "Build a complete checkout flow with wallet, permissions, and payment facilitation.",
+    draft: true,
     category: "Tutorial",
     sections: [
       {
@@ -1178,4 +1190,9 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
 };
 
 export const DOC_PATHS = Object.keys(DOC_PAGES);
+
+/** Docs routes included in sitemaps (excludes draft stubs). */
+export const DOC_INDEXABLE_PATHS = DOC_PATHS.filter(
+  (path) => !DOC_PAGES[path]?.draft,
+);
 

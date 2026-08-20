@@ -23,6 +23,7 @@ import {
   absoluteUrl,
 } from "../../lib/site";
 import { DOC_NAV_GROUPS, DOC_PAGES, type DocPage } from "../docs-content";
+import { docMetaDescription } from "../lib/doc-meta";
 import devPlatformWebhookSample from "../data/dev-platform-webhook-sample.json";
 
 const devPlatformWebhookSampleFormatted = JSON.stringify(
@@ -38,32 +39,6 @@ function toDocPath(slug?: string[]): string {
 
 function getDoc(path: string): DocPage | undefined {
   return DOC_PAGES[path];
-}
-
-function docMetaDescription(doc: DocPage): string {
-  if (doc.descriptionEmphasisLines?.length) {
-    const tail = doc.descriptionEmphasisLines
-      .map((l) => `${l.label}: ${l.text}`)
-      .join(" ");
-    const combined = doc.description ? `${doc.description} ${tail}` : tail;
-    if (combined.trim()) return combined;
-  } else if (doc.description.trim()) {
-    return doc.description;
-  }
-
-  const flattened = doc.sections
-    .flatMap((s) => [...(s.paragraphs ?? []), ...(s.bullets ?? [])])
-    .join(" ")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  if (flattened) {
-    return flattened.length > 160 ? `${flattened.slice(0, 157)}…` : flattened;
-  }
-
-  return doc.title;
 }
 
 function renderParagraphWithLinks(paragraph: string): ReactNode {
@@ -565,6 +540,7 @@ export async function generateMetadata({
   return {
     title,
     description: metaDescription,
+    ...(doc.draft ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: path },
     openGraph: {
       title,

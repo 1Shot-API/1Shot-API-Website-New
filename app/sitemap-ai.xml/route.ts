@@ -1,4 +1,4 @@
-import { DOC_PATHS } from "../docs/docs-content";
+import { DOC_INDEXABLE_PATHS } from "../docs/docs-content";
 import {
   fetchPublishedSkills,
   WELL_KNOWN_AGENT_SKILLS_PREFIX,
@@ -54,7 +54,7 @@ function renderSitemap(entries: SitemapEntry[]): string {
 export async function GET(): Promise<Response> {
   const now = new Date();
 
-  const docsEntries: SitemapEntry[] = DOC_PATHS.map((path) => ({
+  const docsEntries: SitemapEntry[] = DOC_INDEXABLE_PATHS.map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
     changeFrequency: "weekly",
