@@ -14,6 +14,28 @@ export const SITE_TAGLINE = "Embed Money, Not Middlemen";
 export const SITE_DESCRIPTION =
   "Embed wallets and stablecoins in your app — no custodians, paymasters, or MAU fees. Permissionless embedded wallets, gas abstraction, and Web3 APIs from 1Shot.";
 
+export const SITE_KEYWORDS = [
+  "1Shot API",
+  "embedded wallet",
+  "permissionless embedded wallet",
+  "gas abstraction",
+  "EIP-7702",
+  "EIP-7710",
+  "EIP-7715",
+  "transaction relayer",
+  "smart accounts",
+  "web3 infrastructure",
+  "passkey wallet",
+  "WebAuthn PRF wallet",
+  "institutional web3",
+  "autonomous agents",
+  "server wallet",
+  "neobanks",
+  "fintech",
+  "payments",
+  "exchanges",
+] as const;
+
 // 1200x630 Open Graph image. SVG is rendered by Open Graph consumers (Facebook,
 // LinkedIn, Slack, Discord, iMessage). Twitter requires PNG/JPEG for large
 // cards; drop a `public/og/default.png` alongside this and update the path

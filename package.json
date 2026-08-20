@@ -15,6 +15,7 @@
     "preview": "vinext deploy --preview",
     "lint": "vinext lint",
     "check:doc-meta": "node --experimental-strip-types scripts/check-doc-meta.ts",
+    "check:home-markdown": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types scripts/check-home-markdown.ts",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {

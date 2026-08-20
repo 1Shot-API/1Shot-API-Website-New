@@ -29,6 +29,8 @@ The dev server starts at `http://localhost:5173` with HMR. File layout follows N
 | `npm run deploy`  | Build + deploy to Cloudflare Workers (production)      |
 | `npm run preview` | Build + deploy to a Workers preview environment        |
 | `npm run lint`    | Lint (delegates to eslint/oxlint)                      |
+| `npm run check:doc-meta` | Validate docs page meta descriptions            |
+| `npm run check:home-markdown` | Validate homepage agent markdown alignment |
 | `npm run cf-typegen` | Generate TypeScript types from `wrangler.jsonc`     |
 
 ## Project structure
@@ -40,11 +42,13 @@ app/
   globals.css           Tailwind v4 entry + @theme tokens + custom utilities
   components/
     Nav.tsx             Top navigation
-    Hero.tsx            Hero section w/ floating wallet card
-    Marquee.tsx         Social proof logos marquee
-    ProblemSolution.tsx Two-column problem/solution + stat card
-    FeatureGrid.tsx     Bento feature grid
-    SdkPreview.tsx      Terminal-style SDK code sample
+    Hero.tsx            Hero section w/ embedded wallet preview
+    HomeProductJourney.tsx  Signup-to-stablecoin journey steps
+    HomeEnterpriseBenefits.tsx  Stablecoin payment benefits grid
+    OKXCustomerSpotlight.tsx    OKX Gas Station case study + stats
+    HomeUseCases.tsx    Vertical use-case cards
+    HomeTechnicalSection.tsx  Architecture trust points + OWS embed sample
+    OwsProxyTerminal.tsx  Shared OWSProxy code sample (also in agent markdown)
     FinalCta.tsx        Bottom call-to-action
     Footer.tsx          Footer
     Icon.tsx            Lucide icon wrapper (maps Material-style names via lib/icon-map.ts)

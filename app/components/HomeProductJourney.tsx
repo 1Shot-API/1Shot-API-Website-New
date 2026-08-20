@@ -1,6 +1,9 @@
 import {
   HOME_EVIDENCE_ARC,
   HOME_EVIDENCE_CIRCLE,
+  HOME_JOURNEY_EYEBROW,
+  HOME_JOURNEY_HEADING_ACCENT,
+  HOME_JOURNEY_HEADING_BEFORE,
   HOME_JOURNEY_INTRO,
   HOME_JOURNEY_STEPS,
   HOME_ONRAMP_BADGE,
@@ -27,10 +30,10 @@ export function HomeProductJourney() {
     <section className="home-section border-b border-[var(--color-border)] bg-[var(--color-surface-brand)]">
       <div className="home-container">
         <div className="mb-8 max-w-2xl md:mb-10">
-          <SectionEyebrow>How it works</SectionEyebrow>
+          <SectionEyebrow>{HOME_JOURNEY_EYEBROW}</SectionEyebrow>
           <AccentHeading
-            before="From signup to "
-            accent="usable stablecoins"
+            before={HOME_JOURNEY_HEADING_BEFORE}
+            accent={HOME_JOURNEY_HEADING_ACCENT}
             className="mb-3"
           />
           <p className="text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg">
