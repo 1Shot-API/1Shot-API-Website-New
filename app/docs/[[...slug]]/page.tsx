@@ -12,6 +12,7 @@ import { RelayerFeeDataCommandRow } from "../components/RelayerFeeDataCommandRow
 import { RelayerEstimateCommandRow } from "../components/RelayerEstimateCommandRow";
 import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
 import { HighlightedCodeBlock } from "../components/HighlightedCodeBlock";
+import { DocNoteBlock } from "../components/DocNoteBlock";
 import { RelayerDelegationBuilder } from "../components/RelayerDelegationBuilder";
 import { RelayerStatusLookup } from "../components/RelayerStatusLookup";
 import { OpenApiRenderer } from "../components/OpenApiRenderer";
@@ -1480,6 +1481,11 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       section.codeBlocks,
                       `${section.heading}-code`,
                     )}
+                    {section.notes?.map((note, idx) => (
+                      <DocNoteBlock key={`${section.heading}-note-${idx}`}>
+                        {renderParagraphWithLinks(note)}
+                      </DocNoteBlock>
+                    ))}
                     {section.trailParagraphs?.map((paragraph, idx) => (
                       <p key={`${section.heading}-trail-${idx}`}>
                         {renderParagraphWithLinks(paragraph)}
@@ -2023,22 +2029,9 @@ await proxy.rpc("unfocusWallet");`}
                     {isDevPlatformSmartContractsPage &&
                     section.heading === "Smart Contract Methods" &&
                     section.paragraphs?.length ? (
-                      <div className="overflow-hidden rounded-xl border border-blue-200 bg-blue-50/40">
-                        <div className="flex items-center gap-2 border-b border-blue-200 bg-blue-100/70 px-4 py-2">
-                          <Icon
-                            name="info"
-                            className="text-[18px] text-blue-600"
-                          />
-                          <span className="text-sm font-semibold text-slate-900">
-                            Note
-                          </span>
-                        </div>
-                        <div className="px-4 py-4">
-                          <p>
-                            {renderParagraphWithLinks(section.paragraphs[0])}
-                          </p>
-                        </div>
-                      </div>
+                      <DocNoteBlock>
+                        {renderParagraphWithLinks(section.paragraphs[0])}
+                      </DocNoteBlock>
                     ) : null}
                     {section.paragraphs?.map((paragraph, idx) =>
                       isDevPlatformSmartContractsPage &&
@@ -2053,6 +2046,11 @@ await proxy.rpc("unfocusWallet");`}
                       section.codeBlocks,
                       `${section.heading}-code`,
                     )}
+                    {section.notes?.map((note, idx) => (
+                      <DocNoteBlock key={`${section.heading}-note-${idx}`}>
+                        {renderParagraphWithLinks(note)}
+                      </DocNoteBlock>
+                    ))}
                     {section.trailParagraphs?.map((paragraph, idx) => (
                       <p key={`${section.heading}-trail-${idx}`}>
                         {renderParagraphWithLinks(paragraph)}

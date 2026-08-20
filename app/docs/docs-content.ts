@@ -26,6 +26,8 @@ export type DocSection = {
   }>;
   /** Linked callouts (e.g. next-step docs); shown after paragraphs and bullets. */
   cards?: Array<{ title: string; description: string; href: string }>;
+  /** Styled note callouts after `codeBlocks` (e.g. tips that refer to the sample above). */
+  notes?: string[];
   /** Prose after `codeBlocks` (e.g. notes that refer to the sample above). */
   trailParagraphs?: string[];
 };
@@ -798,6 +800,9 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   }
 }`,
           },
+        ],
+        notes: [
+          "**Optional webhook callback:** Include `destinationUrl` in your send request (as in the example above) to receive real-time status pushes from the relayer instead of polling `relayer_getStatus`. On every status change, the relayer POSTs Ed25519-signed JSON to your URL. Verify each event using the public key from the relayer JWKS endpoint — [mainnet JWKS](https://relayer.1shotapi.com/.well-known/jwks.json) or [testnet JWKS](https://relayer.1shotapi.dev/.well-known/jwks.json). See [Webhook verification](/docs/relayer/get-started/error-handling) and the [public-relayer skill](/.well-known/agent-skills/public-relayer/SKILL.md) for payload shape and verification steps.",
         ],
       },
       {
