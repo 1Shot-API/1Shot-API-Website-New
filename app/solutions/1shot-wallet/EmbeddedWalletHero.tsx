@@ -11,6 +11,7 @@ const WALLET_URL = "https://wallet.1shotapi.com/";
 const WALLET_SIZE_X = 360;
 const WALLET_SIZE_Y = 600;
 const LOAD_TIMEOUT_MS = 7000;
+const PRODUCT_NAME = "1Shot Wallet";
 
 type LoadState = "loading" | "ready" | "error";
 
@@ -20,29 +21,44 @@ type EmbeddedWalletHeroProps = {
   radius?: string;
 };
 
-function WalletSkeleton() {
+/**
+ * Static shell matching the live wallet's layout so the iframe can swap in
+ * without a structural jump. Chrome that is known ahead of time (product name,
+ * tagline) renders as real text; dynamic regions render as sized surfaces.
+ */
+function WalletShell({
+  productName,
+  tagline,
+}: {
+  productName: string;
+  tagline: string;
+}) {
   return (
     <div
       aria-hidden
       className="absolute inset-0 flex flex-col bg-[var(--color-page)] px-6 pb-7 pt-8"
     >
       <div className="mb-8 flex items-center gap-3">
-        <div className="h-10 w-10 rounded-xl bg-[var(--color-surface-brand-strong)]" />
-        <div className="space-y-2">
-          <div className="h-3 w-24 rounded-full bg-slate-200" />
-          <div className="h-2.5 w-16 rounded-full bg-slate-100" />
+        <div className="size-10 shrink-0 rounded-xl bg-[var(--color-surface-brand-strong)]" />
+        <div className="min-w-0">
+          <p className="truncate font-headline text-sm font-semibold text-[var(--color-text-primary)]">
+            {productName}
+          </p>
+          <p className="truncate text-xs text-[var(--color-text-muted)]">
+            {tagline}
+          </p>
         </div>
       </div>
-      <div className="mb-3 h-3 w-20 rounded-full bg-slate-200" />
-      <div className="mb-8 h-10 w-40 rounded-xl bg-slate-100" />
+      <div className="mb-3 h-3 w-20 rounded-full bg-[var(--color-surface-brand-strong)]" />
+      <div className="mb-8 h-10 w-40 rounded-xl bg-[var(--color-surface-neutral)]" />
       <div className="grid grid-cols-2 gap-3">
-        <div className="h-24 rounded-2xl bg-[var(--color-surface-brand)]" />
-        <div className="h-24 rounded-2xl bg-[var(--color-surface-neutral)]" />
+        <div className="h-24 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-brand)]" />
+        <div className="h-24 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-neutral)]" />
       </div>
       <div className="mt-6 space-y-3">
-        <div className="h-14 rounded-xl bg-slate-100" />
-        <div className="h-14 rounded-xl bg-slate-100" />
-        <div className="h-14 rounded-xl bg-slate-100" />
+        <div className="h-14 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]" />
+        <div className="h-14 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]" />
+        <div className="h-14 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]" />
       </div>
       <div className="mt-auto h-12 rounded-xl bg-[var(--color-surface-brand-strong)]" />
     </div>
@@ -62,7 +78,7 @@ export function EmbeddedWalletHero({
 
   const setStyleOptions = {
     copy: {
-      productName: "1Shot Wallet",
+      productName: PRODUCT_NAME,
       tagline,
     },
     theme: {
@@ -175,7 +191,7 @@ export function EmbeddedWalletHero({
               : "opacity-100"
           }`}
         >
-          <WalletSkeleton />
+          <WalletShell productName={PRODUCT_NAME} tagline={tagline} />
           <div
             className="absolute inset-x-0 bottom-8 text-center"
             aria-live="polite"
