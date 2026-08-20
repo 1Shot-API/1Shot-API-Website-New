@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { RefreshCwIcon, WalletIcon } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { WalletIcon } from "lucide-react";
 import { isAddress } from "viem";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -11,8 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-import { Separator } from "./ui/separator";
-import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Textarea } from "./ui/textarea";
 import type { SignMode } from "../constants/signDemo";
 
@@ -20,24 +19,28 @@ export const HOST_CHAINS = [
   {
     value: "0x4cef52",
     label: "Arc Testnet",
+    logo: "/images/logos/networks/Arc_network.png",
     usdc: "0x3600000000000000000000000000000000000000",
     blockExplorerUrl: "https://testnet.arcscan.app",
   },
   {
     value: "0xaa36a7",
     label: "Sepolia",
+    logo: "/images/logos/networks/ethereum-eth-logo.png",
     usdc: "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
     blockExplorerUrl: "https://sepolia.etherscan.io",
   },
   {
     value: "0x14a34",
     label: "Base Sepolia",
+    logo: "/images/logos/networks/coinbase-base-logo.png",
     usdc: "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
     blockExplorerUrl: "https://sepolia.basescan.org",
   },
   {
     value: "0x2105",
     label: "Base",
+    logo: "/images/logos/networks/coinbase-base-logo.png",
     usdc: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     blockExplorerUrl: "https://basescan.org",
   },
@@ -69,6 +72,7 @@ export const DEMO_EXECUTION_DELEGATEE =
   "0x1111111111111111111111111111111111111111" as const;
 
 export type UsdcMode = "balance" | "send";
+export type TestTaskTab = "signing" | "transfers" | "delegations";
 export type { SignMode } from "../constants/signDemo";
 
 export function hostChainMeta(chainId: string) {
@@ -94,7 +98,6 @@ export interface IWalletActionsProps {
   txExplorerUrl: string | null;
   onConnect: () => void;
   onChainChange: (chainId: string) => void;
-  onRefreshChain: () => void;
   onMessageChange: (message: string) => void;
   onSignModeChange: (mode: SignMode) => void;
   onTypedDataJsonChange: (json: string) => void;
@@ -102,7 +105,6 @@ export interface IWalletActionsProps {
   onUsdcDestinationChange: (address: string) => void;
   onUsdcAmountChange: (amount: string) => void;
   onSign: () => void;
-  onLoadSiwe: () => void;
   walletVisible: boolean;
   onToggleWallet: () => void;
   onUsdcAction: () => void;
@@ -141,9 +143,83 @@ function SectionLabel({
   );
 }
 
+function ResponsePanel({
+  status,
+  statusIsError,
+  outputText,
+  txHash,
+  txExplorerUrl,
+}: {
+  status: string;
+  statusIsError: boolean;
+  outputText: string | null;
+  txHash?: string | null;
+  txExplorerUrl?: string | null;
+}) {
+  return (
+    <div className="bg-muted overflow-hidden rounded-lg p-3">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <span
+          className={`text-xs ${statusIsError ? "text-destructive" : "text-muted-foreground"}`}
+          aria-live="polite"
+        >
+          Status: {status || "Idle"}
+        </span>
+        <span className="text-primary font-mono text-xs">JSON Response</span>
+      </div>
+      <pre className="text-muted-foreground mt-2 max-h-64 overflow-auto font-mono text-xs break-all whitespace-pre-wrap">
+        {outputText ?? (
+          <span className="text-muted-foreground italic">
+            // Waiting for interaction...
+          </span>
+        )}
+      </pre>
+      {txHash && txExplorerUrl ? (
+        <div className="border-border mt-2 border-t pt-2">
+          <a
+            href={txExplorerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary text-xs underline underline-offset-2"
+          >
+            View on explorer
+          </a>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function truncateAddress(value: string) {
   if (value.length <= 13) return value;
   return `${value.slice(0, 6)}…${value.slice(-4)}`;
+}
+
+function ChainMark({
+  label,
+  logo,
+}: {
+  label: string;
+  logo?: string;
+}) {
+  return (
+    <span className="flex items-center gap-2">
+      <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-50">
+        {logo ? (
+          <img
+            src={logo}
+            alt=""
+            width={24}
+            height={24}
+            className="size-6 object-cover"
+          />
+        ) : (
+          <span className="bg-muted size-3 rounded-full" />
+        )}
+      </span>
+      <span className="text-foreground text-sm font-semibold">{label}</span>
+    </span>
+  );
 }
 
 export function WalletActions({
@@ -165,7 +241,6 @@ export function WalletActions({
   txExplorerUrl,
   onConnect,
   onChainChange,
-  onRefreshChain,
   onMessageChange,
   onSignModeChange,
   onTypedDataJsonChange,
@@ -173,7 +248,6 @@ export function WalletActions({
   onUsdcDestinationChange,
   onUsdcAmountChange,
   onSign,
-  onLoadSiwe,
   walletVisible,
   onToggleWallet,
   onUsdcAction,
@@ -189,8 +263,8 @@ export function WalletActions({
   onGetSupportedPermissions,
   onGetGrantedPermissions,
 }: IWalletActionsProps) {
-  const outputText =
-    [signature, usdcOutput].filter(Boolean).join("\n\n") || null;
+  const [taskTab, setTaskTab] = useState<TestTaskTab>("signing");
+
   const connectionLabel = account
     ? truncateAddress(account)
     : ready
@@ -208,24 +282,56 @@ export function WalletActions({
 
   return (
     <section className="flex flex-col gap-5" aria-label="Wallet actions">
-      <div className="border-border bg-muted/50 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed p-3">
-        <div className="flex items-center gap-3">
+      <div className="border-border bg-muted/50 flex flex-col gap-3 rounded-lg border border-dashed p-3">
+        <div className="flex min-w-0 items-center gap-3">
           <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
             <WalletIcon className="size-[1.15rem]" />
           </span>
-          <div className="leading-tight">
-            <p className="text-muted-foreground text-xs font-medium">
-              Connected Address
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="text-muted-foreground text-xs font-medium whitespace-nowrap">
+              Wallet Address
             </p>
-            <p className="text-foreground font-mono text-sm">
+            <p className="text-foreground truncate font-mono text-sm">
               {connectionLabel}
             </p>
           </div>
+          <Select
+            value={chainId}
+            disabled={!ready || busy}
+            onValueChange={(value) => {
+              if (value) onChainChange(value);
+            }}
+          >
+            <SelectTrigger
+              id="chain-select"
+              aria-label="Select chain"
+              className="h-9 shrink-0 rounded-lg border-border bg-white px-2 shadow-sm hover:bg-white data-[size=default]:h-9"
+            >
+              <SelectValue placeholder="Select chain" />
+            </SelectTrigger>
+            <SelectContent position="popper" className="z-[200]">
+              {HOST_CHAINS.map((chain) => (
+                <SelectItem
+                  key={chain.value}
+                  value={chain.value}
+                  textValue={chain.label}
+                >
+                  <ChainMark label={chain.label} logo={chain.logo} />
+                </SelectItem>
+              ))}
+              {!HOST_CHAINS.some((chain) => chain.value === chainId) &&
+              chainId ? (
+                <SelectItem value={chainId} textValue={chainId}>
+                  <ChainMark label={chainId} />
+                </SelectItem>
+              ) : null}
+            </SelectContent>
+          </Select>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <Button
             type="button"
-            className="border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
+            className="w-full border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
             disabled={!ready || busy}
             onClick={onConnect}
           >
@@ -234,6 +340,7 @@ export function WalletActions({
           <Button
             type="button"
             variant="outline"
+            className="w-full"
             disabled={!ready}
             onClick={onToggleWallet}
           >
@@ -242,351 +349,351 @@ export function WalletActions({
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <SectionLabel htmlFor="chain-select">Chain configuration</SectionLabel>
-        <div className="flex items-center gap-2">
-          <Select
-            value={chainId}
-            disabled={!ready || busy}
-            onValueChange={(value) => {
-              if (value) onChainChange(value);
-            }}
-          >
-            <SelectTrigger id="chain-select" className="flex-1">
-              <SelectValue placeholder="Select chain" />
-            </SelectTrigger>
-            <SelectContent>
-              {HOST_CHAINS.map((chain) => (
-                <SelectItem key={chain.value} value={chain.value}>
-                  {chain.label}
-                </SelectItem>
-              ))}
-              {!HOST_CHAINS.some((chain) => chain.value === chainId) &&
-              chainId ? (
-                <SelectItem value={chainId}>{chainId}</SelectItem>
-              ) : null}
-            </SelectContent>
-          </Select>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            aria-label="Refresh chain from wallet"
-            title="Refresh chain from wallet"
-            disabled={!ready || busy}
-            onClick={onRefreshChain}
-          >
-            <RefreshCwIcon />
-          </Button>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-1.5">
+          <SectionLabel>Focus mode</SectionLabel>
+          <p className="text-muted-foreground text-xs">
+            Host-controlled shell: lock the wallet to one chain + asset, or
+            restore general mode.
+          </p>
+          <div className="grid max-[360px]:grid-cols-1 grid-cols-2 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={!ready || busy}
+              onClick={onFocusUsdcArc}
+            >
+              USDC (Arc)
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={!ready || busy}
+              onClick={onFocusUsdtBase}
+            >
+              Tether (Base)
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="col-span-2 w-full"
+              disabled={!ready || busy}
+              onClick={onUnfocusWallet}
+            >
+              Unfocus
+            </Button>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <SectionLabel>Add asset</SectionLabel>
+          <p className="text-muted-foreground text-xs">
+            Propose a tracked asset via <code>addAsset</code> (user must confirm
+            in the wallet).
+          </p>
+          <div className="grid max-[360px]:grid-cols-1 grid-cols-2 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={!ready || busy}
+              onClick={onAddUsdcArc}
+            >
+              Arc USDC
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={!ready || busy}
+              onClick={onAddUsdtBase}
+            >
+              Base USDT
+            </Button>
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Tabs
-          value={signMode}
-          onValueChange={(value) => {
-            if (value === "message" || value === "typedData") {
-              onSignModeChange(value);
-            }
-          }}
-        >
-          <TabsList className="w-full">
-            <TabsTrigger value="message" className="flex-1">
-              Message
-            </TabsTrigger>
-            <TabsTrigger value="typedData" className="flex-1">
-              Typed Data (EIP-712)
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-        {signMode === "message" ? (
-          <>
-            <SectionLabel htmlFor="message-input">Message to sign</SectionLabel>
-            <Textarea
-              id="message-input"
-              rows={3}
-              value={message}
-              disabled={!ready}
-              onChange={(event) => onMessageChange(event.target.value)}
-            />
-          </>
-        ) : (
-          <>
-            <SectionLabel htmlFor="typed-data-input">
-              Typed Data JSON
-            </SectionLabel>
-            <Textarea
-              id="typed-data-input"
-              rows={3}
-              className="field-sizing-fixed resize-y overflow-auto font-mono text-xs"
-              spellCheck={false}
-              value={typedDataJson}
-              disabled={!ready}
-              onChange={(event) => onTypedDataJsonChange(event.target.value)}
-            />
-          </>
-        )}
-      </div>
+      <Tabs
+        value={taskTab}
+        onValueChange={(value) => {
+          if (
+            value === "signing" ||
+            value === "transfers" ||
+            value === "delegations"
+          ) {
+            setTaskTab(value);
+          }
+        }}
+        className="gap-4"
+      >
+        <TabsList className="w-full">
+          <TabsTrigger value="signing" className="flex-1 text-xs sm:text-sm">
+            <span className="sm:hidden">Signing</span>
+            <span className="hidden sm:inline">Message Signing</span>
+          </TabsTrigger>
+          <TabsTrigger value="transfers" className="flex-1 text-xs sm:text-sm">
+            <span className="sm:hidden">Transfers</span>
+            <span className="hidden sm:inline">Token Transfers</span>
+          </TabsTrigger>
+          <TabsTrigger value="delegations" className="flex-1 text-xs sm:text-sm">
+            Delegations
+          </TabsTrigger>
+        </TabsList>
 
-      <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            className="border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
-            disabled={!ready || busy}
-            onClick={onSign}
-          >
-            Sign
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onLoadSiwe}
-          >
-            SIWE
-          </Button>
-          <Button type="button" variant="outline" asChild>
-            <a
-              href="https://faucet.circle.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get Testnet USDC
-            </a>
-          </Button>
-        </div>
-
-      <Separator />
-
-      <div className="flex flex-col gap-1.5">
-        <SectionLabel>Contract state interactions</SectionLabel>
-        <div className="flex flex-wrap items-center gap-2">
-          <Select
-            value={usdcMode}
-            disabled={!ready || busy}
-            onValueChange={(value) => {
-              if (value === "balance" || value === "send") {
-                onUsdcModeChange(value);
-              }
-            }}
-          >
-            <SelectTrigger
-              id="usdc-mode-select"
-              aria-label="USDC action"
-              className="w-full flex-1 sm:min-w-48"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="balance">Check USDC Balance</SelectItem>
-              <SelectItem value="send">Send USDC</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button
-            type="button"
-            className="bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
-            disabled={usdcActionDisabled}
-            onClick={onUsdcAction}
-          >
-            {usdcMode === "send" ? "Send USDC" : "Execute Read Call"}
-          </Button>
-        </div>
-
-        {usdcMode === "send" ? (
-          <div className="mt-1.5 flex flex-col gap-3">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="usdc-destination-input">Destination</Label>
-              <Input
-                id="usdc-destination-input"
-                className="font-mono text-[0.85rem]"
-                spellCheck={false}
-                autoComplete="off"
-                placeholder="0x…"
-                value={usdcDestination}
-                disabled={!ready}
-                onChange={(event) =>
-                  onUsdcDestinationChange(event.target.value)
+        <TabsContent value="signing" className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <Tabs
+              value={signMode}
+              onValueChange={(value) => {
+                if (
+                  value === "message" ||
+                  value === "typedData" ||
+                  value === "siwe"
+                ) {
+                  onSignModeChange(value);
                 }
-              />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="usdc-amount-input">Amount (USDC)</Label>
-              <Input
-                id="usdc-amount-input"
-                spellCheck={false}
-                autoComplete="off"
-                inputMode="decimal"
-                placeholder="1.0"
-                value={usdcAmount}
-                disabled={!ready}
-                onChange={(event) => onUsdcAmountChange(event.target.value)}
-              />
-            </div>
-          </div>
-        ) : null}
-      </div>
-
-      <div className="bg-muted overflow-hidden rounded-lg p-3">
-        <div className="flex items-center justify-between">
-          <span
-            className={`text-xs ${statusIsError ? "text-destructive" : "text-muted-foreground"}`}
-            aria-live="polite"
-          >
-            Status: {status || "Idle"}
-          </span>
-          <span className="text-primary font-mono text-xs">JSON Response</span>
-        </div>
-        <pre className="text-muted-foreground mt-2 max-h-64 overflow-auto font-mono text-xs break-all whitespace-pre-wrap">
-          {outputText ?? (
-            <span className="text-muted-foreground italic">
-              // Waiting for interaction...
-            </span>
-          )}
-        </pre>
-        {txHash && txExplorerUrl ? (
-          <div className="border-border mt-2 border-t pt-2">
-            <a
-              href={txExplorerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary text-xs underline underline-offset-2"
+              }}
             >
-              View on explorer
-            </a>
+              <TabsList className="w-full">
+                <TabsTrigger value="message" className="flex-1">
+                  Message
+                </TabsTrigger>
+                <TabsTrigger value="typedData" className="flex-1">
+                  <span className="sm:hidden">EIP-712</span>
+                  <span className="hidden sm:inline">Typed Data (EIP-712)</span>
+                </TabsTrigger>
+                <TabsTrigger value="siwe" className="flex-1">
+                  SIWE
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+            {signMode === "typedData" ? (
+              <>
+                <SectionLabel htmlFor="typed-data-input">
+                  Typed Data JSON
+                </SectionLabel>
+                <Textarea
+                  id="typed-data-input"
+                  rows={3}
+                  className="field-sizing-fixed resize-y overflow-auto font-mono text-xs"
+                  spellCheck={false}
+                  value={typedDataJson}
+                  disabled={!ready}
+                  onChange={(event) =>
+                    onTypedDataJsonChange(event.target.value)
+                  }
+                />
+              </>
+            ) : (
+              <>
+                <SectionLabel htmlFor="message-input">
+                  {signMode === "siwe" ? "SIWE message" : "Message to sign"}
+                </SectionLabel>
+                <Textarea
+                  id="message-input"
+                  rows={3}
+                  value={message}
+                  disabled={!ready}
+                  onChange={(event) => onMessageChange(event.target.value)}
+                />
+              </>
+            )}
           </div>
-        ) : null}
-      </div>
 
-      <div className="flex flex-col gap-1.5">
-        <SectionLabel>Focus mode</SectionLabel>
-        <p className="text-muted-foreground text-xs">
-          Host-controlled shell: lock the wallet to one chain + asset, or
-          restore general mode.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onFocusUsdcArc}
-          >
-            Focus USDC (Arc)
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onFocusUsdtBase}
-          >
-            Focus Tether (Base)
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onUnfocusWallet}
-          >
-            Unfocus
-          </Button>
-        </div>
-      </div>
+          <div className="w-full">
+            <Button
+              type="button"
+              className="w-full border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d] md:w-auto"
+              disabled={!ready || busy}
+              onClick={onSign}
+            >
+              Sign
+            </Button>
+          </div>
 
-      <div className="flex flex-col gap-1.5">
-        <SectionLabel>Add asset</SectionLabel>
-        <p className="text-muted-foreground text-xs">
-          Propose a tracked asset via <code>addAsset</code> (user must confirm
-          in the wallet).
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onAddUsdcArc}
-          >
-            Add Arc USDC
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onAddUsdtBase}
-          >
-            Add Base USDT
-          </Button>
-        </div>
-      </div>
+          <ResponsePanel
+            status={status}
+            statusIsError={statusIsError}
+            outputText={signature}
+          />
+        </TabsContent>
 
-      <Separator />
-
-      <div className="flex flex-col gap-1.5">
-        <SectionLabel>Delegations (EIP-7715)</SectionLabel>
-        <p className="text-muted-foreground text-xs">
-          Request a periodic USDC spending permission for the current chain
-          (session key held in memory only). Relayer-enabled chains only.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onRequestDelegation}
-          >
-            Request permission
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onGetSupportedPermissions}
-          >
-            Get supported
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || busy}
-            onClick={onGetGrantedPermissions}
-          >
-            Get granted
-          </Button>
-        </div>
-
-        {sessionGrants.length > 0 ? (
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
-            {sessionGrants.map((grant) => (
-              <li
-                key={grant.id}
-                className="border-border flex flex-col gap-2 rounded-md border p-2"
+        <TabsContent value="transfers" className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <SectionLabel>Contract state interactions</SectionLabel>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <Select
+                value={usdcMode}
+                disabled={!ready || busy}
+                onValueChange={(value) => {
+                  if (value === "balance" || value === "send") {
+                    onUsdcModeChange(value);
+                  }
+                }}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <p className="text-foreground m-0 text-xs font-medium">
-                    {grant.summary}
-                  </p>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    disabled={!ready || busy}
-                    onClick={() => onCancelDelegation(grant.id)}
-                  >
-                    Cancel
-                  </Button>
-                </div>
-                <pre className="border-border bg-muted/40 m-0 max-h-40 overflow-auto rounded-md border p-2 font-mono text-[0.65rem] break-all whitespace-pre-wrap">
-                  {grant.json}
-                </pre>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+                <SelectTrigger
+                  id="usdc-mode-select"
+                  aria-label="USDC action"
+                  className="w-full sm:min-w-48 sm:w-auto"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="balance">Check USDC Balance</SelectItem>
+                  <SelectItem value="send">Send USDC</SelectItem>
+                </SelectContent>
+              </Select>
+              <Button
+                type="button"
+                className="w-full bg-[#239aaa] text-white hover:bg-[#1d7f8d] sm:flex-1"
+                disabled={usdcActionDisabled}
+                onClick={onUsdcAction}
+              >
+                {usdcMode === "send" ? "Send USDC" : "Execute Read Call"}
+              </Button>
+            </div>
 
-        {delegationsOutput ? (
-          <pre className="border-border bg-muted/40 overflow-x-auto rounded-md border p-3 font-mono text-xs break-all whitespace-pre-wrap">
-            {delegationsOutput}
-          </pre>
-        ) : null}
-      </div>
+            {usdcMode === "send" ? (
+              <div className="mt-1.5 flex flex-col gap-3">
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="usdc-destination-input">Destination</Label>
+                  <Input
+                    id="usdc-destination-input"
+                    className="font-mono text-[0.85rem]"
+                    spellCheck={false}
+                    autoComplete="off"
+                    placeholder="0x…"
+                    value={usdcDestination}
+                    disabled={!ready}
+                    onChange={(event) =>
+                      onUsdcDestinationChange(event.target.value)
+                    }
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="usdc-amount-input">Amount (USDC)</Label>
+                  <Input
+                    id="usdc-amount-input"
+                    spellCheck={false}
+                    autoComplete="off"
+                    inputMode="decimal"
+                    placeholder="1.0"
+                    value={usdcAmount}
+                    disabled={!ready}
+                    onChange={(event) =>
+                      onUsdcAmountChange(event.target.value)
+                    }
+                  />
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" variant="outline" asChild>
+              <a
+                href="https://faucet.circle.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get Testnet USDC
+              </a>
+            </Button>
+          </div>
+
+          <ResponsePanel
+            status={status}
+            statusIsError={statusIsError}
+            outputText={usdcOutput}
+            txHash={txHash}
+            txExplorerUrl={txExplorerUrl}
+          />
+        </TabsContent>
+
+        <TabsContent value="delegations" className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <SectionLabel>Delegations (EIP-7715)</SectionLabel>
+            <p className="text-muted-foreground text-xs">
+              Request a periodic USDC spending permission for the current chain
+              (session key held in memory only). Relayer-enabled chains only.
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                disabled={!ready || busy}
+                onClick={onRequestDelegation}
+              >
+                Request permission
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                disabled={!ready || busy}
+                onClick={onGetSupportedPermissions}
+              >
+                Get supported
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="col-span-2 w-full"
+                disabled={!ready || busy}
+                onClick={onGetGrantedPermissions}
+              >
+                Get granted
+              </Button>
+            </div>
+
+            {sessionGrants.length > 0 ? (
+              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                {sessionGrants.map((grant) => (
+                  <li
+                    key={grant.id}
+                    className="border-border flex flex-col gap-2 rounded-md border p-2"
+                  >
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <p className="text-foreground m-0 text-xs font-medium">
+                        {grant.summary}
+                      </p>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="self-start sm:shrink-0"
+                        disabled={!ready || busy}
+                        onClick={() => onCancelDelegation(grant.id)}
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                    <pre className="border-border bg-muted/40 m-0 max-h-40 overflow-auto rounded-md border p-2 font-mono text-[0.65rem] break-all whitespace-pre-wrap">
+                      {grant.json}
+                    </pre>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {delegationsOutput ? (
+              <pre className="border-border bg-muted/40 overflow-x-auto rounded-md border p-3 font-mono text-xs break-all whitespace-pre-wrap">
+                {delegationsOutput}
+              </pre>
+            ) : null}
+          </div>
+
+          <ResponsePanel
+            status={status}
+            statusIsError={statusIsError}
+            outputText={null}
+          />
+        </TabsContent>
+      </Tabs>
     </section>
   );
 }
