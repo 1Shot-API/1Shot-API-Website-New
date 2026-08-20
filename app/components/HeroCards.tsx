@@ -71,7 +71,7 @@ export function NetworkFeeCard() {
   const selectedSpeed = "Average";
 
   return (
-    <div className="relative w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-[#239aaa] p-7">
+    <div className="relative w-full max-w-[440px] rounded-[2rem] border border-[var(--color-border)] bg-white p-7 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)]">
       <div className="flex items-center justify-between mb-7">
         <h3 className="text-lg font-semibold text-slate-900 font-headline">
           Network fee
@@ -185,8 +185,8 @@ const permissionDetails: PermissionField[] = [
 
 export function PermissionsCard({ compact = false }: { compact?: boolean }) {
   const shell = compact
-    ? "relative w-full max-w-[280px] bg-white rounded-2xl shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5 border border-[#239aaa] p-3.5 sm:p-4"
-    : "relative w-full max-w-[440px] bg-white rounded-[2rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-[#239aaa] p-7";
+    ? "relative w-full max-w-[280px] rounded-2xl border border-[var(--color-border)] bg-white p-3.5 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5 sm:p-4"
+    : "relative w-full max-w-[440px] rounded-[2rem] border border-[var(--color-border)] bg-white p-7 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)]";
   const rowText = compact ? "text-[11px]" : "text-sm";
   const headerMb = compact ? "mb-3" : "mb-6";
   const sectionGap = compact ? "gap-2" : "gap-3";
@@ -419,7 +419,7 @@ function ObservabilityWorldMap() {
 export function ObservabilityDashboardCard() {
   return (
     <div
-      className="relative w-full max-w-[440px] overflow-hidden rounded-[1.25rem] border border-slate-200 bg-white shadow-[0_24px_48px_-20px_rgba(15,23,42,0.18)]"
+      className="relative w-full max-w-[440px] overflow-hidden rounded-[1.25rem] border border-[var(--color-border)] bg-white shadow-[0_24px_48px_-20px_rgba(15,23,42,0.18)]"
       aria-hidden
     >
       <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5">

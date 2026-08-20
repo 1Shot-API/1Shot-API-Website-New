@@ -285,10 +285,8 @@ function FeaturesPanel() {
                   <NetworkFeeCard />
                 </div>
               ) : f.accent === "observability" ? (
-                <div className="feature-gradient-analytics rounded-[2rem] p-4 sm:p-6">
-                  <div className="flex justify-center lg:justify-start">
-                    <ObservabilityDashboardCard />
-                  </div>
+                <div className="flex justify-center lg:justify-start">
+                  <ObservabilityDashboardCard />
                 </div>
               ) : (
                 <div
@@ -350,7 +348,7 @@ function CredentialsWalletMockup() {
         })}
       </div>
 
-      <div className="relative h-[32rem] overflow-hidden rounded-[1.75rem] border border-[#239aaa] bg-slate-100 shadow-xl">
+      <div className="relative h-[32rem] overflow-hidden rounded-[1.75rem] border border-[var(--color-border)] bg-slate-100 shadow-xl">
         {/* Blurred wallet chrome behind the modal */}
         <div
           aria-hidden
