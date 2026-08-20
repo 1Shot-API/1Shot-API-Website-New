@@ -16,6 +16,8 @@ import {
 } from "../../components/HeroCards";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
 import { PlansPurchaseLegalNotice } from "../../components/PlansPurchaseLegalNotice";
+import { FinalCtaShell } from "../../components/FinalCtaShell";
+import { AccentHeading } from "../../components/home/HomePrimitives";
 import {
   GAS_RELAYER_COMPAT_HEADING,
   GAS_RELAYER_COMPAT_BODY,
@@ -701,28 +703,33 @@ function CompatibilitySection() {
 
 function CtaSection() {
   return (
-    <section className="py-16 md:py-24 px-5 sm:px-8 bg-slate-900 text-white">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-headline text-2xl sm:text-3xl md:text-5xl font-semibold mb-5">
-          Give agents an intent, not your keys.
-        </h2>
-        <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
+    <FinalCtaShell
+      heading={
+        <AccentHeading
+          before="Give agents "
+          accent="an intent"
+          after=", not your keys."
+          className="mb-4"
+        />
+      }
+      subcopy={
+        <>
           Point at{" "}
-          <span className="font-mono text-cyan-300">
+          <span className="font-mono text-[var(--color-link)]">
             relayer.1shotapi.com/relayers
           </span>
           , provide a delegation, and start executing.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link
-            href="/docs/quickstarts/gas-sponsorship-eip7710"
-            className="bg-white/5 border border-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
-          >
-            Read the docs
-            <Icon name="open_in_new" className="text-base" />
-          </Link>
-        </div>
-      </div>
-    </section>
+        </>
+      }
+      actions={
+        <Link
+          href="/docs/quickstarts/gas-sponsorship-eip7710"
+          className="btn-primary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+        >
+          Read the docs
+          <Icon name="open_in_new" className="text-base" />
+        </Link>
+      }
+    />
   );
 }

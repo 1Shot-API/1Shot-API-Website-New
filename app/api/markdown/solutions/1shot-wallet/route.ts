@@ -1,4 +1,6 @@
 import {
+  WALLET_CTA_HEADING,
+  WALLET_CTA_SUBCOPY,
   WALLET_DESCRIPTION,
   WALLET_FAQ,
   WALLET_TITLE,
@@ -139,12 +141,13 @@ See also: [What are embedded wallets?](${blogExplainer}) and [embedded wallet al
 
 ${faqBlock}
 
-## Ship a wallet your users — and your security team — can trust
+## ${WALLET_CTA_HEADING}
 
-- [Install the skill](https://github.com/1Shot-API/skills) — \`npx skills add 1Shot-API/skills/1shot-wallet\`
+${WALLET_CTA_SUBCOPY}
+
 - [Read the quickstart](${quickstart})
-- [End-to-end tutorial: passkey wallet with gas sponsorship](${tutorial})
-- [Open the wallet playground](${playground})
+- [What are embedded wallets?](${blogExplainer})
+- Install the skill: \`npx skills add 1Shot-API/skills/1shot-wallet\`
 
 ## Discover
 
