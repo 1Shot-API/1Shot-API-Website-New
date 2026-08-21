@@ -801,7 +801,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         heading: "Passkey-derived key custody",
         paragraphs: [
           "Normal wallet custody relies on the **WebAuthn PRF extension**. During an assertion, the authenticator evaluates a credential-bound pseudorandom function after user verification. The signer expands that output with HKDF-SHA-256 and domain-separated labels to derive a valid secp256k1 scalar, an Ed25519 seed, and an AES-256 key. The server receives neither the PRF output nor the derived private keys.",
-          "The secp256k1 key controls the EVM account. Ed25519 supports credential proofs, while the AES key protects recoverable wallet records. Derived key material remains inside the signer document and its in-memory session; chain-specific EIP-191, EIP-712, transaction, and EIP-7702 encoding occurs outside the signer, which receives digests to sign.",
+          "The secp256k1 key controls the EVM account. Ed25519 supports credential proofs and Solana keys, while the AES key protects recoverable wallet records. Derived key material remains inside the signer document and its in-memory session; chain-specific EIP-191, EIP-712, transaction, and EIP-7702 encoding occurs outside the signer, which receives digests to sign.",
         ],
         bullets: [
           "**PRF is a requirement, not an optional enhancement.** Missing PRF output fails account derivation; the implementation does not silently downgrade to a weaker storage mechanism.",
@@ -866,14 +866,11 @@ form-action 'none';`,
           "**Signer-held keys** — secp256k1, Ed25519, and AES key material derived from PRF output and retained in memory only for the active signer session.",
           "**Authenticated recovery** — relayer vault operations require a WebAuthn assertion; ciphertext is decrypted only after it returns to the signer.",
         ],
-        notes: [
-          "Client-side encryption protects relayer-held recovery data from server disclosure. It does not make the Branding Layer immune to same-origin XSS, so integrators should evaluate wallet-origin release controls, dependency review, and incident response as part of their application security program.",
-        ],
       },
       {
         heading: "Gas abstraction without changing the account address",
         paragraphs: [
-          "For supported networks, 1Shot uses **MetaMask's Delegation Framework** and EIP-7702 to give the existing passkey-controlled EOA programmable smart-account behavior. The user keeps the same address and signs a chain- and nonce-bound authorization that points the EOA to MetaMask's `EIP7702StatelessDeleGator` implementation.",
+          "For supported networks, 1Shot uses [MetaMask's Delegation Framework](https://github.com/MetaMask/delegation-framework) and EIP-7702 to give the existing passkey-controlled EOA programmable smart-account behavior. The user keeps the same address and signs a chain- and nonce-bound authorization that points the EOA to MetaMask's `EIP7702StatelessDeleGator` implementation.",
           "The stateless delegator enables constrained ERC-7710 executions without placing signer data in contract storage. EIP-7715-compatible wallet RPC methods let applications request user-approved permissions; the current wallet implements periodic ERC-20 transfer permissions and stores the resulting signed delegation in the encrypted recovery vault.",
         ],
         orderedBullets: [
