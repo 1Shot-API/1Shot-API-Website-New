@@ -1269,7 +1269,7 @@ function trackWalletAnalyticsEvent(
   "/docs/embedded-wallet/verifiable-credentials": {
     title: "Embedded Wallet: Verifiable Credentials",
     description:
-      "Issue, store, present, and verify SD-JWT verifiable credentials with the embedded wallet using OID4VCI, OID4VP, selective disclosure, and passkey consent.",
+      "Use proxy.credentials in your Host to issue, store, present, and verify SD-JWT credentials with OID4VCI, OID4VP, selective disclosure, and passkey consent.",
     category: "Embedded Wallet",
     socialPreview: walletDocSocialPreview(
       "Embedded Wallet: Verifiable Credentials",
