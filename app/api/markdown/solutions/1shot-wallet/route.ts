@@ -112,14 +112,14 @@ Hard rule: the Host never embeds \`/signer/\`.
 
 ### Three-layer model
 
-- **Host** — Your dapp embeds Branding with OWSProxy. EIP-1193, credentials RPC, and \`setStyle\`. Never embeds Signing.
+- **Host** — Your dapp embeds Branding with OWSProxy. EIP-1193, credentials RPC, and \`configure\`. Never embeds Signing.
 - **Branding** (\`wallet.1shotapi.com\`) — Product UX, consent modals, theming, credential UI. Holds no private keys.
 - **Signing** (\`/signer/\`) — PRF custody kernel. Passkey → HKDF → secp256k1. Accepts \`postMessage\` only from its nested parent.
 
 ### How it works (integrator path)
 
 1. **Embed Branding** — \`OWSProxy.create(container, "https://wallet.1shotapi.com/")\`
-2. **Theme with setStyle** — Optional product name, colors, and copy
+2. **Theme with configure** — Optional product name, colors, and copy
 3. **Passkey + PRF in Signing** — Unlock/sign ceremonies run inside Signing; challenges are generated client-side there, not by your backend
 4. **EIP-1193 to your app** — Host receives addresses and signatures only
 

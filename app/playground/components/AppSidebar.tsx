@@ -44,7 +44,7 @@ const MAIN_OPERATION_ITEMS: NavItem[] = [
   {
     mode: "design",
     label: "Design",
-    description: "Live setStyle playground",
+    description: "Live configure playground",
     icon: PenLineIcon,
   },
   {

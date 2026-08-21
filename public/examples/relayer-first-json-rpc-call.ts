@@ -127,7 +127,7 @@ const publicClient = createPublicClient({
 });
 
 const delegatorSmartAccount = await toMetaMaskSmartAccount({
-  client: publicClient,
+  client: publicClient as never,
   implementation: Implementation.Stateless7702,
   address: delegatorAddress,
   signer: { account: delegatorAccount },

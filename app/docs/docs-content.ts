@@ -721,7 +721,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         heading: "Integrate in your app",
         paragraphs: [
           "Install `@1shotapi/ows-provider` and `@1shotapi/ows-types`, create an `OWSProxy` pointed at the hosted Branding Layer, then connect via EIP-1193 (`eth_requestAccounts`).",
-          "For full Host Layer guidance — `setStyle` theming, credentials, local dev URLs, and Host → Branding → Signing rules — use the `1shot-wallet` skill.",
+          "For full Host Layer guidance — `configure` theming, credentials, local dev URLs, and Host → Branding → Signing rules — use the `1shot-wallet` skill.",
         ],
         bullets: [
           "Install: `npx skills add 1Shot-API/skills/1shot-wallet -y`",
@@ -748,7 +748,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       {
         heading: "Customization",
         paragraphs: [
-          "Brand the embedded wallet from your Host app with `proxy.rpc(\"setStyle\", options)` — theme colors, product name and tagline, consent modal copy, feature flags, and dark mode. Options are partially merged, so you can call `setStyle` again when your app theme changes.",
+          "Brand the embedded wallet from your Host app with `proxy.rpc(\"configure\", options)` — theme colors, product name and tagline, consent modal copy, feature flags, and dark mode. Options are partially merged, so you can call `configure` again when your app theme changes.",
           "The marketing site homepage and wallet page embeds, plus the playground **Design** mode, all use the same API. See [Embedded Wallet: Customization](/docs/embedded-wallet/customization) for the full `theme`, `copy`, and `features` reference.",
         ],
       },
@@ -939,22 +939,22 @@ form-action 'none';`,
   "/docs/embedded-wallet/customization": {
     title: "Embedded Wallet: Customization",
     description:
-      "Brand the 1Shot embedded wallet from your Host with setStyle — theme tokens, product copy, feature flags, and dark mode via a single partial-merge RPC.",
+      "Brand the 1Shot embedded wallet from your Host with configure — theme tokens, product copy, feature flags, and dark mode via a single partial-merge RPC.",
     category: "Embedded Wallet",
     socialPreview: walletDocSocialPreview("Embedded Wallet: Customization"),
     sections: [
       {
         heading: "Overview",
         paragraphs: [
-          "The 1Shot Wallet Branding Layer (`wallet.1shotapi.com`) exposes a Host-only custom RPC — **`setStyle`** — for product branding without forking wallet CSS or touching the Signing Layer. Your Host calls it through `proxy.rpc(\"setStyle\", options)` after `OWSProxy.create()`.",
+          "The 1Shot Wallet Branding Layer (`wallet.1shotapi.com`) exposes a Host-only custom RPC — **`configure`** — for product branding without forking wallet CSS or touching the Signing Layer. Your Host calls it through `proxy.rpc(\"configure\", options)` after `OWSProxy.create()`.",
           "Each call **partially merges** into the current style state, so you can set an initial theme at embed time and update colors or copy later (for example when the user toggles light/dark mode in your app). The RPC returns `{ ok: true, productName: string }` with the resolved product name. Unknown top-level keys are rejected (Zod `.strict()`).",
         ],
       },
       {
-        heading: "When and how to call setStyle",
+        heading: "When and how to call configure",
         paragraphs: [
-          "Call `setStyle` after the proxy handshake completes and before the user sees wallet UI you care about branding — typically before `proxy.showWallet()` on flyout hosts. **Inline embeds** (homepage-style previews) call `setStyle` immediately after `OWSProxy.create()`, as in the marketing site [`EmbeddedWalletHero`](https://github.com/1Shot-API/embedded-wallet).",
-          "Re-call `setStyle` whenever your Host theme changes; the playground **Design** mode applies changes live and re-applies the last payload when the iframe is recreated.",
+          "Call `configure` after the proxy handshake completes and before the user sees wallet UI you care about branding — typically before `proxy.showWallet()` on flyout hosts. **Inline embeds** (homepage-style previews) call `configure` immediately after `OWSProxy.create()`, as in the marketing site [`EmbeddedWalletHero`](https://github.com/1Shot-API/embedded-wallet).",
+          "Re-call `configure` whenever your Host theme changes; the playground **Design** mode applies changes live and re-applies the last payload when the iframe is recreated.",
         ],
         codeBlocks: [
           {
@@ -962,7 +962,7 @@ form-action 'none';`,
             language: "typescript",
             code: `const proxy = await OWSProxy.create(container, "https://wallet.1shotapi.com/");
 
-await proxy.rpc("setStyle", {
+await proxy.rpc("configure", {
   copy: {
     productName: "Acme Wallet",
     tagline: "Powered by 1Shot",
@@ -978,7 +978,7 @@ proxy.showWallet();`,
           {
             label: "Marketing site embed (homepage / wallet page)",
             language: "typescript",
-            code: `await proxy.rpc("setStyle", {
+            code: `await proxy.rpc("configure", {
   copy: {
     productName: "1Shot Wallet",
     tagline: "The ultimate embedded wallet.",
@@ -991,7 +991,7 @@ proxy.showWallet();`,
           },
         ],
         notes: [
-          "Presentation (`showWallet` / `hideWallet`, inline vs flyout) is separate from branding — configure shell behavior through `OWSProxy.create` options, not `setStyle`.",
+          "Presentation (`showWallet` / `hideWallet`, inline vs flyout) is separate from branding — set shell behavior through `OWSProxy.create` options, not the `configure` RPC.",
         ],
       },
       {
@@ -1023,6 +1023,22 @@ proxy.showWallet();`,
         ],
       },
       {
+        heading: "destinationUrl (status webhooks)",
+        paragraphs: [
+          "Optional top-level `destinationUrl` (HTTPS URL, ≤256 characters) is a URL to receive transaction status update webhooks from the [1Shot Relayer](https://1shotapi.com/docs/relayer/get-started/overview). When set, the Branding Layer includes it on wallet-submitted transactions so the Host backend can learn status before (or without) relying on the wallet UI.",
+          "Pass `null` or `\"\"` to clear a previously configured URL. Omit the field to leave the current value unchanged.",
+        ],
+        codeBlocks: [
+          {
+            label: "Webhook destination",
+            language: "typescript",
+            code: `await proxy.rpc("configure", {
+  destinationUrl: "https://my-app.example.com/relayer-webhook",
+});`,
+          },
+        ],
+      },
+      {
         heading: "copy overrides",
         paragraphs: [
           "Override user-facing strings across connect, setup, signing consent, credentials, and advanced flows. Keys are grouped by surface — you only need to set the strings your product exposes.",
@@ -1042,15 +1058,15 @@ proxy.showWallet();`,
         heading: "Reference implementations",
         paragraphs: [
           "**Marketing site** — [`EmbeddedWalletHero`](https://github.com/1Shot-API/embedded-wallet) on the homepage and [1Shot Wallet solution page](/solutions/1shot-wallet) sets `productName`, `tagline`, `theme.primary`, and optional `theme.radius` after create.",
-          "**Playground Design mode** — [/playground](/playground) exposes a live `WalletConfigurator` backed by `styleForm.ts`: tweak theme, copy, and features, then export/import JSON for your Host `setStyle` payload.",
+          "**Playground Design mode** — [/playground](/playground) exposes a live `WalletConfigurator` backed by `styleForm.ts`: tweak theme, copy, and features, then export/import JSON for your Host `configure` payload.",
         ],
       },
       {
         heading: "What not to do",
         bullets: [
           "Do **not** embed `https://wallet.1shotapi.com/signer/` from the Host — always Host → Branding → Signing.",
-          "Do **not** inject CSS into the wallet iframe from the Host page — use `setStyle` tokens and copy only.",
-          "Do **not** rely on undocumented keys — they fail validation on strict `setStyle` schemas.",
+          "Do **not** inject CSS into the wallet iframe from the Host page — use `configure` tokens and copy only.",
+          "Do **not** rely on undocumented keys — they fail validation on strict `configure` schemas.",
         ],
       },
       {
@@ -1062,13 +1078,13 @@ proxy.showWallet();`,
           {
             title: "Wallet playground (Design mode)",
             description:
-              "Live setStyle configurator with export/import JSON and inline preview.",
+              "Live configure configurator with export/import JSON and inline preview.",
             href: "/playground",
           },
           {
             title: "1Shot Wallet quickstart",
             description:
-              "Embed OWSProxy, apply setStyle, and connect via EIP-1193.",
+              "Embed OWSProxy, apply configure, and connect via EIP-1193.",
             href: "/docs/quickstarts/1shot-wallet",
           },
         ],
@@ -1253,7 +1269,7 @@ function trackWalletAnalyticsEvent(
           {
             title: "Wallet playground",
             description:
-              "Live proxy.analytics panel plus EIP-1193, setStyle, and credential demos.",
+              "Live proxy.analytics panel plus EIP-1193, configure, and credential demos.",
             href: "/playground",
           },
           {
@@ -1777,7 +1793,7 @@ if (credential) {
         heading: "Installed skills in this project",
         bullets: [
           "`1shot-api` — TypeScript integrations for server wallets, smart contracts, transaction execution, webhooks, and x402 facilitator.",
-          "`1shot-wallet` — embed the 1Shot Wallet (`wallet.1shotapi.com`) with `@1shotapi/ows-provider`, OWSProxy, EIP-1193, credentials, and `setStyle` theming.",
+          "`1shot-wallet` — embed the 1Shot Wallet (`wallet.1shotapi.com`) with `@1shotapi/ows-provider`, OWSProxy, EIP-1193, credentials, and `configure` theming.",
         ],
       },
       {
@@ -1812,7 +1828,7 @@ if (credential) {
         ],
         bullets: [
           "`OWSProxy.create` and EIP-1193 `eth_requestAccounts` from your Host Layer",
-          "`setStyle` theming and copy overrides for the Branding Layer",
+          "`configure` theming and copy overrides for the Branding Layer",
           "Host-driven flyout via `showWallet` / `hideWallet`",
           "Credentials RPC (OID4 offer/present) when enabled in the wallet",
           "Local dev / HTTPS secure-context notes for passkey ceremonies",
@@ -1864,7 +1880,7 @@ if (credential) {
         heading: "Quick prompt templates",
         bullets: [
           "`Use the 1shot-api skill to implement server wallet creation + execute transaction endpoint in TypeScript. Return: Plan, Code, Config, Validation, Risks.`",
-          "`Use the 1shot-wallet skill to embed wallet.1shotapi.com in my app with OWSProxy, setStyle theming, and eth_requestAccounts.`",
+          "`Use the 1shot-wallet skill to embed wallet.1shotapi.com in my app with OWSProxy, configure theming, and eth_requestAccounts.`",
           "`First apply 1shot-wallet for embedded wallet integration, then apply 1shot-api for backend execution and webhook verification. Keep each phase in separate commits.`",
         ],
       },

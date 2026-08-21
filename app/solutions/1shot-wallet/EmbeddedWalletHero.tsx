@@ -76,7 +76,7 @@ export function EmbeddedWalletHero({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
 
-  const setStyleOptions = {
+  const configureOptions = {
     copy: {
       productName: PRODUCT_NAME,
       tagline,
@@ -129,7 +129,7 @@ export function EmbeddedWalletHero({
           return;
         }
 
-        await proxy.rpc("setStyle", setStyleOptions);
+        await proxy.rpc("configure", configureOptions);
 
         if (cancelled) {
           proxy.destroy();

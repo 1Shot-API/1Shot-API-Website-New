@@ -136,14 +136,13 @@ const publicClientBaseSepolia = createPublicClient({
 });
 
 const delegatorSmartAccountSepolia = await toMetaMaskSmartAccount({
-  client: publicClientSepolia,
+  client: publicClientSepolia as never,
   implementation: Implementation.Stateless7702,
   address: delegatorAddress,
   signer: { account: delegatorAccount },
 });
-// Base Sepolia and Sepolia viem clients are distinct `PublicClient` types; the kit accepts the same shape.
 const delegatorSmartAccountBaseSepolia = await toMetaMaskSmartAccount({
-  client: publicClientBaseSepolia as unknown as typeof publicClientSepolia,
+  client: publicClientBaseSepolia as never,
   implementation: Implementation.Stateless7702,
   address: delegatorAddress,
   signer: { account: delegatorAccount },

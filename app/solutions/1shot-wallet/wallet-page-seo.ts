@@ -56,7 +56,7 @@ export const WALLET_FAQ: WalletFaqItem[] = [
   {
     question: "Can we white-label the wallet UX in our product?",
     answer:
-      "Yes. Use Host RPC setStyle to merge your product name, colors, and copy into the Branding Layer before users see consent modals or account screens — so the wallet feels native to your fintech or Web3 app.",
+      "Yes. Use Host RPC configure to merge your product name, colors, and copy into the Branding Layer before users see consent modals or account screens — so the wallet feels native to your fintech or Web3 app.",
   },
   {
     question: "How does account portability work across apps?",
@@ -66,7 +66,7 @@ export const WALLET_FAQ: WalletFaqItem[] = [
   {
     question: "How long does integration typically take?",
     answer:
-      "Most product teams ship a working embed in a day: OWSProxy in the Host, setStyle for branding, and eth_requestAccounts for connect. Pair with the passkey-wallet quickstart and the 1shot-wallet agent skill for guided implementation.",
+      "Most product teams ship a working embed in a day: OWSProxy in the Host, configure for branding, and eth_requestAccounts for connect. Pair with the passkey-wallet quickstart and the 1shot-wallet agent skill for guided implementation.",
   },
   {
     question:
