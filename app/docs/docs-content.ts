@@ -1284,6 +1284,21 @@ function trackWalletAnalyticsEvent(
         ],
       },
       {
+        heading: "Use cases",
+        paragraphs: [
+          "Credentials are worth reaching for when a user should prove something once and reuse that proof many times, with the verifier learning only what it actually needs. The wallet holds the credential, so the proof travels with the user instead of living in each app's database.",
+        ],
+        bullets: [
+          "**Portable KYC** — Run identity verification once at onboarding and issue the result as a credential. The user can reuse it across your other products, or with partners who trust the same issuer, instead of repeating document checks and re-storing personal data.",
+          "**Age and jurisdiction gating** — Disclose `ageOver18` and `country` without revealing a birthdate or address. This is the selective-disclosure case the playground demo verifier already enforces, and it keeps regulated content and market restrictions enforceable without collecting identity documents.",
+          "**Eligibility and accreditation** — Accredited investor status, a professional license, or a membership tier can be issued as a claim the user presents on demand. The verifier gets the status, not the financial statements or filings behind it.",
+          "**Agent passport** — Issue a credential to an autonomous agent's wallet describing who it acts for and what it is authorized to do. Pair it with an EIP-7715 delegation: the credential answers who the agent is, and the delegation bounds what it can spend on-chain.",
+        ],
+        notes: [
+          "Each pattern below uses the same three steps — `acceptOffer()` to issue, `present()` to disclose, and verification on your side. Only the credential type, requested claims, and verifier policy change.",
+        ],
+      },
+      {
         heading: "Create the wallet connection",
         leadingCodeBlocks: [
           {
