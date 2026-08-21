@@ -84,11 +84,12 @@ export function WalletPageTabs() {
     <div className="bg-white">
       <div className="sticky top-[var(--site-header-height)] z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div
-            role="tablist"
-            aria-label="1Shot Wallet topics"
-            className="flex justify-center gap-1 overflow-x-auto py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-          >
+          <div className="overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div
+              role="tablist"
+              aria-label="1Shot Wallet topics"
+              className="flex w-max mx-auto gap-1"
+            >
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -100,7 +101,7 @@ export function WalletPageTabs() {
                   id={`wallet-tab-${tab.id}`}
                   aria-controls={tab.id}
                   onClick={() => selectTab(tab.id)}
-                  className={`shrink-0 rounded-lg px-4 py-2 text-[11px] font-label font-bold uppercase tracking-[0.18em] transition-colors ${
+                  className={`shrink-0 rounded-lg px-3 sm:px-4 py-2 text-[10px] sm:text-[11px] font-label font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] transition-colors ${
                     isActive
                       ? "bg-[#239aaa] text-white shadow-sm"
                       : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
@@ -110,6 +111,7 @@ export function WalletPageTabs() {
                 </button>
               );
             })}
+            </div>
           </div>
         </div>
       </div>
@@ -564,6 +566,14 @@ function ArchitecturePanel() {
                 /signer/
               </code>
               .
+            </p>
+            <p className="mt-4">
+              <Link
+                href="/docs/embedded-wallet/architecture"
+                className="text-sm font-semibold text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+              >
+                Learn more →
+              </Link>
             </p>
           </div>
           <div className="flex flex-col gap-4 md:flex-row md:items-stretch">

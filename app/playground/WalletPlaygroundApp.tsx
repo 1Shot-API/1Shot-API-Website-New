@@ -421,6 +421,46 @@ export function WalletPlaygroundApp() {
     return () => observer.disconnect();
   }, [mode, ready]);
 
+  const refreshConnectedAccount = useCallback(async () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    try {
+      const accounts = await proxy.ethereum.request({ method: "eth_accounts" });
+      const nextRaw = accounts[0];
+      let next: EVMAccountAddress | null = null;
+      if (nextRaw != null && typeof nextRaw === "string") {
+        next = EVMAccountAddress(nextRaw as `0x${string}`);
+      }
+      let disconnected = false;
+      setAccount((prev) => {
+        const prevAddr = prev ? String(prev) : null;
+        const nextAddr = next ? String(next) : null;
+        if (prevAddr === nextAddr) return prev;
+        disconnected = prevAddr !== null && nextAddr === null;
+        return next;
+      });
+      if (disconnected) {
+        reportStatus(
+          "Wallet disconnected — click Connect to link an account.",
+        );
+      }
+    } catch {
+      // eth_accounts sync is best-effort (e.g. proxy not ready yet).
+    }
+  }, [reportStatus]);
+
+  // Reconcile host connect state when the wallet UI closes or while it is open
+  // (change account clears eth_accounts grant without always emitting events).
+  useEffect(() => {
+    if (!ready) return;
+    void refreshConnectedAccount();
+    if (!walletVisible) return;
+    const id = window.setInterval(() => {
+      void refreshConnectedAccount();
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [ready, walletVisible, refreshConnectedAccount]);
+
   const resolveAccount = async (
     proxy: OWSProxy,
   ): Promise<EVMAccountAddress> => {
