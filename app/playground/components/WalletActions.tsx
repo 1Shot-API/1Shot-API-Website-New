@@ -283,6 +283,8 @@ export function WalletActions({
       ? "Not connected"
       : "Connecting…";
 
+  const isConnected = Boolean(account);
+
   const sendInputsValid = (() => {
     if (!isAddress(usdcDestination.trim())) return false;
     const amount = Number(usdcAmount.trim());
@@ -343,11 +345,16 @@ export function WalletActions({
         <div className="grid grid-cols-2 gap-2">
           <Button
             type="button"
-            className="w-full border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
-            disabled={!ready || busy}
+            className={
+              isConnected
+                ? "w-full cursor-default border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-600"
+                : "w-full border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
+            }
+            disabled={!ready || busy || isConnected}
             onClick={onConnect}
+            aria-pressed={isConnected}
           >
-            Connect
+            {isConnected ? "Connected" : "Connect"}
           </Button>
           <Button
             type="button"

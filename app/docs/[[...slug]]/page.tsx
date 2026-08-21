@@ -538,6 +538,11 @@ export async function generateMetadata({
 
   const title = `${doc.title} | 1Shot Docs`;
   const metaDescription = docMetaDescription(doc);
+  const preview = doc.socialPreview;
+  const previewImageUrl = preview
+    ? absoluteUrl(encodeURI(preview.src))
+    : undefined;
+
   return {
     title,
     description: metaDescription,
@@ -549,11 +554,28 @@ export async function generateMetadata({
       url: absoluteUrl(path),
       type: "article",
       siteName: SITE_NAME,
+      ...(preview && previewImageUrl
+        ? {
+            images: [
+              {
+                url: previewImageUrl,
+                width: preview.width,
+                height: preview.height,
+                alt: preview.alt,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       ...TWITTER_CARD_BASE,
       title,
       description: metaDescription,
+      ...(preview && previewImageUrl
+        ? {
+            images: [{ url: previewImageUrl, alt: preview.alt }],
+          }
+        : {}),
     },
   };
 }
@@ -616,6 +638,9 @@ export default async function DocsPage({ params }: RouteParams) {
     headline: doc.title,
     description: docMetaDescription(doc),
     url: absoluteUrl(path),
+    ...(doc.socialPreview
+      ? { image: absoluteUrl(encodeURI(doc.socialPreview.src)) }
+      : {}),
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: {
       "@type": "Organization",

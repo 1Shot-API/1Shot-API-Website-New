@@ -1,3 +1,5 @@
+import { walletDocSocialPreview } from "./lib/wallet-doc-seo.ts";
+
 export type DocSection = {
   heading: string;
   paragraphs?: string[];
@@ -38,6 +40,13 @@ export type DocDescriptionEmphasisLine = {
   href?: string;
 };
 
+export type DocSocialPreview = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
 export type DocPage = {
   title: string;
   description: string;
@@ -49,6 +58,8 @@ export type DocPage = {
   descriptionEmphasisLines?: DocDescriptionEmphasisLine[];
   /** Optional logo or illustration shown above the category label on the doc page. */
   heroImage?: { src: string; alt: string; className?: string };
+  /** Optional PNG Open Graph / Twitter preview (wallet docs use the 1Shot Wallet link preview). */
+  socialPreview?: DocSocialPreview;
 };
 
 export type DocNavGroup = {
@@ -81,6 +92,10 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
       { label: "Architecture", href: "/docs/embedded-wallet/architecture" },
       { label: "Customization", href: "/docs/embedded-wallet/customization" },
       { label: "Analytics", href: "/docs/embedded-wallet/analytics" },
+      {
+        label: "Verifiable Credentials",
+        href: "/docs/embedded-wallet/verifiable-credentials",
+      },
     ],
   },
   {
@@ -692,6 +707,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
     description:
       "Embed a non-custodial, permissionless passkey wallet with @1shotapi/ows-provider — no API keys, EIP-1193 support, and built-in gas abstraction.",
     category: "Quickstart",
+    socialPreview: walletDocSocialPreview("Quickstart: 1Shot Wallet"),
     sections: [
       {
         heading: "Why 1Shot Wallet",
@@ -748,15 +764,184 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   "/docs/embedded-wallet/architecture": {
     title: "Embedded Wallet: Architecture",
     description:
-      "Placeholder for the Open Wallet Standard three-layer stack — Host, Branding, and Signing — used by the 1Shot embedded wallet. Content coming soon.",
+      "How 1Shot Wallet isolates passkey custody in OWS iframes, encrypts recoverable data client-side, and enables EIP-7702 gas abstraction without changing the EOA.",
     category: "Embedded Wallet",
-    sections: [],
+    socialPreview: walletDocSocialPreview("Embedded Wallet: Architecture"),
+    sections: [
+      {
+        heading: "Architecture at a glance",
+        paragraphs: [
+          "1Shot Wallet implements the **Open Wallet Standard (OWS)** as three browser security contexts with distinct responsibilities. The application integrates with the Host Layer; the Host embeds the Branding Layer; and only the Branding Layer embeds the Signing Layer. This separation keeps application code and most wallet UI outside the context that handles private key material.",
+          "The production Branding and Signing Layers are served from `wallet.1shotapi.com`, with the signer under `/signer/`. The shared origin gives WebAuthn a stable relying-party ID, while separate nested documents preserve the RPC, lifecycle, and path-scoped policy boundaries. It is not an origin-isolation boundary between Branding and Signing. The Host must never embed `/signer/` directly.",
+        ],
+        codeBlocks: [
+          {
+            label: "Trust boundaries",
+            language: "bash",
+            code: `Host Layer (integrator application origin)
+└── Branding Layer (wallet.1shotapi.com)
+    ├── consent, account UI, chain logic, relayer and OID4 clients
+    └── Signing Layer (wallet.1shotapi.com/signer/)
+        └── WebAuthn, key derivation, curve signing and encryption`,
+          },
+        ],
+        bullets: [
+          "**Host Layer** — integrates through `@1shotapi/ows-provider`, exposes EIP-1193 to the application, and controls presentation and product styling.",
+          "**Branding Layer** — presents wallet and consent UI, validates wallet RPC requests, marshals chain-specific payloads, and communicates with blockchains, credential issuers, and the 1Shot relayer.",
+          "**Signing Layer** — performs WebAuthn ceremonies, derives keys, signs digests, and encrypts or decrypts wallet data. It does not implement chain APIs or make network requests.",
+        ],
+      },
+      {
+        heading: "Nested iframes and message boundaries",
+        paragraphs: [
+          "Host↔Branding communication uses Postmate and OWS RPC wrappers. Branding↔Signing uses a smaller versioned `postMessage` protocol. The signer starts only when it is double-nested, accepts requests only when `event.source === window.parent`, and sends responses to the requesting parent origin rather than using a wildcard target.",
+          "Both iframe factories set the WebAuthn Permissions Policy before navigation (`publickey-credentials-get` and `publickey-credentials-create`). The entire ancestor chain must be a secure context, so production Hosts must use HTTPS. Safari/WebKit account creation that cannot run inside a cross-origin iframe is handed to a first-party `/create/` page; the resulting account is then unlocked through the normal nested architecture.",
+        ],
+        notes: [
+          "The signer authenticates its immediate parent window and enforces double nesting; it does not independently authenticate the top-level Host. Branding is therefore the policy and consent boundary between application requests and signing operations, and the wallet origin is part of the trusted computing base.",
+        ],
+      },
+      {
+        heading: "Passkey-derived key custody",
+        paragraphs: [
+          "Normal wallet custody relies on the **WebAuthn PRF extension**. During an assertion, the authenticator evaluates a credential-bound pseudorandom function after user verification. The signer expands that output with HKDF-SHA-256 and domain-separated labels to derive a valid secp256k1 scalar, an Ed25519 seed, and an AES-256 key. The server receives neither the PRF output nor the derived private keys.",
+          "The secp256k1 key controls the EVM account. Ed25519 supports credential proofs and Solana keys, while the AES key protects recoverable wallet records. Derived key material remains inside the signer document and its in-memory session; chain-specific EIP-191, EIP-712, transaction, and EIP-7702 encoding occurs outside the signer, which receives digests to sign.",
+        ],
+        bullets: [
+          "**PRF is a requirement, not an optional enhancement.** Missing PRF output fails account derivation; the implementation does not silently downgrade to a weaker storage mechanism.",
+          "Some authenticators do not return PRF bytes during registration. In that case the signer performs a follow-up assertion with `prf.eval`; this is still PRF-dependent.",
+          "Passphrase recovery and explicit private-key import can establish a temporary recovery session. They are alternate custody paths, not an automatic LongBlob fallback.",
+          "A WebAuthn ceremony and user verification are required whenever fresh PRF output is needed; the PRF cannot be evaluated silently by the wallet or relayer.",
+        ],
+        cards: [
+          {
+            title: "WebAuthn Level 3: PRF extension",
+            description:
+              "The W3C definition of credential-bound PRF evaluation and its security model.",
+            href: "https://www.w3.org/TR/webauthn-3/#prf-extension",
+          },
+        ],
+      },
+      {
+        heading: "A deliberately small Signing Layer",
+        paragraphs: [
+          "The Signing Layer is shipped as plain JavaScript ES modules with **no runtime npm dependencies and no build step**. Its cryptographic implementations are vendored in source form from Noble rather than fetched as a dependency at runtime. This keeps the custody kernel inspectable, reproducible, and independent of the React application and its dependency graph.",
+          "The package is chain-agnostic by design: it signs curve digests and provides key-derived encryption primitives. Wallet SDKs outside the signer are responsible for transaction serialization and protocol-specific validation. This minimizes the code granted access to derived keys and reduces the surface that must remain stable as chain integrations evolve.",
+        ],
+      },
+      {
+        heading: "Signer Content Security Policy",
+        paragraphs: [
+          "Production nginx applies a path-scoped CSP to `/signer/` and `/signer/src/`. It defaults every resource class to none, permits only same-origin scripts and styles, blocks normal connection APIs and remote resource loading, and removes common injection surfaces. The Branding application intentionally has a different policy because it must reach RPC endpoints, issuers, and the relayer.",
+        ],
+        codeBlocks: [
+          {
+            label: "Signing Layer CSP (abridged)",
+            language: "bash",
+            code: `default-src 'none';
+script-src 'self';
+style-src 'self';
+connect-src 'none';
+img-src 'none';
+object-src 'none';
+child-src 'none';
+frame-src 'none';
+worker-src 'none';
+base-uri 'none';
+form-action 'none';`,
+          },
+        ],
+        bullets: [
+          "`connect-src 'none'` prevents `fetch`, XHR, WebSocket, and similar network channels from the signer.",
+          "No child frames, workers, objects, forms, images, fonts, or media are permitted.",
+          "`frame-ancestors` is deliberately omitted so permissionless Branding Layers can embed the signer. Runtime double-nesting and immediate-parent checks enforce the OWS relationship instead.",
+          "WebAuthn and Web Crypto are browser APIs and do not require signer network access.",
+        ],
+      },
+      {
+        heading: "User data, encryption, and recovery",
+        paragraphs: [
+          "Wallet records such as verifiable credentials and signed execution delegations are cached in the wallet origin for responsive local use. Recovery copies are serialized and encrypted **client-side with AES-256-GCM** using a key derived inside the signer, then uploaded as opaque ciphertext to the 1Shot relayer. Recovery requires WebAuthn authentication and signer-side decryption.",
+          "This design limits the relayer to ciphertext and availability metadata, but it is important to distinguish remote encryption from browser storage. The current local vault cache, account metadata, tracked assets, and activity data are stored unencrypted under the wallet origin. Derived signing keys are not stored in that Branding cache or intentionally returned through RPC, but compromise of the shared wallet origin must still be treated as compromise of the wallet's trusted computing base.",
+        ],
+        bullets: [
+          "**Encrypted remotely** — verifiable credentials and delegation records stored for cross-session recovery.",
+          "**Origin-local plaintext** — the working vault cache and non-secret wallet metadata in browser storage.",
+          "**Signer-held keys** — secp256k1, Ed25519, and AES key material derived from PRF output and retained in memory only for the active signer session.",
+          "**Authenticated recovery** — relayer vault operations require a WebAuthn assertion; ciphertext is decrypted only after it returns to the signer.",
+        ],
+      },
+      {
+        heading: "Gas abstraction without changing the account address",
+        paragraphs: [
+          "For supported networks, 1Shot uses [MetaMask's Delegation Framework](https://github.com/MetaMask/delegation-framework) and EIP-7702 to give the existing passkey-controlled EOA programmable smart-account behavior. The user keeps the same address and signs a chain- and nonce-bound authorization that points the EOA to MetaMask's `EIP7702StatelessDeleGator` implementation.",
+          "The stateless delegator enables constrained ERC-7710 executions without placing signer data in contract storage. EIP-7715-compatible wallet RPC methods let applications request user-approved permissions; the current wallet implements periodic ERC-20 transfer permissions and stores the resulting signed delegation in the encrypted recovery vault.",
+        ],
+        orderedBullets: [
+          "The wallet checks whether the EOA already points to the approved Stateless7702 implementation on the selected chain.",
+          "When an upgrade is required, the signer signs an EIP-7702 authorization. The wallet verifies that the authorization recovers to the expected EOA before submission.",
+          "For a relayed transaction, the wallet creates exact-calldata delegations for the requested work and the selected ERC-20 fee payment. Caveats bind what the relayer may execute.",
+          "The relayer estimates the ERC-7710 transaction, returns the required fee and execution context, and submits the work together with any one-time EIP-7702 authorization.",
+          "The wallet polls the relayer task to a terminal transaction hash. On-chain contracts enforce the delegation signatures and caveats during redemption.",
+        ],
+        notes: [
+          "Approving an execution permission signs and stores a delegation but does not by itself install the EIP-7702 designator on-chain. The upgrade authorization is attached to a later relayed send or cancellation when needed.",
+        ],
+        cards: [
+          {
+            title: "MetaMask EIP-7702 StatelessDeleGator",
+            description:
+              "MetaMask's stateless smart-account design and authorization model.",
+            href: "https://github.com/MetaMask/delegation-framework/blob/main/documents/EIP7702DeleGator.md",
+          },
+          {
+            title: "EIP-7702 guidance",
+            description:
+              "Ethereum.org guidance for authorization lists and delegated EOA code.",
+            href: "https://ethereum.org/roadmap/pectra/7702/",
+          },
+        ],
+      },
+      {
+        heading: "Security properties and decision considerations",
+        bullets: [
+          "**No server-side signing key custody** — wallet keys are deterministically derived after passkey verification rather than provisioned by the relayer.",
+          "**Compartmentalized web surface** — application, wallet policy/UI, and signing execute in separate documents; signer CSP denies connection APIs and remote resource loads.",
+          "**Explicit user ceremonies** — signing and key access are gated by browser-mediated WebAuthn UI and signer-hosted Confirm/Cancel controls.",
+          "**Protocol-level scope** — relayer authority is expressed as signed, caveated delegations rather than possession of the user's private key.",
+          "**Platform dependency** — normal custody requires browser, OS, and authenticator support for WebAuthn PRF and secure nested-iframe ceremonies.",
+          "**Wallet-origin integrity remains material** — Branding mediates consent, can read its origin-local cache, and shares an origin with Signing. Its supply chain, deployment controls, and XSS posture remain part of the trusted computing base.",
+          "**Availability dependencies remain** — chain RPCs, the selected authenticator ecosystem, and the relayer affect service availability even though the relayer cannot derive the wallet key.",
+        ],
+      },
+      {
+        heading: "Open-source implementations",
+        paragraphs: [
+          "The complete product wallet and its OWS custody foundation are available for architecture review, threat modeling, and independent deployment analysis.",
+        ],
+        cards: [
+          {
+            title: "1Shot embedded wallet",
+            description:
+              "Production Branding Layer, CSP and static deployment, encrypted vault, delegations, and relayer orchestration.",
+            href: "https://github.com/1Shot-API/embedded-wallet",
+          },
+          {
+            title: "Open Wallet Standard reference implementation",
+            description:
+              "Host, Branding, and dependency-free Signing Layer packages, WebAuthn PRF derivation, RPC boundaries, and signer cryptography.",
+            href: "https://github.com/1Shot-API/prf-wallet",
+          },
+        ],
+      },
+    ],
   },
   "/docs/embedded-wallet/customization": {
     title: "Embedded Wallet: Customization",
     description:
       "Brand the 1Shot embedded wallet from your Host with configure — theme tokens, product copy, feature flags, and dark mode via a single partial-merge RPC.",
     category: "Embedded Wallet",
+    socialPreview: walletDocSocialPreview("Embedded Wallet: Customization"),
     sections: [
       {
         heading: "Overview",
@@ -909,8 +1094,9 @@ proxy.showWallet();`,
   "/docs/embedded-wallet/analytics": {
     title: "Embedded Wallet: Analytics",
     description:
-      "Forward embedded wallet product telemetry from proxy.analytics to GA4 or your analytics stack — subscribe in the Host, filter PII, and configure Google Analytics.",
+      "Forward embedded wallet product telemetry from proxy.analytics to GA4 or your analytics stack — subscribe in the Host, filter PII, and configure GA4 forwarding.",
     category: "Embedded Wallet",
+    socialPreview: walletDocSocialPreview("Embedded Wallet: Analytics"),
     sections: [
       {
         heading: "Overview",
@@ -1091,6 +1277,299 @@ function trackWalletAnalyticsEvent(
             description:
               "Embed OWSProxy, connect via EIP-1193, and link gas abstraction next.",
             href: "/docs/quickstarts/1shot-wallet",
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/embedded-wallet/verifiable-credentials": {
+    title: "Embedded Wallet: Verifiable Credentials",
+    description:
+      "Use proxy.credentials in your Host to issue, store, present, and verify SD-JWT credentials with OID4VCI, OID4VP, selective disclosure, and passkey consent.",
+    category: "Embedded Wallet",
+    socialPreview: walletDocSocialPreview(
+      "Embedded Wallet: Verifiable Credentials",
+    ),
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "The 1Shot Wallet gives your app a standards-based credential wallet alongside its Ethereum provider. Hosts use `proxy.credentials` to send an OpenID for Verifiable Credential Issuance (OID4VCI) offer, request an OpenID for Verifiable Presentations (OID4VP) presentation, or manage the user's stored credential summaries.",
+          "Credentials stay inside the wallet's encrypted vault. The Branding Layer resolves protocol requests and shows consent; the isolated Signing Layer creates passkey-bound proofs. Your Host never receives the holder's private key. During presentation, it receives only the claims requested by the verifier and approved by the user.",
+          "The hosted wallet currently supports **SD-JWT VC** end to end. Selective disclosure limits what leaves the vault, while the key-binding JWT (`kb+jwt`) binds each presentation to the verifier's nonce and audience.",
+        ],
+      },
+      {
+        heading: "Use cases",
+        paragraphs: [
+          "Credentials are worth reaching for when a user should prove something once and reuse that proof many times, with the verifier learning only what it actually needs. The wallet holds the credential, so the proof travels with the user instead of living in each app's database.",
+        ],
+        bullets: [
+          "**Portable KYC** — Run identity verification once at onboarding and issue the result as a credential. The user can reuse it across your other products, or with partners who trust the same issuer, instead of repeating document checks and re-storing personal data.",
+          "**Age and jurisdiction gating** — Disclose `ageOver18` and `country` without revealing a birthdate or address. This is the selective-disclosure case the playground demo verifier already enforces, and it keeps regulated content and market restrictions enforceable without collecting identity documents.",
+          "**Eligibility and accreditation** — Accredited investor status, a professional license, or a membership tier can be issued as a claim the user presents on demand. The verifier gets the status, not the financial statements or filings behind it.",
+          "**Agent passport** — Issue a credential to an autonomous agent's wallet describing who it acts for and what it is authorized to do. Pair it with an EIP-7715 delegation: the credential answers who the agent is, and the delegation bounds what it can spend on-chain.",
+        ],
+        notes: [
+          "Each pattern below uses the same three steps — `acceptOffer()` to issue, `present()` to disclose, and verification on your side. Only the credential type, requested claims, and verifier policy change.",
+        ],
+      },
+      {
+        heading: "Create the wallet connection",
+        leadingCodeBlocks: [
+          {
+            label: "Install",
+            language: "bash",
+            code: "npm install @1shotapi/ows-provider @1shotapi/ows-types",
+          },
+        ],
+        paragraphs: [
+          "Create one `OWSProxy` for your wallet container. Credential calls use the same proxy as EIP-1193 requests, but they live under the dedicated `credentials` namespace.",
+        ],
+        codeBlocks: [
+          {
+            label: "Host setup",
+            language: "typescript",
+            code: `import { OWSProxy } from "@1shotapi/ows-provider";
+
+const container = document.getElementById("wallet-container")!;
+const proxy = await OWSProxy.create(
+  container,
+  "https://wallet.1shotapi.com/",
+);
+
+// Use proxy.credentials.acceptOffer(), present(), list(), and delete().`,
+          },
+        ],
+        notes: [
+          "Do not call `proxy.showWallet()` before `acceptOffer()` or `present()`. The wallet opens itself when consent is required and releases the display when the request finishes.",
+          "Passkeys require HTTPS (or `localhost`) throughout the ancestor frame chain. For local issuer or verifier endpoints fetched by the hosted wallet iframe, pass `{ allowLocalAccess: true }` to `OWSProxy.create()` and expect the browser's local-network permission prompt.",
+        ],
+      },
+      {
+        heading: "Issue a credential with OID4VCI",
+        paragraphs: [
+          "Your issuer creates a short-lived credential offer and gives the Host an offer URI. Brand the URI at the external-input boundary, then pass it to `acceptOffer()`. The wallet resolves the offer, checks issuer trust, shows the offered credential to the user, performs passkey-bound proof of possession, requests the credential, and stores it.",
+        ],
+        codeBlocks: [
+          {
+            label: "Accept an issuer offer",
+            language: "typescript",
+            code: `import { CredentialOfferUri } from "@1shotapi/ows-types";
+
+const offerUri = CredentialOfferUri(
+  "https://issuer.example.com/offers/4f12a8",
+);
+
+const receipt = await proxy.credentials.acceptOffer({
+  credentialOfferUri: offerUri,
+});
+
+console.info(receipt.credentialId);
+console.info(receipt.format); // "sd-jwt-vc"
+console.info(receipt.type);`,
+          },
+        ],
+        bullets: [
+          "`acceptOffer()` also accepts an inline `offer`, which is useful for controlled test fixtures. Use the URI form for normal OID4VCI deployments.",
+          "The current HTTP profile supports the OID4VCI **pre-authorized code** grant and JWT proof of possession. Authorization Code + PKCE is not yet supported.",
+          "A successful `CredentialReceipt` contains the wallet-local `credentialId`, credential `format`, and credential `type` values. It does not expose the credential payload.",
+        ],
+        notes: [
+          "User rejection is an expected outcome. Do not treat it as a failed identity check or automatically reopen the consent prompt.",
+        ],
+      },
+      {
+        heading: "Request selective disclosure with OID4VP",
+        paragraphs: [
+          "Your verifier should generate a fresh authorization request containing its requested credential type and claims, a one-time nonce, its audience (`client_id`), and a response mode. Give the resulting `request_uri` to the Host and retain the expected nonce and audience on the verifier.",
+          "Use `acceptedIssuers` as a Host-side policy boundary. The wallet intersects this allow-list with credentials matching the verifier request, rechecks issuer trust and credential status, then asks the user to approve the exact claims before creating the presentation.",
+        ],
+        codeBlocks: [
+          {
+            label: "Request a presentation",
+            language: "typescript",
+            code: `import {
+  CredentialIssuer,
+  PresentationRequestUri,
+} from "@1shotapi/ows-types";
+
+const trustedIssuer = CredentialIssuer("https://issuer.example.com");
+const requestUri = PresentationRequestUri(
+  "https://verifier.example.com/requests/7cb109",
+);
+
+const result = await proxy.credentials.present({
+  requestUri,
+  acceptedIssuers: [trustedIssuer],
+});
+
+console.info(result.format); // "sd-jwt-vc"
+console.info(result.disclosedClaims);
+
+if (result.submittedToResponseUri) {
+  console.info("The wallet submitted the response to the verifier.");
+}`,
+          },
+        ],
+        bullets: [
+          "`direct_post` and encrypted `direct_post.jwt` responses can be submitted by the wallet to the request's `response_uri`; inspect `submittedToResponseUri` and `responseMode`.",
+          "The current DCQL profile supports one credential and flat claim paths. Multi-credential presentations are not yet supported.",
+          "If more than one stored credential matches, the current wallet uses the first match. Make requests specific and enforce issuer policy.",
+        ],
+      },
+      {
+        heading: "Verify the presentation",
+        paragraphs: [
+          "Treat a returned presentation as untrusted until verification completes. Resolve the issuer's public key through a trusted issuer configuration or JWKS, use the nonce and audience retained when your verifier created the request, and extract the holder key declared in the issuer-signed credential.",
+          "`verifySdJwtVcPresentation()` verifies the issuer's SD-JWT signature, the holder's `kb+jwt` signature, and the nonce and audience binding. After cryptographic verification, enforce your application policy separately: allowed issuer, expected credential type, required disclosed claims, freshness, and any domain-specific values.",
+        ],
+        codeBlocks: [
+          {
+            label: "Cryptographic and policy checks",
+            language: "typescript",
+            code: `import { verifySdJwtVcPresentation } from "@1shotapi/ows-provider";
+import {
+  CredentialClaimName,
+  PresentationUtils,
+} from "@1shotapi/ows-types";
+
+const issuerClaims = PresentationUtils.decodeIssuerClaims(
+  result.presentation,
+);
+const holderPublicKeyJwk =
+  PresentationUtils.extractHolderJwk(result.presentation) ??
+  issuerClaims.cnf?.jwk;
+
+if (!holderPublicKeyJwk) {
+  throw new Error("Presentation is missing the holder cnf.jwk");
+}
+
+const verification = await verifySdJwtVcPresentation({
+  presentation: result.presentation,
+  issuerPublicKeyJwk, // Resolve from a trusted issuer JWKS.
+  holderPublicKeyJwk,
+  nonce: expectedNonce,       // Retained by your verifier.
+  audience: expectedAudience, // The request's client_id.
+});
+
+if (!verification.valid || !verification.payload) {
+  throw new Error(verification.reasons.join("; "));
+}
+
+if (verification.payload.iss !== "https://issuer.example.com") {
+  throw new Error("Issuer is not allowed");
+}
+
+const requiredClaims = [
+  CredentialClaimName("ageOver18"),
+  CredentialClaimName("country"),
+];
+const missing = requiredClaims.filter(
+  (claim) => !(claim in verification.payload!),
+);
+if (missing.length > 0) {
+  throw new Error(\`Missing claims: \${missing.join(", ")}\`);
+}`,
+          },
+        ],
+        notes: [
+          "Never take the expected nonce, audience, issuer allow-list, or issuer verification key from the presentation itself. Those values are verifier policy and must come from trusted server-side state.",
+          "Extracting `cnf.jwk` before verification is safe only as input to the combined verification step. Do not trust that key or any decoded claim unless the issuer signature also verifies.",
+        ],
+      },
+      {
+        heading: "List and delete stored credentials",
+        paragraphs: [
+          "`list()` returns metadata summaries, not claim values, so a Host can show credential inventory without silently reading identity data. Filter by credential type or issuer when needed. `delete()` removes a credential by its wallet-local ID.",
+        ],
+        codeBlocks: [
+          {
+            label: "Credential inventory",
+            language: "typescript",
+            code: `import {
+  CredentialIssuer,
+  CredentialTypeName,
+} from "@1shotapi/ows-types";
+
+const credentials = await proxy.credentials.list({
+  type: CredentialTypeName("KycCredential"),
+  issuer: CredentialIssuer("https://issuer.example.com"),
+});
+
+for (const credential of credentials) {
+  console.info(
+    credential.credentialId,
+    credential.type,
+    credential.issuedAt,
+    credential.validUntil,
+  );
+}
+
+const credential = credentials[0];
+if (credential) {
+  // Ask for confirmation in your Host UI before deleting.
+  await proxy.credentials.delete({
+    credentialId: credential.credentialId,
+  });
+}`,
+          },
+        ],
+        notes: [
+          "The wallet's Credentials tab already lets users inspect their stored credentials. `features.disableCredentials` hides that tab for a focused embed, but Host credential RPC methods remain available.",
+        ],
+      },
+      {
+        heading: "Consent, trust, and failure handling",
+        paragraphs: [
+          "Issuance and presentation always require wallet consent. The offer modal names the issuer and offered credential; the presentation modal names the verifier, selected credential, and requested claims. The passkey ceremony then runs inside the isolated wallet layers.",
+        ],
+        bullets: [
+          "**User rejected (`4001`)** — the user declined issuance or disclosure. Return to a neutral application state and let the user choose whether to retry.",
+          "**Invalid params (`-32602`)** — an input failed wire validation, commonly because neither URI nor inline request was supplied.",
+          "**Method not found (`-32601`)** — the Branding Layer did not register credential support. This should not occur with the hosted 1Shot Wallet.",
+          "**Timeout (`-32603`)** — the ceremony exceeded the RPC timeout. Avoid aggressive retries because a user may still be interacting with passkey UI.",
+          "**Trust, status, or matching failure** — the issuer is not trusted, the credential is revoked or suspended, or no stored credential satisfies the request and `acceptedIssuers` policy.",
+        ],
+        notes: [
+          "Credential status, issuer trust, and cryptographic validity are distinct checks. Production verifiers should fail closed if any required check cannot be completed.",
+          "You can override consent copy with `setStyle` keys under `copy.credentialOffer` and `copy.credentialPresentation`; do not remove or obscure the user's disclosure decision.",
+        ],
+      },
+      {
+        heading: "Current protocol scope",
+        bullets: [
+          "**Credential format** — SD-JWT VC with selective disclosure and holder key binding.",
+          "**OID4VCI** — credential offer URI or inline offer, pre-authorized code grant, and JWT proof of possession.",
+          "**OID4VP** — request URI or inline test definition; DCQL subset or legacy presentation definition; `direct_post`, encrypted `direct_post.jwt`, and fragment response modes.",
+          "**Credential selection** — one credential per presentation with flat claim paths.",
+          "**Not yet supported** — OID4VCI Authorization Code + PKCE, multi-credential presentations, and end-to-end HTTP issuance or presentation for JWT VC, JSON-LD, or mdoc.",
+        ],
+      },
+      {
+        heading: "Test before production",
+        paragraphs: [
+          "Use the wallet playground's **Credentials** mode to run both halves of the flow against the hosted wallet: generate and accept an issuer offer, request a verifier presentation, inspect selective disclosure, and review the cryptographic and policy custody checks.",
+          "Credential outcomes also appear on `proxy.analytics` as `CredentialIssued`, `CredentialIssueFailed`, `CredentialIssueCancelled`, `CredentialPresented`, `CredentialPresentFailed`, and `CredentialPresentCancelled`.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground",
+            description:
+              "Exercise live OID4VCI issuance and OID4VP presentation flows.",
+            href: "/playground",
+          },
+          {
+            title: "Embedded Wallet analytics",
+            description:
+              "Subscribe to credential outcomes and the rest of the wallet event catalog.",
+            href: "/docs/embedded-wallet/analytics",
+          },
+          {
+            title: "Embedded Wallet customization",
+            description:
+              "Customize credential consent copy and wallet feature visibility.",
+            href: "/docs/embedded-wallet/customization",
           },
         ],
       },
