@@ -1267,66 +1267,6 @@ export function WalletConfigurator({
                 />
               </AccordionContent>
             </AccordionItem>
-
-            <AccordionItem value="backup">
-              <AccordionTrigger>Create backup</AccordionTrigger>
-              <AccordionContent className="flex flex-col gap-3">
-                <TextField
-                  id="backup-title"
-                  label="Title"
-                  value={form.backupTitle}
-                  onChange={(value) => patch("backupTitle", value)}
-                />
-                <BodyField
-                  id="backup-body"
-                  label="Body"
-                  value={form.backupBody}
-                  onChange={(value) => patch("backupBody", value)}
-                />
-                <TextField
-                  id="backup-continue"
-                  label="Continue"
-                  value={form.backupContinue}
-                  onChange={(value) => patch("backupContinue", value)}
-                />
-                <TextField
-                  id="backup-cancel"
-                  label="Cancel"
-                  value={form.backupCancel}
-                  onChange={(value) => patch("backupCancel", value)}
-                />
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="restore">
-              <AccordionTrigger>Restore backup</AccordionTrigger>
-              <AccordionContent className="flex flex-col gap-3">
-                <TextField
-                  id="restore-title"
-                  label="Title"
-                  value={form.restoreTitle}
-                  onChange={(value) => patch("restoreTitle", value)}
-                />
-                <BodyField
-                  id="restore-body"
-                  label="Body"
-                  value={form.restoreBody}
-                  onChange={(value) => patch("restoreBody", value)}
-                />
-                <TextField
-                  id="restore-label"
-                  label="Restore"
-                  value={form.restoreLabel}
-                  onChange={(value) => patch("restoreLabel", value)}
-                />
-                <TextField
-                  id="restore-cancel"
-                  label="Cancel"
-                  value={form.restoreCancel}
-                  onChange={(value) => patch("restoreCancel", value)}
-                />
-              </AccordionContent>
-            </AccordionItem>
           </Accordion>
         </TabsContent>
       </Tabs>
