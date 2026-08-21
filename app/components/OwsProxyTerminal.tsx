@@ -53,7 +53,7 @@ export function OwsProxyTerminal({
         aria-hidden
         className="absolute -inset-3 rounded-[2rem] bg-cyan-400/10 blur-2xl"
       />
-      <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 shadow-2xl shadow-cyan-950/20">
+      <div className="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-slate-950 shadow-2xl shadow-cyan-950/20">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-red-400/80" />

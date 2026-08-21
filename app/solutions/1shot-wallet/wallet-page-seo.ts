@@ -97,3 +97,7 @@ export const WALLET_USE_CASES = [
     body: "Verify customers once and reuse portable credentials across products, markets, and providers.",
   },
 ] as const;
+
+export const WALLET_CTA_HEADING = "Stop renting your user layer.";
+export const WALLET_CTA_SUBCOPY =
+  "The first and only permissionless embedded wallet. Never worry about hitting your user limit again.";

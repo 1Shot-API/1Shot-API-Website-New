@@ -101,32 +101,29 @@ export const HOME_PLATFORM_STATS = [
 ] as const;
 
 export const HOME_USE_CASES_EYEBROW = "Multiple Verticals";
-export const HOME_USE_CASES_HEADING =
-  "Embedded wallets for products that move money";
+export const HOME_USE_CASES_HEADING_BEFORE = "One integrated solution for";
+export const HOME_USE_CASES_HEADING_ACCENT = "products that move money";
+export const HOME_USE_CASES_HEADING = `${HOME_USE_CASES_HEADING_BEFORE} ${HOME_USE_CASES_HEADING_ACCENT}.`;
 export const HOME_USE_CASES = [
   {
     title: "Fintechs and neobanks",
     href: "/solutions/1shot-wallet",
     body: "Add a self-custodial stablecoin account to an existing financial experience.",
-    flow: "Sign up → Wallet → Stablecoin balance",
   },
   {
     title: "Payments and payouts",
     href: "/solutions/1shot-wallet",
     body: "Let users receive, hold, and move stablecoins with gas handled in the background.",
-    flow: "Receive → Hold → Send",
   },
   {
     title: "Marketplaces",
     href: "/solutions/1shot-wallet",
     body: "Give buyers and sellers an embedded balance and a simpler way to transact.",
-    flow: "Buyer → Embedded balance → Seller",
   },
   {
     title: "Wallets and exchanges",
     href: "/solutions/gas-relayer",
     body: "Add stablecoin gas payment and scalable transaction execution to the wallet experience.",
-    flow: "Stablecoin → Gas abstraction → Network",
   },
 ] as const;
 
@@ -298,8 +295,7 @@ export function buildHomepageMarkdown(): string {
   ).join("\n");
 
   const useCases = HOME_USE_CASES.map(
-    (card) =>
-      `- **[${card.title}](${absoluteUrl(card.href)})** — ${card.body} Flow: ${card.flow}.`,
+    (card) => `- **[${card.title}](${absoluteUrl(card.href)})** — ${card.body}`,
   ).join("\n");
 
   const devPathLinks = [

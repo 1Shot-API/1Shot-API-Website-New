@@ -1,4 +1,6 @@
 import {
+  WALLET_CTA_HEADING,
+  WALLET_CTA_SUBCOPY,
   WALLET_DESCRIPTION,
   WALLET_FAQ,
   WALLET_TITLE,
@@ -84,6 +86,18 @@ Pay gas in the stablecoins users already hold.
 - Transactions can be paid in popular stablecoins (USDC, USDT, USDG, mUSD)
 - Sponsor transactions for your users or let them pay from their own stablecoin holdings
 
+### Observability
+
+Observability with the tools you already use.
+
+The wallet reports every step users take back to your app, so wallet activity lands in the analytics tools your team already trusts. No separate vendor dashboard to learn, and no waiting on us for reporting.
+
+- See where users succeed, cancel, or hit errors — account setup, approvals, and payments
+- Works with Google Analytics, Segment, PostHog, or your own reporting
+- Stay on top of the most important interactions users make with their wallet to inform product decisions.
+
+See [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics) for the full integration guide.
+
 ## Architecture
 
 Hosted 1Shot Wallet is an Open Wallet Standard (OWS) three-layer stack:
@@ -139,12 +153,13 @@ See also: [What are embedded wallets?](${blogExplainer}) and [embedded wallet al
 
 ${faqBlock}
 
-## Ship a wallet your users — and your security team — can trust
+## ${WALLET_CTA_HEADING}
 
-- [Install the skill](https://github.com/1Shot-API/skills) — \`npx skills add 1Shot-API/skills/1shot-wallet\`
+${WALLET_CTA_SUBCOPY}
+
 - [Read the quickstart](${quickstart})
-- [End-to-end tutorial: passkey wallet with gas sponsorship](${tutorial})
-- [Open the wallet playground](${playground})
+- [What are embedded wallets?](${blogExplainer})
+- Install the skill: \`npx skills add 1Shot-API/skills/1shot-wallet\`
 
 ## Discover
 

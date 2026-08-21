@@ -16,6 +16,7 @@
     "lint": "vinext lint",
     "check:doc-meta": "node --experimental-strip-types scripts/check-doc-meta.ts",
     "check:home-markdown": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types scripts/check-home-markdown.ts",
+    "check:wallet-analytics": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types scripts/check-wallet-analytics.ts",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {

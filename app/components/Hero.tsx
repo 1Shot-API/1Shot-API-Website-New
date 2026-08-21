@@ -60,6 +60,7 @@ export function Hero() {
           <div className="hero-product-bleed relative min-w-0">
             <WalletHeroStage>
               <EmbeddedWalletHero
+                analyticsSurface="homepage"
                 tagline="The ultimate embedded wallet."
                 radius="2rem"
               />
