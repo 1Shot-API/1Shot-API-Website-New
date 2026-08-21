@@ -567,6 +567,14 @@ function ArchitecturePanel() {
               </code>
               .
             </p>
+            <p className="mt-4">
+              <Link
+                href="/docs/embedded-wallet/architecture"
+                className="text-sm font-semibold text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+              >
+                Learn more →
+              </Link>
+            </p>
           </div>
           <div className="flex flex-col gap-4 md:flex-row md:items-stretch">
             {layers.flatMap((layer, i) => {
