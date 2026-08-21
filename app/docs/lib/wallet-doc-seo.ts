@@ -14,6 +14,7 @@ export const WALLET_DOC_PATHS = [
   "/docs/embedded-wallet/architecture",
   "/docs/embedded-wallet/customization",
   "/docs/embedded-wallet/analytics",
+  "/docs/embedded-wallet/verifiable-credentials",
   "/docs/quickstarts/1shot-wallet",
 ] as const;
 
