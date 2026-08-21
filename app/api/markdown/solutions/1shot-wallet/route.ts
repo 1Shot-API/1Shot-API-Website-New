@@ -72,6 +72,8 @@ Issue OpenID-compliant credentials to the wallet.
 - Issue credentials to a user’s wallet, OpenID compliant
 - Progressive disclosure — users only reveal what’s necessary
 
+See [Embedded Wallet: Verifiable Credentials](/docs/embedded-wallet/verifiable-credentials) for the full integration guide.
+
 ### Agent Ready
 
 Outcome-scoped permissions for agents.
