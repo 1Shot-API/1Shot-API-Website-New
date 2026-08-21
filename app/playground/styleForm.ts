@@ -174,18 +174,6 @@ export interface IStyleFormState {
   passkeyPromptDecryptTitle: string;
   passkeyPromptRelayerTitle: string;
   passkeyPromptBackupTitle: string;
-
-  // Text — Create backup
-  backupTitle: string;
-  backupBody: string;
-  backupContinue: string;
-  backupCancel: string;
-
-  // Text — Restore backup
-  restoreTitle: string;
-  restoreBody: string;
-  restoreLabel: string;
-  restoreCancel: string;
 }
 
 /** Catalog options for the Allowed chains configurator (matches HardcodedChainRepository). */
@@ -343,14 +331,6 @@ export const ACME_PRESET: IStyleFormState = {
   passkeyPromptDecryptTitle: "Decrypt with passkey",
   passkeyPromptRelayerTitle: "Authenticate with passkey",
   passkeyPromptBackupTitle: "Confirm backup",
-  backupTitle: "Create a backup",
-  backupBody: "Encrypt a recovery blob with a passphrase.",
-  backupContinue: "Continue",
-  backupCancel: "Cancel",
-  restoreTitle: "Restore wallet",
-  restoreBody: "Paste a backup and enter your passphrase.",
-  restoreLabel: "Restore",
-  restoreCancel: "Cancel",
 };
 
 export const OCEAN_PRESET: IStyleFormState = {
@@ -380,8 +360,6 @@ export const OCEAN_PRESET: IStyleFormState = {
   balTabLabel: "Balances",
   receiveTitle: "Receive to Ocean",
   receiveBody: "Scan or copy your {chainLabel} Ocean address.",
-  backupTitle: "Backup Ocean keys",
-  restoreTitle: "Restore Ocean wallet",
 };
 
 export const DEFAULTS_PRESET: IStyleFormState = {
@@ -490,10 +468,6 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   passkeyPromptDecryptTitle: "Decrypt with passkey",
   passkeyPromptRelayerTitle: "Authenticate with passkey",
   passkeyPromptBackupTitle: "Confirm backup",
-  backupTitle: "Create backup",
-  backupBody: "",
-  restoreTitle: "Restore backup",
-  restoreBody: "",
 };
 
 function put(
@@ -729,22 +703,6 @@ export function buildConfigurePayload(
   put(balances, "receiveCloseLabel", form.receiveCloseLabel);
   put(balances, "sendLabel", form.sendLabel);
   if (Object.keys(balances).length > 0) copy.balances = balances;
-
-  const createBackup: Record<string, string> = {};
-  put(createBackup, "title", form.backupTitle);
-  put(createBackup, "body", form.backupBody);
-  put(createBackup, "continueLabel", form.backupContinue);
-  put(createBackup, "cancelLabel", form.backupCancel);
-  if (Object.keys(createBackup).length > 0) copy.createBackup = createBackup;
-
-  const restoreBackup: Record<string, string> = {};
-  put(restoreBackup, "title", form.restoreTitle);
-  put(restoreBackup, "body", form.restoreBody);
-  put(restoreBackup, "restoreLabel", form.restoreLabel);
-  put(restoreBackup, "cancelLabel", form.restoreCancel);
-  if (Object.keys(restoreBackup).length > 0) {
-    copy.restoreBackup = restoreBackup;
-  }
 
   const payload: Record<string, unknown> = { dark: form.dark };
   if (Object.keys(theme).length > 0) payload.theme = theme;
@@ -1195,29 +1153,6 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (sendLabel !== undefined) next.sendLabel = sendLabel;
     }
 
-    const createBackup = asRecord(copy.createBackup);
-    if (createBackup) {
-      const title = pickString(createBackup, "title");
-      if (title !== undefined) next.backupTitle = title;
-      const body = pickString(createBackup, "body");
-      if (body !== undefined) next.backupBody = body;
-      const continueLabel = pickString(createBackup, "continueLabel");
-      if (continueLabel !== undefined) next.backupContinue = continueLabel;
-      const cancelLabel = pickString(createBackup, "cancelLabel");
-      if (cancelLabel !== undefined) next.backupCancel = cancelLabel;
-    }
-
-    const restoreBackup = asRecord(copy.restoreBackup);
-    if (restoreBackup) {
-      const title = pickString(restoreBackup, "title");
-      if (title !== undefined) next.restoreTitle = title;
-      const body = pickString(restoreBackup, "body");
-      if (body !== undefined) next.restoreBody = body;
-      const restoreLabel = pickString(restoreBackup, "restoreLabel");
-      if (restoreLabel !== undefined) next.restoreLabel = restoreLabel;
-      const cancelLabel = pickString(restoreBackup, "cancelLabel");
-      if (cancelLabel !== undefined) next.restoreCancel = cancelLabel;
-    }
   }
 
   return next;
