@@ -29,6 +29,12 @@ export interface IStyleFormState {
   disableCredentials: boolean;
   /** Pass as `features.disableDelegations`. */
   disableDelegations: boolean;
+  /**
+   * Status webhook URL for the 1Shot Relayer (`destinationUrl` on configure).
+   * Empty ⇒ clear when applying.
+   * @see https://1shotapi.com/docs/relayer/get-started/overview
+   */
+  destinationUrl: string;
 
   // Text — Connect
   connectTitle: string;
@@ -224,6 +230,7 @@ export const ACME_PRESET: IStyleFormState = {
   hideCloseBox: false,
   disableCredentials: false,
   disableDelegations: false,
+  destinationUrl: "",
   connectTitle: "Connect to Acme",
   connectBody: "Acme is requesting your wallet address.",
   connectContinue: "Allow",
@@ -349,7 +356,7 @@ export const ACME_PRESET: IStyleFormState = {
 export const OCEAN_PRESET: IStyleFormState = {
   ...ACME_PRESET,
   productName: "Ocean Wallet",
-  tagline: "Host setStyle preset",
+  tagline: "Host configure preset",
   primary: "#0e7490",
   primaryForeground: "#ffffff",
   background: "#f0f9ff",
@@ -498,8 +505,8 @@ function put(
   if (trimmed) target[key] = trimmed;
 }
 
-/** Build a `setStyle` RPC payload from the flat form (omit empty theme/copy keys). */
-export function buildSetStylePayload(
+/** Build a `configure` RPC payload from the flat form (omit empty theme/copy keys). */
+export function buildConfigurePayload(
   form: IStyleFormState,
 ): Record<string, unknown> {
   const theme: Record<string, string> = {};
@@ -748,12 +755,15 @@ export function buildSetStylePayload(
     disableDelegations: form.disableDelegations,
     allowedChains: [...form.allowedChainIds],
   };
+  const destinationUrl = form.destinationUrl.trim();
+  // Always send so Apply can clear a previously configured URL.
+  payload.destinationUrl = destinationUrl.length > 0 ? destinationUrl : null;
   return payload;
 }
 
-/** Pretty-printed JSON for copying `setStyle` options from the playground. */
-export function formatSetStyleExportJson(form: IStyleFormState): string {
-  return JSON.stringify(buildSetStylePayload(form), null, 2);
+/** Pretty-printed JSON for copying `configure` options from the playground. */
+export function formatConfigureExportJson(form: IStyleFormState): string {
+  return JSON.stringify(buildConfigurePayload(form), null, 2);
 }
 
 function pickString(
@@ -776,8 +786,8 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
 
 const HEX_CHAIN_ID = /^0x[0-9a-fA-F]+$/;
 
-/** Parse pasted `setStyle` JSON into flat playground form state (DEFAULTS base). */
-export function parseSetStyleImportJson(json: string): IStyleFormState {
+/** Parse pasted `configure` JSON into flat playground form state (DEFAULTS base). */
+export function parseConfigureImportJson(json: string): IStyleFormState {
   let parsed: unknown;
   try {
     parsed = JSON.parse(json);
@@ -811,6 +821,12 @@ export function parseSetStyleImportJson(json: string): IStyleFormState {
         (id): id is string => typeof id === "string" && HEX_CHAIN_ID.test(id),
       );
     }
+  }
+
+  if (typeof payload.destinationUrl === "string") {
+    next.destinationUrl = payload.destinationUrl;
+  } else if (payload.destinationUrl === null) {
+    next.destinationUrl = "";
   }
 
   const theme = asRecord(payload.theme);

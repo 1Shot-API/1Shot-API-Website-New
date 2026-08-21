@@ -480,7 +480,7 @@ function ArchitecturePanel() {
     {
       name: "Host",
       detail: "Your dapp",
-      body: "Embeds Branding with OWSProxy. EIP-1193, credentials RPC, and setStyle. Never embeds Signing.",
+      body: "Embeds Branding with OWSProxy. EIP-1193, credentials RPC, and configure. Never embeds Signing.",
     },
     {
       name: "Branding",
@@ -502,7 +502,7 @@ function ArchitecturePanel() {
     },
     {
       kicker: "02",
-      title: "Theme with setStyle",
+      title: "Theme with configure",
       body: "Optional product name, colors, and copy merge into the Branding Layer before you show the flyout.",
     },
     {
@@ -815,7 +815,7 @@ function OwsTrustBoundaryDiagram() {
     { icon: "draw", label: "signDigest" },
   ];
   const brandingItems = [
-    { icon: "palette", label: "Consent & setStyle UI" },
+    { icon: "palette", label: "Consent & configure UI" },
     { icon: "badge", label: "Address / credential cache" },
     { icon: "encrypted", label: "Account Recovery Flows" },
   ];

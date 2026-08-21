@@ -203,7 +203,7 @@ export const HOME_OWS_PROXY_LINES: HomeOwsProxyLine[] = [
   { text: ");", tone: "dim" },
   { text: "" },
   { text: "// Optional theming", tone: "comment" },
-  { text: 'await proxy.rpc("setStyle", {', tone: "keyword" },
+  { text: 'await proxy.rpc("configure", {', tone: "keyword" },
   { text: '  copy: { productName: "Acme Wallet" },', tone: "dim" },
   { text: '  theme: { primary: "#239aaa" },', tone: "dim" },
   { text: "});", tone: "dim" },

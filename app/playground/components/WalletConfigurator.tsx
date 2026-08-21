@@ -26,9 +26,9 @@ import {
   CATALOG_CHAIN_OPTIONS,
   DEFAULTS_PRESET,
   OCEAN_PRESET,
-  buildSetStylePayload,
-  formatSetStyleExportJson,
-  parseSetStyleImportJson,
+  buildConfigurePayload,
+  formatConfigureExportJson,
+  parseConfigureImportJson,
   type IStyleFormState,
 } from "../styleForm";
 import { cn } from "../lib/utils";
@@ -107,7 +107,7 @@ export interface IWalletConfiguratorProps {
 }
 
 /**
- * Host-side style playground for `proxy.rpc("setStyle", …)`.
+ * Host-side style playground for `proxy.rpc("configure", …)`.
  * Tabs: Basic (identity), Style (theme colors), Text (modal copy).
  */
 export function WalletConfigurator({
@@ -165,7 +165,7 @@ export function WalletConfigurator({
     setIsError(false);
     setStatus("Applying…");
     try {
-      await onApply(buildSetStylePayload(payloadForm));
+      await onApply(buildConfigurePayload(payloadForm));
       if (generation !== applyGenerationRef.current) {
         return;
       }
@@ -175,7 +175,7 @@ export function WalletConfigurator({
         return;
       }
       setIsError(true);
-      setStatus(error instanceof Error ? error.message : "setStyle failed");
+      setStatus(error instanceof Error ? error.message : "configure failed");
     } finally {
       if (generation === applyGenerationRef.current) {
         setBusy(false);
@@ -251,7 +251,7 @@ export function WalletConfigurator({
     void applyNow(preset);
   };
 
-  const exportJson = formatSetStyleExportJson(form);
+  const exportJson = formatConfigureExportJson(form);
 
   const copyExportJson = async () => {
     try {
@@ -277,7 +277,7 @@ export function WalletConfigurator({
 
   const applyImport = () => {
     try {
-      const imported = parseSetStyleImportJson(importText);
+      const imported = parseConfigureImportJson(importText);
       if (discreteApplyTimerRef.current !== undefined) {
         window.clearTimeout(discreteApplyTimerRef.current);
         discreteApplyTimerRef.current = undefined;
@@ -324,6 +324,25 @@ export function WalletConfigurator({
             value={form.tagline}
             onChange={(value) => patch("tagline", value)}
           />
+          <TextField
+            id="style-destination-url"
+            label="Status webhook URL"
+            value={form.destinationUrl}
+            mono
+            onChange={(value) => patch("destinationUrl", value)}
+          />
+          <p className="-mt-2 text-muted-foreground text-xs">
+            URL to receive transaction status update webhooks from the{" "}
+            <a
+              href="https://1shotapi.com/docs/relayer/get-started/overview"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2"
+            >
+              1Shot Relayer
+            </a>
+            . Leave empty to clear.
+          </p>
           <fieldset className="grid gap-3 rounded-lg border p-3">
             <legend className="px-1 text-sm font-medium">Features</legend>
             <div className="flex items-center justify-between gap-3">
@@ -390,7 +409,7 @@ export function WalletConfigurator({
                 Leave all unchecked to allow every catalog network. Checking any
                 restricts the wallet Network dropdown via{" "}
                 <code className="text-[0.7rem]">
-                  setStyle.features.allowedChains
+                  configure.features.allowedChains
                 </code>
                 .
               </p>
@@ -1371,13 +1390,13 @@ export function WalletConfigurator({
         <DialogContent className="max-w-2xl border-slate-200 bg-white text-slate-900">
           <DialogHeader>
             <DialogTitle className="text-slate-900">
-              Import setStyle options
+              Import configure options
             </DialogTitle>
             <DialogDescription className="text-slate-600">
               Paste JSON exported from this playground or from your Host
               app&apos;s{" "}
               <code className="rounded bg-slate-100 px-1 py-0.5 text-[0.8rem] text-slate-800">
-                setStyle
+                configure
               </code>{" "}
               call. Keys omitted from the JSON fall back to wallet defaults.
             </DialogDescription>
@@ -1442,12 +1461,12 @@ export function WalletConfigurator({
         <DialogContent className="max-w-2xl border-slate-200 bg-white text-slate-900">
           <DialogHeader>
             <DialogTitle className="text-slate-900">
-              Export setStyle options
+              Export configure options
             </DialogTitle>
             <DialogDescription className="text-slate-600">
               Paste into your Host app&apos;s{" "}
               <code className="rounded bg-slate-100 px-1 py-0.5 text-[0.8rem] text-slate-800">
-                setStyle
+                configure
               </code>{" "}
               options.
             </DialogDescription>

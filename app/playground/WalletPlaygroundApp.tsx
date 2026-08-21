@@ -139,7 +139,7 @@ const MAX_ANALYTICS_EVENTS = 50;
 export function WalletPlaygroundApp() {
   const flyoutContainerRef = useRef<HTMLDivElement | null>(null);
   const proxyRef = useRef<OWSProxy | null>(null);
-  /** Last setStyle payload from Design mode — re-applied after Test recreate. */
+  /** Last configure payload from Design mode — re-applied after Test recreate. */
   const lastStyleRef = useRef<Record<string, unknown> | null>(null);
   const grantSeqRef = useRef(0);
   const [previewMount, setPreviewMount] = useState<HTMLDivElement | null>(null);
@@ -314,7 +314,7 @@ export function WalletPlaygroundApp() {
         });
 
         if (lastStyleRef.current) {
-          await proxy.rpc("setStyle", lastStyleRef.current);
+          await proxy.rpc("configure", lastStyleRef.current);
         }
 
         if (cancelled) {
@@ -933,7 +933,7 @@ export function WalletPlaygroundApp() {
       if (!proxy) {
         throw new Error("Wallet not connected");
       }
-      await proxy.rpc("setStyle", options);
+      await proxy.rpc("configure", options);
     },
     [],
   );

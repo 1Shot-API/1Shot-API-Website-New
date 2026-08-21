@@ -24,7 +24,7 @@ const FALLBACK_SKILLS: FallbackSkill[] = [
     slug: "1shot-wallet",
     name: "1shot-wallet",
     description:
-      "Integrate the 1Shot embedded wallet (OWS Host Layer) with @1shotapi/ows-provider — OWSProxy, EIP-1193, credentials, and setStyle theming.",
+      "Integrate the 1Shot embedded wallet (OWS Host Layer) with @1shotapi/ows-provider — OWSProxy, EIP-1193, credentials, and configure theming.",
   },
   {
     slug: "1shot-api",

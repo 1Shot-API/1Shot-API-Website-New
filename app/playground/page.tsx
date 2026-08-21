@@ -12,7 +12,7 @@ import { WalletPlaygroundApp } from "./WalletPlaygroundApp";
 const PATH = "/playground";
 const TITLE = "1Shot API | Wallet Host Playground";
 const DESCRIPTION =
-  "Interactive host layer for testing setStyle and EIP-1193 against the 1Shot Wallet branding iframe.";
+  "Interactive host layer for testing configure and EIP-1193 against the 1Shot Wallet branding iframe.";
 
 export const metadata: Metadata = {
   title: TITLE,

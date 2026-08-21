@@ -814,7 +814,7 @@ export default async function DocsPage({ params }: RouteParams) {
                     For best results, install and use the{" "}
                     <code>1shot-wallet</code> skill before implementing this
                     quickstart. It includes proven defaults for OWSProxy setup,
-                    setStyle theming, EIP-1193 integration, and the Host →
+                    configure theming, EIP-1193 integration, and the Host →
                     Branding → Signing architecture.
                   </p>
                   <CopyCommandRow
@@ -1273,7 +1273,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         </h3>
                         <ul className="list-disc pl-5 space-y-1 text-sm marker:text-[#239aaa]">
                           <li>Embed wallet.1shotapi.com via OWSProxy</li>
-                          <li>setStyle theming and copy overrides</li>
+                          <li>configure theming and copy overrides</li>
                           <li>EIP-1193 accounts, signing, and chain methods</li>
                           <li>
                             Credentials RPC and Host → Branding → Signing rules
@@ -1372,7 +1372,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       {[
                         "Use the public-relayer skill to implement a TypeScript client that discovers capabilities, quotes fees, submits relayer_send7710Transaction (single-chain + multichain), and tracks status via webhooks or relayer_getStatus polling.",
                         "Use the 1shot-api skill to implement server wallet creation plus execution endpoint in TypeScript. Return: Plan, Code, Config, Validation, Risks.",
-                        "Use the 1shot-wallet skill to embed wallet.1shotapi.com in my app with OWSProxy, setStyle theming, and eth_requestAccounts.",
+                        "Use the 1shot-wallet skill to embed wallet.1shotapi.com in my app with OWSProxy, configure theming, and eth_requestAccounts.",
                         "Apply 1shot-wallet first, then 1shot-api. Keep each phase in separate commits and include integration test checkpoints.",
                       ].map((template) => (
                         <div
@@ -1837,7 +1837,7 @@ const container = document.getElementById("wallet-container")!;
 const proxy = await OWSProxy.create(container, WALLET_URL);
 
 // Optional: theme / copy before showing the flyout
-await proxy.rpc("setStyle", {
+await proxy.rpc("configure", {
   copy: { productName: "Acme Wallet", tagline: "Powered by 1Shot" },
   theme: { primary: "oklch(0.45 0.18 250)" },
 });
@@ -1859,7 +1859,7 @@ const signature = await walletClient.signMessage({
                     <p>
                       For the full Host API surface —{" "}
                       <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
-                        setStyle
+                        configure
                       </code>
                       , credentials,{" "}
                       <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
@@ -1969,13 +1969,13 @@ await proxy.rpc("unfocusWallet");`}
                     <p>
                       Brand the embedded wallet from your Host with{" "}
                       <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
-                        proxy.rpc(&quot;setStyle&quot;, options)
+                        proxy.rpc(&quot;configure&quot;, options)
                       </code>{" "}
                       — theme colors, product name and tagline, consent modal
                       copy, feature flags, and dark mode. Options are partially
                       merged, so you can call{" "}
                       <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
-                        setStyle
+                        configure
                       </code>{" "}
                       again when your app theme changes.
                     </p>
