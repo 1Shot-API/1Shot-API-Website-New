@@ -166,6 +166,7 @@ function FeaturesPanel() {
       | "observability"
       | "card";
     docHref?: string;
+    docLabel?: string;
   }[] = [
     {
       eyebrow: "Permissionless Integration",
@@ -193,6 +194,8 @@ function FeaturesPanel() {
       reverse: true,
       bg: "bg-slate-50",
       accent: "credentials",
+      docHref: "/docs/embedded-wallet/verifiable-credentials",
+      docLabel: "Embedded Wallet: Verifiable Credentials →",
     },
     {
       eyebrow: "Agent Ready",
@@ -232,6 +235,7 @@ function FeaturesPanel() {
       bg: "bg-white",
       accent: "observability",
       docHref: "/docs/embedded-wallet/analytics",
+      docLabel: "Embedded Wallet: Analytics →",
     },
   ];
 
@@ -266,7 +270,7 @@ function FeaturesPanel() {
                     href={f.docHref}
                     className="text-sm font-semibold text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
                   >
-                    Embedded Wallet: Analytics →
+                    {f.docLabel ?? "Read the docs →"}
                   </Link>
                 </p>
               ) : null}

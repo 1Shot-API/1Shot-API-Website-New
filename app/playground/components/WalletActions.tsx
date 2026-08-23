@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import type { EIP1193Provider } from "@1shotapi/ows-provider";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 import { WalletIcon } from "lucide-react";
 import { isAddress } from "viem";
 import { Button } from "./ui/button";
@@ -14,6 +15,11 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Textarea } from "./ui/textarea";
 import type { SignMode } from "../constants/signDemo";
+
+const SwapsPanel = lazy(async () => {
+  const mod = await import("./SwapsPanel");
+  return { default: mod.SwapsPanel };
+});
 
 export const HOST_CHAINS = [
   {
@@ -84,7 +90,7 @@ export const DEMO_EXECUTION_DELEGATEE =
   "0x1111111111111111111111111111111111111111" as const;
 
 export type UsdcMode = "balance" | "send";
-export type TestTaskTab = "signing" | "transfers" | "delegations";
+export type TestTaskTab = "signing" | "transfers" | "delegations" | "swaps";
 export type { SignMode } from "../constants/signDemo";
 
 export function hostChainMeta(chainId: string) {
@@ -136,6 +142,7 @@ export interface IWalletActionsProps {
   onCancelDelegation: (id: string) => void;
   onGetSupportedPermissions: () => void;
   onGetGrantedPermissions: () => void;
+  getEthereumProvider: () => EIP1193Provider | null;
 }
 
 function SectionLabel({
@@ -274,6 +281,7 @@ export function WalletActions({
   onCancelDelegation,
   onGetSupportedPermissions,
   onGetGrantedPermissions,
+  getEthereumProvider,
 }: IWalletActionsProps) {
   const [taskTab, setTaskTab] = useState<TestTaskTab>("signing");
   const tokenSymbol = hostChainMeta(chainId)?.tokenSymbol ?? "USDC";
@@ -441,7 +449,8 @@ export function WalletActions({
           if (
             value === "signing" ||
             value === "transfers" ||
-            value === "delegations"
+            value === "delegations" ||
+            value === "swaps"
           ) {
             setTaskTab(value);
           }
@@ -450,15 +459,16 @@ export function WalletActions({
       >
         <TabsList className="w-full">
           <TabsTrigger value="signing" className="flex-1 text-xs sm:text-sm">
-            <span className="sm:hidden">Signing</span>
-            <span className="hidden sm:inline">Message Signing</span>
+            Signing
           </TabsTrigger>
           <TabsTrigger value="transfers" className="flex-1 text-xs sm:text-sm">
-            <span className="sm:hidden">Transfers</span>
-            <span className="hidden sm:inline">Token Transfers</span>
+            Transfers
           </TabsTrigger>
           <TabsTrigger value="delegations" className="flex-1 text-xs sm:text-sm">
             Delegations
+          </TabsTrigger>
+          <TabsTrigger value="swaps" className="flex-1 text-xs sm:text-sm">
+            Swaps
           </TabsTrigger>
         </TabsList>
 
@@ -717,6 +727,28 @@ export function WalletActions({
             statusIsError={statusIsError}
             outputText={null}
           />
+        </TabsContent>
+
+        <TabsContent
+          value="swaps"
+          className="flex flex-col gap-4 [overflow-anchor:none]"
+        >
+          {taskTab === "swaps" ? (
+            <Suspense
+              fallback={
+                <p className="text-muted-foreground text-sm">
+                  Loading swaps…
+                </p>
+              }
+            >
+              <SwapsPanel
+                ready={ready}
+                account={account}
+                chainId={chainId}
+                getEthereumProvider={getEthereumProvider}
+              />
+            </Suspense>
+          ) : null}
         </TabsContent>
       </Tabs>
     </section>
