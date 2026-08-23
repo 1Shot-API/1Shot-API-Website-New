@@ -7,7 +7,7 @@ Guidance for AI agents working on the **1Shot API marketing site**. Primary goal
 - **Framework:** [vinext](https://github.com/hi-ogawa/vinext) (Vite-powered Next.js App Router) on **Cloudflare Workers**
 - **UI:** React 19, Tailwind CSS v4 (`app/globals.css` `@theme`)
 - **Language:** TypeScript (ESM, Node ≥ 22)
-- **Deploy:** GitHub Actions → `vinext deploy` (see `.github/workflows/deploy.yml`)
+- **Deploy:** GitHub Actions → `@vinext/cloudflare deploy` (see `.github/workflows/deploy.yml`)
 
 ## Commands
 

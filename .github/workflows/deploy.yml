@@ -49,8 +49,8 @@ jobs:
 
       - name: Deploy (production)
         if: ${{ github.event.inputs.environment != 'preview' }}
-        run: npx vinext deploy --skip-build
+        run: npx @vinext/cloudflare deploy --skip-build
 
       - name: Deploy (preview)
         if: ${{ github.event.inputs.environment == 'preview' }}
-        run: npx vinext deploy --skip-build --preview
+        run: npx @vinext/cloudflare deploy --skip-build --preview
