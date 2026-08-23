@@ -43,9 +43,9 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "latest",
     "@tailwindcss/vite": "^4.0.0",
-    "@vinext/cloudflare": "latest",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@vinext/cloudflare": "latest",
     "@vitejs/plugin-rsc": "latest",
     "react-server-dom-webpack": "^19.2.8",
     "tailwindcss": "^4.0.0",
@@ -70,5 +70,8 @@
     "@cacheable/net": "2.1.0",
     "cache-manager": "7.2.9",
     "ecto": "5.0.0"
+  },
+  "optionalDependencies": {
+    "tree-sitter": "0.21.1"
   }
 }
