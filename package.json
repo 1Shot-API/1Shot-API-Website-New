@@ -11,8 +11,8 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "start": "vinext start",
-    "deploy": "vinext deploy",
-    "preview": "vinext deploy --preview",
+    "deploy": "@vinext/cloudflare deploy",
+    "preview": "@vinext/cloudflare deploy --preview",
     "lint": "vinext lint",
     "check:doc-meta": "node --experimental-strip-types scripts/check-doc-meta.ts",
     "check:home-markdown": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types scripts/check-home-markdown.ts",
@@ -43,6 +43,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "latest",
     "@tailwindcss/vite": "^4.0.0",
+    "@vinext/cloudflare": "latest",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-rsc": "latest",
