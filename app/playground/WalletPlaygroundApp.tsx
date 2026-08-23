@@ -449,16 +449,25 @@ export function WalletPlaygroundApp() {
     }
   }, [reportStatus]);
 
-  // Reconcile host connect state when the wallet UI closes or while it is open
-  // (change account clears eth_accounts grant without always emitting events).
+  // Sync connect state on ready. While the wallet panel is open, avoid polling
+  // eth_accounts — each OWS RPC focuses the wallet iframe and steals focus from
+  // host inputs (e.g. the Swaps tab). Reconcile once when the panel closes
+  // (account may change without accountsChanged).
+  const walletVisibleRef = useRef(walletVisible);
   useEffect(() => {
     if (!ready) return;
     void refreshConnectedAccount();
-    if (!walletVisible) return;
-    const id = window.setInterval(() => {
+  }, [ready, refreshConnectedAccount]);
+
+  useEffect(() => {
+    const wasVisible = walletVisibleRef.current;
+    walletVisibleRef.current = walletVisible;
+    if (!ready || wasVisible === walletVisible) {
+      return;
+    }
+    if (wasVisible && !walletVisible) {
       void refreshConnectedAccount();
-    }, 1000);
-    return () => window.clearInterval(id);
+    }
   }, [ready, walletVisible, refreshConnectedAccount]);
 
   const resolveAccount = async (
@@ -530,6 +539,11 @@ export function WalletPlaygroundApp() {
       }
     })();
   };
+
+  const getEthereumProvider = useCallback(
+    () => proxyRef.current?.ethereum ?? null,
+    [],
+  );
 
   const handleChainChange = (next: string) => {
     const proxy = proxyRef.current;
@@ -1227,6 +1241,7 @@ export function WalletPlaygroundApp() {
     onCancelDelegation: handleCancelDelegation,
     onGetSupportedPermissions: handleGetSupportedPermissions,
     onGetGrantedPermissions: handleGetGrantedPermissions,
+    getEthereumProvider,
   };
 
   return (
