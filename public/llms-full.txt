@@ -42,6 +42,9 @@ Primary themes:
 - https://www.1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://www.1shotapi.com/blog/circle-alliance-partner
+  - Announcement: 1Shot API joins the Circle Alliance Partner network, building on Circle Developer Grant Program Cohort 2 selection.
+
 - https://www.1shotapi.com/blog/introducing-agent-governance-discovery
   - Announcement of Agent Governance Discovery (AGD): machine-readable governance metadata at /.well-known/api-governance and HTTP Link relations for APIs, relayers, and MCP servers.
 

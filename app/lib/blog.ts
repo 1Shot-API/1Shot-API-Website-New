@@ -31,6 +31,15 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
+    slug: "circle-alliance-partner",
+    title: "1Shot API Joins the Circle Alliance Partner Network",
+    description:
+      "1Shot API is now a Circle Alliance Partner, building on our selection as a Circle Developer Grant Program recipient in Cohort 2.",
+    date: "2026-08-24",
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
+  {
     slug: WHO_CONTROLS_EMBEDDED_WALLET_SLUG,
     title: SEO_HEADLINE,
     description: SEO_DESCRIPTION,

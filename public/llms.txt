@@ -11,6 +11,7 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 
 - Home: https://www.1shotapi.com/
 - Blog index: https://www.1shotapi.com/blog
+- Circle Alliance Partner announcement: https://www.1shotapi.com/blog/circle-alliance-partner
 - Agent Governance Discovery (AGD) announcement: https://www.1shotapi.com/blog/introducing-agent-governance-discovery
 - Stablecoin onboarding conversion: https://www.1shotapi.com/blog/stablecoin-onboarding-conversion
 - What are embedded wallets?: https://www.1shotapi.com/blog/what-are-embedded-wallets
