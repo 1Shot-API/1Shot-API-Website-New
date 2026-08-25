@@ -45,6 +45,10 @@ const ERC4337_SESSION_KEYS =
   "https://docs.erc4337.io/smart-accounts/session-keys-and-delegation.html";
 const METAMASK_ADVANCED_PERMISSIONS =
   "https://docs.metamask.io/smart-accounts-kit/guides/advanced-permissions/execute-on-metamask-users-behalf/";
+const METAMASK_DELEGATION_OVERVIEW =
+  "https://docs.metamask.io/smart-accounts-kit/concepts/delegation/overview/";
+const METAMASK_CREATE_REDELEGATION =
+  "https://docs.metamask.io/smart-accounts-kit/guides/advanced-permissions/create-redelegation/";
 const PEGLER_PORTABLE_SESSIONS =
   "https://peglerweb.services/blog/eip-7702-dapp-interoperability/";
 
@@ -283,6 +287,39 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 user&apos;s root authority.
               </p>
               <p>
+                ERC-7710 also supports{" "}
+                <a
+                  href={METAMASK_DELEGATION_OVERVIEW}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  redelegation
+                </a>
+                . A delegate that already received permission can create a child
+                delegation for another account, forming delegation chains where
+                each link may only maintain or reduce scope. Caveats stack: a
+                child delegation inherits every restriction from its parent and
+                may add tighter ones.
+              </p>
+              <p>
+                That pattern is especially useful for sub-agent architectures.
+                A user might approve one orchestrator agent with a bounded
+                monthly USDC budget, and the orchestrator{" "}
+                <a
+                  href={METAMASK_CREATE_REDELEGATION}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  redelegates
+                </a>{" "}
+                narrower slices to specialized sub-agents for research, vendor
+                payments, or scheduling. The user signs once; each sub-agent
+                operates within an attenuated budget without separate wallet
+                prompts.
+              </p>
+              <p>
                 Smart accounts under{" "}
                 <a
                   href={ERC4337_SESSION_KEYS}
@@ -294,8 +331,8 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 </a>{" "}
                 have used session keys for years; delegation frameworks extend
                 that idea to permission objects wallets and relayers can
-                inspect, revoke, and enforce onchain—including for EOAs upgraded
-                via EIP-7702.
+                inspect, revoke, and enforce onchain, including for EOAs
+                upgraded via EIP-7702.
               </p>
             </section>
 
@@ -438,12 +475,24 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
               <p>
                 In 1Shot Wallet, a user can approve a{" "}
                 <strong className="text-slate-900">
-                  periodic ERC-20 transfer permission
+                  periodic transfer permission
                 </strong>{" "}
-                through EIP-7715-compatible wallet RPC methods. The wallet signs
-                delegations with caveats—exact calldata, fee scope, and
-                expiry—and stores the signed permission in the encrypted recovery
-                vault. See the{" "}
+                through EIP-7715-compatible wallet RPC methods. If the account
+                is already upgraded to a smart account on that chain, the signed
+                delegation is returned to the host application. If it is not,
+                the wallet upgrades the user&apos;s Externally Owned Account
+                (EOA) automatically by submitting an EIP-7702 authorization to
+                the chain through the{" "}
+                <Link href={GAS_QUICKSTART} className={linkClass}>
+                  public relayer
+                </Link>
+                .
+              </p>
+              <p>
+                When the application or agent later executes a transaction on the
+                user&apos;s behalf, the host sends the ERC-7710 delegation
+                payload to the public relayer. The relayer redeems the bundle
+                onchain without asking the user for another approval. See the{" "}
                 <Link href={WALLET_QUICKSTART} className={linkClass}>
                   1Shot Wallet quickstart
                 </Link>{" "}
@@ -451,24 +500,12 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 <Link href={PERMISSION_CONTEXT} className={linkClass}>
                   permission context guide
                 </Link>{" "}
-                for how signed delegations are formatted for the relayer.
-              </p>
-              <p>
-                When the user sends a transaction, the wallet and{" "}
-                <Link href={GAS_QUICKSTART} className={linkClass}>
-                  public relayer
-                </Link>{" "}
-                submit an ERC-7710 redemption bundle. An EIP-7702 account upgrade
-                attaches only when the EOA does not yet point at the approved
-                stateless delegator on that chain—approving a permission does not
-                by itself install the designator onchain.
+                for how signed delegations are formatted for redemption.
               </p>
               <p>
                 Onchain contracts enforce the delegation signatures and caveats
-                during redemption. Gas sponsorship handles execution without
-                expanding the permission scope—the relayer submits the
-                transaction, but the granted authority still defines what may be
-                executed.
+                during redemption. Gas sponsorship covers submission, but the
+                granted permission still defines what may be executed.
               </p>
             </section>
 
