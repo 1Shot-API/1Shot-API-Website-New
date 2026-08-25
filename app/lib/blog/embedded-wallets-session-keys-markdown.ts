@@ -14,7 +14,7 @@ export const SEO_DESCRIPTION =
 
 export const SEO_CATEGORY = "Embedded wallets";
 
-export const OG_IMAGE = "/images/blog/Session-Keys.png";
+export const OG_IMAGE = "/images/preview/Session-Keys.png";
 export const OG_IMAGE_WIDTH = 1400;
 export const OG_IMAGE_HEIGHT = 800;
 export const OG_IMAGE_ALT =
@@ -133,6 +133,15 @@ Delegation frameworks can express those limits as enforceable permissions. In Me
 These controls turn a session from a temporary credential into bounded authority. An application, service, or AI agent can act inside the policy without taking custody or receiving the user's root authority.
 
 ERC-7710 also supports [redelegation](https://docs.metamask.io/smart-accounts-kit/concepts/delegation/overview/). A delegate that already received permission can create a child delegation for another account, forming delegation chains where each link may only maintain or reduce scope. Caveats stack: a child delegation inherits every restriction from its parent and may add tighter ones.
+
+**Redelegation chain (example):**
+- User → one approval
+- Orchestrator agent → $2,000/mo USDC
+  - Research sub-agent → $200/wk
+  - Vendor payments sub-agent → $500/wk
+  - Scheduling sub-agent → $100/wk
+
+Each hop may only maintain or reduce scope; caveats stack from parent to child.
 
 That pattern is especially useful for sub-agent architectures. A user might approve one orchestrator agent with a bounded monthly USDC budget, and the orchestrator [redelegates](https://docs.metamask.io/smart-accounts-kit/guides/advanced-permissions/create-redelegation/) narrower slices to specialized sub-agents for research, vendor payments, or scheduling. The user signs once; each sub-agent operates within an attenuated budget without separate wallet prompts.
 

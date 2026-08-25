@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { SessionKeyDelegationFlowDiagram } from "../../components/SessionKeyDelegationFlowDiagram";
+import { SessionKeyRedelegationDiagram } from "../../components/SessionKeyRedelegationDiagram";
 import { JsonLd } from "../../components/JsonLd";
 import {
   SITE_NAME,
@@ -28,7 +29,7 @@ import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = EMBEDDED_WALLETS_SESSION_KEYS_SLUG;
 const PATH = `/blog/${SLUG}`;
-const HERO_IMAGE = OG_IMAGE;
+const HERO_IMAGE = "/images/blog/Session-Keys.png";
 const WALLET_PAGE = "/solutions/1shot-wallet";
 const GAS_RELAYER_PAGE = "/solutions/gas-relayer";
 const GAS_QUICKSTART = "/docs/quickstarts/gas-sponsorship-eip7710";
@@ -302,6 +303,7 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 child delegation inherits every restriction from its parent and
                 may add tighter ones.
               </p>
+              <SessionKeyRedelegationDiagram />
               <p>
                 That pattern is especially useful for sub-agent architectures.
                 A user might approve one orchestrator agent with a bounded
