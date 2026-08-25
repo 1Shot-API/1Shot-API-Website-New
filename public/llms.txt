@@ -17,6 +17,8 @@ LLMs Full: https://www.1shotapi.com/llms-full.txt
 - What are embedded wallets?: https://www.1shotapi.com/blog/what-are-embedded-wallets
 - Who controls an embedded wallet?: https://www.1shotapi.com/blog/who-actually-controls-an-embedded-wallet
   - Enterprise guide to evaluating embedded wallets across three tests: genuine non-custody, access that survives the provider, and economics aligned with growth.
+- Session keys for embedded wallets: https://www.1shotapi.com/blog/embedded-wallets-session-keys
+  - How session keys, ERC-7710/7715 delegations, and gas abstraction combine into bounded, revocable authority for embedded wallets and AI agents.
 - Embedded wallets analysis post: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
 - 1Shot Wallet solution (embedded wallet, Privy alternative, passkey wallet for enterprise): https://www.1shotapi.com/solutions/1shot-wallet
 - Gas abstraction relayer solution: https://www.1shotapi.com/solutions/gas-relayer

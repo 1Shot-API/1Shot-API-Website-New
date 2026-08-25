@@ -57,6 +57,9 @@ Primary themes:
 - https://www.1shotapi.com/blog/who-actually-controls-an-embedded-wallet
   - Enterprise guide to evaluating embedded wallets across three tests: genuine non-custody, access that survives the provider, and economics aligned with growth.
 
+- https://www.1shotapi.com/blog/embedded-wallets-session-keys
+  - Session keys for embedded wallets: bounded authority via delegations (ERC-7710/7715), permission vs execution layers, and enterprise evaluation checklist.
+
 - https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Technical and economic argument about embedded wallet vendor tradeoffs.
   - Focuses on WebAuthn PRF, passkey-derived wallet keys, and non-custodial alternatives.
