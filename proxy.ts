@@ -16,6 +16,8 @@ const MARKDOWN_REWRITES: Record<string, string> = {
     "/api/markdown/blog/stablecoin-onboarding-conversion",
   "/blog/who-actually-controls-an-embedded-wallet":
     "/api/markdown/blog/who-actually-controls-an-embedded-wallet",
+  "/blog/embedded-wallets-session-keys":
+    "/api/markdown/blog/embedded-wallets-session-keys",
 };
 
 // RFC 8288 Link headers for agent discovery on the homepage.
@@ -91,6 +93,7 @@ export const config = {
     "/blog/what-are-embedded-wallets",
     "/blog/stablecoin-onboarding-conversion",
     "/blog/who-actually-controls-an-embedded-wallet",
+    "/blog/embedded-wallets-session-keys",
     "/1shotprompts",
     "/1shotprompts/:path*",
   ],

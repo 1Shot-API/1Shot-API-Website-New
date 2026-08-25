@@ -21,6 +21,12 @@ import {
   SEO_CATEGORY,
   WHO_CONTROLS_EMBEDDED_WALLET_SLUG,
 } from "./blog/who-actually-controls-an-embedded-wallet-markdown";
+import {
+  SEO_DESCRIPTION as SESSION_KEYS_SEO_DESCRIPTION,
+  SEO_HEADLINE as SESSION_KEYS_SEO_HEADLINE,
+  EMBEDDED_WALLETS_SESSION_KEYS_SLUG,
+  SEO_CATEGORY as SESSION_KEYS_SEO_CATEGORY,
+} from "./blog/embedded-wallets-session-keys-markdown";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
   name: "The 1Shot API Team",
@@ -30,6 +36,15 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: EMBEDDED_WALLETS_SESSION_KEYS_SLUG,
+    title: SESSION_KEYS_SEO_HEADLINE,
+    description: SESSION_KEYS_SEO_DESCRIPTION,
+    date: "2026-08-25",
+    seoCategory: SESSION_KEYS_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: "circle-alliance-partner",
     title: "1Shot API Joins the Circle Alliance Partner Network",
