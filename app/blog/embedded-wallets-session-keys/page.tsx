@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
+import { SessionKeyDelegationFlowDiagram } from "../../components/SessionKeyDelegationFlowDiagram";
 import { JsonLd } from "../../components/JsonLd";
 import {
   SITE_NAME,
@@ -31,6 +32,8 @@ const HERO_IMAGE = OG_IMAGE;
 const WALLET_PAGE = "/solutions/1shot-wallet";
 const GAS_RELAYER_PAGE = "/solutions/gas-relayer";
 const GAS_QUICKSTART = "/docs/quickstarts/gas-sponsorship-eip7710";
+const WALLET_QUICKSTART = "/docs/quickstarts/1shot-wallet";
+const PERMISSION_CONTEXT = "/docs/relayer/get-started/permission-context";
 const EMBEDDED_WALLETS_POST = "/blog/what-are-embedded-wallets";
 const WHO_CONTROLS_POST = "/blog/who-actually-controls-an-embedded-wallet";
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
@@ -49,6 +52,7 @@ const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
 
 const postMeta = getPostBySlug(SLUG);
+const modifiedTime = postMeta?.modifiedDate ?? postMeta?.date;
 export const metadata: Metadata = postMeta
   ? {
       title: { absolute: SEO_TITLE },
@@ -73,7 +77,7 @@ export const metadata: Metadata = postMeta
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
-        modifiedTime: postMeta.date,
+        modifiedTime,
         authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
         section: postMeta.seoCategory ?? SEO_CATEGORY,
         tags: [...SEO_KEYWORDS],
@@ -105,7 +109,7 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
     description: SEO_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.modifiedDate ?? post.date,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
       ? { "@type": "Person", name: post.author.name, url: post.author.url }
@@ -216,6 +220,14 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 fewer prompts.
               </p>
               <p>
+                Our{" "}
+                <Link href={EMBEDDED_WALLETS_POST} className={linkClass}>
+                  embedded-wallet overview
+                </Link>{" "}
+                explains the category; this article focuses on how scoped
+                automation works once a wallet is embedded.
+              </p>
+              <p>
                 A well-designed session key gives an application less authority
                 than the user&apos;s primary wallet and makes that boundary
                 enforceable.
@@ -270,6 +282,28 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 inside the policy without taking custody or receiving the
                 user&apos;s root authority.
               </p>
+              <p>
+                Smart accounts under{" "}
+                <a
+                  href={ERC4337_SESSION_KEYS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  ERC-4337
+                </a>{" "}
+                have used session keys for years; delegation frameworks extend
+                that idea to permission objects wallets and relayers can
+                inspect, revoke, and enforce onchain—including for EOAs upgraded
+                via EIP-7702.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                How a session flows from approval to enforcement
+              </h2>
+              <SessionKeyDelegationFlowDiagram />
             </section>
 
             <section className="space-y-4">
@@ -281,9 +315,12 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 Session keys address authorization, while gas abstraction
                 addresses execution. Removing repeated approval prompts does not
                 help if every automated action still depends on the user holding
-                a native gas token or returning to the wallet. Relayers,
-                paymasters, and similar infrastructure can handle that
-                transaction path without expanding the session&apos;s authority.
+                a native gas token or returning to the wallet.{" "}
+                <Link href={GAS_QUICKSTART} className={linkClass}>
+                  Relayers, paymasters, and similar infrastructure
+                </Link>{" "}
+                can handle that transaction path without expanding the
+                session&apos;s authority.
               </p>
               <p>
                 For agentic finance, the permission must also describe the
@@ -294,6 +331,11 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 infrastructure can enforce, and the enterprise can review.
               </p>
               <p>
+                In short:{" "}
+                <strong className="text-slate-900">
+                  7715 is the ask, 7710 is the enforce, 7702 is the account
+                  shape.
+                </strong>{" "}
                 Draft{" "}
                 <a
                   href={ERC_7715}
@@ -323,10 +365,18 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                   EIP-7702
                 </a>{" "}
                 can give an existing Externally Owned Account (EOA)
-                smart-account capabilities without
-                changing its address. EIP-7702 does not standardize sessions by
-                itself, so applications still need to evaluate which permissions
-                and wallet interfaces are actually supported.
+                smart-account capabilities without changing its address.
+                EIP-7702 standardized account shape, but{" "}
+                <a
+                  href={PEGLER_PORTABLE_SESSIONS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  portable session permissions across apps remain fragmented
+                </a>
+                —teams should verify which wallet interfaces and redemption
+                paths their stack actually supports.
               </p>
             </section>
 
@@ -340,6 +390,19 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 capabilities. Before giving software recurring authority over an
                 embedded wallet, enterprises should ask:
               </p>
+              <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-5 md:p-6">
+                <p className="text-[10px] font-label font-bold uppercase tracking-[0.2em] text-[#239aaa] mb-3">
+                  A failure mode teams miss
+                </p>
+                <p className="text-slate-600 text-[15px] sm:text-base leading-relaxed">
+                  An application requests a session authorized only by
+                  time (&ldquo;sign for the next hour&rdquo;) with no limits on
+                  assets, destinations, or spend. Until expiry, the agent can
+                  send value anywhere. The permission records when authority
+                  ends, but nothing about what the agent may do with it. That is
+                  exactly the kind of over-broad grant enterprises should reject.
+                </p>
+              </div>
               <ol className="list-decimal pl-6 space-y-2 marker:text-[#239aaa] marker:font-semibold">
                 <li>
                   Can authority be limited by asset, destination, amount,
@@ -365,6 +428,47 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
                 prompts. It turns one informed approval into limited,
                 revocable, and verifiable authority that remains tied to the
                 user&apos;s intended outcome.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                What 1Shot does in practice
+              </h2>
+              <p>
+                In 1Shot Wallet, a user can approve a{" "}
+                <strong className="text-slate-900">
+                  periodic ERC-20 transfer permission
+                </strong>{" "}
+                through EIP-7715-compatible wallet RPC methods. The wallet signs
+                delegations with caveats—exact calldata, fee scope, and
+                expiry—and stores the signed permission in the encrypted recovery
+                vault. See the{" "}
+                <Link href={WALLET_QUICKSTART} className={linkClass}>
+                  1Shot Wallet quickstart
+                </Link>{" "}
+                to embed the wallet and the{" "}
+                <Link href={PERMISSION_CONTEXT} className={linkClass}>
+                  permission context guide
+                </Link>{" "}
+                for how signed delegations are formatted for the relayer.
+              </p>
+              <p>
+                When the user sends a transaction, the wallet and{" "}
+                <Link href={GAS_QUICKSTART} className={linkClass}>
+                  public relayer
+                </Link>{" "}
+                submit an ERC-7710 redemption bundle. An EIP-7702 account upgrade
+                attaches only when the EOA does not yet point at the approved
+                stateless delegator on that chain—approving a permission does not
+                by itself install the designator onchain.
+              </p>
+              <p>
+                Onchain contracts enforce the delegation signatures and caveats
+                during redemption. Gas sponsorship handles execution without
+                expanding the permission scope—the relayer submits the
+                transaction, but the granted authority still defines what may be
+                executed.
               </p>
             </section>
 

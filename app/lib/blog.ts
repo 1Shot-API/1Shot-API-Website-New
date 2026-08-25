@@ -41,6 +41,7 @@ export const BLOG_POSTS: BlogListItem[] = [
     title: SESSION_KEYS_SEO_HEADLINE,
     description: SESSION_KEYS_SEO_DESCRIPTION,
     date: "2026-08-25",
+    modifiedDate: "2026-08-25",
     seoCategory: SESSION_KEYS_SEO_CATEGORY,
     category: "Technical",
     author: DEFAULT_AUTHOR,

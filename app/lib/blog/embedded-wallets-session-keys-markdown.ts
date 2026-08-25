@@ -56,6 +56,11 @@ export const BLOG_FAQ = [
       "Session keys address authorization—who may act and within what limits. Gas abstraction addresses execution—how transactions get submitted without the user holding native gas tokens or returning to the wallet for every action. Relayers and paymasters handle the transaction path without expanding the session's authority.",
   },
   {
+    question: "How do ERC-4337 session keys relate to ERC-7710 delegations?",
+    answer:
+      "Both implement scoped authority—a sub-key or module that can act within limits. ERC-4337 session keys are native to smart accounts; ERC-7715 and ERC-7710 standardize how wallets request permissions and how relayers redeem them onchain, including for EOAs upgraded via EIP-7702.",
+  },
+  {
     question:
       "What should enterprises evaluate before granting session authority?",
     answer:
@@ -64,19 +69,25 @@ export const BLOG_FAQ = [
   {
     question: "How does 1Shot support constrained session delegation?",
     answer:
-      "1Shot supports constrained account delegation using draft ERC-7710 and ERC-7715 with EIP-7702-compatible account capabilities, so applications and agents can act inside a policy the user understands and the infrastructure can enforce—without taking custody or receiving the user's root authority.",
+      "1Shot Wallet lets users approve periodic ERC-20 transfer permissions via EIP-7715-compatible RPC. The wallet signs delegations with caveats and stores them in the encrypted recovery vault; the public relayer redeems them through ERC-7710 without expanding permission scope. EIP-7702 account upgrades attach only when needed.",
   },
 ] as const;
 
 export function buildEmbeddedWalletsSessionKeysMarkdown(): string {
   const page = absoluteUrl(`/blog/${EMBEDDED_WALLETS_SESSION_KEYS_SLUG}`);
   const wallet = absoluteUrl("/solutions/1shot-wallet");
+  const walletQuickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
+  const permissionContext = absoluteUrl(
+    "/docs/relayer/get-started/permission-context",
+  );
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
   const gasQuickstart = absoluteUrl("/docs/quickstarts/gas-sponsorship-eip7710");
   const embeddedWallets = absoluteUrl("/blog/what-are-embedded-wallets");
   const whoControls = absoluteUrl(
     "/blog/who-actually-controls-an-embedded-wallet",
   );
+  const erc4337SessionKeys =
+    "https://docs.erc4337.io/smart-accounts/session-keys-and-delegation.html";
 
   const faqBlock = BLOG_FAQ.map(
     (item) => `### ${item.question}\n\n${item.answer}`,
@@ -90,6 +101,8 @@ description: ${SEO_DESCRIPTION}
 # ${SEO_HEADLINE}
 
 Session keys let embedded wallets act without asking the user to approve every transaction. Their value, however, is not merely fewer prompts.
+
+Our [embedded-wallet overview](${embeddedWallets}) explains the category; this article focuses on how scoped automation works once a wallet is embedded.
 
 A well-designed session key gives an application less authority than the user's primary wallet and makes that boundary enforceable.
 
@@ -114,17 +127,33 @@ Delegation frameworks can express those limits as enforceable permissions. In Me
 
 These controls turn a session from a temporary credential into bounded authority. An application, service, or AI agent can act inside the policy without taking custody or receiving the user's root authority.
 
+Smart accounts under [ERC-4337](${erc4337SessionKeys}) have used session keys for years; delegation frameworks extend that idea to permission objects wallets and relayers can inspect, revoke, and enforce onchain—including for EOAs upgraded via EIP-7702.
+
+## How a session flows from approval to enforcement
+
+1. **User approves** — wallet prompts for execution permission (ERC-7715).
+2. **Delegation created** — signed permission with caveats stored.
+3. **App or agent acts** — submits work within granted bounds.
+4. **Relayer executes** — gas abstraction without broadening authority.
+5. **Policy enforced** — onchain redemption checks delegation + caveats.
+
+Authorization (session key / delegation) and execution (relayer) remain separate layers—the relayer submits transactions without expanding the granted permission.
+
 ## Why embedded wallets and AI agents need both permission and execution layers
 
-Session keys address authorization, while gas abstraction addresses execution. Removing repeated approval prompts does not help if every automated action still depends on the user holding a native gas token or returning to the wallet. Relayers, paymasters, and similar infrastructure can handle that transaction path without expanding the session's authority.
+Session keys address authorization, while gas abstraction addresses execution. Removing repeated approval prompts does not help if every automated action still depends on the user holding a native gas token or returning to the wallet. [Relayers, paymasters, and similar infrastructure](${gasQuickstart}) can handle that transaction path without expanding the session's authority.
 
 For agentic finance, the permission must also describe the intended result. An agent authorized to "sign for the next hour" has a clock, not a financial policy. An agent authorized to pay one vendor up to $500 per week in USDC for 30 days has an instruction the user can understand, the infrastructure can enforce, and the enterprise can review.
 
-Draft [ERC-7715](https://eips.ethereum.org/EIPS/eip-7715) defines wallet methods for requesting, inspecting, and revoking execution permissions. Draft [ERC-7710](https://eips.ethereum.org/EIPS/eip-7710) defines an onchain interface for redeeming them, and [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) can give an existing Externally Owned Account (EOA) smart-account capabilities without changing its address. EIP-7702 does not standardize sessions by itself, so applications still need to evaluate which permissions and wallet interfaces are actually supported.
+In short: **7715 is the ask, 7710 is the enforce, 7702 is the account shape.** Draft [ERC-7715](https://eips.ethereum.org/EIPS/eip-7715) defines wallet methods for requesting, inspecting, and revoking execution permissions. Draft [ERC-7710](https://eips.ethereum.org/EIPS/eip-7710) defines an onchain interface for redeeming them, and [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) can give an existing Externally Owned Account (EOA) smart-account capabilities without changing its address. EIP-7702 standardized account shape, but [portable session permissions across apps remain fragmented](https://peglerweb.services/blog/eip-7702-dapp-interoperability/)—teams should verify which wallet interfaces and redemption paths their stack actually supports.
 
 ## What enterprises should evaluate
 
 1Shot supports constrained account delegation using draft ERC-7710 and ERC-7715 with EIP-7702-compatible account capabilities. Before giving software recurring authority over an embedded wallet, enterprises should ask:
+
+### A failure mode teams miss
+
+An application requests a session authorized only by time ("sign for the next hour") with no limits on assets, destinations, or spend. Until expiry, the agent can send value anywhere. The permission records when authority ends, but nothing about what the agent may do with it. That is exactly the kind of over-broad grant enterprises should reject.
 
 1. Can authority be limited by asset, destination, amount, frequency, chain, and time?
 2. Can the user inspect, revoke, or allow the session to expire?
@@ -133,6 +162,14 @@ Draft [ERC-7715](https://eips.ethereum.org/EIPS/eip-7715) defines wallet methods
 5. Can the application prove that each action stayed within policy and recover cleanly when a permission becomes invalid?
 
 The best session-key architecture does more than hide wallet prompts. It turns one informed approval into limited, revocable, and verifiable authority that remains tied to the user's intended outcome.
+
+## What 1Shot does in practice
+
+In 1Shot Wallet, a user can approve a **periodic ERC-20 transfer permission** through EIP-7715-compatible wallet RPC methods. The wallet signs delegations with caveats—exact calldata, fee scope, and expiry—and stores the signed permission in the encrypted recovery vault. See the [1Shot Wallet quickstart](${walletQuickstart}) to embed the wallet and the [permission context guide](${permissionContext}) for how signed delegations are formatted for the relayer.
+
+When the user sends a transaction, the wallet and [public relayer](${gasQuickstart}) submit an ERC-7710 redemption bundle. An EIP-7702 account upgrade attaches only when the EOA does not yet point at the approved stateless delegator on that chain—approving a permission does not by itself install the designator onchain.
+
+Onchain contracts enforce the delegation signatures and caveats during redemption. Gas sponsorship handles execution without expanding the permission scope—the relayer submits the transaction, but the granted authority still defines what may be executed.
 
 ## Learn more about 1Shot Wallet
 
@@ -147,7 +184,7 @@ ${faqBlock}
 - [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)
 - [ERC-7710](https://eips.ethereum.org/EIPS/eip-7710)
 - [ERC-7715](https://eips.ethereum.org/EIPS/eip-7715)
-- [ERC-4337 Session Keys & Delegation](https://docs.erc4337.io/smart-accounts/session-keys-and-delegation.html)
+- [ERC-4337 Session Keys & Delegation](${erc4337SessionKeys})
 - [MetaMask Advanced Permissions](https://docs.metamask.io/smart-accounts-kit/guides/advanced-permissions/execute-on-metamask-users-behalf/)
 - [Joe Pegler, EIP-7702 Did Its Job. Portable Sessions Are Still Waiting](https://peglerweb.services/blog/eip-7702-dapp-interoperability/)
 
