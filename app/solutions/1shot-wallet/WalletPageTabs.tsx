@@ -585,7 +585,7 @@ function ArchitecturePanel() {
               const card = (
                 <article
                   key={layer.name}
-                  className="flex min-w-0 flex-1 flex-col rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-5 py-5 sm:px-6 sm:py-6"
+                  className="flex min-w-0 flex-1 flex-col rounded-2xl border border-[var(--color-border)] bg-[#eef8f9] px-5 py-5 sm:px-6 sm:py-6"
                 >
                   <h3 className="font-headline text-lg font-semibold text-slate-900 mb-1">
                     {layer.name}
@@ -742,7 +742,7 @@ function ArchitecturePanel() {
           </div>
 
           <div className="overflow-x-auto -mx-5 px-5 sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            <div className="min-w-[640px] rounded-3xl border border-[#239aaa] bg-white p-6 md:p-8 shadow-sm">
+            <div className="min-w-[640px] rounded-3xl border border-[var(--color-border)] bg-white p-6 md:p-8 shadow-sm">
               <div className="grid grid-cols-3 gap-4 mb-8">
                 {lanes.map((lane) => (
                   <div

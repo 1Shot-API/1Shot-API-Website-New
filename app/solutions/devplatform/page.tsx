@@ -150,7 +150,7 @@ function HeroSection() {
         </div>
 
         <div className="lg:col-span-5 w-full min-w-0">
-          <div className="relative rounded-2xl border border-[#239aaa] bg-white/70 backdrop-blur-sm shadow-xl shadow-slate-200/50 p-6 sm:p-7 flex flex-col gap-6">
+          <div className="relative rounded-2xl border border-[var(--color-border)] bg-white/70 backdrop-blur-sm shadow-xl shadow-slate-200/50 p-6 sm:p-7 flex flex-col gap-6">
             <div className="flex flex-wrap gap-3">
               <a
                 href="https://app.1shotapi.com"
@@ -248,7 +248,7 @@ function PillarsSection() {
           {DEVPLATFORM_PILLARS.map((p) => (
             <article
               key={p.title}
-              className="rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 py-7 sm:px-8 sm:py-8"
+              className="rounded-2xl border border-[var(--color-border)] bg-[#eef8f9] px-6 py-7 sm:px-8 sm:py-8"
             >
               <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
                 {p.title}
@@ -667,8 +667,8 @@ function PricingSection() {
               key={t.name}
               className={`relative flex flex-col rounded-2xl border p-6 transition-colors ${
                 t.highlighted
-                  ? "border-[#239aaa] bg-white shadow-xl shadow-cyan-100/60 ring-1 ring-[#239aaa]/20"
-                  : "border-slate-200 bg-slate-50/60 hover:border-cyan-200 hover:bg-white"
+                  ? "border-[var(--color-border)] bg-white shadow-xl shadow-cyan-100/60 ring-1 ring-[#239aaa]/20"
+                  : "border-[var(--color-border)] bg-slate-50/60 hover:border-[var(--color-border-strong)] hover:bg-white"
               }`}
             >
               {t.highlighted ? (
