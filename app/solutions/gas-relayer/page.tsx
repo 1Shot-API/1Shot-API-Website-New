@@ -193,9 +193,9 @@ function HeroSection() {
 
 function HeroRelayerFlowCard() {
   return (
-    <section className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#239aaa] bg-cyan-50/50 p-4 sm:p-6">
+    <section className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-cyan-50/50 p-4 sm:p-6">
       <div className="space-y-3">
-        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3.5">
+        <div className="min-w-0 rounded-xl border border-[var(--color-border)] bg-white p-3.5">
           <div className="flex items-center gap-2 mb-2.5">
             <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
               1
@@ -220,7 +220,7 @@ function HeroRelayerFlowCard() {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3.5">
+        <div className="min-w-0 rounded-xl border border-[var(--color-border)] bg-white p-3.5">
           <div className="flex items-center gap-2 mb-2.5">
             <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
               2
@@ -247,7 +247,7 @@ function HeroRelayerFlowCard() {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3.5">
+        <div className="min-w-0 rounded-xl border border-[var(--color-border)] bg-white p-3.5">
           <div className="flex items-center gap-2 mb-2.5">
             <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
               3
@@ -272,7 +272,7 @@ function HeroRelayerFlowCard() {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3.5">
+        <div className="min-w-0 rounded-xl border border-[var(--color-border)] bg-white p-3.5">
           <div className="flex items-center gap-2 mb-2.5">
             <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#239aaa] px-2 text-xs font-bold text-white">
               4
@@ -299,6 +299,16 @@ function HeroRelayerFlowCard() {
 }
 
 /* ----------------------------- Pillars ----------------------------- */
+
+const PILLAR_GRADIENT_CLASS: Record<
+  (typeof RELAYER_PILLARS)[number]["id"],
+  string
+> = {
+  "no-sdk": "use-case-hero-gradient",
+  "upgrade-transact": "use-case-automate-gradient",
+  sponsor: "use-case-identity-gradient",
+  "non-custodial": "use-case-hero-gradient",
+};
 
 function PillarVisual({
   id,
@@ -465,7 +475,7 @@ function PillarsSection() {
           {RELAYER_PILLARS.map((pillar) => (
             <article
               key={pillar.id}
-              className="flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[#239aaa] bg-[#eef8f9] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8"
+              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] px-6 pt-7 pb-0 sm:min-h-[360px] sm:px-8 sm:pt-8 ${PILLAR_GRADIENT_CLASS[pillar.id]}`}
             >
               <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
                 {pillar.title}
@@ -570,7 +580,7 @@ function PricingSection() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-cyan-100 bg-white p-6">
+          <div className="rounded-2xl border border-[var(--color-border)] bg-white p-6">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-50 text-[#1d7f8d] text-xs font-bold uppercase tracking-wider mb-4">
               Under $0.01 gas
             </div>
@@ -582,7 +592,7 @@ function PricingSection() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-cyan-100 bg-white p-6">
+          <div className="rounded-2xl border border-[var(--color-border)] bg-white p-6">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-50 text-[#1d7f8d] text-xs font-bold uppercase tracking-wider mb-4">
               Over $0.01 gas
             </div>
@@ -672,7 +682,7 @@ function CompatibilitySection() {
             );
 
             const baseClass =
-              "flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-colors";
+              "flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-white p-5 transition-colors";
 
             return w.href ? (
               <a
@@ -680,14 +690,14 @@ function CompatibilitySection() {
                 href={w.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${baseClass} hover:border-cyan-200 hover:shadow-sm`}
+                className={`${baseClass} hover:border-[var(--color-border-strong)] hover:shadow-sm`}
               >
                 {content}
               </a>
             ) : (
               <div
                 key={w.name}
-                className={`${baseClass} hover:border-cyan-200`}
+                className={`${baseClass} hover:border-[var(--color-border-strong)]`}
               >
                 {content}
               </div>
