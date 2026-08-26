@@ -173,7 +173,7 @@ export function EmbeddedWalletHero({
 
   return (
     <div className="embedded-wallet-host relative flex w-full min-w-0 max-w-full justify-center">
-      <div
+      <section
         className="embedded-wallet-frame relative h-[600px] w-[360px] shrink-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-page)] shadow-[var(--panel-shadow)]"
         aria-label="1Shot Wallet live preview"
       >
@@ -223,7 +223,7 @@ export function EmbeddedWalletHero({
             </button>
           </div>
         ) : null}
-      </div>
+      </section>
     </div>
   );
 }
