@@ -1,5 +1,7 @@
 "use client";
 
+import "swagger-ui-react/swagger-ui.css";
+import "../openapi.css";
 import SwaggerUI from "swagger-ui-react";
 
 type OpenApiRendererProps = {
