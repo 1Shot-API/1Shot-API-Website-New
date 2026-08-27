@@ -3,6 +3,7 @@
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { EVMChainId } from "@1shotapi/ows-types";
 import type { PaymentRequired } from "@x402/core/types";
+import Link from "next/link";
 import { ArrowRightLeft } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_X402_DEMO_URL } from "../constants/x402Demo";
@@ -340,14 +341,12 @@ export function X402PanelContent({
             Try the pre-filled CoinGecko BTC price endpoint (live x402, small
             USDC payment). Fetch a 402 challenge, review payment details, then
             sign an EIP-3009 authorization in your wallet. See the{" "}
-            <a
-              href="https://docs.x402.org/getting-started/quickstart-for-buyers"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/docs/embedded-wallet/x402-payments"
               className="text-primary underline underline-offset-2"
             >
-              x402 buyer quickstart
-            </a>
+              Embedded Wallet: x402 Payments
+            </Link>
             .
           </p>
         )}

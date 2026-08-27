@@ -10,9 +10,9 @@ import {
 import { WalletPlaygroundApp } from "./WalletPlaygroundApp";
 
 const PATH = "/playground";
-const TITLE = "1Shot API | Wallet Host Playground";
+const TITLE = "Embedded Wallet Playground | 1Shot API";
 const DESCRIPTION =
-  "Interactive host layer for testing configure and EIP-1193 against the 1Shot Wallet branding iframe.";
+  "Interactive embedded wallet page for testing user flows, EIP-1193 compliant signature operations, verifiable credentials, and branding customization for the 1Shot Embedded Wallet.";
 
 export const metadata: Metadata = {
   title: TITLE,
