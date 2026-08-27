@@ -1,6 +1,7 @@
-import { useMemo } from "react";
-import Prism from "prismjs";
-import "prismjs/components/prism-json";
+"use client";
+
+import { useEffect, useState } from "react";
+import { escapeHtml, highlightWithPrism } from "../../lib/prism-highlight";
 import "prismjs/themes/prism-tomorrow.css";
 
 import { cn } from "../lib/utils";
@@ -14,9 +15,20 @@ export function HighlightedJsonBlock({
   code,
   className,
 }: IHighlightedJsonBlockProps) {
-  const html = useMemo(() => {
-    const grammar = Prism.languages.json ?? Prism.languages.javascript;
-    return Prism.highlight(code, grammar, "json");
+  const [html, setHtml] = useState(() => escapeHtml(code));
+
+  useEffect(() => {
+    let cancelled = false;
+
+    void highlightWithPrism(code, "json").then((highlighted) => {
+      if (!cancelled) {
+        setHtml(highlighted);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [code]);
 
   return (

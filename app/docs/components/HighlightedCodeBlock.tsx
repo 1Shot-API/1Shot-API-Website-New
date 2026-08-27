@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
-import Prism from "prismjs";
-import "prismjs/components/prism-bash";
-import "prismjs/components/prism-javascript";
-import "prismjs/components/prism-typescript";
+import { useEffect, useState } from "react";
+import {
+  escapeHtml,
+  highlightWithPrism,
+  type PrismLanguage,
+} from "../../lib/prism-highlight";
 import "prismjs/themes/prism-tomorrow.css";
 
 export type DocCodeLanguage = "bash" | "typescript" | "javascript";
@@ -15,12 +16,22 @@ type Props = {
 };
 
 export function HighlightedCodeBlock({ code, language = "typescript" }: Props) {
-  const html = useMemo(() => {
-    const grammar =
-      Prism.languages[language] ??
-      Prism.languages.typescript ??
-      Prism.languages.javascript;
-    return Prism.highlight(code, grammar, language);
+  const [html, setHtml] = useState(() => escapeHtml(code));
+
+  useEffect(() => {
+    let cancelled = false;
+
+    void highlightWithPrism(code, language as PrismLanguage).then(
+      (highlighted) => {
+        if (!cancelled) {
+          setHtml(highlighted);
+        }
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
   }, [code, language]);
 
   return (
