@@ -24,6 +24,8 @@
     "@1shotapi/ows-types": "^0.5.1",
     "@metamask/smart-accounts-kit": "^2.0.0",
     "@sd-jwt/sd-jwt-vc": "^0.20.0",
+    "@x402/core": "^2.23.0",
+    "@x402/evm": "^2.23.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "jose": "^6.2.3",
