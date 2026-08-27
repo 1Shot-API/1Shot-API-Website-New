@@ -35,53 +35,65 @@ function isValidHttpUrl(value: string): boolean {
 
 function PaymentSummaryCard({ summaries }: { summaries: IX402PaymentSummary[] }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3">
       {summaries.map((summary, index) => (
         <div
           key={`${summary.network}-${summary.asset}-${index}`}
-          className={`rounded-lg border p-3 ${
+          className={`min-w-0 overflow-hidden rounded-lg border p-3 ${
             summary.supported
               ? "border-border bg-muted/40"
               : "border-amber-200 bg-amber-50"
           }`}
         >
-          <dl className="grid gap-1.5 text-sm">
-            <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">Scheme</dt>
-              <dd className="font-mono text-xs">{summary.scheme}</dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">Network</dt>
-              <dd>{summary.networkLabel}</dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">Amount</dt>
-              <dd className="font-mono text-xs">
-                {summary.amountFormatted ?? summary.amount}
-                {summary.amountFormatted ? " (atomic: " + summary.amount + ")" : ""}
+          <dl className="grid gap-2 text-sm">
+            <div className="grid gap-0.5 sm:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-3">
+              <dt className="text-muted-foreground shrink-0">Scheme</dt>
+              <dd className="min-w-0 font-mono text-xs break-all sm:text-right">
+                {summary.scheme}
               </dd>
             </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">Asset</dt>
-              <dd className="max-w-[14rem] truncate font-mono text-xs">
+            <div className="grid gap-0.5 sm:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-3">
+              <dt className="text-muted-foreground shrink-0">Network</dt>
+              <dd className="min-w-0 text-xs break-all sm:text-right">
+                {summary.networkLabel}
+              </dd>
+            </div>
+            <div className="grid gap-0.5 sm:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-3">
+              <dt className="text-muted-foreground shrink-0">Amount</dt>
+              <dd className="min-w-0 font-mono text-xs break-all sm:text-right">
+                {summary.amountFormatted ?? summary.amount}
+                {summary.amountFormatted ? (
+                  <span className="text-muted-foreground block font-sans">
+                    atomic: {summary.amount}
+                  </span>
+                ) : null}
+              </dd>
+            </div>
+            <div className="grid gap-0.5 sm:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-3">
+              <dt className="text-muted-foreground shrink-0">Asset</dt>
+              <dd className="min-w-0 font-mono text-xs break-all sm:text-right">
                 {summary.asset}
               </dd>
             </div>
-            <div className="flex justify-between gap-3">
-              <dt className="text-muted-foreground">Pay to</dt>
-              <dd className="max-w-[14rem] truncate font-mono text-xs">
+            <div className="grid gap-0.5 sm:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-3">
+              <dt className="text-muted-foreground shrink-0">Pay to</dt>
+              <dd className="min-w-0 font-mono text-xs break-all sm:text-right">
                 {summary.payTo}
               </dd>
             </div>
             {summary.assetTransferMethod ? (
-              <div className="flex justify-between gap-3">
-                <dt className="text-muted-foreground">Transfer method</dt>
-                <dd className="font-mono text-xs">{summary.assetTransferMethod}</dd>
+              <div className="grid gap-0.5 sm:grid-cols-[minmax(0,7rem)_minmax(0,1fr)] sm:items-baseline sm:gap-x-3">
+                <dt className="text-muted-foreground shrink-0">Transfer method</dt>
+                <dd className="min-w-0 font-mono text-xs break-all sm:text-right">
+                  {summary.assetTransferMethod}
+                </dd>
               </div>
             ) : null}
           </dl>
           {summary.unsupportedReason ? (
-            <p className="mt-2 text-xs text-amber-900">{summary.unsupportedReason}</p>
+            <p className="mt-2 text-xs break-words text-amber-900">
+              {summary.unsupportedReason}
+            </p>
           ) : null}
         </div>
       ))}
@@ -321,7 +333,7 @@ export function X402PanelContent({
   };
 
   return (
-    <div className="flex flex-col gap-4 [overflow-anchor:none]">
+    <div className="flex min-w-0 flex-col gap-4 [overflow-anchor:none]">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="x402-url-input">x402-gated URL</Label>
         <Input
@@ -399,7 +411,7 @@ export function X402PanelContent({
       ) : null}
 
       {summaries.length > 0 ? (
-        <div className="flex flex-col gap-2">
+        <div className="flex min-w-0 flex-col gap-2">
           <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
             Payment details
           </p>
