@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Prism from "prismjs";
-import "prismjs/components/prism-typescript";
-import "prismjs/components/prism-ini";
+import { useEffect, useState } from "react";
+import {
+  escapeHtml,
+  highlightWithPrism,
+  type PrismLanguage,
+} from "../../lib/prism-highlight";
 import "prismjs/themes/prism-tomorrow.css";
 import { Icon } from "../../components/Icon";
 
@@ -18,6 +20,7 @@ export function RemoteCodeBlock({ files }: { files: RemoteCodeFile[] }) {
   const [codeById, setCodeById] = useState<Record<string, string>>({});
   const [activeId, setActiveId] = useState<string>(files[0]?.id ?? "");
   const [copied, setCopied] = useState(false);
+  const [highlightedCode, setHighlightedCode] = useState("Loading example...");
 
   useEffect(() => {
     setActiveId(files[0]?.id ?? "");
@@ -52,6 +55,32 @@ export function RemoteCodeBlock({ files }: { files: RemoteCodeFile[] }) {
   const activeFileLabel = activeFile?.label ?? "Code example";
   const activeLanguage = activeFile?.language ?? "typescript";
 
+  useEffect(() => {
+    if (
+      activeCode === "Loading example..." ||
+      activeCode === "Failed to load example."
+    ) {
+      setHighlightedCode(activeCode);
+      return;
+    }
+
+    let cancelled = false;
+    setHighlightedCode(escapeHtml(activeCode));
+
+    void highlightWithPrism(
+      activeCode,
+      activeLanguage as PrismLanguage,
+    ).then((html) => {
+      if (!cancelled) {
+        setHighlightedCode(html);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeCode, activeLanguage]);
+
   const onCopy = async () => {
     try {
       await navigator.clipboard.writeText(activeCode);
@@ -61,18 +90,6 @@ export function RemoteCodeBlock({ files }: { files: RemoteCodeFile[] }) {
       // no-op
     }
   };
-
-  const highlightedCode = useMemo(() => {
-    if (
-      activeCode === "Loading example..." ||
-      activeCode === "Failed to load example."
-    ) {
-      return activeCode;
-    }
-    const grammar =
-      Prism.languages[activeLanguage] ?? Prism.languages.typescript;
-    return Prism.highlight(activeCode, grammar, activeLanguage);
-  }, [activeCode, activeLanguage]);
 
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-900 p-4">
