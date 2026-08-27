@@ -72,8 +72,5 @@
     "@cacheable/net": "2.1.0",
     "cache-manager": "7.2.9",
     "ecto": "5.0.0"
-  },
-  "optionalDependencies": {
-    "tree-sitter": "0.21.1"
   }
 }
