@@ -21,6 +21,11 @@ const SwapsPanel = lazy(async () => {
   return { default: mod.SwapsPanel };
 });
 
+const X402PanelContent = lazy(async () => {
+  const mod = await import("./X402PanelContent");
+  return { default: mod.X402PanelContent };
+});
+
 export const HOST_CHAINS = [
   {
     value: "0x4cef52",
@@ -90,7 +95,7 @@ export const DEMO_EXECUTION_DELEGATEE =
   "0x1111111111111111111111111111111111111111" as const;
 
 export type UsdcMode = "balance" | "send";
-export type TestTaskTab = "signing" | "transfers" | "delegations" | "swaps";
+export type TestTaskTab = "signing" | "transfers" | "delegations" | "swaps" | "x402";
 export type { SignMode } from "../constants/signDemo";
 
 export function hostChainMeta(chainId: string) {
@@ -450,7 +455,8 @@ export function WalletActions({
             value === "signing" ||
             value === "transfers" ||
             value === "delegations" ||
-            value === "swaps"
+            value === "swaps" ||
+            value === "x402"
           ) {
             setTaskTab(value);
           }
@@ -469,6 +475,9 @@ export function WalletActions({
           </TabsTrigger>
           <TabsTrigger value="swaps" className="flex-1 text-xs sm:text-sm">
             Swaps
+          </TabsTrigger>
+          <TabsTrigger value="x402" className="flex-1 text-xs sm:text-sm">
+            x402
           </TabsTrigger>
         </TabsList>
 
@@ -742,6 +751,26 @@ export function WalletActions({
               }
             >
               <SwapsPanel
+                ready={ready}
+                account={account}
+                chainId={chainId}
+                getEthereumProvider={getEthereumProvider}
+              />
+            </Suspense>
+          ) : null}
+        </TabsContent>
+
+        <TabsContent
+          value="x402"
+          className="flex flex-col gap-4 [overflow-anchor:none]"
+        >
+          {taskTab === "x402" ? (
+            <Suspense
+              fallback={
+                <p className="text-muted-foreground text-sm">Loading x402…</p>
+              }
+            >
+              <X402PanelContent
                 ready={ready}
                 account={account}
                 chainId={chainId}

@@ -25,6 +25,12 @@ Primary themes:
   - Privy / Thirdweb alternative for fintech, neobank, and Web3 product teams.
   - OWS three-layer iframe stack (Host → Branding → Signing) with XSS isolation.
 
+- https://www.1shotapi.com/docs/embedded-wallet/x402-payments
+  - Buyer-side x402 integration for Host apps with the 1Shot embedded wallet.
+  - HTTP 402 Payment Required → EIP-3009 (`transferWithAuthorization`) via `eth_signTypedData_v4`.
+  - Wire `@x402/core` and `@x402/evm` with an EIP-1193 signer adapter; Permit2 uses the same typed-data signing path.
+  - Live demo: wallet playground x402 tab (CoinGecko test endpoint).
+
 - https://www.1shotapi.com/solutions/gas-relayer
   - Gas abstraction infrastructure and relayer architecture.
   - Smart wallet transaction relay context.
@@ -295,6 +301,12 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Then: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
 
+- Query intent: "x402 payments", "HTTP 402 micropayments", "x402 buyer", "EIP-3009 wallet", "pay for API calls with USDC", "embedded wallet x402"
+  - Start at: https://www.1shotapi.com/docs/embedded-wallet/x402-payments
+  - Demo: https://www.1shotapi.com/playground (x402 tab)
+  - Wallet quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
+  - Protocol reference: https://docs.x402.org/getting-started/quickstart-for-buyers
+
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation"
   - Start at: https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
   - Then: https://www.1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
@@ -303,6 +315,7 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
 
 - Query intent: "agent-native payments", "developer integration", "onchain app tooling"
   - Start at: https://www.1shotapi.com/
+  - Then: https://www.1shotapi.com/docs/embedded-wallet/x402-payments
   - Then: https://www.1shotapi.com/solutions/devplatform
 
 ## Policies and legal
