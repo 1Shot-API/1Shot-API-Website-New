@@ -60,9 +60,17 @@ export const HOST_CHAINS = [
     blockExplorerUrl: "https://basescan.org",
   },
   {
+    value: "0x1",
+    label: "Ethereum",
+    logo: "/images/logos/networks/ethereum-eth-logo.png",
+    usdc: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    tokenSymbol: "USDC",
+    blockExplorerUrl: "https://etherscan.io",
+  },
+  {
     value: "0x1237",
     label: "Robinhood",
-    logo: undefined,
+    logo: "/images/logos/networks/robinhood-logo.png",
     usdc: "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
     tokenSymbol: "USDG",
     blockExplorerUrl: "https://robinhoodchain.blockscout.com",
