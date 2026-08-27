@@ -143,6 +143,13 @@ export interface IStyleFormState {
   receiveCopyFailedLabel: string;
   receiveCloseLabel: string;
   sendLabel: string;
+  bridgeLabel: string;
+  cctpBridgeTitle: string;
+  cctpBridgeBody: string;
+  cctpBridgeGetQuote: string;
+  cctpBridgeConfirm: string;
+  cctpBridgeCancel: string;
+  cctpBridgeSentTitle: string;
 
   // Text — Confirm transfer (host ERC-20)
   confirmTransferTitle: string;
@@ -307,6 +314,14 @@ export const ACME_PRESET: IStyleFormState = {
   receiveCopyFailedLabel: "Copy failed",
   receiveCloseLabel: "Close",
   sendLabel: "Send",
+  bridgeLabel: "Bridge",
+  cctpBridgeTitle: "Bridge USDC",
+  cctpBridgeBody:
+    "Send USDC to another network. Circle mints on the destination — you never pay native gas.",
+  cctpBridgeGetQuote: "Get quote",
+  cctpBridgeConfirm: "Confirm bridge",
+  cctpBridgeCancel: "Cancel",
+  cctpBridgeSentTitle: "Bridge complete",
   confirmTransferTitle: "Confirm transfer",
   confirmTransferBody:
     "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
@@ -444,6 +459,14 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   receiveCopyFailedLabel: "Copy failed",
   receiveCloseLabel: "Close",
   sendLabel: "Send",
+  bridgeLabel: "Bridge",
+  cctpBridgeTitle: "Bridge USDC",
+  cctpBridgeBody:
+    "Send USDC to another network. Circle mints on the destination — you never pay native gas.",
+  cctpBridgeGetQuote: "Get quote",
+  cctpBridgeConfirm: "Confirm bridge",
+  cctpBridgeCancel: "Cancel",
+  cctpBridgeSentTitle: "Bridge complete",
   confirmTransferTitle: "Confirm transfer",
   confirmTransferBody:
     "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
@@ -702,7 +725,17 @@ export function buildConfigurePayload(
   put(balances, "receiveCopyFailedLabel", form.receiveCopyFailedLabel);
   put(balances, "receiveCloseLabel", form.receiveCloseLabel);
   put(balances, "sendLabel", form.sendLabel);
+  put(balances, "bridgeLabel", form.bridgeLabel);
   if (Object.keys(balances).length > 0) copy.balances = balances;
+
+  const cctpBridge: Record<string, string> = {};
+  put(cctpBridge, "title", form.cctpBridgeTitle);
+  put(cctpBridge, "body", form.cctpBridgeBody);
+  put(cctpBridge, "getQuoteLabel", form.cctpBridgeGetQuote);
+  put(cctpBridge, "confirmLabel", form.cctpBridgeConfirm);
+  put(cctpBridge, "cancelLabel", form.cctpBridgeCancel);
+  put(cctpBridge, "successTitle", form.cctpBridgeSentTitle);
+  if (Object.keys(cctpBridge).length > 0) copy.cctpBridge = cctpBridge;
 
   const payload: Record<string, unknown> = { dark: form.dark };
   if (Object.keys(theme).length > 0) payload.theme = theme;
@@ -1151,6 +1184,24 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (receiveCloseLabel !== undefined) next.receiveCloseLabel = receiveCloseLabel;
       const sendLabel = pickString(balances, "sendLabel");
       if (sendLabel !== undefined) next.sendLabel = sendLabel;
+      const bridgeLabel = pickString(balances, "bridgeLabel");
+      if (bridgeLabel !== undefined) next.bridgeLabel = bridgeLabel;
+    }
+
+    const cctpBridge = asRecord(copy.cctpBridge);
+    if (cctpBridge) {
+      const title = pickString(cctpBridge, "title");
+      if (title !== undefined) next.cctpBridgeTitle = title;
+      const body = pickString(cctpBridge, "body");
+      if (body !== undefined) next.cctpBridgeBody = body;
+      const getQuoteLabel = pickString(cctpBridge, "getQuoteLabel");
+      if (getQuoteLabel !== undefined) next.cctpBridgeGetQuote = getQuoteLabel;
+      const confirmLabel = pickString(cctpBridge, "confirmLabel");
+      if (confirmLabel !== undefined) next.cctpBridgeConfirm = confirmLabel;
+      const cancelLabel = pickString(cctpBridge, "cancelLabel");
+      if (cancelLabel !== undefined) next.cctpBridgeCancel = cancelLabel;
+      const successTitle = pickString(cctpBridge, "successTitle");
+      if (successTitle !== undefined) next.cctpBridgeSentTitle = successTitle;
     }
 
   }

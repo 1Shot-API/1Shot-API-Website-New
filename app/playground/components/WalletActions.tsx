@@ -131,6 +131,8 @@ export interface IWalletActionsProps {
   onUnfocusWallet: () => void;
   onAddUsdcArc: () => void;
   onAddUsdtBase: () => void;
+  onOnramp: () => void;
+  onBridge: () => void;
   /** In-memory grants from this session (`wallet_requestExecutionPermissions`). */
   sessionGrants: ReadonlyArray<{
     id: string;
@@ -275,6 +277,8 @@ export function WalletActions({
   onUnfocusWallet,
   onAddUsdcArc,
   onAddUsdtBase,
+  onOnramp,
+  onBridge,
   sessionGrants,
   delegationsOutput,
   onRequestDelegation,
@@ -438,6 +442,34 @@ export function WalletActions({
               onClick={onAddUsdtBase}
             >
               Base USDT
+            </Button>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <SectionLabel>Onramp / Bridge</SectionLabel>
+          <p className="text-muted-foreground text-xs">
+            Open Circle fiat onramp via <code>onramp</code>, or gasless CCTP
+            USDC bridge via <code>bridge</code>.
+          </p>
+          <div className="grid max-[360px]:grid-cols-1 grid-cols-2 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={!ready || busy}
+              onClick={onOnramp}
+            >
+              Onramp
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              disabled={!ready || busy}
+              onClick={onBridge}
+            >
+              Bridge
             </Button>
           </div>
         </div>
