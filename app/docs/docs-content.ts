@@ -1,4 +1,7 @@
-import { walletDocSocialPreview } from "./lib/wallet-doc-seo.ts";
+import {
+  walletDocSocialPreview,
+  x402DocSocialPreview,
+} from "./lib/wallet-doc-seo.ts";
 
 export type DocSection = {
   heading: string;
@@ -95,6 +98,10 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
       {
         label: "Verifiable Credentials",
         href: "/docs/embedded-wallet/verifiable-credentials",
+      },
+      {
+        label: "x402 Payments",
+        href: "/docs/embedded-wallet/x402-payments",
       },
     ],
   },
@@ -742,7 +749,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, and inspect live Branding→Host `proxy.analytics` events before shipping your integration.",
+          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide.",
         ],
       },
       {
@@ -1570,6 +1577,233 @@ if (credential) {
             description:
               "Customize credential consent copy and wallet feature visibility.",
             href: "/docs/embedded-wallet/customization",
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/embedded-wallet/x402-payments": {
+    title: "Embedded Wallet: x402 Payments",
+    description:
+      "Pay x402-gated HTTP APIs from your Host app with the 1Shot embedded wallet — EIP-3009 via eth_signTypedData_v4, wired through @x402/core and @x402/evm.",
+    category: "Embedded Wallet",
+    socialPreview: x402DocSocialPreview("Embedded Wallet: x402 Payments"),
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "[x402](https://docs.x402.org/) is an HTTP payment protocol: a resource server responds with **402 Payment Required**, the client signs a payment payload, and retries the request with a payment header. The 1Shot embedded wallet is a **plain EOA** — compatible with the x402 **`exact`** scheme and **EIP-3009** (`transferWithAuthorization`). See [x402 wallet compatibility](https://docs.x402.org/advanced-concepts/wallet-compatibility) for the full matrix.",
+          "Signing happens through **`eth_signTypedData_v4`** on `proxy.ethereum`. The user approves EIP-712 typed data in the Branding and Signing layers; your Host receives only the signature.",
+        ],
+        notes: [
+          "**Buyer vs seller** — this page is for Host apps whose users **pay** x402-gated APIs. To **facilitate and settle** x402 on your backend, see [Dev Platform: x402 Facilitator](/docs/dev-platform/get-started/x402-facilitator).",
+        ],
+      },
+      {
+        heading: "Motivation",
+        paragraphs: [
+          "Most apps still treat payments and API access as separate systems: sign up, store a card, manage subscriptions, then call an API with a bearer token. x402 collapses that into one HTTP round trip — the same request that fetches a resource can carry the payment. For embedded-wallet apps, that means users pay with stablecoins they already hold, without leaving your product or creating a seller-specific account.",
+          "Because x402 is HTTP-native, any client that can sign EIP-3009 typed data can buy access — browsers, agents, scripts, or your Host app with the 1Shot wallet. You monetize usage at the edge instead of building billing portals, API key dashboards, and subscription tiers for every new endpoint.",
+        ],
+        bullets: [
+          "**Pay-to-read articles and reports** — gate a single URL or PDF behind a micropayment. The user pays once, the server returns the content, and you skip monthly subscriptions for occasional readers.",
+          "**Per-call tools and agent actions** — charge per inference, search, scrape, or workflow step. Agents and automations can pay for exactly the calls they make instead of pre-funding a platform balance.",
+          "**Premium API endpoints** — expose market data, enrichment, or proprietary datasets with HTTP 402 instead of API keys and rate-plan negotiation. CoinGecko's x402 test endpoints are a live example of this pattern.",
+          "**In-app unlocks** — sell one-off access inside your product: a generated image, an export, a compliance check, or a gated dashboard view, settled in USDC on the chain the seller accepts.",
+          "**Agent-to-service commerce** — autonomous agents fetch paid resources on behalf of users; the embedded wallet signs EIP-3009 authorizations after the user approves the spend in your Host UI.",
+        ],
+      },
+      {
+        heading: "What @x402/core and @x402/evm do",
+        paragraphs: [
+          "The npm packages handle protocol parsing and EIP-3009 payload construction. Your Host app bridges them to the embedded wallet.",
+        ],
+        bullets: [
+          "**`@x402/core`** — `x402Client` and `x402HTTPClient` decode `PAYMENT-REQUIRED`, build payment payloads, and encode/decode payment headers.",
+          "**`@x402/evm`** — `registerExactEvmScheme` constructs EIP-3009 EIP-712 typed data and calls **your** `ClientEvmSigner.signTypedData`.",
+          "**Your Host implements** — an EIP-1193 bridge from `ClientEvmSigner` to `proxy.ethereum.request({ method: \"eth_signTypedData_v4\", ... })`. The [wallet playground](/playground) x402 tab is the reference implementation.",
+        ],
+      },
+      {
+        heading: "Prerequisites",
+        leadingCodeBlocks: [
+          {
+            label: "Install",
+            language: "bash",
+            code: "npm install @x402/core @x402/evm @1shotapi/ows-provider viem",
+          },
+        ],
+        bullets: [
+          "User connected via `eth_requestAccounts` on `proxy.ethereum`.",
+          "USDC or another stablecoin advertised in the 402 `accepts` entry, on the required chain.",
+          "Wallet on the correct chain — call `wallet_switchEthereumChain` when the 402 challenge specifies a different network.",
+        ],
+      },
+      {
+        heading: "Implement the signer adapter",
+        paragraphs: [
+          "`@x402/evm` expects a `ClientEvmSigner` with `address` and `signTypedData`. Forward typed data to the embedded wallet's EIP-1193 provider.",
+        ],
+        codeBlocks: [
+          {
+            label: "EIP-1193 ClientEvmSigner",
+            language: "typescript",
+            code: `import type { EIP1193Provider } from "@1shotapi/ows-provider";
+import type { ClientEvmSigner } from "@x402/evm";
+
+/** EIP-712 payloads from @x402/evm use bigint for uint256 fields; JSON-RPC must not. */
+function toJsonSafeTypedData(value: unknown): unknown {
+  if (typeof value === "bigint") return value.toString();
+  if (Array.isArray(value)) return value.map(toJsonSafeTypedData);
+  if (value !== null && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([k, v]) => [
+        k,
+        toJsonSafeTypedData(v),
+      ]),
+    );
+  }
+  return value;
+}
+
+export function createX402Eip1193Signer(
+  provider: EIP1193Provider,
+  address: \`0x\${string}\`,
+): ClientEvmSigner {
+  return {
+    address,
+    async signTypedData({ domain, types, primaryType, message }) {
+      const typedData = toJsonSafeTypedData({
+        domain,
+        types,
+        primaryType,
+        message,
+      });
+      return (await provider.request({
+        method: "eth_signTypedData_v4",
+        params: [address, typedData],
+      })) as \`0x\${string}\`;
+    },
+  };
+}`,
+          },
+        ],
+        notes: [
+          "**BigInt shim** — `@x402/evm` passes `bigint` for uint256 fields. JSON-RPC and `postMessage` cannot serialize `BigInt`; convert to decimal strings before the RPC call.",
+        ],
+      },
+      {
+        heading: "Payment flow in the Host",
+        paragraphs: [
+          "Use a deliberate **two-step UX**: fetch payment details, show the user amount/network/asset/recipient, then purchase on confirmation. This matches the playground x402 tab and avoids surprise signing prompts.",
+        ],
+        orderedBullets: [
+          "`GET` the resource URL → receive HTTP 402 and a `PAYMENT-REQUIRED` header (v2) or v1 body.",
+          "`x402HTTPClient.getPaymentRequiredResponse(...)` → parse amount, network, asset, and `payTo` for your UI.",
+          "User confirms → `createPaymentPayload(paymentRequired)` → wallet EIP-712 consent.",
+          "`encodePaymentSignatureHeader(payload)` → retry `GET` with `PAYMENT-SIGNATURE` / `X-PAYMENT`.",
+          "Parse the response body and optional `PAYMENT-RESPONSE` settlement header.",
+        ],
+        codeBlocks: [
+          {
+            label: "Purchase after user confirmation",
+            language: "typescript",
+            code: `import { x402Client } from "@x402/core/client";
+import { x402HTTPClient } from "@x402/core/http";
+import type { PaymentRequired } from "@x402/core/types";
+import { registerExactEvmScheme } from "@x402/evm/exact/client";
+import { getAddress } from "viem";
+
+async function purchaseResource({
+  url,
+  paymentRequired,
+  provider,
+  account,
+  fetchWithPaymentHeaders,
+}: {
+  url: string;
+  paymentRequired: PaymentRequired;
+  provider: EIP1193Provider;
+  account: string;
+  fetchWithPaymentHeaders: (
+    url: string,
+    headers: Record<string, string>,
+  ) => Promise<Response>;
+}) {
+  const checksumAddress = getAddress(account) as \`0x\${string}\`;
+  const signer = createX402Eip1193Signer(provider, checksumAddress);
+
+  const client = new x402Client();
+  client.setSpendControls(false); // Host shows its own purchase confirmation.
+  registerExactEvmScheme(client, { signer });
+
+  const httpClient = new x402HTTPClient(client);
+  const paymentPayload = await httpClient.createPaymentPayload(paymentRequired);
+  const paymentHeaders = httpClient.encodePaymentSignatureHeader(paymentPayload);
+
+  const response = await fetchWithPaymentHeaders(url, paymentHeaders);
+  if (!response.ok) {
+    throw new Error(\`Paid request failed with HTTP \${response.status}\`);
+  }
+  return response;
+}`,
+          },
+        ],
+        notes: [
+          "For **server-side / private-key** buyers, `@x402/fetch` offers `wrapFetchWithPayment`. That path is not suitable for passkey embedded wallets — use the EIP-1193 adapter above instead.",
+        ],
+      },
+      {
+        heading: "Browser CORS and proxy pattern",
+        paragraphs: [
+          "Browsers cannot read cross-origin 402 challenges unless the API sends CORS headers and exposes payment headers via `Access-Control-Expose-Headers`. Most x402 resources are third-party origins, so a **same-origin proxy** on your backend is the recommended pattern.",
+        ],
+        bullets: [
+          "Your proxy forwards GET requests upstream and returns status, body, and x402 headers to your Host UI.",
+          "On the paid retry, forward `PAYMENT-SIGNATURE` / `X-PAYMENT` upstream.",
+          "The [playground proxy](/playground) (`/playground/x402/proxy`) is a reference — GET-only upstream, x402 header allowlist, 5 MB cap. Implement an equivalent on **your** origin; do not call the marketing-site proxy in production.",
+        ],
+      },
+      {
+        heading: "Supported schemes",
+        bullets: [
+          "**Documented in this guide** — `exact` scheme with EIP-3009 on `eip155:*` networks. The [playground x402 tab](/playground) exercises this path end to end.",
+          "**Permit2** — the wallet supports Permit2 the same way: `@x402/evm` supplies different EIP-712 typed data, and your Host forwards it through `eth_signTypedData_v4`. No separate wallet capability is required — only the x402 asset-transfer method and scheme registration differ from EIP-3009.",
+          "**Not covered here yet** — `upto` and Solana/non-EVM accepts. See [x402 schemes overview](https://docs.x402.org/schemes/overview) for the full protocol matrix.",
+        ],
+      },
+      {
+        heading: "Analytics",
+        paragraphs: [
+          "EIP-3009 signing surfaces on `proxy.analytics` as **`TypedSign`**, **`TypedSignFailed`**, and **`TypedSignCancelled`**. Forward these to your analytics pipeline alongside other wallet events.",
+        ],
+        notes: [
+          "See [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics) for the full subscribe → forward → GA4 setup.",
+        ],
+      },
+      {
+        heading: "Test in the playground",
+        paragraphs: [
+          "Open the [wallet playground](/playground) → **x402** tab. The CoinGecko demo URL is pre-filled. Flow: **Fetch payment details** → connect wallet → switch network if prompted → **Purchase** → view the JSON response in the modal.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground",
+            description:
+              "Try a live x402 purchase with the hosted 1Shot Wallet.",
+            href: "/playground",
+          },
+          {
+            title: "x402 buyer quickstart",
+            description:
+              "Official x402 protocol guide for HTTP API buyers.",
+            href: "https://docs.x402.org/getting-started/quickstart-for-buyers",
+          },
+          {
+            title: "Embedded Wallet architecture",
+            description:
+              "Host → Branding → Signing trust boundaries and EIP-1193 wiring.",
+            href: "/docs/embedded-wallet/architecture",
           },
         ],
       },

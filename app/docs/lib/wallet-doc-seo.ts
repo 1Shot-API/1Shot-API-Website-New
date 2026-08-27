@@ -15,6 +15,7 @@ export const WALLET_DOC_PATHS = [
   "/docs/embedded-wallet/customization",
   "/docs/embedded-wallet/analytics",
   "/docs/embedded-wallet/verifiable-credentials",
+  "/docs/embedded-wallet/x402-payments",
   "/docs/quickstarts/1shot-wallet",
 ] as const;
 
@@ -37,6 +38,20 @@ export function walletDocSocialPreview(docTitle: string): DocSocialPreview {
     src: WALLET_OG_IMAGE,
     width: WALLET_OG_IMAGE_WIDTH,
     height: WALLET_OG_IMAGE_HEIGHT,
+    alt: `${docTitle} — 1Shot Docs`,
+  };
+}
+
+export const X402_OG_IMAGE = "/images/preview/x402 link preview.png";
+export const X402_OG_IMAGE_WIDTH = 1280;
+export const X402_OG_IMAGE_HEIGHT = 720;
+
+/** x402 doc PNG preview (Embedded Wallet: x402 Payments only). */
+export function x402DocSocialPreview(docTitle: string): DocSocialPreview {
+  return {
+    src: X402_OG_IMAGE,
+    width: X402_OG_IMAGE_WIDTH,
+    height: X402_OG_IMAGE_HEIGHT,
     alt: `${docTitle} — 1Shot Docs`,
   };
 }

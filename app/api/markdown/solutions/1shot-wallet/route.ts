@@ -74,6 +74,15 @@ Issue OpenID-compliant credentials to the wallet.
 
 See [Embedded Wallet: Verifiable Credentials](/docs/embedded-wallet/verifiable-credentials) for the full integration guide.
 
+### x402 HTTP micropayments
+
+Pay x402-gated HTTP APIs from your Host app.
+
+- EIP-3009 signing via \`eth_signTypedData_v4\` through the embedded wallet
+- Wire \`@x402/core\` and \`@x402/evm\` with an EIP-1193 signer adapter
+
+See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the full integration guide.
+
 ### Agent Ready
 
 Outcome-scoped permissions for agents.
