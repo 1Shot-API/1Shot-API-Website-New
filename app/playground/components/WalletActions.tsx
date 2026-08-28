@@ -15,6 +15,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Textarea } from "./ui/textarea";
 import type { SignMode } from "../constants/signDemo";
+import { EnableArcMainnet } from "../features";
 
 const SwapsPanel = lazy(async () => {
   const mod = await import("./SwapsPanel");
@@ -447,21 +448,33 @@ export function WalletActions({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <SectionLabel>Onramp / Bridge</SectionLabel>
+          <SectionLabel>
+            {EnableArcMainnet ? "Onramp / Bridge" : "Bridge"}
+          </SectionLabel>
           <p className="text-muted-foreground text-xs">
-            Open Circle fiat onramp via <code>onramp</code>, or gasless CCTP
-            USDC bridge via <code>bridge</code>.
+            {EnableArcMainnet ? (
+              <>
+                Open Circle fiat onramp via <code>onramp</code>, or gasless CCTP
+                USDC bridge via <code>bridge</code>.
+              </>
+            ) : (
+              <>
+                Open gasless CCTP USDC bridge via <code>bridge</code>.
+              </>
+            )}
           </p>
           <div className="grid max-[360px]:grid-cols-1 grid-cols-2 gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full"
-              disabled={!ready || busy}
-              onClick={onOnramp}
-            >
-              Onramp
-            </Button>
+            {EnableArcMainnet ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                disabled={!ready || busy}
+                onClick={onOnramp}
+              >
+                Onramp
+              </Button>
+            ) : null}
             <Button
               type="button"
               variant="outline"
