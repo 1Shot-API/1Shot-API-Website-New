@@ -1098,7 +1098,7 @@ proxy.showWallet();`,
   "/docs/embedded-wallet/webhooks": {
     title: "Embedded Wallet: Webhooks",
     description:
-      "Receive signed transaction status webhooks when your users execute transactions from the 1Shot Embedded Wallet — configure destinationUrl via configure, verify Ed25519 signatures, and handle lifecycle events on your backend.",
+      "Receive signed webhooks when users transact via the 1Shot Embedded Wallet. Configure destinationUrl, verify Ed25519 signatures, and track transaction lifecycle.",
     category: "Embedded Wallet",
     socialPreview: walletDocSocialPreview("Embedded Wallet: Webhooks"),
     sections: [
