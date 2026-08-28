@@ -5,7 +5,7 @@ export const RELAYER_URL_DEV = "https://relayer.1shotapi.dev/relayers";
 export const RELAYER_JWKS_PROD = "https://relayer.1shotapi.com/.well-known/jwks.json";
 export const RELAYER_JWKS_DEV = "https://relayer.1shotapi.dev/.well-known/jwks.json";
 
-export const TESTNET_CHAIN_IDS = new Set(["11155111", "84532"]);
+export const TESTNET_CHAIN_IDS = new Set(["5042002", "11155111", "84532"]);
 
 export const RELAYER_CHAIN_OPTIONS: ChainSelectorOption[] = [
   { id: "1", label: "Ethereum", logo: "/images/logos/networks/ethereum-eth-logo.png" },
@@ -18,6 +18,7 @@ export const RELAYER_CHAIN_OPTIONS: ChainSelectorOption[] = [
   { id: "146", label: "Sonic", logo: "/images/logos/networks/Sonic-logo.jpg" },
   { id: "143", label: "Monad", logo: "/images/logos/networks/monad-logo.png" },
   { id: "84532", label: "Base Sepolia", logo: "/images/logos/networks/coinbase-base-logo.png" },
+  { id: "5042002", label: "Arc Testnet", logo: "/images/logos/networks/Arc_network.png" },
   { id: "11155111", label: "Sepolia", logo: "/images/logos/networks/ethereum-eth-logo.png" },
 ];
 

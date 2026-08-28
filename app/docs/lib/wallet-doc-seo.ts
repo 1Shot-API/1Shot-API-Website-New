@@ -13,6 +13,7 @@ export {
 export const WALLET_DOC_PATHS = [
   "/docs/embedded-wallet/architecture",
   "/docs/embedded-wallet/customization",
+  "/docs/embedded-wallet/webhooks",
   "/docs/embedded-wallet/analytics",
   "/docs/embedded-wallet/verifiable-credentials",
   "/docs/embedded-wallet/x402-payments",
