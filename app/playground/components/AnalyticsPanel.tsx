@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { IOWSAnalyticsEvent } from "@1shotapi/ows-types";
 import { Button } from "./ui/button";
@@ -62,7 +63,7 @@ export function AnalyticsPanel({ events, onClear }: IAnalyticsPanelProps) {
     <Card className="shadow-lg shadow-slate-200/50">
       <CardHeader className="gap-3 border-b sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="font-heading text-xl">Analytics</CardTitle>
+          <CardTitle className="font-heading text-xl">Wallet Analytics</CardTitle>
           <CardDescription>
             Product telemetry from the embedded wallet to your host app when
             users create accounts, sign messages or typed data, send
@@ -71,7 +72,15 @@ export function AnalyticsPanel({ events, onClear }: IAnalyticsPanelProps) {
             error codes). Subscribe with{" "}
             <code className="text-xs">proxy.analytics.on()</code> and forward
             events to your own tools (GA4, Segment, a backend) if you need them
-            in production. Filter by name below while testing in the playground.
+            in production. See{" "}
+            <Link
+              href="/docs/embedded-wallet/analytics"
+              className="text-primary underline underline-offset-2"
+            >
+              Embedded Wallet: Analytics
+            </Link>{" "}
+            for the full subscribe → forward → GA4 setup. Filter by name below
+            while testing in the playground.
           </CardDescription>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">

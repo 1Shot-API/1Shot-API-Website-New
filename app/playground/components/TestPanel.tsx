@@ -22,7 +22,14 @@ function TestPanelHeader({ className }: { className?: string }) {
       </div>
       <p className="text-muted-foreground mt-1.5 text-sm">
         Try out the 1Shot Embedded Wallet functionality. The wallet stays hidden
-        until its needed.
+        until its needed. See{" "}
+        <Link
+          href="/docs/quickstarts/1shot-wallet"
+          className="text-primary underline underline-offset-2"
+        >
+          Quickstart: 1Shot Wallet
+        </Link>{" "}
+        to get started on integration.
       </p>
     </div>
   );

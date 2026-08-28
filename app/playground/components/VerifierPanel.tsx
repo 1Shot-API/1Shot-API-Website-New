@@ -106,7 +106,14 @@ function VerifierPanelHeader({ className }: { className?: string }) {
       </div>
       <p className="text-muted-foreground mt-1.5 text-sm">
         Request a presentation (OID4VP) of the demo KYC credential. Issue first
-        if the wallet is empty, then verify custody and claims here.
+        if the wallet is empty, then verify custody and claims here. See{" "}
+        <Link
+          href="/docs/embedded-wallet/verifiable-credentials"
+          className="text-primary underline underline-offset-2"
+        >
+          Embedded Wallet: Verifiable Credentials
+        </Link>{" "}
+        for the full OID4VP integration guide.
       </p>
     </div>
   );

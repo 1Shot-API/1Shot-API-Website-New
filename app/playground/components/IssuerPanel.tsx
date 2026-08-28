@@ -37,7 +37,14 @@ function IssuerPanelHeader({ className }: { className?: string }) {
       </div>
       <p className="text-muted-foreground mt-1.5 text-sm">
         Send a demo KYC credential offer (OID4VCI) to the embedded wallet.
-        Approve in the wallet to store an SD-JWT VC.
+        Approve in the wallet to store an SD-JWT VC. See{" "}
+        <Link
+          href="/docs/embedded-wallet/verifiable-credentials"
+          className="text-primary underline underline-offset-2"
+        >
+          Embedded Wallet: Verifiable Credentials
+        </Link>{" "}
+        for the full OID4VCI integration guide.
       </p>
     </div>
   );
