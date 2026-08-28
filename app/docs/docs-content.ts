@@ -94,6 +94,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     links: [
       { label: "Architecture", href: "/docs/embedded-wallet/architecture" },
       { label: "Customization", href: "/docs/embedded-wallet/customization" },
+      { label: "Webhooks", href: "/docs/embedded-wallet/webhooks" },
       { label: "Analytics", href: "/docs/embedded-wallet/analytics" },
       {
         label: "Verifiable Credentials",
@@ -766,6 +767,12 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
           "The 1Shot marketing site uses the same client-side pattern on the homepage, wallet page, and playground. See [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics) for the full subscribe → forward → GA4 portal setup procedure.",
         ],
       },
+      {
+        heading: "Transaction webhooks",
+        paragraphs: [
+          "Configure a `destinationUrl` via `configure` so your backend receives signed transaction status updates from the 1Shot Public Relayer whenever the wallet submits a gas-abstracted transaction. See [Embedded Wallet: Webhooks](/docs/embedded-wallet/webhooks) for setup, verification, and status handling.",
+        ],
+      },
     ],
   },
   "/docs/embedded-wallet/architecture": {
@@ -1032,17 +1039,7 @@ proxy.showWallet();`,
       {
         heading: "destinationUrl (status webhooks)",
         paragraphs: [
-          "Optional top-level `destinationUrl` (HTTPS URL, ≤256 characters) is a URL to receive transaction status update webhooks from the [1Shot Relayer](https://1shotapi.com/docs/relayer/get-started/overview). When set, the Branding Layer includes it on wallet-submitted transactions so the Host backend can learn status before (or without) relying on the wallet UI.",
-          "Pass `null` or `\"\"` to clear a previously configured URL. Omit the field to leave the current value unchanged.",
-        ],
-        codeBlocks: [
-          {
-            label: "Webhook destination",
-            language: "typescript",
-            code: `await proxy.rpc("configure", {
-  destinationUrl: "https://my-app.example.com/relayer-webhook",
-});`,
-          },
+          "Optional top-level `destinationUrl` sets the relayer status webhook callback for wallet-submitted transactions. See [Embedded Wallet: Webhooks](/docs/embedded-wallet/webhooks) for setup, payload shape, and signature verification.",
         ],
       },
       {
@@ -1093,6 +1090,115 @@ proxy.showWallet();`,
             description:
               "Embed OWSProxy, apply configure, and connect via EIP-1193.",
             href: "/docs/quickstarts/1shot-wallet",
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/embedded-wallet/webhooks": {
+    title: "Embedded Wallet: Webhooks",
+    description:
+      "Receive signed webhooks when users transact via the 1Shot Embedded Wallet. Configure destinationUrl, verify Ed25519 signatures, and track transaction lifecycle.",
+    category: "Embedded Wallet",
+    socialPreview: walletDocSocialPreview("Embedded Wallet: Webhooks"),
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "Set a webhook callback URL once via `configure` and the embedded wallet includes it on every transaction submitted through the [1Shot Public Relayer](https://1shotapi.com/docs/relayer/get-started/overview). Your backend receives signed POST requests as the relayer moves each task through pending, submitted, confirmed, rejected, or reverted states.",
+          "Prefer webhooks over polling `relayer_getStatus` in production — they scale better and deliver sub-second status updates without a client-side loop.",
+          "This is separate from [`proxy.analytics`](/docs/embedded-wallet/analytics): analytics events are client-side product telemetry in your Host app; webhooks are server-side transaction lifecycle events from the relayer.",
+        ],
+      },
+      {
+        heading: "Configure destinationUrl",
+        paragraphs: [
+          "Pass an HTTPS URL (≤256 characters) as the top-level `destinationUrl` field on `configure`. The Branding Layer stores it and attaches it to relayer send params for wallet-submitted transactions.",
+          "Pass `null` or `\"\"` to clear a previously configured URL. Omit the field to leave the current value unchanged.",
+          "The [wallet playground](/playground) **Design** mode exposes a **Status webhook URL** field backed by the same `configure` payload. The embedded-wallet [host test configurator](https://github.com/1Shot-API/embedded-wallet) uses the same shape for local development.",
+        ],
+        codeBlocks: [
+          {
+            label: "Webhook destination",
+            language: "typescript",
+            code: `await proxy.rpc("configure", {
+  destinationUrl: "https://my-app.example.com/relayer-webhook",
+});`,
+          },
+        ],
+      },
+      {
+        heading: "Which transactions trigger webhooks",
+        bullets: [
+          "**In-wallet Send** — user-initiated transfers from the wallet UI that route through the relayer.",
+          "**Host-driven sends** — gas-abstracted `eth_sendTransaction` and related EIP-1193 flows that the Branding Layer submits via the relayer.",
+          "**Signing-only RPCs do not trigger webhooks** — `personal_sign`, `eth_signTypedData_v4`, and other non-relayer operations do not POST to your callback.",
+          "**When unset** — if `destinationUrl` is not configured, the relayer does not send webhooks. Fall back to polling `relayer_getStatus` or client-side `TransactionSubmitted` analytics events.",
+        ],
+      },
+      {
+        heading: "Webhook delivery",
+        paragraphs: [
+          "On each status change, the relayer POSTs Ed25519-signed JSON to your `destinationUrl`. Delivery is **at-least-once** — de-duplicate at the application level on `(data.id, type)`.",
+        ],
+        bullets: [
+          "Payload shape: `{ type, data: { id, chainId, receipt, hash, memo?, ... }, signature, keyId }`.",
+          "`type: 0` — confirmed; `type: 4` — pending (numeric types, not string event names).",
+          "`data` matches the [`relayer_getStatus`](/docs/relayer/get-started/error-handling) response for that task at the time of the event.",
+          "When the client sent `memo` on submit, `data.memo` is echoed on every webhook for that task.",
+          "**Do not use Dev Platform webhook samples** for the permissionless relayer — payload shape and signing differ.",
+        ],
+      },
+      {
+        heading: "Verify webhook signatures",
+        paragraphs: [
+          "The permissionless relayer signs webhook events with Ed25519. Fetch JWKS from [mainnet](https://relayer.1shotapi.com/.well-known/jwks.json) or [testnet](https://relayer.1shotapi.dev/.well-known/jwks.json). For example, if you are testing out transactions on Sepolia or Arc Testnet, you'll want to use the JWKS from the testnet relayer. If you're running transactions on Ethereum or Arc Mainnet, you must use the JWKS for the mainnet relayer.",
+          "To verify: remove the `signature` field from the event, serialize the remainder with stable sorted-key JSON, and verify Ed25519 over UTF-8 bytes using the public key matching `keyId`.",
+          "For the full error catalog, multichain notes, and runnable receiver examples, see [Public Relayer: Error Handling → Webhook verification](/docs/relayer/get-started/error-handling) and the [public-relayer skill](/.well-known/agent-skills/public-relayer/SKILL.md).",
+        ],
+        codeBlocks: [
+          {
+            label: "Node.js verification sketch",
+            language: "javascript",
+            code: `import { createPublicKey, verify } from "node:crypto";
+
+function verifyRelayerWebhook(event, publicKeyJwk) {
+  const { signature, ...payload } = event;
+  const message = Buffer.from(JSON.stringify(payload), "utf8");
+  const key = createPublicKey({ key: publicKeyJwk, format: "jwk" });
+  return verify(null, message, key, Buffer.from(signature, "base64url"));
+}`,
+          },
+        ],
+      },
+      {
+        heading: "Status codes and success boundary",
+        bullets: [
+          "**100** Pending — task accepted, not yet on chain.",
+          "**110** Submitted — transaction broadcast.",
+          "**200** Confirmed — on-chain success; use `data.receipt.transactionHash` (top-level `data.hash` is often empty on confirmed events).",
+          "**400** Rejected — relayer rejected the bundle.",
+          "**500** Reverted — transaction reverted on chain.",
+          "Treat **Confirmed (200 / webhook `type: 0`)** as the public boundary for success or paid fulfillment logic.",
+        ],
+      },
+      {
+        heading: "Test before production",
+        paragraphs: [
+          "Open the [wallet playground](/playground), switch to **Design** mode, and set **Status webhook URL** to a tunnel or staging endpoint (for example ngrok). Send a test transaction from the playground and confirm your backend receives signed events before shipping to production.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground (Design mode)",
+            description:
+              "Live configure configurator with Status webhook URL and export/import JSON.",
+            href: "/playground",
+          },
+          {
+            title: "Gas Abstraction Quickstart",
+            description:
+              "End-to-end relayer send flow with fee-first executions and delegation context.",
+            href: "/docs/quickstarts/gas-sponsorship-eip7710",
           },
         ],
       },

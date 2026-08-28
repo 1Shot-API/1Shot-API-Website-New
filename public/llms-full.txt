@@ -31,6 +31,11 @@ Primary themes:
   - Wire `@x402/core` and `@x402/evm` with an EIP-1193 signer adapter; Permit2 uses the same typed-data signing path.
   - Live demo: wallet playground x402 tab (CoinGecko test endpoint).
 
+- https://www.1shotapi.com/docs/embedded-wallet/webhooks
+  - Configure `destinationUrl` via `configure` so the embedded wallet attaches a webhook callback to every relayer-submitted transaction.
+  - Receive Ed25519-signed status events on your backend; verify against relayer JWKS.
+  - Covers in-wallet Send and Host-driven gas-abstracted sends; signing-only RPCs do not trigger webhooks.
+
 - https://www.1shotapi.com/solutions/gas-relayer
   - Gas abstraction infrastructure and relayer architecture.
   - Smart wallet transaction relay context.

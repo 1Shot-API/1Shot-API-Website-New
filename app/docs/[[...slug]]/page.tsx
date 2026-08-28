@@ -378,6 +378,12 @@ function PublicRelayerSupportedNetworksTable() {
 
   const testnetRows: NetworkRow[] = [
     {
+      network: "Arc Testnet",
+      chainId: 5042002,
+      logo: "/images/logos/networks/Arc_network.png",
+      support: { usdc: true, usdt: false, usdg: false, musd: false },
+    },
+    {
       network: "Base Sepolia",
       chainId: 84532,
       logo: "/images/logos/networks/coinbase-base-logo.png",
