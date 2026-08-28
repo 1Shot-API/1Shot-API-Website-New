@@ -2053,8 +2053,9 @@ await proxy.rpc("unfocusWallet");`}
                         OWSProxy.create()
                       </code>{" "}
                       and forward events to GA4, Segment, PostHog, or your own
-                      backend — omit wallet addresses and transaction hashes
-                      from third-party analytics.
+                      backend — including on-chain fields such as wallet
+                      addresses and transaction hashes when your analytics
+                      stack needs them.
                     </p>
                     <p>
                       The 1Shot marketing site uses the same client-side pattern
