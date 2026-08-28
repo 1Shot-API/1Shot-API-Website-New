@@ -1354,12 +1354,12 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
 
                   <section className="space-y-4">
                     <h2 className="font-headline text-2xl font-semibold text-slate-900">
-                      Best practice: chain skills in phases
+                      Best practice: pick the right skill for the job
                     </h2>
                     <ol className="list-decimal pl-6 space-y-2 marker:text-[#239aaa]">
                       <li>
                         <strong className="text-slate-900">
-                          Phase 1 (embedded wallet):
+                          Integrating the embedded wallet:
                         </strong>{" "}
                         use <code>1shot-wallet</code> when you need a
                         non-custodial embedded wallet with no vendor lock-in or
@@ -1368,7 +1368,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       </li>
                       <li>
                         <strong className="text-slate-900">
-                          Phase 2 (relayer path):
+                          Adding gas abstraction:
                         </strong>{" "}
                         use <code>public-relayer</code> to implement
                         capabilities discovery, fee quoting, single/multichain
@@ -1377,7 +1377,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                       </li>
                       <li>
                         <strong className="text-slate-900">
-                          Phase 3 (Developer Platform):
+                          Need server wallets:
                         </strong>{" "}
                         use <code>1shot-api</code> for building custom onchain
                         solutions that require onchain reads and writes. You
@@ -1401,10 +1401,9 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                     </h2>
                     <div className="space-y-3">
                       {[
-                        "Use the public-relayer skill to implement a TypeScript client that discovers capabilities, quotes fees, submits relayer_send7710Transaction (single-chain + multichain), and tracks status via webhooks or relayer_getStatus polling.",
+                        "Use the 1shot-wallet skill to embed the 1Shot embedded wallet in my site. Capture all wallet events in my google analytics account.",
+                        "Use the public-relayer skill to execute delegations from my agent. Ensure it fetches fee quotes and confirms the feeCollector and targetAddress before submitting the transaction. Leverage the quote context to lock in fee quotes.",
                         "Use the 1shot-api skill to implement server wallet creation plus execution endpoint in TypeScript. Return: Plan, Code, Config, Validation, Risks.",
-                        "Use the 1shot-wallet skill to embed wallet.1shotapi.com in my app with OWSProxy, configure theming, and eth_requestAccounts.",
-                        "Apply 1shot-wallet first, then 1shot-api. Keep each phase in separate commits and include integration test checkpoints.",
                       ].map((template) => (
                         <div
                           key={template}
@@ -1431,17 +1430,17 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         <Icon name="open_in_new" className="text-[16px]" />
                       </a>
                       <a
-                        href="/.well-known/skills/public-relayer/SKILL.md"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                      >
-                        public-relayer SKILL.md
-                        <Icon name="open_in_new" className="text-[16px]" />
-                      </a>
-                      <a
                         href="/.well-known/skills/1shot-wallet/SKILL.md"
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                       >
                         1shot-wallet SKILL.md
+                        <Icon name="open_in_new" className="text-[16px]" />
+                      </a>
+                      <a
+                        href="/.well-known/skills/public-relayer/SKILL.md"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        public-relayer SKILL.md
                         <Icon name="open_in_new" className="text-[16px]" />
                       </a>
                       <a
@@ -1643,7 +1642,8 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed mb-3">
                           Embed a free, permissionless passkey wallet via iframe
-                          — no MAU fees, no browser extension.
+                          — no developer account needed and no user account
+                          limits.
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#239aaa]">
                           Open path
@@ -1690,7 +1690,7 @@ curl -X GET "https://api.1shotapi.com/v0/business/$ONESHOT_BUSINESS_ID/methods" 
                           <Icon name="hub" className="text-[20px]" />
                         </div>
                         <h3 className="font-headline text-lg font-semibold text-slate-900 mb-2">
-                          Build a custom relayer
+                          Server wallets and onchain reads
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed mb-3">
                           Build what you need with server wallets, onchain

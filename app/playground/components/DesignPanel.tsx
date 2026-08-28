@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type RefCallback } from "react";
 import type { IStyleFormState } from "../styleForm";
 import { cn } from "../lib/utils";
@@ -33,7 +34,14 @@ function ConfigureSection({
         <h2 className="font-heading text-lg font-semibold">Configure</h2>
         <p className="text-muted-foreground mt-1 text-sm">
           Tune copy and theme for the Branding Layer. Changes apply
-          automatically to the preview.
+          automatically to the preview. See{" "}
+          <Link
+            href="/docs/embedded-wallet/customization"
+            className="text-primary underline underline-offset-2"
+          >
+            Embedded Wallet: Customization
+          </Link>{" "}
+          for the full `theme`, `copy`, and `features` reference.
         </p>
       </div>
       <div className="px-4 py-4 lg:px-5">
