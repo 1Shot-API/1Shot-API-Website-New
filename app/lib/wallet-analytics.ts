@@ -9,9 +9,10 @@ declare global {
 
 export type WalletAnalyticsSurface = "homepage" | "wallet_page" | "playground";
 
-const PII_EVENT_KEYS = new Set(["accountAddress", "to", "txHash"]);
-
 const WALLET_FIELD_TO_GA_PARAM: Record<string, string> = {
+  accountAddress: "account_address",
+  to: "to_address",
+  txHash: "tx_hash",
   durationMs: "duration_ms",
   chainId: "chain_id",
   errorCode: "error_code",
@@ -38,10 +39,6 @@ export function buildWalletGaParams(
   };
 
   for (const [key, gaKey] of Object.entries(WALLET_FIELD_TO_GA_PARAM)) {
-    if (PII_EVENT_KEYS.has(key)) {
-      continue;
-    }
-
     const value = event[key];
     if (
       typeof value === "string" ||

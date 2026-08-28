@@ -763,7 +763,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
       {
         heading: "Analytics & Observability",
         paragraphs: [
-          "The Branding Layer publishes product telemetry to your Host app over `proxy.analytics` when users create accounts, sign messages, send transactions, issue or present credentials, or grant delegations. Forward those events to GA4, Segment, PostHog, or your own backend — omit wallet addresses and transaction hashes from third-party analytics.",
+          "The Branding Layer publishes product telemetry to your Host app over `proxy.analytics` when users create accounts, sign messages, send transactions, issue or present credentials, or grant delegations. Forward those events to GA4, Segment, PostHog, or your own backend — including on-chain fields such as wallet addresses and transaction hashes when your analytics stack needs them.",
           "The 1Shot marketing site uses the same client-side pattern on the homepage, wallet page, and playground. See [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics) for the full subscribe → forward → GA4 portal setup procedure.",
         ],
       },
@@ -1207,7 +1207,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
   "/docs/embedded-wallet/analytics": {
     title: "Embedded Wallet: Analytics",
     description:
-      "Forward embedded wallet product telemetry from proxy.analytics to GA4 or your analytics stack — subscribe in the Host, filter PII, and configure GA4 forwarding.",
+      "Forward embedded wallet product telemetry from proxy.analytics to GA4 or your analytics stack — subscribe in the Host and configure GA4 forwarding.",
     category: "Embedded Wallet",
     socialPreview: walletDocSocialPreview("Embedded Wallet: Analytics"),
     sections: [
@@ -1215,7 +1215,7 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
         heading: "Overview",
         paragraphs: [
           "The 1Shot Wallet Branding Layer (`wallet.1shotapi.com`) publishes **product analytics events** to your Host app over Postmate (`ows:analytics`). Your Host receives the full payload through `proxy.analytics.on()` after you create an `OWSProxy` — the same integration surface any customer uses.",
-          "At the wire layer this is vendor-agnostic: you choose whether to forward events to Google Analytics 4, Segment, PostHog, a first-party API, or all of the above. The sections below document a complete **GA4** integration you can copy, including the PII-safe parameter policy used on [www.1shotapi.com](https://www.1shotapi.com).",
+          "At the wire layer this is vendor-agnostic: you choose whether to forward events to Google Analytics 4, Segment, PostHog, a first-party API, or all of the above. The sections below document a complete **GA4** integration you can copy, including the reference forwarder used on [www.1shotapi.com](https://www.1shotapi.com) that maps all wallet event fields to snake_case GA parameters.",
         ],
       },
       {
@@ -1276,11 +1276,11 @@ const unsubscribe = subscribeWalletAnalytics(proxy, (event) => {
         ],
       },
       {
-        heading: "PII-safe forwarding",
+        heading: "Event parameters",
         paragraphs: [
-          "Wallet events can include on-chain identifiers. Third-party analytics (including GA4) should not receive values you could tie to a specific user or wallet.",
-          "**Forward:** host context you define (for example `wallet_surface` = `checkout`), `host_domain` from `event.hostDomain`, timing (`duration_ms`), chain (`chain_id`), failure codes (`error_code`), message metadata (`message_length`, `primary_type`, `method_id`), and credential party origins (`issuer_origin`, `verifier_origin`).",
-          "**Do not forward:** `accountAddress`, `to`, `txHash`.",
+          "Wallet events include on-chain identifiers (`accountAddress`, `to`, `txHash`) that are public on block explorers. The reference GA4 forwarder sends them alongside host context and action metadata.",
+          "**Host context:** `wallet_surface` (for example `checkout`), `host_domain` from `event.hostDomain`, `wallet_event_name` (original `event.name`), and `event_category: \"wallet\"`.",
+          "**Wallet fields (snake_case in GA):** `account_address`, `to_address`, `tx_hash`, `chain_id`, `duration_ms`, `error_code`, `message_length`, `primary_type`, `method_id`, `issuer_origin`, `verifier_origin` — only present when the event carries that field.",
         ],
       },
       {
@@ -1302,6 +1302,9 @@ declare global {
 }
 
 const WALLET_FIELD_TO_GA_PARAM: Record<string, string> = {
+  accountAddress: "account_address",
+  to: "to_address",
+  txHash: "tx_hash",
   durationMs: "duration_ms",
   chainId: "chain_id",
   errorCode: "error_code",
@@ -1365,7 +1368,7 @@ function trackWalletAnalyticsEvent(
         ],
         orderedBullets: [
           "**Verify hits** — Open GA4 **Admin → DebugView**. Install the [Google Analytics Debugger](https://chrome.google.com/webstore/detail/google-analytics-debugger/jnkmfdileelhofjcijamephohjechhna) Chrome extension (or enable `debug_mode` temporarily). Trigger wallet actions in your app and confirm events such as `wallet_personal_sign` and `wallet_account_created` appear with `wallet_surface` and other params.",
-          "**Register custom dimensions** — **Admin → Data display → Custom definitions → Create custom dimension** (scope: Event). Register at least: `wallet_surface`, `wallet_event_name`, `host_domain`, `chain_id`, `error_code`, `duration_ms`. Parameter names must match what your forwarder sends.",
+          "**Register custom dimensions** — **Admin → Data display → Custom definitions → Create custom dimension** (scope: Event). Register at least: `wallet_surface`, `wallet_event_name`, `host_domain`, `account_address`, `to_address`, `tx_hash`, `chain_id`, `error_code`, `duration_ms`, `method_id`. Parameter names must match what your forwarder sends.",
           "**Mark key events (optional)** — **Admin → Data display → Events**. After events appear (often 24–48 hours in this list; DebugView is immediate), toggle **Mark as key event** for outcomes you track as conversions, for example `wallet_account_created` or `wallet_transaction_submitted`.",
           "**Build Explore reports** — Use **Explore → Free form** or **Funnel exploration**. Filter event names to `wallet_*` or break down by the `wallet_surface` custom dimension to compare embed locations.",
         ],

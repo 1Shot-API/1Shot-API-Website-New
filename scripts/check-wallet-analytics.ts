@@ -49,18 +49,13 @@ const params = buildWalletGaParams(richEvent, "playground");
 assert(params.chain_id === "0x1", "chain_id should be forwarded");
 assert(params.duration_ms === 42, "duration_ms should be forwarded");
 assert(params.method_id === "0xa9059cbb", "method_id should be forwarded");
+assert(params.account_address === "0xabc", "account_address should be forwarded");
+assert(params.to_address === "0xdef", "to_address should be forwarded");
+assert(params.tx_hash === "0x123", "tx_hash should be forwarded");
 assert(params.wallet_surface === "playground", "wallet_surface should be set");
 assert(
   params.wallet_event_name === "TransactionSubmitted",
   "wallet_event_name should mirror event.name",
-);
-assert(
-  !("accountAddress" in params) &&
-    !("account_address" in params) &&
-    !("to" in params) &&
-    !("tx_hash" in params) &&
-    !("txHash" in params),
-  "PII fields must not appear in GA params",
 );
 
 const surfaces: WalletAnalyticsSurface[] = [
@@ -111,8 +106,8 @@ assert(
   "gtag params should include wallet_surface",
 );
 assert(
-  !("accountAddress" in gtagParams) && !("account_address" in gtagParams),
-  "gtag params must not include account address",
+  gtagParams?.account_address === "0xsecret",
+  "gtag params should include account_address",
 );
 
 if (process.exitCode === 1) {
