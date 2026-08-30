@@ -7,6 +7,7 @@ import { WalletConnectionBar } from "./WalletConnectionBar";
 import { AddAssetPanel } from "./panels/AddAssetPanel";
 import { DelegationsPanel } from "./panels/DelegationsPanel";
 import { FocusModePanel } from "./panels/FocusModePanel";
+import { OnrampBridgePanel } from "./panels/OnrampBridgePanel";
 import { SigningPanel } from "./panels/SigningPanel";
 import { TransfersPanel } from "./panels/TransfersPanel";
 import { ActionSectionHeading } from "./playgroundUi";
@@ -132,7 +133,11 @@ export type TestTaskTab =
   | "delegations"
   | "swaps"
   | "x402";
-export type TestActionSection = "focus" | "addAsset" | TestTaskTab;
+export type TestActionSection =
+  | "focus"
+  | "addAsset"
+  | "onrampBridge"
+  | TestTaskTab;
 export type { SignMode } from "../constants/signDemo";
 
 export function hostChainMeta(chainId: string) {
@@ -182,6 +187,8 @@ export interface IWalletActionsProps {
   onAddMusdEthereum: () => void;
   onAddUsdcEthereum: () => void;
   onAddUsdtEthereum: () => void;
+  onOnramp: () => void;
+  onBridge: () => void;
   /** In-memory grants from this session (`wallet_requestExecutionPermissions`). */
   sessionGrants: ReadonlyArray<{
     id: string;
@@ -239,6 +246,8 @@ export function WalletActions({
   onAddMusdEthereum,
   onAddUsdcEthereum,
   onAddUsdtEthereum,
+  onOnramp,
+  onBridge,
   sessionGrants,
   delegationsOutput,
   onRequestDelegation,
@@ -284,6 +293,15 @@ export function WalletActions({
           onAddMusdEthereum={onAddMusdEthereum}
           onAddUsdcEthereum={onAddUsdcEthereum}
           onAddUsdtEthereum={onAddUsdtEthereum}
+        />
+      ) : null}
+
+      {activeSection === "onrampBridge" ? (
+        <OnrampBridgePanel
+          ready={ready}
+          busy={busy}
+          onOnramp={onOnramp}
+          onBridge={onBridge}
         />
       ) : null}
 

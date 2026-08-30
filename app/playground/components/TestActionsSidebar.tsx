@@ -4,6 +4,7 @@ import {
   ArrowLeftRightIcon,
   ChevronRightIcon,
   CoinsIcon,
+  LandmarkIcon,
   PenLineIcon,
   PlusCircleIcon,
   RepeatIcon,
@@ -72,6 +73,12 @@ export function TestActionsSidebar({
       label: "Add Asset",
       icon: PlusCircleIcon,
       subtitle: "Presets",
+    },
+    {
+      section: "onrampBridge",
+      label: "Bridge",
+      icon: LandmarkIcon,
+      subtitle: "CCTP",
     },
   ];
 
