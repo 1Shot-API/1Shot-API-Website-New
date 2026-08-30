@@ -45,15 +45,15 @@ function TestPanelFooter({ className }: { className?: string }) {
     >
       <span className="flex items-center gap-2">
         <span className="size-2 shrink-0 rounded-full bg-green-500" />
-        Service Online: v1.0.4-stable
+        Service Online
       </span>
       <span className="flex items-center gap-4">
         <Link
-          href="/docs"
+          href="/docs/quickstarts/1shot-wallet"
           className="hover:text-foreground flex items-center gap-1.5 no-underline"
         >
           <FileTextIcon className="size-3.5" />
-          API Docs
+          Wallet Docs
         </Link>
         <a
           href="mailto:info@1shotapi.com"
