@@ -52,7 +52,9 @@ export function TransfersPanel({
   onUsdcAmountChange,
   onUsdcAction,
 }: ITransfersPanelProps) {
-  const tokenSymbol = hostChainMeta(chainId)?.tokenSymbol ?? "USDC";
+  const chain = hostChainMeta(chainId);
+  const tokenSymbol = chain?.tokenSymbol ?? "USDC";
+  const isTestnet = chain?.isTestnet ?? false;
 
   const sendInputsValid = (() => {
     if (!isAddress(usdcDestination.trim())) return false;
@@ -142,17 +144,19 @@ export function TransfersPanel({
         ) : null}
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" asChild>
-          <a
-            href="https://faucet.circle.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get Testnet USDC
-          </a>
-        </Button>
-      </div>
+      {isTestnet ? (
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="outline" asChild>
+            <a
+              href="https://faucet.circle.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get Testnet USDC
+            </a>
+          </Button>
+        </div>
+      ) : null}
 
       <ResponsePanel
         status={status}
