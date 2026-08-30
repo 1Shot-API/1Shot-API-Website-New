@@ -243,6 +243,7 @@ export const HOME_ROUTES = {
   playground: "/playground",
   quickstart: "/docs/quickstarts/1shot-wallet",
   contact: "mailto:info@1shotapi.com",
+  telegram: "https://t.me/oneshotapi",
   okxCaseStudy: "/blog/okx-wallet-gas-station",
   embeddedWalletArticle: "/blog/what-are-embedded-wallets",
   wallet: "/solutions/1shot-wallet",
@@ -327,7 +328,8 @@ description: ${HOME_DESCRIPTION}
 ${HOME_HERO_SUBCOPY}
 
 - [See the Wallet](${playground})
-- [Talk to Us](${HOME_ROUTES.contact})
+- [Email us](${HOME_ROUTES.contact})
+- [Talk on Telegram](${HOME_ROUTES.telegram})
 - [Developers: Read the quickstart](${quickstart})
 
 *${HOME_JOURNEY_EYEBROW}*

@@ -1,15 +1,25 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { FileTextIcon, LifeBuoyIcon, SquareTerminalIcon } from "lucide-react";
+import { Button } from "./ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "./ui/card";
-import { WalletActions, type IWalletActionsProps } from "./WalletActions";
+import {
+  WalletActions,
+  hostChainMeta,
+  type IWalletActionsProps,
+  type TestActionSection,
+} from "./WalletActions";
+import { TestActionsSidebar } from "./TestActionsSidebar";
 import { cn } from "../lib/utils";
+
+type MobilePane = "actions" | "panel";
 
 function TestPanelHeader({ className }: { className?: string }) {
   return (
@@ -45,15 +55,15 @@ function TestPanelFooter({ className }: { className?: string }) {
     >
       <span className="flex items-center gap-2">
         <span className="size-2 shrink-0 rounded-full bg-green-500" />
-        Service Online: v1.0.4-stable
+        Service Online
       </span>
       <span className="flex items-center gap-4">
         <Link
-          href="/docs"
+          href="/docs/quickstarts/1shot-wallet"
           className="hover:text-foreground flex items-center gap-1.5 no-underline"
         >
           <FileTextIcon className="size-3.5" />
-          API Docs
+          Wallet Docs
         </Link>
         <a
           href="mailto:info@1shotapi.com"
@@ -68,28 +78,84 @@ function TestPanelFooter({ className }: { className?: string }) {
 }
 
 /** Test mode: EIP-1193 actions with the branding wallet hidden. */
-export function TestPanel(props: IWalletActionsProps) {
+export function TestPanel(props: Omit<IWalletActionsProps, "activeSection">) {
+  const [activeSection, setActiveSection] =
+    useState<TestActionSection>("signing");
+  const [mobilePane, setMobilePane] = useState<MobilePane>("panel");
+
+  const handleSectionChange = (section: TestActionSection) => {
+    setActiveSection(section);
+    setMobilePane("panel");
+  };
+
+  const tokenSymbol = hostChainMeta(props.chainId)?.tokenSymbol ?? "USDC";
+
+  const walletActionsProps: IWalletActionsProps = {
+    ...props,
+    activeSection,
+  };
+
   return (
-    <div className="flex w-full flex-1 flex-col md:mx-auto md:max-w-2xl md:p-6">
-      <div className="bg-background flex min-h-0 flex-1 flex-col md:hidden">
-        <TestPanelHeader className="border-border border-b px-4 py-4" />
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
-          <WalletActions {...props} />
-        </div>
-        <TestPanelFooter className="border-border border-t px-4 py-3" />
+    <div className="flex w-full flex-1 flex-col">
+      <div className="border-border bg-background sticky top-[calc(var(--site-header-height)+3.5rem)] z-30 flex shrink-0 gap-2 border-b px-4 py-3 max-lg:shadow-sm lg:hidden">
+        <Button
+          type="button"
+          variant={mobilePane === "actions" ? "default" : "outline"}
+          className="flex-1"
+          onClick={() => setMobilePane("actions")}
+        >
+          Actions
+        </Button>
+        <Button
+          type="button"
+          variant={mobilePane === "panel" ? "default" : "outline"}
+          className="flex-1"
+          onClick={() => setMobilePane("panel")}
+        >
+          Panel
+        </Button>
       </div>
 
-      <Card className="hidden shadow-lg shadow-slate-200/50 md:flex">
-        <CardHeader className="border-b">
-          <TestPanelHeader />
-        </CardHeader>
-        <CardContent>
-          <WalletActions {...props} />
-        </CardContent>
-        <CardFooter>
-          <TestPanelFooter className="w-full" />
-        </CardFooter>
-      </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(22rem,26rem)_1fr] lg:items-start">
+        <aside
+          className={cn(
+            "border-border bg-background flex min-w-0 flex-col border-r lg:sticky lg:top-[calc(var(--site-header-height)+3.5rem)] lg:max-h-[calc(100svh-var(--site-header-height)-3.5rem)] lg:min-w-[22rem] lg:overflow-hidden lg:self-start",
+            mobilePane !== "actions" && "hidden lg:block",
+          )}
+          aria-label="Wallet action navigation"
+        >
+          <TestActionsSidebar
+            activeSection={activeSection}
+            onSectionChange={handleSectionChange}
+            signMode={props.signMode}
+            usdcMode={props.usdcMode}
+            tokenSymbol={tokenSymbol}
+            sessionGrantCount={props.sessionGrants.length}
+          />
+        </aside>
+
+        <section
+          className={cn(
+            "relative flex min-w-0 flex-col bg-[#f8fafc]",
+            mobilePane !== "panel" && "hidden lg:flex",
+          )}
+          aria-label="Wallet action panel"
+        >
+          <div className="flex flex-col p-4 lg:p-6">
+            <Card className="w-full max-w-2xl overflow-visible shadow-lg shadow-slate-200/50">
+              <CardHeader className="border-b">
+                <TestPanelHeader />
+              </CardHeader>
+              <CardContent>
+                <WalletActions {...walletActionsProps} />
+              </CardContent>
+              <CardFooter>
+                <TestPanelFooter className="w-full" />
+              </CardFooter>
+            </Card>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
