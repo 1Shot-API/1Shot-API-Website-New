@@ -18,16 +18,20 @@ export interface IPlaygroundChainSelectOption {
   label: string;
   logo?: string;
   icon?: "wallet";
+  networkType?: "mainnet" | "testnet";
+  badge?: string;
 }
 
 export function ChainMark({
   label,
   logo,
   icon,
+  badge,
 }: {
   label: string;
   logo?: string;
   icon?: "wallet";
+  badge?: string;
 }) {
   return (
     <span className="flex min-w-0 items-center gap-2">
@@ -46,8 +50,13 @@ export function ChainMark({
           <span className="bg-muted size-3 rounded-full" />
         )}
       </span>
-      <span className="text-foreground truncate text-sm font-semibold">
-        {label}
+      <span className="text-foreground flex min-w-0 items-center gap-1.5 truncate text-sm font-semibold">
+        <span className="truncate">{label}</span>
+        {badge ? (
+          <span className="text-muted-foreground shrink-0 text-xs font-medium">
+            {badge}
+          </span>
+        ) : null}
       </span>
     </span>
   );
@@ -72,6 +81,64 @@ function GroupedCatalogItems({ testnet }: { testnet: boolean }) {
   );
 }
 
+function GroupedOptionItems({
+  options,
+  testnet,
+}: {
+  options: readonly IPlaygroundChainSelectOption[];
+  testnet: boolean;
+}) {
+  const networkType = testnet ? "testnet" : "mainnet";
+  const chains = options.filter((option) => option.networkType === networkType);
+  if (chains.length === 0) return null;
+  return (
+    <SelectGroup>
+      <SelectLabel>{testnet ? "Testnet" : "Mainnet"}</SelectLabel>
+      {chains.map((option) => (
+        <SelectItem
+          key={option.value}
+          value={option.value}
+          textValue={option.label}
+        >
+          <ChainMark
+            label={option.label}
+            logo={option.logo}
+            icon={option.icon}
+            badge={option.badge}
+          />
+        </SelectItem>
+      ))}
+    </SelectGroup>
+  );
+}
+
+function UngroupedOptionItems({
+  options,
+}: {
+  options: readonly IPlaygroundChainSelectOption[];
+}) {
+  const ungrouped = options.filter((option) => option.networkType === undefined);
+  if (ungrouped.length === 0) return null;
+  return (
+    <>
+      {ungrouped.map((option) => (
+        <SelectItem
+          key={option.value}
+          value={option.value}
+          textValue={option.label}
+        >
+          <ChainMark
+            label={option.label}
+            logo={option.logo}
+            icon={option.icon}
+            badge={option.badge}
+          />
+        </SelectItem>
+      ))}
+    </>
+  );
+}
+
 export interface IPlaygroundChainSelectProps {
   id?: string;
   ariaLabel: string;
@@ -82,6 +149,8 @@ export interface IPlaygroundChainSelectProps {
   groupedCatalog?: boolean;
   /** Flat option list (bridge source/destination). */
   options?: readonly IPlaygroundChainSelectOption[];
+  /** Group flat options by networkType (Testnet / Mainnet). */
+  groupByNetworkType?: boolean;
   triggerClassName?: string;
   contentClassName?: string;
 }
@@ -97,6 +166,7 @@ export function PlaygroundChainSelect({
   onValueChange,
   groupedCatalog = false,
   options = [],
+  groupByNetworkType = false,
   triggerClassName,
   contentClassName,
 }: IPlaygroundChainSelectProps) {
@@ -133,12 +203,21 @@ export function PlaygroundChainSelect({
       </SelectTrigger>
       <SelectContent
         position="popper"
+        side="bottom"
+        align="start"
+        avoidCollisions={false}
         className={cn("z-[200]", contentClassName)}
       >
         {groupedCatalog ? (
           <>
             <GroupedCatalogItems testnet />
             <GroupedCatalogItems testnet={false} />
+          </>
+        ) : groupByNetworkType ? (
+          <>
+            <UngroupedOptionItems options={options} />
+            <GroupedOptionItems options={options} testnet />
+            <GroupedOptionItems options={options} testnet={false} />
           </>
         ) : (
           flatOptions.map((option) => (

@@ -1,5 +1,6 @@
 import { relayerDocSocialPreview } from "./lib/relayer-doc-seo.ts";
 import {
+  cctpDocSocialPreview,
   walletDocSocialPreview,
   x402DocSocialPreview,
 } from "./lib/wallet-doc-seo.ts";
@@ -94,6 +95,10 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     title: "Embedded Wallet",
     links: [
       { label: "Architecture", href: "/docs/embedded-wallet/architecture" },
+      {
+        label: "USDC Bridging",
+        href: "/docs/embedded-wallet/usdc-bridging",
+      },
       { label: "Customization", href: "/docs/embedded-wallet/customization" },
       { label: "Webhooks", href: "/docs/embedded-wallet/webhooks" },
       { label: "Analytics", href: "/docs/embedded-wallet/analytics" },
@@ -971,7 +976,7 @@ async function verifyRelayerWebhook(body, jwksUrl) {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide.",
+          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, bridge USDC cross-chain via CCTP, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide and [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the host `bridge` RPC.",
         ],
       },
       {
@@ -2124,6 +2129,149 @@ async function purchaseResource({
             description:
               "Host → Branding → Signing trust boundaries and EIP-1193 wiring.",
             href: "/docs/embedded-wallet/architecture",
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/embedded-wallet/usdc-bridging": {
+    title: "Embedded Wallet: USDC Bridging",
+    description:
+      "Move native USDC cross-chain with Circle CCTP V2 from the 1Shot embedded wallet — gasless source burns through the Public Relayer, destination mint via Circle Forwarding, and host RPC bridge.",
+    category: "Embedded Wallet",
+    socialPreview: cctpDocSocialPreview("Embedded Wallet: USDC Bridging"),
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "The 1Shot embedded wallet ships a built-in [Circle CCTP V2](https://www.circle.com/cross-chain-transfer-protocol) bridge for native USDC. Source burns use `TokenMessengerV2.depositForBurnWithHook` and are submitted **gaslessly** through the [1Shot Public Relayer](https://www.1shotapi.com/docs/relayer/get-started/overview) — the same USDC fee path as Send. Destination mints are handled by Circle's **Forwarding Service**, so users never sign on the destination chain and never need native gas there.",
+          "This is native CCTP integration — not Circle BridgeKit. Mainnet and testnet destinations must match the source network type (mainnet → mainnet, testnet → testnet).",
+        ],
+      },
+      {
+        heading: "In-wallet experience",
+        paragraphs: [
+          "When a user views **native USDC** on a relayer CCTP source chain, Asset Details shows a **Bridge** action alongside Send and Buy. The bridge modal walks through quote, confirm, burn, and destination mint.",
+        ],
+        orderedBullets: [
+          "Enter amount, pick destination network, and choose **Fast** or **Standard** transfer speed.",
+          "Tap **Get quote** — the wallet fetches CCTP protocol fees, Circle forwarding fees, and the relayer USDC fee.",
+          "Review total burned vs net received, then **Confirm bridge** — one passkey ceremony for approve + burn when needed.",
+          "The wallet submits the burn via the relayer, polls Circle Iris for the destination mint, and shows source and destination explorer links on success.",
+        ],
+        bullets: [
+          "**Resume in-flight transfers** — if the user closes the modal after the burn is submitted, reopening Bridge resumes polling until the destination mint completes or times out.",
+          "**Insufficient balance** — the quote includes CCTP protocol fee, forwarding fee, and relayer fee; the wallet rejects amounts that cannot cover all three.",
+        ],
+      },
+      {
+        heading: "Trigger from your Host app",
+        paragraphs: [
+          "Call the custom Branding RPC **`bridge`** after `OWSProxy.create()`. The wallet must be **unlocked** (user has completed passkey unlock). The RPC shows the wallet shell, opens the CCTP bridge modal, and hides the shell when the flow completes or is cancelled.",
+          "Omit optional params to let the user choose amount, destination, or source chain in the UI — useful for a generic \"Bridge USDC\" button in your app.",
+        ],
+        codeBlocks: [
+          {
+            label: "Host bridge RPC",
+            language: "typescript",
+            code: `import { OWSProxy } from "@1shotapi/ows-provider";
+
+const proxy = await OWSProxy.create(container, "https://wallet.1shotapi.com/");
+
+// Minimal — user picks everything in the wallet UI
+await proxy.rpc("bridge", {});
+
+// Pre-fill source, destination, and amount
+const result = await proxy.rpc("bridge", {
+  amount: "10.50",           // human USDC on source chain
+  sourceChainId: 8453,       // decimal; omit → session chain
+  destinationChainId: 42161, // decimal; omit → user picks in UI
+});
+
+// { ok: true, burnTxHash, forwardTxHash? }`,
+          },
+        ],
+        notes: [
+          "**Return value** — resolves when the source burn is submitted. `forwardTxHash` is included when Circle Iris has already completed the destination mint; otherwise the in-wallet UI continues polling.",
+          "**User rejection** — closing the modal before confirm throws `OwsUserRejectedError`. Handle it like other wallet consent cancellations.",
+        ],
+      },
+      {
+        heading: "Parameters and errors",
+        bullets: [
+          "**`amount`** (optional `string`) — human-readable USDC on the source chain (e.g. `\"10.50\"`). Omit to let the user enter the amount. Must parse to a value greater than zero.",
+          "**`sourceChainId`** (optional `number`) — decimal EVM chain ID for the burn. Omit to use the wallet's current session chain. Source must be a relayer chain with native CCTP USDC.",
+          "**`destinationChainId`** (optional `number`) — decimal EVM chain ID for the mint. Omit to let the user pick in the modal. Must be a valid CCTP destination for the source on the same network type (mainnet/testnet).",
+          "**Locked wallet** — `\"Wallet is locked — unlock before bridge\"` if no EVM address is available.",
+          "**`OwsInvalidParamsError`** — no CCTP USDC on source, source is not a relayer chain, invalid destination, or malformed amount.",
+          "**`OwsUserRejectedError`** — user cancelled or closed the bridge before confirming.",
+        ],
+      },
+      {
+        heading: "Fees and balances",
+        paragraphs: [
+          "Everything is paid from the user's **source-chain USDC** balance. The quote breaks out transfer amount, CCTP protocol fee, Circle forwarding fee, and relayer fee. The **total burned** on source must fit within the user's balance.",
+        ],
+        bullets: [
+          "**Relayer fee** — same USDC fee path as in-wallet Send; submitted through EIP-7710 delegated execution.",
+          "**Single ceremony** — when an ERC-20 approve is required, approve and burn are bundled into one passkey signing flow.",
+          "**No destination gas** — Circle's Forwarding Service mints USDC on the destination; the user does not need ETH (or other native gas) on the destination chain.",
+        ],
+      },
+      {
+        heading: "Customization",
+        paragraphs: [
+          "Override bridge copy via `configure` before showing wallet UI. **`copy.bridgeLabel`** controls the Asset Details button; **`copy.cctpBridge`** patches modal strings (title, fee labels, confirm/cancel, success copy, and error messages).",
+        ],
+        codeBlocks: [
+          {
+            label: "Bridge copy via configure",
+            language: "typescript",
+            code: `await proxy.rpc("configure", {
+  copy: {
+    bridgeLabel: "Move USDC",
+    cctpBridge: {
+      title: "Cross-chain USDC",
+      confirmLabel: "Confirm transfer",
+    },
+  },
+});`,
+          },
+        ],
+        notes: [
+          "See [Embedded Wallet: Customization](/docs/embedded-wallet/customization) for the full `theme`, `copy`, and `features` reference.",
+        ],
+      },
+      {
+        heading: "Webhooks and analytics",
+        bullets: [
+          "**Webhooks** — the source burn is a relayer transaction. If you set `destinationUrl` via `configure`, your backend receives signed status webhooks for the burn the same way as Send. See [Embedded Wallet: Webhooks](/docs/embedded-wallet/webhooks).",
+          "**Analytics** — bridge burns surface on `proxy.analytics` as **`TransactionSubmitted`**, **`TransactionSubmitFailed`**, and **`TransactionSubmitCancelled`** with `chainId`, `to`, and `txHash`. See [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics).",
+        ],
+      },
+      {
+        heading: "Test in the playground",
+        paragraphs: [
+          "Open the [wallet playground](/playground) and use the **Bridge** panel (or **Onramp / Bridge** when Arc mainnet onramp is enabled). Connect the wallet, pick source and destination chains, optionally pre-fill amount, then click **Bridge** to exercise the same `proxy.rpc(\"bridge\", …)` path your Host app uses.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground",
+            description:
+              "Live bridge RPC with source, destination, and amount pre-fill.",
+            href: "/playground",
+          },
+          {
+            title: "Quickstart: 1Shot Wallet",
+            description:
+              "Embed the wallet with @1shotapi/ows-provider and EIP-1193.",
+            href: "/docs/quickstarts/1shot-wallet",
+          },
+          {
+            title: "Gas Abstraction (EIP-7710)",
+            description:
+              "How relayer USDC fees and delegated execution work under the hood.",
+            href: "/docs/quickstarts/gas-sponsorship-eip7710",
           },
         ],
       },

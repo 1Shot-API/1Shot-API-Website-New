@@ -96,6 +96,9 @@ Pay gas in the stablecoins users already hold.
 
 - Transactions can be paid in popular stablecoins (USDC, USDT, USDG, mUSD)
 - Sponsor transactions for your users or let them pay from their own stablecoin holdings
+- Built-in cross-network USDC transfers via Circle's official CCTP bridge
+
+See [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the in-wallet bridge flow and host \`bridge\` RPC.
 
 ### Observability
 

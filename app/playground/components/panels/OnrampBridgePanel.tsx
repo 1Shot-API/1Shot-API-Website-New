@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useMemo } from "react";
 import {
   BRIDGE_SESSION_SOURCE,
@@ -6,7 +7,6 @@ import {
   bridgeDestinationsForSource,
   isBridgeAmountValid,
 } from "../../constants/bridgeDemo";
-import { hostChainMeta } from "../../constants/walletCatalog";
 import { EnableArcMainnet } from "../../features";
 import {
   PlaygroundChainSelect,
@@ -49,23 +49,19 @@ export function OnrampBridgePanel({
     [bridgeSourceChainId, sessionChainId],
   );
 
-  const sessionMeta = hostChainMeta(sessionChainId);
-
   const sourceOptions = useMemo((): readonly IPlaygroundChainSelectOption[] => {
-    const sessionOption: IPlaygroundChainSelectOption = {
-      value: BRIDGE_SESSION_SOURCE,
-      label: sessionMeta ? `Session (${sessionMeta.label})` : "Session chain",
-      logo: sessionMeta?.logo,
-    };
-    return [
-      sessionOption,
-      ...BRIDGE_SOURCE_CHAINS.map((chain) => ({
-        value: chain.value,
+    return BRIDGE_SOURCE_CHAINS.map((chain) => {
+      const isSessionChain =
+        chain.value.toLowerCase() === sessionChainId.toLowerCase();
+      return {
+        value: isSessionChain ? BRIDGE_SESSION_SOURCE : chain.value,
         label: chain.label,
         logo: chain.logo,
-      })),
-    ];
-  }, [sessionMeta]);
+        networkType: chain.networkType,
+        ...(isSessionChain ? { badge: "Session" } : {}),
+      };
+    });
+  }, [sessionChainId]);
 
   const destinationOptions = useMemo(
     (): readonly IPlaygroundChainSelectOption[] => [
@@ -78,6 +74,7 @@ export function OnrampBridgePanel({
         value: chain.value,
         label: chain.label,
         logo: chain.logo,
+        networkType: chain.networkType,
       })),
     ],
     [destinations],
@@ -110,6 +107,18 @@ export function OnrampBridgePanel({
         }
       />
 
+      <p className="text-muted-foreground text-xs">
+        Pre-fill source, destination, and amount, then open the in-wallet CCTP
+        bridge. See{" "}
+        <Link
+          href="/docs/embedded-wallet/usdc-bridging"
+          className="text-primary underline underline-offset-2"
+        >
+          Embedded Wallet: USDC Bridging
+        </Link>
+        .
+      </p>
+
       <div className="flex flex-col gap-3">
         <div className="grid grid-cols-2 gap-2">
           <div className="flex min-w-0 flex-col gap-1.5">
@@ -120,6 +129,7 @@ export function OnrampBridgePanel({
               value={bridgeSourceChainId}
               disabled={!ready || busy}
               options={sourceOptions}
+              groupByNetworkType
               triggerClassName="w-full"
               onValueChange={handleSourceChange}
             />
@@ -132,6 +142,7 @@ export function OnrampBridgePanel({
               value={bridgeDestinationChainId || BRIDGE_USER_PICKS_DEST}
               disabled={!ready || busy}
               options={destinationOptions}
+              groupByNetworkType
               triggerClassName="w-full"
               onValueChange={(value) => {
                 onBridgeDestinationChange(
