@@ -1217,70 +1217,26 @@ export function WalletPlaygroundApp() {
     })();
   };
 
-  const handleAddUsdcArc = () => {
+  const handleAddAsset = (params: {
+    chainId: string;
+    assetAddress: string;
+    iconUrl?: string;
+  }) => {
     const proxy = proxyRef.current;
     if (!proxy) return;
     setBusy(true);
-    reportStatus("Requesting add Arc Testnet USDC…");
+    const iconHint = params.iconUrl ? " (with icon)" : "";
+    reportStatus(`Requesting addAsset${iconHint}…`);
     void (async () => {
       try {
         await proxy.rpc("addAsset", {
-          chainId: FOCUS_USDC_ARC.chainId,
-          assetAddress: FOCUS_USDC_ARC.assetAddress,
+          chainId: params.chainId,
+          assetAddress: params.assetAddress,
+          ...(params.iconUrl ? { iconUrl: params.iconUrl } : {}),
         });
         proxy.showWallet();
         setWalletVisible(true);
-        reportStatus("Arc Testnet USDC added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddUsdtBase = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Base USDT…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: FOCUS_USDT_BASE.chainId,
-          assetAddress: FOCUS_USDT_BASE.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Base USDT added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddUsdgRobinhood = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Robinhood USDG…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: ADD_ASSET_USDG_ROBINHOOD.chainId,
-          assetAddress: ADD_ASSET_USDG_ROBINHOOD.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Robinhood USDG added to tracked assets.");
+        reportStatus("Asset added to tracked assets.");
       } catch (error) {
         reportStatus(
           error instanceof Error ? error.message : "addAsset failed",
@@ -1306,81 +1262,6 @@ export function WalletPlaygroundApp() {
       } catch (error) {
         reportStatus(
           error instanceof Error ? error.message : "onramp failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddMusdEthereum = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Ethereum mUSD…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: ADD_ASSET_MUSD_ETHEREUM.chainId,
-          assetAddress: ADD_ASSET_MUSD_ETHEREUM.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Ethereum mUSD added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddUsdcEthereum = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Ethereum USDC…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: ADD_ASSET_USDC_ETHEREUM.chainId,
-          assetAddress: ADD_ASSET_USDC_ETHEREUM.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Ethereum USDC added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddUsdtEthereum = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Ethereum USDT…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: ADD_ASSET_USDT_ETHEREUM.chainId,
-          assetAddress: ADD_ASSET_USDT_ETHEREUM.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Ethereum USDT added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
           true,
         );
       } finally {
@@ -1547,12 +1428,7 @@ export function WalletPlaygroundApp() {
     onFocusUsdgRobinhood: handleFocusUsdgRobinhood,
     onFocusMusdEthereum: handleFocusMusdEthereum,
     onUnfocusWallet: handleUnfocusWallet,
-    onAddUsdcArc: handleAddUsdcArc,
-    onAddUsdtBase: handleAddUsdtBase,
-    onAddUsdgRobinhood: handleAddUsdgRobinhood,
-    onAddMusdEthereum: handleAddMusdEthereum,
-    onAddUsdcEthereum: handleAddUsdcEthereum,
-    onAddUsdtEthereum: handleAddUsdtEthereum,
+    onAddAsset: handleAddAsset,
     onOnramp: handleOnramp,
     onBridge: handleBridge,
     bridgeSourceChainId,

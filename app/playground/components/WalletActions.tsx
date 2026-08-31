@@ -38,6 +38,10 @@ export const FOCUS_USDT_BASE = {
   label: "Tether (Base)",
 } as const;
 
+/** Default HTTPS icon for addAsset playground demos (Trust Wallet assets). */
+export const DEMO_ADD_ASSET_ICON_URL =
+  "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png";
+
 /** Add-asset demo: Robinhood USDG. */
 export const ADD_ASSET_USDG_ROBINHOOD = {
   chainId: "0x1237",
@@ -117,12 +121,11 @@ export interface IWalletActionsProps {
   onFocusUsdgRobinhood: () => void;
   onFocusMusdEthereum: () => void;
   onUnfocusWallet: () => void;
-  onAddUsdcArc: () => void;
-  onAddUsdtBase: () => void;
-  onAddUsdgRobinhood: () => void;
-  onAddMusdEthereum: () => void;
-  onAddUsdcEthereum: () => void;
-  onAddUsdtEthereum: () => void;
+  onAddAsset: (params: {
+    chainId: string;
+    assetAddress: string;
+    iconUrl?: string;
+  }) => void;
   onOnramp: () => void;
   onBridge: () => void;
   bridgeSourceChainId: string;
@@ -188,12 +191,7 @@ export function WalletActions({
   onFocusUsdgRobinhood,
   onFocusMusdEthereum,
   onUnfocusWallet,
-  onAddUsdcArc,
-  onAddUsdtBase,
-  onAddUsdgRobinhood,
-  onAddMusdEthereum,
-  onAddUsdcEthereum,
-  onAddUsdtEthereum,
+  onAddAsset,
   onOnramp,
   onBridge,
   bridgeSourceChainId,
@@ -247,12 +245,7 @@ export function WalletActions({
         <AddAssetPanel
           ready={ready}
           busy={busy}
-          onAddUsdcArc={onAddUsdcArc}
-          onAddUsdtBase={onAddUsdtBase}
-          onAddUsdgRobinhood={onAddUsdgRobinhood}
-          onAddMusdEthereum={onAddMusdEthereum}
-          onAddUsdcEthereum={onAddUsdcEthereum}
-          onAddUsdtEthereum={onAddUsdtEthereum}
+          onAddAsset={onAddAsset}
         />
       ) : null}
 
