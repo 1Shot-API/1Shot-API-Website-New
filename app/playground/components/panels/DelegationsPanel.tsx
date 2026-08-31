@@ -1,4 +1,7 @@
+import { isAddress } from "viem";
 import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 import {
   ActionSectionHeading,
   ResponsePanel,
@@ -16,6 +19,10 @@ export interface IDelegationsPanelProps {
     json: string;
   }>;
   delegationsOutput: string | null;
+  delegationDelegateAddress: string;
+  delegationDelegateLoading: boolean;
+  delegationDelegateError: string | null;
+  onDelegationDelegateChange: (address: string) => void;
   onRequestDelegation: () => void;
   onCancelDelegation: (id: string) => void;
   onGetSupportedPermissions: () => void;
@@ -29,26 +36,78 @@ export function DelegationsPanel({
   statusIsError,
   sessionGrants,
   delegationsOutput,
+  delegationDelegateAddress,
+  delegationDelegateLoading,
+  delegationDelegateError,
+  onDelegationDelegateChange,
   onRequestDelegation,
   onCancelDelegation,
   onGetSupportedPermissions,
   onGetGrantedPermissions,
 }: IDelegationsPanelProps) {
+  const delegateTrimmed = delegationDelegateAddress.trim();
+  const delegateAddressError =
+    delegateTrimmed && !isAddress(delegateTrimmed)
+      ? "Enter a valid EVM address."
+      : null;
+  const requestDisabled =
+    !ready ||
+    busy ||
+    delegationDelegateLoading ||
+    !isAddress(delegateTrimmed);
+
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
         title="Delegations"
-        description="Request a periodic USDC spending permission for the current chain (session key held in memory only). Relayer-enabled chains only."
+        description="Request a periodic stablecoin spending permission for the current chain. The delegate address is the EIP-7715 to field — use the 1Shot relayer targetAddress for direct redemption (Path B1)."
       />
 
       <div className="flex flex-col gap-1.5">
         <SectionLabel>Delegations (EIP-7715)</SectionLabel>
+
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="delegation-delegate-input">Delegate address</Label>
+          <Input
+            id="delegation-delegate-input"
+            className="font-mono text-[0.85rem]"
+            spellCheck={false}
+            autoComplete="off"
+            placeholder="0x…"
+            value={delegationDelegateAddress}
+            disabled={!ready || delegationDelegateLoading}
+            onChange={(event) =>
+              onDelegationDelegateChange(event.target.value)
+            }
+            aria-invalid={Boolean(delegateAddressError)}
+          />
+          {delegationDelegateLoading ? (
+            <p className="text-muted-foreground m-0 text-xs">
+              Loading relayer targetAddress for this chain…
+            </p>
+          ) : delegationDelegateError ? (
+            <p className="text-destructive m-0 text-xs" role="alert">
+              {delegationDelegateError}
+            </p>
+          ) : (
+            <p className="text-muted-foreground m-0 text-xs">
+              Defaults to the 1Shot relayer targetAddress for the selected
+              chain.
+            </p>
+          )}
+          {delegateAddressError ? (
+            <p className="text-destructive m-0 text-xs" role="alert">
+              {delegateAddressError}
+            </p>
+          ) : null}
+        </div>
+
         <div className="grid grid-cols-2 gap-2">
           <Button
             type="button"
             variant="outline"
             className="w-full"
-            disabled={!ready || busy}
+            disabled={requestDisabled}
             onClick={onRequestDelegation}
           >
             Request permission

@@ -17,6 +17,7 @@ export const WALLET_DOC_PATHS = [
   "/docs/embedded-wallet/analytics",
   "/docs/embedded-wallet/verifiable-credentials",
   "/docs/embedded-wallet/x402-payments",
+  "/docs/embedded-wallet/usdc-bridging",
   "/docs/quickstarts/1shot-wallet",
 ] as const;
 
@@ -53,6 +54,20 @@ export function x402DocSocialPreview(docTitle: string): DocSocialPreview {
     src: X402_OG_IMAGE,
     width: X402_OG_IMAGE_WIDTH,
     height: X402_OG_IMAGE_HEIGHT,
+    alt: `${docTitle} — 1Shot Docs`,
+  };
+}
+
+export const CCTP_OG_IMAGE = "/images/preview/CCTP Docs Preview.png";
+export const CCTP_OG_IMAGE_WIDTH = 1280;
+export const CCTP_OG_IMAGE_HEIGHT = 720;
+
+/** CCTP doc PNG preview (Embedded Wallet: USDC Bridging only). */
+export function cctpDocSocialPreview(docTitle: string): DocSocialPreview {
+  return {
+    src: CCTP_OG_IMAGE,
+    width: CCTP_OG_IMAGE_WIDTH,
+    height: CCTP_OG_IMAGE_HEIGHT,
     alt: `${docTitle} — 1Shot Docs`,
   };
 }

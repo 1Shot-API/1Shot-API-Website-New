@@ -29,6 +29,7 @@ import { AnalyticsPanel } from "./components/AnalyticsPanel";
 import { AppSidebar, type HostMode } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
 import { trackWalletAnalyticsEvent } from "../lib/wallet-analytics";
+import { fetchRelayerTargetAddress } from "./lib/relayerCapabilities";
 import { IssuerPanel } from "./components/IssuerPanel";
 import { TestPanel } from "./components/TestPanel";
 import { VerifierPanel } from "./components/VerifierPanel";
@@ -39,7 +40,6 @@ import {
   ADD_ASSET_USDG_ROBINHOOD,
   ADD_ASSET_USDT_ETHEREUM,
   DEFAULT_HOST_CHAIN_ID,
-  DEMO_EXECUTION_DELEGATEE,
   FOCUS_USDC_ARC,
   FOCUS_USDT_BASE,
   HOST_CHAINS,
@@ -53,6 +53,8 @@ import {
   randomSiweNonce,
   type SignMode,
 } from "./constants/signDemo";
+import { BRIDGE_SESSION_SOURCE } from "./constants/bridgeDemo";
+import { chainIdToNumber } from "./constants/walletCatalog";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { TooltipProvider } from "./components/ui/tooltip";
 import { DEMO_ISSUER_PUBLIC_JWK } from "./oid4/demo-keys";
@@ -71,9 +73,6 @@ import {
 import { WALLET_IFRAME_URL } from "./wallet";
 import { ACME_PRESET, type IStyleFormState } from "./styleForm";
 
-const USDC_DECIMALS = 6;
-
-/** One USDC in atoms (6 decimals), as hex for EIP-7715 periodAmount. */
 const ONE_USDC_ATOMS_HEX = HexString(`0x${(1_000_000).toString(16)}`);
 
 /**
@@ -158,6 +157,11 @@ export function WalletPlaygroundApp() {
   const [usdcMode, setUsdcMode] = useState<UsdcMode>("balance");
   const [usdcDestination, setUsdcDestination] = useState("");
   const [usdcAmount, setUsdcAmount] = useState("");
+  const [bridgeSourceChainId, setBridgeSourceChainId] = useState(
+    BRIDGE_SESSION_SOURCE,
+  );
+  const [bridgeDestinationChainId, setBridgeDestinationChainId] = useState("");
+  const [bridgeAmount, setBridgeAmount] = useState("");
   const [status, setStatus] = useState("Connecting to wallet…");
   const [statusIsError, setStatusIsError] = useState(false);
   const [signature, setSignature] = useState<string | null>(null);
@@ -168,6 +172,13 @@ export function WalletPlaygroundApp() {
   const [delegationsOutput, setDelegationsOutput] = useState<string | null>(
     null,
   );
+  const [delegationDelegateAddress, setDelegationDelegateAddress] =
+    useState("");
+  const [delegationDelegateLoading, setDelegationDelegateLoading] =
+    useState(false);
+  const [delegationDelegateError, setDelegationDelegateError] = useState<
+    string | null
+  >(null);
   const [walletVisible, setWalletVisible] = useState(false);
   const [account, setAccount] = useState<EVMAccountAddress | null>(null);
 
@@ -198,6 +209,34 @@ export function WalletPlaygroundApp() {
     setTxHash(null);
     setTxExplorerUrl(null);
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    setDelegationDelegateLoading(true);
+    setDelegationDelegateError(null);
+    void (async () => {
+      try {
+        const targetAddress = await fetchRelayerTargetAddress(chainId);
+        if (cancelled) return;
+        setDelegationDelegateAddress(targetAddress);
+      } catch (error) {
+        if (cancelled) return;
+        setDelegationDelegateAddress("");
+        setDelegationDelegateError(
+          error instanceof Error
+            ? error.message
+            : "Could not load relayer targetAddress for this chain.",
+        );
+      } finally {
+        if (!cancelled) {
+          setDelegationDelegateLoading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [chainId]);
 
   const refreshChainFromWallet = useCallback(
     async (proxy: OWSProxy): Promise<EVMChainId> => {
@@ -583,6 +622,11 @@ export function WalletPlaygroundApp() {
   const handleRequestDelegation = () => {
     const proxy = proxyRef.current;
     if (!proxy) return;
+    const delegateTrimmed = delegationDelegateAddress.trim();
+    if (!isAddress(delegateTrimmed)) {
+      reportStatus("Enter a valid delegate address first.", true);
+      return;
+    }
     setBusy(true);
     setDelegationsOutput(null);
     reportStatus("Requesting EIP-7715 execution permission…");
@@ -604,7 +648,7 @@ export function WalletPlaygroundApp() {
             {
               chainId: activeChain,
               from: nextAccount,
-              to: EVMAccountAddress(DEMO_EXECUTION_DELEGATEE),
+              to: EVMAccountAddress(getAddress(delegateTrimmed)),
               permission: {
                 type: "erc20-token-periodic",
                 isAdjustmentAllowed: true,
@@ -902,7 +946,7 @@ export function WalletPlaygroundApp() {
 
     let amount: bigint;
     try {
-      amount = parseUnits(usdcAmount.trim(), USDC_DECIMALS);
+      amount = parseUnits(usdcAmount.trim(), meta.stablecoinDecimals);
     } catch {
       reportStatus("Enter a valid USDC amount.", true);
       clearUsdcOutputs();
@@ -1348,10 +1392,24 @@ export function WalletPlaygroundApp() {
     const proxy = proxyRef.current;
     if (!proxy) return;
     setBusy(true);
-    reportStatus("Opening CCTP bridge…");
+    const trimmedAmount = bridgeAmount.trim();
+    const params: Record<string, string | number> = {};
+    if (trimmedAmount) params.amount = trimmedAmount;
+    if (bridgeSourceChainId !== BRIDGE_SESSION_SOURCE) {
+      params.sourceChainId = chainIdToNumber(bridgeSourceChainId);
+    }
+    if (bridgeDestinationChainId) {
+      params.destinationChainId = chainIdToNumber(bridgeDestinationChainId);
+    }
+    const paramSummary = Object.keys(params).length
+      ? ` (${Object.entries(params)
+          .map(([key, value]) => `${key}=${value}`)
+          .join(", ")})`
+      : "";
+    reportStatus(`Opening CCTP bridge${paramSummary}…`);
     void (async () => {
       try {
-        await proxy.rpc("bridge", {});
+        await proxy.rpc("bridge", params);
         proxy.showWallet();
         setWalletVisible(true);
         reportStatus("Bridge closed.");
@@ -1493,12 +1551,22 @@ export function WalletPlaygroundApp() {
     onAddUsdtEthereum: handleAddUsdtEthereum,
     onOnramp: handleOnramp,
     onBridge: handleBridge,
+    bridgeSourceChainId,
+    bridgeDestinationChainId,
+    bridgeAmount,
+    onBridgeSourceChange: setBridgeSourceChainId,
+    onBridgeDestinationChange: setBridgeDestinationChainId,
+    onBridgeAmountChange: setBridgeAmount,
     sessionGrants: sessionGrants.map((grant) => ({
       id: grant.id,
       summary: grantSummary(grant.response),
       json: JSON.stringify(grant.response, null, 2),
     })),
     delegationsOutput,
+    delegationDelegateAddress,
+    delegationDelegateLoading,
+    delegationDelegateError,
+    onDelegationDelegateChange: setDelegationDelegateAddress,
     onRequestDelegation: handleRequestDelegation,
     onCancelDelegation: handleCancelDelegation,
     onGetSupportedPermissions: handleGetSupportedPermissions,

@@ -217,6 +217,7 @@ function FeaturesPanel() {
       bullets: [
         "Transactions can be paid in popular stablecoins (USDC, USDT, USDG, mUSD)",
         "Sponsor transactions for your users or let them pay from their own stablecoin holdings",
+        "Built-in cross-network USDC transfers via Circle's official CCTP bridge",
       ],
       reverse: true,
       bg: "bg-slate-50",

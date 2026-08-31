@@ -1995,7 +1995,51 @@ await proxy.rpc("unfocusWallet");`}
 
                   <section className="space-y-4">
                     <h2 className="font-headline text-xl font-semibold text-slate-900">
-                      Customization
+                      USDC bridging
+                    </h2>
+                    <p>
+                      The wallet ships built-in{" "}
+                      <a
+                        href="https://www.circle.com/cross-chain-transfer-protocol"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        Circle CCTP V2
+                      </a>{" "}
+                      bridging for native USDC. Users can bridge from Asset
+                      Details, or your Host can open the same flow with the{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        bridge
+                      </code>{" "}
+                      RPC — gasless source burns via the Public Relayer,
+                      destination mint via Circle Forwarding Service.
+                    </p>
+                    <HighlightedCodeBlock
+                      language="typescript"
+                      code={`// Open bridge — user picks amount, source, and destination
+await proxy.rpc("bridge", {});
+
+// Or pre-fill params (decimal EVM chain IDs)
+await proxy.rpc("bridge", {
+  amount: "10.50",
+  sourceChainId: 8453,
+  destinationChainId: 42161,
+});`}
+                    />
+                    <p>
+                      See{" "}
+                      <a
+                        href="/docs/embedded-wallet/usdc-bridging"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        Embedded Wallet: USDC Bridging
+                      </a>{" "}
+                      for fees, customization, webhooks, and playground testing.
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-semibold text-slate-900">
+                      Branding Customization
                     </h2>
                     <p>
                       Brand the embedded wallet from your Host with{" "}

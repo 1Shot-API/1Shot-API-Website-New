@@ -50,7 +50,7 @@ export function SwapSettingsPopover({
             <div>
               <p className="text-sm font-medium text-neutral-900">Network</p>
               <p className="text-xs text-neutral-500">
-                Same-chain swaps on Ethereum and Base mainnet.
+                Same-chain swaps via LI.FI on wallet mainnet networks.
               </p>
             </div>
             <ul className="flex flex-col gap-0.5">
