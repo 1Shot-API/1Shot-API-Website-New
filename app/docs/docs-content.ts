@@ -1,3 +1,4 @@
+import { relayerDocSocialPreview } from "./lib/relayer-doc-seo.ts";
 import {
   walletDocSocialPreview,
   x402DocSocialPreview,
@@ -118,6 +119,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
         label: "Permission Context",
         href: "/docs/relayer/get-started/permission-context",
       },
+      { label: "Webhooks", href: "/docs/relayer/get-started/webhooks" },
       { label: "Error Handling", href: "/docs/relayer/get-started/error-handling" },
     ],
   },
@@ -638,10 +640,252 @@ export const DOC_PAGES: Record<string, DocPage> = {
       },
     ],
   },
+  "/docs/relayer/get-started/webhooks": {
+    title: "Public Relayer: Webhooks",
+    description:
+      "Receive signed status webhooks from the 1Shot Public Relayer. Set destinationUrl on send, verify Ed25519 signatures, and handle lifecycle events.",
+    category: "Public Relayer",
+    socialPreview: relayerDocSocialPreview("Public Relayer: Webhooks"),
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "When you set `destinationUrl` on a relayer send, the [1Shot Public Relayer](https://1shotapi.com/docs/relayer/get-started/overview) POSTs Ed25519-signed JSON to your backend on each task status change. Prefer webhooks over polling `relayer_getStatus` in production — they scale better and deliver near real-time updates without a client-side loop.",
+          "Delivery is **at-least-once**. De-duplicate at the application level on `(data.id, type)` and treat handlers as idempotent.",
+          "This is **not** [Dev Platform webhooks](/docs/dev-platform/get-started/error-handling) — the permissionless relayer uses numeric `type` values, a different payload envelope, and shared JWKS signing keys. Do not use Dev Platform webhook samples or `@1shotapi/client-sdk` verification helpers for the public relayer.",
+        ],
+      },
+      {
+        heading: "Set destinationUrl",
+        paragraphs: [
+          "Pass an HTTPS URL (≤256 characters) as the top-level `destinationUrl` field on `relayer_send7710Transaction` or `relayer_send7710TransactionMultichain`. The relayer stores it with the task and POSTs signed events to that URL as status changes.",
+          "`destinationUrl` is ignored on estimate (`relayer_estimate7710Transaction` and multichain variant). An invalid URL (for example a trailing-slash mismatch) **rejects the entire send bundle** — validate format before submit.",
+          "If you embed the [1Shot Wallet](/docs/quickstarts/1shot-wallet) instead of calling the relayer directly, set `destinationUrl` once via host RPC `configure` — see [Embedded Wallet: Webhooks](/docs/embedded-wallet/webhooks) for that path.",
+        ],
+        codeBlocks: [
+          {
+            label: "Send with webhook callback",
+            language: "javascript",
+            code: `await rpc("relayer_send7710Transaction", {
+  chainId: "8453",
+  context: estimate.context,
+  destinationUrl: "https://my-app.example.com/relayer-webhook",
+  memo: "order-abc123",
+  delegationSecret: "ChooseYourOwnSecretValueAndReuseItButDon'tRevealIt",
+  transactions: [/* permissionContext + executions */],
+});`,
+          },
+        ],
+      },
+      {
+        heading: "Optional memo",
+        paragraphs: [
+          "Pass `memo` (≤256 characters) on send to correlate webhook events with your application state. When set, **`data.memo`** is echoed on every webhook for that task. When omitted at send, the field is absent (never `null`).",
+        ],
+      },
+      {
+        heading: "Multichain sends",
+        bullets: [
+          "Each entry in `relayer_send7710TransactionMultichain` may have its own `destinationUrl` and `memo`.",
+          "The relayer returns task IDs in the same order as the array; each task gets an independent webhook stream.",
+        ],
+      },
+      {
+        heading: "When webhooks fire",
+        paragraphs: [
+          "The relayer POSTs on **Submitted**, **Confirmed**, and **Reverted** status changes. Pending (100) and Rejected (400) are visible via `relayer_getStatus` but do **not** have outbound webhook `type` values — do not rely on webhooks for those states.",
+        ],
+        bullets: [
+          "**Submitted** — webhook `type: 4`, `data.status` `110`; `data.hash` is the on-chain transaction hash.",
+          "**Confirmed** — webhook `type: 0`, `data.status` `200`; `data.receipt` is populated.",
+          "**Reverted** — webhook `type: 1`, `data.status` `500`; `data.data` holds revert data.",
+        ],
+      },
+      {
+        heading: "Payload envelope",
+        paragraphs: [
+          "Each POST body is an Ed25519-signed envelope. The `data` field matches the [`relayer_getStatus`](/docs/relayer/get-started/error-handling) response for that task at the time of the event.",
+        ],
+        codeBlocks: [
+          {
+            label: "OutboundWebhook shape",
+            language: "typescript",
+            code: `type OutboundWebhook = {
+  apiVersion: 0;
+  type: 0 | 1 | 4;           // 4=Submitted, 0=Confirmed, 1=Reverted
+  data: GetStatusResponse;   // same shape as relayer_getStatus
+  timestamp: number;         // unix seconds
+  keyId: string;             // matches kid in /.well-known/jwks.json
+  signature: string;         // base64 Ed25519; verify over body without signature
+};`,
+          },
+        ],
+      },
+      {
+        heading: "Example payloads",
+        codeBlocks: [
+          {
+            label: "Submitted (type 4)",
+            language: "javascript",
+            code: `{
+  "apiVersion": 0,
+  "type": 4,
+  "data": {
+    "id": "0x1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091",
+    "chainId": "8453",
+    "createdAt": 1710000000,
+    "status": 110,
+    "hash": "0xabc123def4567890123456789012345678901234567890123456789012345678",
+    "memo": "order-abc123"
+  },
+  "timestamp": 1710000060,
+  "keyId": "relayer-key-2024-01",
+  "signature": "<base64-ed25519-signature>"
+}`,
+          },
+          {
+            label: "Confirmed (type 0)",
+            language: "javascript",
+            code: `{
+  "apiVersion": 0,
+  "type": 0,
+  "data": {
+    "id": "0x1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091",
+    "chainId": "8453",
+    "createdAt": 1710000000,
+    "status": 200,
+    "receipt": {
+      "transactionHash": "0xabc123def4567890123456789012345678901234567890123456789012345678",
+      "gasUsed": "0x5208"
+    },
+    "memo": "order-abc123"
+  },
+  "timestamp": 1710000120,
+  "keyId": "relayer-key-2024-01",
+  "signature": "<base64-ed25519-signature>"
+}`,
+          },
+          {
+            label: "Reverted (type 1)",
+            language: "javascript",
+            code: `{
+  "apiVersion": 0,
+  "type": 1,
+  "data": {
+    "id": "0x1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091",
+    "chainId": "8453",
+    "createdAt": 1710000000,
+    "status": 500,
+    "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000",
+    "memo": "order-abc123"
+  },
+  "timestamp": 1710000120,
+  "keyId": "relayer-key-2024-01",
+  "signature": "<base64-ed25519-signature>"
+}`,
+          },
+        ],
+      },
+      {
+        heading: "Delivery semantics",
+        bullets: [
+          "**Method:** POST with `Content-Type: application/json`.",
+          "**Respond quickly:** return `2xx` within ~30 seconds and queue heavy processing asynchronously. Non-2xx responses are treated as delivery failures and retried with backoff.",
+          "**Idempotency:** de-duplicate on `(data.id, type)` — the same event may arrive more than once.",
+        ],
+      },
+      {
+        heading: "Verify signatures",
+        paragraphs: [
+          "The permissionless relayer signs webhook events with Ed25519. Fetch JWKS from [mainnet](https://relayer.1shotapi.com/.well-known/jwks.json) or [testnet](https://relayer.1shotapi.dev/.well-known/jwks.json). Pick the endpoint by `data.chainId` — testnet chains (Sepolia `11155111`, Base Sepolia `84532`, Arc Testnet `5042002`) use the dev JWKS; mainnet chains use production JWKS.",
+          "Cache JWKS with a short TTL (for example 10 minutes) and refetch on a `kid` miss to handle key rotation.",
+        ],
+        orderedBullets: [
+          "Fetch and cache `/.well-known/jwks.json`. Keys use `{ kty: \"OKP\", crv: \"Ed25519\", kid, x }` where `x` is a base64url public key.",
+          "On receive, look up the public key where `kid === body.keyId`.",
+          "Remove the `signature` field from the body.",
+          "Serialize the remainder with **stable, sorted-key JSON** (for example `safe-stable-stringify`). Plain `JSON.stringify` will fail verification.",
+          "Decode the public key (`x`, base64url → 32 bytes) and `signature` (base64 → 64 bytes).",
+          "Verify Ed25519 over the UTF-8 bytes of the canonical JSON.",
+          "Return `401` or `403` if verification fails.",
+          "Return `200` quickly on success.",
+        ],
+        codeBlocks: [
+          {
+            label: "Node.js verification (safe-stable-stringify)",
+            language: "javascript",
+            code: `import * as ed from "@noble/ed25519";
+import Crypto from "node:crypto";
+import stringify from "safe-stable-stringify";
+
+ed.hashes.sha512 = (m) =>
+  new Uint8Array(Crypto.createHash("sha512").update(Buffer.from(m)).digest());
+
+async function verifyRelayerWebhook(body, jwksUrl) {
+  const { signature, keyId, ...rest } = body;
+  if (!signature || !keyId) return false;
+
+  const jwks = await fetch(jwksUrl).then((r) => r.json());
+  const jwk = jwks.keys.find((k) => k.kid === keyId);
+  if (!jwk) return false;
+
+  const pub = base64urlToBytes(jwk.x);
+  const message = new TextEncoder().encode(stringify(rest));
+  const sig = Buffer.from(signature, "base64");
+  return ed.verify(sig, message, pub);
+}`,
+          },
+        ],
+      },
+      {
+        heading: "Status codes and success boundary",
+        bullets: [
+          "**100** Pending — task accepted, not yet on chain (poll only; no webhook).",
+          "**110** Submitted — transaction broadcast (`type: 4` webhook).",
+          "**200** Confirmed — on-chain success (`type: 0` webhook); use `data.receipt.transactionHash` (top-level `data.hash` is often empty on confirmed events).",
+          "**400** Rejected — relayer rejected the bundle (poll only; no webhook).",
+          "**500** Reverted — transaction reverted on chain (`type: 1` webhook).",
+          "Treat **Confirmed (200 / webhook `type: 0`)** as the public boundary for success or paid fulfillment logic.",
+        ],
+      },
+      {
+        heading: "Test locally",
+        paragraphs: [
+          "Point `destinationUrl` at a tunnel (for example ngrok) or at `https://YOUR_ORIGIN/playground/relayer-webhook` on this site for a smoke-test receiver that verifies signatures and returns JSON.",
+          "For embedded-wallet flows, open the [wallet playground](/playground), switch to **Design** mode, set **Status webhook URL**, and send a test transaction.",
+        ],
+      },
+      {
+        heading: "Related docs",
+        cards: [
+          {
+            title: "Error Handling",
+            description: "JSON-RPC error codes, retry guidance, and polling fallback.",
+            href: "/docs/relayer/get-started/error-handling",
+          },
+          {
+            title: "Gas Abstraction Quickstart",
+            description: "End-to-end send flow with destinationUrl and delegation context.",
+            href: "/docs/quickstarts/gas-sponsorship-eip7710",
+          },
+          {
+            title: "Embedded Wallet: Webhooks",
+            description: "Configure destinationUrl via host RPC configure for wallet-submitted transactions.",
+            href: "/docs/embedded-wallet/webhooks",
+          },
+          {
+            title: "public-relayer skill",
+            description: "Agent skill with schemas, examples, and runnable webhook receiver code.",
+            href: "/.well-known/agent-skills/public-relayer/SKILL.md",
+          },
+        ],
+      },
+    ],
+  },
   "/docs/relayer/get-started/error-handling": {
     title: "Public Relayer: Error Handling",
     description:
-      "Handle Public Relayer JSON-RPC and execution errors — error codes, retry guidance, quote expiry loops, and Ed25519 webhook verification.",
+      "Handle Public Relayer JSON-RPC and execution errors — error codes, retry guidance, quote expiry loops, and status polling.",
     category: "Public Relayer",
     sections: [
       {
@@ -671,37 +915,14 @@ export const DOC_PAGES: Record<string, DocPage> = {
           "**Intermittent HTTP 404 on send:** the relayer may occasionally return 404 with no body under load. Retry the same payload with exponential backoff before assuming a client bug.",
           "**In-flight transaction limit:** submitting multiple delegated actions in quick succession may hit an in-flight limit. Serialize submissions or add backoff between sends from the same delegator.",
           "**Rate limits:** JSON-RPC may return `Rate Limit Exceeded`. Back off and retry; exact limits are not published — design for at-most-once send with idempotent task tracking.",
-          "**destinationUrl validation:** an invalid `destinationUrl` (for example trailing-slash mismatch) rejects the entire bundle. Validate URL format before send.",
-        ],
-      },
-      {
-        heading: "Webhook verification",
-        paragraphs: [
-          "The permissionless relayer signs webhook events with Ed25519. Fetch JWKS from `https://relayer.1shotapi.com/.well-known/jwks.json` (mainnet) or `https://relayer.1shotapi.dev/.well-known/jwks.json` (testnet).",
-          "To verify: remove the `signature` field from the event, serialize the remainder with stable sorted-key JSON, and verify Ed25519 over UTF-8 bytes using the public key matching `keyId`.",
-        ],
-        bullets: [
-          "Live webhook payload shape: `{ type, data: { id, chainId, receipt, hash, ... }, signature, keyId }`. `type: 0` indicates confirmed; `type: 4` indicates pending.",
-          "Do not use Dev Platform webhook samples for the permissionless relayer — payload shape and signing differ.",
-          "Treat Confirmed (`relayer_getStatus` status `200` or webhook confirmed type) as the public boundary for success/paid wording.",
-        ],
-        codeBlocks: [
-          {
-            label: "Node.js verification sketch",
-            language: "javascript",
-            code: `import { createPublicKey, verify } from "node:crypto";
-
-function verifyRelayerWebhook(event, publicKeyJwk) {
-  const { signature, ...payload } = event;
-  const message = Buffer.from(JSON.stringify(payload), "utf8");
-  const key = createPublicKey({ key: publicKeyJwk, format: "jwk" });
-  return verify(null, message, key, Buffer.from(signature, "base64url"));
-}`,
-          },
+          "**destinationUrl validation:** an invalid `destinationUrl` (for example trailing-slash mismatch) rejects the entire bundle. Validate URL format before send. See [Public Relayer: Webhooks](/docs/relayer/get-started/webhooks) for webhook setup.",
         ],
       },
       {
         heading: "Status polling errors",
+        paragraphs: [
+          "Prefer [Public Relayer: Webhooks](/docs/relayer/get-started/webhooks) over polling when you can accept inbound HTTP. Use `relayer_getStatus` as a fallback when `destinationUrl` is unset.",
+        ],
         bullets: [
           "Use `result.receipt.transactionHash` for confirmed transactions — top-level `result.hash` is often empty on Confirmed (200).",
           "On Confirmed, `receipt.blockHash` and `receipt.blockNumber` may be unset; `receipt.transactionHash` is authoritative.",
@@ -1143,8 +1364,8 @@ proxy.showWallet();`,
         ],
         bullets: [
           "Payload shape: `{ type, data: { id, chainId, receipt, hash, memo?, ... }, signature, keyId }`.",
-          "`type: 0` — confirmed; `type: 4` — pending (numeric types, not string event names).",
-          "`data` matches the [`relayer_getStatus`](/docs/relayer/get-started/error-handling) response for that task at the time of the event.",
+          "`type: 0` — Confirmed; `type: 4` — Submitted; `type: 1` — Reverted (numeric types, not string event names).",
+          "`data` matches the [`relayer_getStatus`](/docs/relayer/get-started/webhooks) response for that task at the time of the event.",
           "When the client sent `memo` on submit, `data.memo` is echoed on every webhook for that task.",
           "**Do not use Dev Platform webhook samples** for the permissionless relayer — payload shape and signing differ.",
         ],
@@ -1152,23 +1373,7 @@ proxy.showWallet();`,
       {
         heading: "Verify webhook signatures",
         paragraphs: [
-          "The permissionless relayer signs webhook events with Ed25519. Fetch JWKS from [mainnet](https://relayer.1shotapi.com/.well-known/jwks.json) or [testnet](https://relayer.1shotapi.dev/.well-known/jwks.json). For example, if you are testing out transactions on Sepolia or Arc Testnet, you'll want to use the JWKS from the testnet relayer. If you're running transactions on Ethereum or Arc Mainnet, you must use the JWKS for the mainnet relayer.",
-          "To verify: remove the `signature` field from the event, serialize the remainder with stable sorted-key JSON, and verify Ed25519 over UTF-8 bytes using the public key matching `keyId`.",
-          "For the full error catalog, multichain notes, and runnable receiver examples, see [Public Relayer: Error Handling → Webhook verification](/docs/relayer/get-started/error-handling) and the [public-relayer skill](/.well-known/agent-skills/public-relayer/SKILL.md).",
-        ],
-        codeBlocks: [
-          {
-            label: "Node.js verification sketch",
-            language: "javascript",
-            code: `import { createPublicKey, verify } from "node:crypto";
-
-function verifyRelayerWebhook(event, publicKeyJwk) {
-  const { signature, ...payload } = event;
-  const message = Buffer.from(JSON.stringify(payload), "utf8");
-  const key = createPublicKey({ key: publicKeyJwk, format: "jwk" });
-  return verify(null, message, key, Buffer.from(signature, "base64url"));
-}`,
-          },
+          "The permissionless relayer signs webhook events with Ed25519. See [Public Relayer: Webhooks](/docs/relayer/get-started/webhooks) for JWKS endpoints, payload examples, canonical verification steps, and a runnable Node.js receiver pattern.",
         ],
       },
       {
@@ -1193,6 +1398,12 @@ function verifyRelayerWebhook(event, publicKeyJwk) {
             description:
               "Live configure configurator with Status webhook URL and export/import JSON.",
             href: "/playground",
+          },
+          {
+            title: "Public Relayer: Webhooks",
+            description:
+              "Payload shape, Ed25519 verification, and delivery semantics for direct JSON-RPC integrators.",
+            href: "/docs/relayer/get-started/webhooks",
           },
           {
             title: "Gas Abstraction Quickstart",
@@ -1997,7 +2208,7 @@ async function purchaseResource({
           },
         ],
         notes: [
-          "**Optional webhook callback:** Include `destinationUrl` in your send request (as in the example above) to receive real-time status pushes from the relayer instead of polling `relayer_getStatus`. On every status change, the relayer POSTs Ed25519-signed JSON to your URL. Verify each event using the public key from the relayer JWKS endpoint — [mainnet JWKS](https://relayer.1shotapi.com/.well-known/jwks.json) or [testnet JWKS](https://relayer.1shotapi.dev/.well-known/jwks.json). See [Webhook verification](/docs/relayer/get-started/error-handling) and the [public-relayer skill](/.well-known/agent-skills/public-relayer/SKILL.md) for payload shape and verification steps.",
+          "**Optional webhook callback:** Include `destinationUrl` in your send request (as in the example above) to receive real-time status pushes from the relayer instead of polling `relayer_getStatus`. See [Public Relayer: Webhooks](/docs/relayer/get-started/webhooks) for payload shape, JWKS verification, and example payloads.",
         ],
       },
       {
@@ -2091,7 +2302,7 @@ async function purchaseResource({
           "Treat **Confirmed (status 200)** via webhook or `relayer_getStatus` as the public boundary for success/paid wording.",
         ],
         bullets: [
-          "Preferred path: receive signed webhook events at `destinationUrl` and verify Ed25519 signatures against relayer JWKS. See [Error Handling: Webhook verification](/docs/relayer/get-started/error-handling).",
+          "Preferred path: receive signed webhook events at `destinationUrl` and verify Ed25519 signatures against relayer JWKS. See [Public Relayer: Webhooks](/docs/relayer/get-started/webhooks).",
           "Polling fallback: call `relayer_getStatus` with `{ id, logs }` every 2–3 seconds until terminal.",
           "Status codes are numeric: **100** Pending (non-terminal), **110** Submitted (non-terminal, may include top-level `hash`), **200** Confirmed (terminal — use `receipt.transactionHash`), **400** Rejected (terminal, `message`), **500** Reverted (terminal, `data`).",
           "On Confirmed, `receipt.blockHash` and `receipt.blockNumber` may be unset; **`receipt.transactionHash` is authoritative**.",
