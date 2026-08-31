@@ -66,13 +66,6 @@ export const ADD_ASSET_USDT_ETHEREUM = {
   label: "USDT (Ethereum)",
 } as const;
 
-/**
- * Playground session / delegatee for `wallet_requestExecutionPermissions`.
- * Not a controlled key — only used to exercise the EIP-7715 grant UX.
- */
-export const DEMO_EXECUTION_DELEGATEE =
-  "0x1111111111111111111111111111111111111111" as const;
-
 export type UsdcMode = "balance" | "send";
 export type TestTaskTab =
   | "signing"
@@ -145,6 +138,10 @@ export interface IWalletActionsProps {
     json: string;
   }>;
   delegationsOutput: string | null;
+  delegationDelegateAddress: string;
+  delegationDelegateLoading: boolean;
+  delegationDelegateError: string | null;
+  onDelegationDelegateChange: (address: string) => void;
   onRequestDelegation: () => void;
   onCancelDelegation: (id: string) => void;
   onGetSupportedPermissions: () => void;
@@ -205,6 +202,10 @@ export function WalletActions({
   onBridgeAmountChange,
   sessionGrants,
   delegationsOutput,
+  delegationDelegateAddress,
+  delegationDelegateLoading,
+  delegationDelegateError,
+  onDelegationDelegateChange,
   onRequestDelegation,
   onCancelDelegation,
   onGetSupportedPermissions,
@@ -312,6 +313,10 @@ export function WalletActions({
           statusIsError={statusIsError}
           sessionGrants={sessionGrants}
           delegationsOutput={delegationsOutput}
+          delegationDelegateAddress={delegationDelegateAddress}
+          delegationDelegateLoading={delegationDelegateLoading}
+          delegationDelegateError={delegationDelegateError}
+          onDelegationDelegateChange={onDelegationDelegateChange}
           onRequestDelegation={onRequestDelegation}
           onCancelDelegation={onCancelDelegation}
           onGetSupportedPermissions={onGetSupportedPermissions}
