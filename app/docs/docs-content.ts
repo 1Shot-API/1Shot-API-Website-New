@@ -974,6 +974,18 @@ async function verifyRelayerWebhook(body, jwksUrl) {
         ],
       },
       {
+        heading: "USDC bridging",
+        paragraphs: [
+          "The wallet includes built-in [Circle CCTP V2](https://www.circle.com/cross-chain-transfer-protocol) bridging for native USDC. Users can bridge from Asset Details, or your Host can open the same flow with the **`bridge`** RPC — gasless source burns via the Public Relayer, destination mint via Circle Forwarding Service.",
+          "See [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the full in-wallet flow, fee breakdown, customization, and webhooks.",
+        ],
+        bullets: [
+          "`await proxy.rpc(\"bridge\", {})` — open the bridge modal; user picks amount, source, and destination.",
+          "`await proxy.rpc(\"bridge\", { amount, sourceChainId?, destinationChainId? })` — pre-fill params; chain IDs are decimal EVM IDs.",
+          "Returns `{ ok: true, burnTxHash, forwardTxHash? }` when the source burn is submitted.",
+        ],
+      },
+      {
         heading: "Test in the playground",
         paragraphs: [
           "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, bridge USDC cross-chain via CCTP, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide and [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the host `bridge` RPC.",
@@ -2216,6 +2228,20 @@ const result = await proxy.rpc("bridge", {
           "**Relayer fee** — same USDC fee path as in-wallet Send; submitted through EIP-7710 delegated execution.",
           "**Single ceremony** — when an ERC-20 approve is required, approve and burn are bundled into one passkey signing flow.",
           "**No destination gas** — Circle's Forwarding Service mints USDC on the destination; the user does not need ETH (or other native gas) on the destination chain.",
+        ],
+      },
+      {
+        heading: "Built-in capabilities",
+        paragraphs: [
+          "USDC bridging is a first-class wallet feature — no separate SDK, BridgeKit install, or destination-chain wallet setup. Users bridge from the same passkey account they use for Send and gas abstraction.",
+        ],
+        bullets: [
+          "**Native USDC only** — burns and mints real Circle USDC via [CCTP V2](https://www.circle.com/cross-chain-transfer-protocol); no wrapped or pooled liquidity.",
+          "**Two entry points** — Asset Details **Bridge** button for in-wallet users, and host **`bridge`** RPC to open the same flow from your app.",
+          "**Fast and Standard speeds** — users choose finality vs cost; quotes show CCTP protocol fee, Circle forwarding fee, and relayer fee before confirm.",
+          "**Gasless on source, signature-free on destination** — source burn goes through the Public Relayer (USDC fee); Circle Forwarding Service handles the destination mint.",
+          "**Resume support** — in-flight burns persist locally so users can close the modal and pick up Iris polling later.",
+          "**Same-network routing** — mainnet sources bridge to mainnet destinations; testnet to testnet. Destination lists are scoped to valid CCTP routes for the selected source chain.",
         ],
       },
       {
