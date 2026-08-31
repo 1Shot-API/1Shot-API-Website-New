@@ -1,44 +1,10 @@
 import { WalletIcon } from "lucide-react";
 import { Button } from "./ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./ui/select";
-import { HOST_CHAINS } from "./WalletActions";
+import { PlaygroundChainSelect } from "./PlaygroundChainSelect";
 
 function truncateAddress(value: string) {
   if (value.length <= 13) return value;
   return `${value.slice(0, 6)}…${value.slice(-4)}`;
-}
-
-function ChainMark({
-  label,
-  logo,
-}: {
-  label: string;
-  logo?: string;
-}) {
-  return (
-    <span className="flex items-center gap-2">
-      <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-50">
-        {logo ? (
-          <img
-            src={logo}
-            alt=""
-            width={24}
-            height={24}
-            className="size-6 object-cover"
-          />
-        ) : (
-          <span className="bg-muted size-3 rounded-full" />
-        )}
-      </span>
-      <span className="text-foreground text-sm font-semibold">{label}</span>
-    </span>
-  );
 }
 
 export interface IWalletConnectionBarProps {
@@ -84,38 +50,15 @@ export function WalletConnectionBar({
             {connectionLabel}
           </p>
         </div>
-        <Select
+        <PlaygroundChainSelect
+          id="chain-select"
+          ariaLabel="Select chain"
           value={chainId}
           disabled={!ready || busy}
-          onValueChange={(value) => {
-            if (value) onChainChange(value);
-          }}
-        >
-          <SelectTrigger
-            id="chain-select"
-            aria-label="Select chain"
-            className="h-9 shrink-0 rounded-lg border-border bg-white px-2 shadow-sm hover:bg-white data-[size=default]:h-9"
-          >
-            <SelectValue placeholder="Select chain" />
-          </SelectTrigger>
-          <SelectContent position="popper" className="z-[200]">
-            {HOST_CHAINS.map((chain) => (
-              <SelectItem
-                key={chain.value}
-                value={chain.value}
-                textValue={chain.label}
-              >
-                <ChainMark label={chain.label} logo={chain.logo} />
-              </SelectItem>
-            ))}
-            {!HOST_CHAINS.some((chain) => chain.value === chainId) &&
-            chainId ? (
-              <SelectItem value={chainId} textValue={chainId}>
-                <ChainMark label={chainId} />
-              </SelectItem>
-            ) : null}
-          </SelectContent>
-        </Select>
+          groupedCatalog
+          triggerClassName="w-fit"
+          onValueChange={onChainChange}
+        />
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Button

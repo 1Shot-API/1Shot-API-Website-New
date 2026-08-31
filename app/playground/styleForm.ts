@@ -1,4 +1,7 @@
+import { CATALOG_CHAIN_OPTIONS } from "./constants/walletCatalog";
 import { EnableArcMainnet } from "./features";
+
+export { CATALOG_CHAIN_OPTIONS };
 
 /** Flat form state for the host style playground. */
 export interface IStyleFormState {
@@ -184,29 +187,6 @@ export interface IStyleFormState {
   passkeyPromptRelayerTitle: string;
   passkeyPromptBackupTitle: string;
 }
-
-/** Catalog options for the Allowed chains configurator (matches HardcodedChainRepository). */
-export const CATALOG_CHAIN_OPTIONS: ReadonlyArray<{
-  chainId: string;
-  label: string;
-}> = [
-  ...(EnableArcMainnet ? [{ chainId: "0x13b2", label: "Arc" }] : []),
-  { chainId: "0x4cef52", label: "Arc Testnet" },
-  { chainId: "0xaa36a7", label: "Sepolia" },
-  { chainId: "0x14a34", label: "Base Sepolia" },
-  { chainId: "0x1", label: "Ethereum" },
-  { chainId: "0xe708", label: "Linea" },
-  { chainId: "0xa4b1", label: "Arbitrum" },
-  { chainId: "0xa", label: "Optimism" },
-  { chainId: "0x38", label: "BSC" },
-  { chainId: "0x2105", label: "Base" },
-  { chainId: "0x89", label: "Polygon" },
-  { chainId: "0x92", label: "Sonic" },
-  { chainId: "0x82", label: "Unichain" },
-  { chainId: "0x8f", label: "Monad" },
-  { chainId: "0xa4ec", label: "Celo" },
-  { chainId: "0x1237", label: "Robinhood" },
-];
 
 export const ACME_PRESET: IStyleFormState = {
   logoUrl: "",

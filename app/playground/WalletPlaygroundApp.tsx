@@ -53,6 +53,8 @@ import {
   randomSiweNonce,
   type SignMode,
 } from "./constants/signDemo";
+import { BRIDGE_SESSION_SOURCE } from "./constants/bridgeDemo";
+import { chainIdToNumber } from "./constants/walletCatalog";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { TooltipProvider } from "./components/ui/tooltip";
 import { DEMO_ISSUER_PUBLIC_JWK } from "./oid4/demo-keys";
@@ -71,9 +73,6 @@ import {
 import { WALLET_IFRAME_URL } from "./wallet";
 import { ACME_PRESET, type IStyleFormState } from "./styleForm";
 
-const USDC_DECIMALS = 6;
-
-/** One USDC in atoms (6 decimals), as hex for EIP-7715 periodAmount. */
 const ONE_USDC_ATOMS_HEX = HexString(`0x${(1_000_000).toString(16)}`);
 
 /**
@@ -158,6 +157,11 @@ export function WalletPlaygroundApp() {
   const [usdcMode, setUsdcMode] = useState<UsdcMode>("balance");
   const [usdcDestination, setUsdcDestination] = useState("");
   const [usdcAmount, setUsdcAmount] = useState("");
+  const [bridgeSourceChainId, setBridgeSourceChainId] = useState(
+    BRIDGE_SESSION_SOURCE,
+  );
+  const [bridgeDestinationChainId, setBridgeDestinationChainId] = useState("");
+  const [bridgeAmount, setBridgeAmount] = useState("");
   const [status, setStatus] = useState("Connecting to wallet…");
   const [statusIsError, setStatusIsError] = useState(false);
   const [signature, setSignature] = useState<string | null>(null);
@@ -902,7 +906,7 @@ export function WalletPlaygroundApp() {
 
     let amount: bigint;
     try {
-      amount = parseUnits(usdcAmount.trim(), USDC_DECIMALS);
+      amount = parseUnits(usdcAmount.trim(), meta.stablecoinDecimals);
     } catch {
       reportStatus("Enter a valid USDC amount.", true);
       clearUsdcOutputs();
@@ -1348,10 +1352,24 @@ export function WalletPlaygroundApp() {
     const proxy = proxyRef.current;
     if (!proxy) return;
     setBusy(true);
-    reportStatus("Opening CCTP bridge…");
+    const trimmedAmount = bridgeAmount.trim();
+    const params: Record<string, string | number> = {};
+    if (trimmedAmount) params.amount = trimmedAmount;
+    if (bridgeSourceChainId !== BRIDGE_SESSION_SOURCE) {
+      params.sourceChainId = chainIdToNumber(bridgeSourceChainId);
+    }
+    if (bridgeDestinationChainId) {
+      params.destinationChainId = chainIdToNumber(bridgeDestinationChainId);
+    }
+    const paramSummary = Object.keys(params).length
+      ? ` (${Object.entries(params)
+          .map(([key, value]) => `${key}=${value}`)
+          .join(", ")})`
+      : "";
+    reportStatus(`Opening CCTP bridge${paramSummary}…`);
     void (async () => {
       try {
-        await proxy.rpc("bridge", {});
+        await proxy.rpc("bridge", params);
         proxy.showWallet();
         setWalletVisible(true);
         reportStatus("Bridge closed.");
@@ -1493,6 +1511,12 @@ export function WalletPlaygroundApp() {
     onAddUsdtEthereum: handleAddUsdtEthereum,
     onOnramp: handleOnramp,
     onBridge: handleBridge,
+    bridgeSourceChainId,
+    bridgeDestinationChainId,
+    bridgeAmount,
+    onBridgeSourceChange: setBridgeSourceChainId,
+    onBridgeDestinationChange: setBridgeDestinationChainId,
+    onBridgeAmountChange: setBridgeAmount,
     sessionGrants: sessionGrants.map((grant) => ({
       id: grant.id,
       summary: grantSummary(grant.response),

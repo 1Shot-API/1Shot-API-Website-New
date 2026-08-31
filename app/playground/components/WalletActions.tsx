@@ -22,66 +22,7 @@ const X402PanelContent = lazy(async () => {
   return { default: mod.X402PanelContent };
 });
 
-export const HOST_CHAINS = [
-  {
-    value: "0x4cef52",
-    label: "Arc Testnet",
-    logo: "/images/logos/networks/Arc_network.png",
-    usdc: "0x3600000000000000000000000000000000000000",
-    tokenSymbol: "USDC",
-    blockExplorerUrl: "https://testnet.arcscan.app",
-    isTestnet: true,
-  },
-  {
-    value: "0xaa36a7",
-    label: "Sepolia",
-    logo: "/images/logos/networks/ethereum-eth-logo.png",
-    usdc: "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
-    tokenSymbol: "USDC",
-    blockExplorerUrl: "https://sepolia.etherscan.io",
-    isTestnet: true,
-  },
-  {
-    value: "0x14a34",
-    label: "Base Sepolia",
-    logo: "/images/logos/networks/coinbase-base-logo.png",
-    usdc: "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
-    tokenSymbol: "USDC",
-    blockExplorerUrl: "https://sepolia.basescan.org",
-    isTestnet: true,
-  },
-  {
-    value: "0x2105",
-    label: "Base",
-    logo: "/images/logos/networks/coinbase-base-logo.png",
-    usdc: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    tokenSymbol: "USDC",
-    blockExplorerUrl: "https://basescan.org",
-    isTestnet: false,
-  },
-  {
-    value: "0x1",
-    label: "Ethereum",
-    logo: "/images/logos/networks/ethereum-eth-logo.png",
-    usdc: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-    tokenSymbol: "USDC",
-    blockExplorerUrl: "https://etherscan.io",
-    isTestnet: false,
-  },
-  {
-    value: "0x1237",
-    label: "Robinhood",
-    logo: "/images/logos/networks/robinhood-logo.png",
-    usdc: "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
-    tokenSymbol: "USDG",
-    blockExplorerUrl: "https://robinhoodchain.blockscout.com",
-    isTestnet: false,
-  },
-] as const;
-
-export const DEFAULT_HOST_CHAIN_ID =
-  HOST_CHAINS.find((chain) => chain.label === "Arc Testnet")?.value ??
-  HOST_CHAINS[0].value;
+export { DEFAULT_HOST_CHAIN_ID, HOST_CHAINS, hostChainMeta } from "../constants/walletCatalog";
 
 /** Focus demo: Arc Testnet USDC. */
 export const FOCUS_USDC_ARC = {
@@ -146,10 +87,6 @@ export type TestActionSection =
   | TestTaskTab;
 export type { SignMode } from "../constants/signDemo";
 
-export function hostChainMeta(chainId: string) {
-  return HOST_CHAINS.find((chain) => chain.value === chainId) ?? null;
-}
-
 export interface IWalletActionsProps {
   activeSection: TestActionSection;
   ready: boolean;
@@ -195,6 +132,12 @@ export interface IWalletActionsProps {
   onAddUsdtEthereum: () => void;
   onOnramp: () => void;
   onBridge: () => void;
+  bridgeSourceChainId: string;
+  bridgeDestinationChainId: string;
+  bridgeAmount: string;
+  onBridgeSourceChange: (value: string) => void;
+  onBridgeDestinationChange: (value: string) => void;
+  onBridgeAmountChange: (value: string) => void;
   /** In-memory grants from this session (`wallet_requestExecutionPermissions`). */
   sessionGrants: ReadonlyArray<{
     id: string;
@@ -254,6 +197,12 @@ export function WalletActions({
   onAddUsdtEthereum,
   onOnramp,
   onBridge,
+  bridgeSourceChainId,
+  bridgeDestinationChainId,
+  bridgeAmount,
+  onBridgeSourceChange,
+  onBridgeDestinationChange,
+  onBridgeAmountChange,
   sessionGrants,
   delegationsOutput,
   onRequestDelegation,
@@ -306,6 +255,13 @@ export function WalletActions({
         <OnrampBridgePanel
           ready={ready}
           busy={busy}
+          sessionChainId={chainId}
+          bridgeSourceChainId={bridgeSourceChainId}
+          bridgeDestinationChainId={bridgeDestinationChainId}
+          bridgeAmount={bridgeAmount}
+          onBridgeSourceChange={onBridgeSourceChange}
+          onBridgeDestinationChange={onBridgeDestinationChange}
+          onBridgeAmountChange={onBridgeAmountChange}
           onOnramp={onOnramp}
           onBridge={onBridge}
         />

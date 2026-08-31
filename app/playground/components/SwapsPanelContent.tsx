@@ -12,6 +12,7 @@ import {
   getChainLogo,
   getSwapTokensForChain,
   resolveSwapChainId,
+  swapChainLabel,
   tokenDisplayLogo,
   walletMatchesSelectedSwapChain,
 } from "../constants/swapTokens";
@@ -29,16 +30,9 @@ import {
   SwapSuccessBanner,
 } from "./swaps/SwapSuccessBanner";
 import { TokenPicker } from "./swaps/TokenPicker";
-import { HOST_CHAINS } from "./WalletActions";
 
 function networkLabel(hexChainId: string): string {
-  return (
-    findSwapChain(hexChainId)?.label ??
-    HOST_CHAINS.find(
-      (chain) => chain.value.toLowerCase() === hexChainId.toLowerCase(),
-    )?.label ??
-    "your current network"
-  );
+  return swapChainLabel(hexChainId) ?? "your current network";
 }
 
 function explorerLabelForChain(chainLabel: string | undefined): string {

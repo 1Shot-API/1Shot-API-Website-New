@@ -1,35 +1,49 @@
 import { LIFI_NATIVE_TOKEN } from "../lib/lifiQuote";
+import {
+  chainIdToNumber,
+  findPlaygroundChain,
+  swapMainnetChains,
+  type IPlaygroundChain,
+} from "./walletCatalog";
+
+export { chainIdToNumber };
 
 export interface ISwapChain {
   value: string;
   label: string;
   logo: string;
   usdc: string;
-  usdt: string;
+  usdcSymbol: string;
+  usdcDecimals: number;
+  usdt?: string;
+  usdtDecimals?: number;
+  nativeSymbol: string;
   blockExplorerUrl: string;
 }
 
-/** Mainnet networks available in the Swaps tab settings. */
-export const SWAP_MAINNET_CHAINS = [
-  {
-    value: "0x1",
-    label: "Ethereum",
-    logo: "/images/logos/networks/ethereum-eth-logo.png",
-    usdc: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-    usdt: "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-    blockExplorerUrl: "https://etherscan.io",
-  },
-  {
-    value: "0x2105",
-    label: "Base",
-    logo: "/images/logos/networks/coinbase-base-logo.png",
-    usdc: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    usdt: "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
-    blockExplorerUrl: "https://basescan.org",
-  },
-] as const satisfies readonly ISwapChain[];
+function toSwapChain(chain: IPlaygroundChain): ISwapChain {
+  return {
+    value: chain.value,
+    label: chain.label,
+    logo: chain.logo,
+    usdc: chain.primaryStablecoin.address,
+    usdcSymbol: chain.primaryStablecoin.symbol,
+    usdcDecimals: chain.primaryStablecoin.decimals,
+    usdt: chain.usdt?.address,
+    usdtDecimals: chain.usdt?.decimals,
+    nativeSymbol: chain.nativeSymbol,
+    blockExplorerUrl: chain.blockExplorerUrl,
+  };
+}
 
-export const DEFAULT_SWAP_CHAIN_ID = SWAP_MAINNET_CHAINS[1].value;
+/** Mainnet networks available in the Swaps tab settings. */
+export const SWAP_MAINNET_CHAINS: readonly ISwapChain[] =
+  swapMainnetChains().map(toSwapChain);
+
+export const DEFAULT_SWAP_CHAIN_ID =
+  SWAP_MAINNET_CHAINS.find((chain) => chain.label === "Base")?.value ??
+  SWAP_MAINNET_CHAINS[0]?.value ??
+  "0x2105";
 
 export interface ISwapToken {
   symbol: string;
@@ -47,18 +61,10 @@ const USDC_LOGO_URI =
 const USDT_LOGO_URI =
   "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png";
 
-const NATIVE_ETH: ISwapToken = {
-  symbol: "ETH",
-  address: LIFI_NATIVE_TOKEN,
-  decimals: 18,
-  logoURI: ETH_LOGO_URI,
-};
-
-const USDC_DECIMALS = 6;
-const USDT_DECIMALS = 6;
-
 export function findSwapChain(hexChainId: string): ISwapChain | undefined {
-  return SWAP_MAINNET_CHAINS.find((entry) => entry.value === hexChainId);
+  return SWAP_MAINNET_CHAINS.find(
+    (entry) => entry.value.toLowerCase() === hexChainId.toLowerCase(),
+  );
 }
 
 export function resolveSwapChainId(hexChainId: string): string {
@@ -76,27 +82,41 @@ export function walletMatchesSelectedSwapChain(
   return walletChainId.toLowerCase() === selectedChainId.toLowerCase();
 }
 
+function nativeTokenForChain(chain: ISwapChain): ISwapToken {
+  return {
+    symbol: chain.nativeSymbol,
+    address: LIFI_NATIVE_TOKEN,
+    decimals: 18,
+    logoURI: chain.logo || ETH_LOGO_URI,
+  };
+}
+
 export function getSwapTokensForChain(hexChainId: string): ISwapToken[] {
   const chain = findSwapChain(hexChainId);
   if (!chain) {
     return [];
   }
 
-  return [
+  const tokens: ISwapToken[] = [
     {
-      symbol: "USDC",
+      symbol: chain.usdcSymbol,
       address: chain.usdc,
-      decimals: USDC_DECIMALS,
-      logoURI: USDC_LOGO_URI,
+      decimals: chain.usdcDecimals,
+      logoURI: chain.usdcSymbol === "USDC" ? USDC_LOGO_URI : chain.logo,
     },
-    {
+  ];
+
+  if (chain.usdt && chain.usdtDecimals !== undefined) {
+    tokens.push({
       symbol: "USDT",
       address: chain.usdt,
-      decimals: USDT_DECIMALS,
+      decimals: chain.usdtDecimals,
       logoURI: USDT_LOGO_URI,
-    },
-    NATIVE_ETH,
-  ];
+    });
+  }
+
+  tokens.push(nativeTokenForChain(chain));
+  return tokens;
 }
 
 export function getChainLogo(hexChainId: string): string | undefined {
@@ -113,19 +133,30 @@ export function findSwapToken(
 }
 
 export function defaultFromToken(hexChainId: string): ISwapToken | undefined {
-  return getSwapTokensForChain(hexChainId).find((token) => token.symbol === "USDC");
+  const chain = findSwapChain(hexChainId);
+  if (!chain) return undefined;
+  return getSwapTokensForChain(hexChainId).find(
+    (token) => token.symbol === chain.usdcSymbol,
+  );
 }
 
 export function defaultToToken(hexChainId: string): ISwapToken | undefined {
-  return getSwapTokensForChain(hexChainId).find((token) => token.symbol === "ETH");
+  const chain = findSwapChain(hexChainId);
+  if (!chain) return undefined;
+  return getSwapTokensForChain(hexChainId).find(
+    (token) => token.symbol === chain.nativeSymbol,
+  );
 }
 
 export function isNativeToken(address: string): boolean {
   return address.toLowerCase() === LIFI_NATIVE_TOKEN.toLowerCase();
 }
 
-export function chainIdToNumber(hexChainId: string): number {
-  return Number.parseInt(hexChainId, 16);
+export function swapChainLabel(hexChainId: string): string | undefined {
+  return (
+    findSwapChain(hexChainId)?.label ??
+    findPlaygroundChain(hexChainId)?.label
+  );
 }
 
 export function tokenDisplayLogo(
