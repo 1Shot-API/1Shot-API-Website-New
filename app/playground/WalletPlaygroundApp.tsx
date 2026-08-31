@@ -162,6 +162,7 @@ export function WalletPlaygroundApp() {
   );
   const [bridgeDestinationChainId, setBridgeDestinationChainId] = useState("");
   const [bridgeAmount, setBridgeAmount] = useState("");
+  const [bridgeSpeed, setBridgeSpeed] = useState<"" | "fast" | "slow">("");
   const [status, setStatus] = useState("Connecting to wallet…");
   const [statusIsError, setStatusIsError] = useState(false);
   const [signature, setSignature] = useState<string | null>(null);
@@ -1401,6 +1402,9 @@ export function WalletPlaygroundApp() {
     if (bridgeDestinationChainId) {
       params.destinationChainId = chainIdToNumber(bridgeDestinationChainId);
     }
+    if (bridgeSpeed) {
+      params.speed = bridgeSpeed;
+    }
     const paramSummary = Object.keys(params).length
       ? ` (${Object.entries(params)
           .map(([key, value]) => `${key}=${value}`)
@@ -1554,9 +1558,11 @@ export function WalletPlaygroundApp() {
     bridgeSourceChainId,
     bridgeDestinationChainId,
     bridgeAmount,
+    bridgeSpeed,
     onBridgeSourceChange: setBridgeSourceChainId,
     onBridgeDestinationChange: setBridgeDestinationChainId,
     onBridgeAmountChange: setBridgeAmount,
+    onBridgeSpeedChange: setBridgeSpeed,
     sessionGrants: sessionGrants.map((grant) => ({
       id: grant.id,
       summary: grantSummary(grant.response),

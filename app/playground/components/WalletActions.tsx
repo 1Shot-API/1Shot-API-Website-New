@@ -128,9 +128,11 @@ export interface IWalletActionsProps {
   bridgeSourceChainId: string;
   bridgeDestinationChainId: string;
   bridgeAmount: string;
+  bridgeSpeed: "" | "fast" | "slow";
   onBridgeSourceChange: (value: string) => void;
   onBridgeDestinationChange: (value: string) => void;
   onBridgeAmountChange: (value: string) => void;
+  onBridgeSpeedChange: (value: "" | "fast" | "slow") => void;
   /** In-memory grants from this session (`wallet_requestExecutionPermissions`). */
   sessionGrants: ReadonlyArray<{
     id: string;
@@ -197,9 +199,11 @@ export function WalletActions({
   bridgeSourceChainId,
   bridgeDestinationChainId,
   bridgeAmount,
+  bridgeSpeed,
   onBridgeSourceChange,
   onBridgeDestinationChange,
   onBridgeAmountChange,
+  onBridgeSpeedChange,
   sessionGrants,
   delegationsOutput,
   delegationDelegateAddress,
@@ -260,9 +264,11 @@ export function WalletActions({
           bridgeSourceChainId={bridgeSourceChainId}
           bridgeDestinationChainId={bridgeDestinationChainId}
           bridgeAmount={bridgeAmount}
+          bridgeSpeed={bridgeSpeed}
           onBridgeSourceChange={onBridgeSourceChange}
           onBridgeDestinationChange={onBridgeDestinationChange}
           onBridgeAmountChange={onBridgeAmountChange}
+          onBridgeSpeedChange={onBridgeSpeedChange}
           onOnramp={onOnramp}
           onBridge={onBridge}
         />

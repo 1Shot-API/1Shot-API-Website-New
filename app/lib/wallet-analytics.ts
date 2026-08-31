@@ -15,6 +15,7 @@ const WALLET_FIELD_TO_GA_PARAM: Record<string, string> = {
   txHash: "tx_hash",
   durationMs: "duration_ms",
   chainId: "chain_id",
+  destChainId: "dest_chain_id",
   errorCode: "error_code",
   messageLength: "message_length",
   primaryType: "primary_type",

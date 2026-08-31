@@ -151,9 +151,12 @@ export interface IStyleFormState {
   bridgeLabel: string;
   cctpBridgeTitle: string;
   cctpBridgeBody: string;
+  cctpBridgeConfirmTitle: string;
+  cctpBridgeConfirmBody: string;
   cctpBridgeGetQuote: string;
   cctpBridgeConfirm: string;
   cctpBridgeCancel: string;
+  cctpBridgeBack: string;
   cctpBridgeSentTitle: string;
 
   // Text — Confirm transfer (host ERC-20)
@@ -301,9 +304,13 @@ export const ACME_PRESET: IStyleFormState = {
   cctpBridgeTitle: "Bridge USDC",
   cctpBridgeBody:
     "Send USDC to another network. Circle mints on the destination — you never pay native gas.",
+  cctpBridgeConfirmTitle: "Confirm bridge",
+  cctpBridgeConfirmBody:
+    "Review the quote, then confirm to burn USDC on the source network.",
   cctpBridgeGetQuote: "Get quote",
   cctpBridgeConfirm: "Confirm bridge",
   cctpBridgeCancel: "Cancel",
+  cctpBridgeBack: "Back",
   cctpBridgeSentTitle: "Bridge complete",
   confirmTransferTitle: "Confirm transfer",
   confirmTransferBody:
@@ -446,9 +453,13 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   cctpBridgeTitle: "Bridge USDC",
   cctpBridgeBody:
     "Send USDC to another network. Circle mints on the destination — you never pay native gas.",
+  cctpBridgeConfirmTitle: "Confirm bridge",
+  cctpBridgeConfirmBody:
+    "Review the quote, then confirm to burn USDC on the source network.",
   cctpBridgeGetQuote: "Get quote",
   cctpBridgeConfirm: "Confirm bridge",
   cctpBridgeCancel: "Cancel",
+  cctpBridgeBack: "Back",
   cctpBridgeSentTitle: "Bridge complete",
   confirmTransferTitle: "Confirm transfer",
   confirmTransferBody:
@@ -714,9 +725,12 @@ export function buildConfigurePayload(
   const cctpBridge: Record<string, string> = {};
   put(cctpBridge, "title", form.cctpBridgeTitle);
   put(cctpBridge, "body", form.cctpBridgeBody);
+  put(cctpBridge, "confirmTitle", form.cctpBridgeConfirmTitle);
+  put(cctpBridge, "confirmBody", form.cctpBridgeConfirmBody);
   put(cctpBridge, "getQuoteLabel", form.cctpBridgeGetQuote);
   put(cctpBridge, "confirmLabel", form.cctpBridgeConfirm);
   put(cctpBridge, "cancelLabel", form.cctpBridgeCancel);
+  put(cctpBridge, "backLabel", form.cctpBridgeBack);
   put(cctpBridge, "successTitle", form.cctpBridgeSentTitle);
   if (Object.keys(cctpBridge).length > 0) copy.cctpBridge = cctpBridge;
 
@@ -1177,12 +1191,18 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (title !== undefined) next.cctpBridgeTitle = title;
       const body = pickString(cctpBridge, "body");
       if (body !== undefined) next.cctpBridgeBody = body;
+      const confirmTitle = pickString(cctpBridge, "confirmTitle");
+      if (confirmTitle !== undefined) next.cctpBridgeConfirmTitle = confirmTitle;
+      const confirmBody = pickString(cctpBridge, "confirmBody");
+      if (confirmBody !== undefined) next.cctpBridgeConfirmBody = confirmBody;
       const getQuoteLabel = pickString(cctpBridge, "getQuoteLabel");
       if (getQuoteLabel !== undefined) next.cctpBridgeGetQuote = getQuoteLabel;
       const confirmLabel = pickString(cctpBridge, "confirmLabel");
       if (confirmLabel !== undefined) next.cctpBridgeConfirm = confirmLabel;
       const cancelLabel = pickString(cctpBridge, "cancelLabel");
       if (cancelLabel !== undefined) next.cctpBridgeCancel = cancelLabel;
+      const backLabel = pickString(cctpBridge, "backLabel");
+      if (backLabel !== undefined) next.cctpBridgeBack = backLabel;
       const successTitle = pickString(cctpBridge, "successTitle");
       if (successTitle !== undefined) next.cctpBridgeSentTitle = successTitle;
     }
