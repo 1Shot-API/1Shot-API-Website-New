@@ -1131,36 +1131,54 @@ export function WalletConfigurator({
                   value={form.cctpBridgeTitle}
                   onChange={(value) => patch("cctpBridgeTitle", value)}
                 />
-                <BodyField
-                  id="cctp-bridge-body"
-                  label="Bridge modal body"
-                  value={form.cctpBridgeBody}
-                  onChange={(value) => patch("cctpBridgeBody", value)}
-                />
-                <TextField
-                  id="cctp-bridge-get-quote"
-                  label="Bridge get quote"
-                  value={form.cctpBridgeGetQuote}
-                  onChange={(value) => patch("cctpBridgeGetQuote", value)}
-                />
-                <TextField
-                  id="cctp-bridge-confirm"
-                  label="Bridge confirm"
-                  value={form.cctpBridgeConfirm}
-                  onChange={(value) => patch("cctpBridgeConfirm", value)}
-                />
-                <TextField
-                  id="cctp-bridge-cancel"
-                  label="Bridge cancel"
-                  value={form.cctpBridgeCancel}
-                  onChange={(value) => patch("cctpBridgeCancel", value)}
-                />
-                <TextField
-                  id="cctp-bridge-sent-title"
-                  label="Bridge success title"
-                  value={form.cctpBridgeSentTitle}
-                  onChange={(value) => patch("cctpBridgeSentTitle", value)}
-                />
+                  <BodyField
+                    id="cctp-bridge-body"
+                    label="Bridge modal body"
+                    value={form.cctpBridgeBody}
+                    onChange={(value) => patch("cctpBridgeBody", value)}
+                  />
+                  <TextField
+                    id="cctp-bridge-confirm-title"
+                    label="Bridge confirm title"
+                    value={form.cctpBridgeConfirmTitle}
+                    onChange={(value) => patch("cctpBridgeConfirmTitle", value)}
+                  />
+                  <BodyField
+                    id="cctp-bridge-confirm-body"
+                    label="Bridge confirm body"
+                    value={form.cctpBridgeConfirmBody}
+                    onChange={(value) => patch("cctpBridgeConfirmBody", value)}
+                  />
+                  <TextField
+                    id="cctp-bridge-get-quote"
+                    label="Bridge get quote"
+                    value={form.cctpBridgeGetQuote}
+                    onChange={(value) => patch("cctpBridgeGetQuote", value)}
+                  />
+                  <TextField
+                    id="cctp-bridge-confirm"
+                    label="Bridge confirm"
+                    value={form.cctpBridgeConfirm}
+                    onChange={(value) => patch("cctpBridgeConfirm", value)}
+                  />
+                  <TextField
+                    id="cctp-bridge-cancel"
+                    label="Bridge cancel"
+                    value={form.cctpBridgeCancel}
+                    onChange={(value) => patch("cctpBridgeCancel", value)}
+                  />
+                  <TextField
+                    id="cctp-bridge-back"
+                    label="Bridge back"
+                    value={form.cctpBridgeBack}
+                    onChange={(value) => patch("cctpBridgeBack", value)}
+                  />
+                  <TextField
+                    id="cctp-bridge-sent-title"
+                    label="Bridge success title"
+                    value={form.cctpBridgeSentTitle}
+                    onChange={(value) => patch("cctpBridgeSentTitle", value)}
+                  />
                 <TextField
                   id="confirm-transfer-title"
                   label="Confirm transfer title"

@@ -19,7 +19,17 @@ export interface IPlaygroundChainSelectOption {
   logo?: string;
   icon?: "wallet";
   networkType?: "mainnet" | "testnet";
+  weight?: number;
   badge?: string;
+}
+
+function compareOptions(
+  a: IPlaygroundChainSelectOption,
+  b: IPlaygroundChainSelectOption,
+): number {
+  const weightDiff = (b.weight ?? 0) - (a.weight ?? 0);
+  if (weightDiff !== 0) return weightDiff;
+  return a.label.localeCompare(b.label);
 }
 
 export function ChainMark({
@@ -63,7 +73,13 @@ export function ChainMark({
 }
 
 function GroupedCatalogItems({ testnet }: { testnet: boolean }) {
-  const chains = HOST_CHAINS.filter((chain) => chain.isTestnet === testnet);
+  const chains = HOST_CHAINS.filter((chain) => chain.isTestnet === testnet)
+    .slice()
+    .sort((a, b) => {
+      const weightDiff = b.weight - a.weight;
+      if (weightDiff !== 0) return weightDiff;
+      return a.label.localeCompare(b.label);
+    });
   if (chains.length === 0) return null;
   return (
     <SelectGroup>
@@ -89,7 +105,10 @@ function GroupedOptionItems({
   testnet: boolean;
 }) {
   const networkType = testnet ? "testnet" : "mainnet";
-  const chains = options.filter((option) => option.networkType === networkType);
+  const chains = options
+    .filter((option) => option.networkType === networkType)
+    .slice()
+    .sort(compareOptions);
   if (chains.length === 0) return null;
   return (
     <SelectGroup>
@@ -149,7 +168,7 @@ export interface IPlaygroundChainSelectProps {
   groupedCatalog?: boolean;
   /** Flat option list (bridge source/destination). */
   options?: readonly IPlaygroundChainSelectOption[];
-  /** Group flat options by networkType (Testnet / Mainnet). */
+  /** Group flat options by networkType (Mainnet / Testnet). */
   groupByNetworkType?: boolean;
   triggerClassName?: string;
   contentClassName?: string;
@@ -170,11 +189,12 @@ export function PlaygroundChainSelect({
   triggerClassName,
   contentClassName,
 }: IPlaygroundChainSelectProps) {
-  const flatOptions = groupedCatalog
+  const flatOptions: readonly IPlaygroundChainSelectOption[] = groupedCatalog
     ? HOST_CHAINS.map((chain) => ({
         value: chain.value,
         label: chain.label,
         logo: chain.logo,
+        weight: chain.weight,
       }))
     : options;
 
@@ -210,14 +230,14 @@ export function PlaygroundChainSelect({
       >
         {groupedCatalog ? (
           <>
-            <GroupedCatalogItems testnet />
             <GroupedCatalogItems testnet={false} />
+            <GroupedCatalogItems testnet />
           </>
         ) : groupByNetworkType ? (
           <>
             <UngroupedOptionItems options={options} />
-            <GroupedOptionItems options={options} testnet />
             <GroupedOptionItems options={options} testnet={false} />
+            <GroupedOptionItems options={options} testnet />
           </>
         ) : (
           flatOptions.map((option) => (

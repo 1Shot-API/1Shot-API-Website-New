@@ -3,10 +3,13 @@ import { useMemo } from "react";
 import {
   BRIDGE_SESSION_SOURCE,
   BRIDGE_SOURCE_CHAINS,
+  BRIDGE_SPEED_UNSET,
   BRIDGE_USER_PICKS_DEST,
   bridgeDestinationsForSource,
   isBridgeAmountValid,
+  type BridgeSpeedOption,
 } from "../../constants/bridgeDemo";
+import { findPlaygroundChain } from "../../constants/walletCatalog";
 import { EnableArcMainnet } from "../../features";
 import {
   PlaygroundChainSelect,
@@ -15,6 +18,13 @@ import {
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
 import { ActionSectionHeading } from "../playgroundUi";
 
 export interface IOnrampBridgePanelProps {
@@ -24,9 +34,11 @@ export interface IOnrampBridgePanelProps {
   bridgeSourceChainId: string;
   bridgeDestinationChainId: string;
   bridgeAmount: string;
+  bridgeSpeed: BridgeSpeedOption | "";
   onBridgeSourceChange: (value: string) => void;
   onBridgeDestinationChange: (value: string) => void;
   onBridgeAmountChange: (value: string) => void;
+  onBridgeSpeedChange: (value: BridgeSpeedOption | "") => void;
   onOnramp: () => void;
   onBridge: () => void;
 }
@@ -38,9 +50,11 @@ export function OnrampBridgePanel({
   bridgeSourceChainId,
   bridgeDestinationChainId,
   bridgeAmount,
+  bridgeSpeed,
   onBridgeSourceChange,
   onBridgeDestinationChange,
   onBridgeAmountChange,
+  onBridgeSpeedChange,
   onOnramp,
   onBridge,
 }: IOnrampBridgePanelProps) {
@@ -58,6 +72,7 @@ export function OnrampBridgePanel({
         label: chain.label,
         logo: chain.logo,
         networkType: chain.networkType,
+        weight: findPlaygroundChain(chain.value)?.weight,
         ...(isSessionChain ? { badge: "Session" } : {}),
       };
     });
@@ -75,6 +90,7 @@ export function OnrampBridgePanel({
         label: chain.label,
         logo: chain.logo,
         networkType: chain.networkType,
+        weight: findPlaygroundChain(chain.value)?.weight,
       })),
     ],
     [destinations],
@@ -108,8 +124,9 @@ export function OnrampBridgePanel({
       />
 
       <p className="text-muted-foreground text-xs">
-        Pre-fill source, destination, and amount, then open the in-wallet CCTP
-        bridge. See{" "}
+        Pre-fill source, destination, amount, and speed, then open the in-wallet
+        CCTP bridge. When amount, destination, and speed are all set, the wallet
+        skips setup and shows the confirmation quote. See{" "}
         <Link
           href="/docs/embedded-wallet/usdc-bridging"
           className="text-primary underline underline-offset-2"
@@ -153,18 +170,45 @@ export function OnrampBridgePanel({
           </div>
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="bridge-amount-input">Amount (USDC)</Label>
-          <Input
-            id="bridge-amount-input"
-            spellCheck={false}
-            autoComplete="off"
-            inputMode="decimal"
-            placeholder="1.0"
-            value={bridgeAmount}
-            disabled={!ready || busy}
-            onChange={(event) => onBridgeAmountChange(event.target.value)}
-          />
+        <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="bridge-amount-input">Amount (USDC)</Label>
+            <Input
+              id="bridge-amount-input"
+              spellCheck={false}
+              autoComplete="off"
+              inputMode="decimal"
+              placeholder="1.0"
+              value={bridgeAmount}
+              disabled={!ready || busy}
+              onChange={(event) => onBridgeAmountChange(event.target.value)}
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="bridge-speed-select">Speed</Label>
+            <Select
+              value={bridgeSpeed || BRIDGE_SPEED_UNSET}
+              disabled={!ready || busy}
+              onValueChange={(value) => {
+                onBridgeSpeedChange(
+                  value === BRIDGE_SPEED_UNSET
+                    ? ""
+                    : (value as BridgeSpeedOption),
+                );
+              }}
+            >
+              <SelectTrigger id="bridge-speed-select" className="w-full">
+                <SelectValue placeholder="User picks in wallet" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={BRIDGE_SPEED_UNSET}>
+                  User picks in wallet
+                </SelectItem>
+                <SelectItem value="fast">Fast</SelectItem>
+                <SelectItem value="slow">Standard</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       </div>
 

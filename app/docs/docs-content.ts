@@ -980,8 +980,8 @@ async function verifyRelayerWebhook(body, jwksUrl) {
           "See [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the full in-wallet flow, fee breakdown, customization, and webhooks.",
         ],
         bullets: [
-          "`await proxy.rpc(\"bridge\", {})` — open the bridge modal; user picks amount, source, and destination.",
-          "`await proxy.rpc(\"bridge\", { amount, sourceChainId?, destinationChainId? })` — pre-fill params; chain IDs are decimal EVM IDs.",
+          "`await proxy.rpc(\"bridge\", {})` — open the bridge modal; user picks amount, destination, and speed.",
+          "`await proxy.rpc(\"bridge\", { amount, sourceChainId?, destinationChainId?, speed?, tokenAddress? })` — pre-fill params; full amount+dest+speed skips setup. Chain IDs are decimal EVM IDs.",
           "Returns `{ ok: true, burnTxHash, forwardTxHash? }` when the source burn is submitted.",
         ],
       },
@@ -1490,7 +1490,7 @@ const unsubscribe = subscribeWalletAnalytics(proxy, (event) => {
         ],
       },
       {
-        heading: "Event catalog (27 names)",
+        heading: "Event catalog (31 names)",
         paragraphs: [
           "Each event includes base fields: `eventId`, `timestamp`, `hostDomain`, and `name`. The wallet attaches additional fields depending on the action (for example `durationMs`, `chainId`, `errorCode`). Narrow on `event.name` in your forwarder.",
         ],
@@ -1499,6 +1499,7 @@ const unsubscribe = subscribeWalletAnalytics(proxy, (event) => {
           "**EIP-191 (personal_sign)** — `PersonalSign`, `PersonalSignFailed`, `PersonalSignCancelled` (`messageLength`, `durationMs`, `errorCode`)",
           "**EIP-712 (typed data)** — `TypedSign`, `TypedSignFailed`, `TypedSignCancelled` (`primaryType`, `durationMs`, `errorCode`)",
           "**Send** — `TransactionSubmitted`, `TransactionSubmitFailed`, `TransactionSubmitCancelled` (`chainId`, `to`, `txHash`, `methodId`, `durationMs`, `errorCode`)",
+          "**CCTP bridge** — `BridgeOpened`, `BridgeCompleted`, `BridgeFailed`, `BridgeCancelled` (`chainId`, `destChainId`, `txHash`, `durationMs`, `errorCode`). Bridge burns also emit `TransactionSubmitted*`.",
           "**Credentials (OID4)** — `CredentialIssued`, `CredentialIssueFailed`, `CredentialIssueCancelled`, `CredentialPresented`, `CredentialPresentFailed`, `CredentialPresentCancelled` (`issuerOrigin`, `verifierOrigin`, `durationMs`, `errorCode`)",
           "**Delegations (EIP-7715)** — `DelegationCreated`, `DelegationCreateFailed`, `DelegationCreateCancelled`, `DelegationCancelled`, `DelegationCancelFailed`, `DelegationCancelAborted` (`chainId`, `txHash` on revoke success, `durationMs`, `errorCode`)",
         ],
@@ -1508,13 +1509,13 @@ const unsubscribe = subscribeWalletAnalytics(proxy, (event) => {
         paragraphs: [
           "Wallet events include on-chain identifiers (`accountAddress`, `to`, `txHash`) that are public on block explorers. The reference GA4 forwarder sends them alongside host context and action metadata.",
           "**Host context:** `wallet_surface` (for example `checkout`), `host_domain` from `event.hostDomain`, `wallet_event_name` (original `event.name`), and `event_category: \"wallet\"`.",
-          "**Wallet fields (snake_case in GA):** `account_address`, `to_address`, `tx_hash`, `chain_id`, `duration_ms`, `error_code`, `message_length`, `primary_type`, `method_id`, `issuer_origin`, `verifier_origin` — only present when the event carries that field.",
+          "**Wallet fields (snake_case in GA):** `account_address`, `to_address`, `tx_hash`, `chain_id`, `dest_chain_id`, `duration_ms`, `error_code`, `message_length`, `primary_type`, `method_id`, `issuer_origin`, `verifier_origin` — only present when the event carries that field.",
         ],
       },
       {
         heading: "GA4 event naming and parameters",
         paragraphs: [
-          "Map each wallet `event.name` to a GA4 custom event: `wallet_{snake_case(name)}`. Example: `PersonalSign` → `wallet_personal_sign`, `TransactionSubmitFailed` → `wallet_transaction_submit_failed`. All 27 names fit GA4's 40-character event name limit.",
+          "Map each wallet `event.name` to a GA4 custom event: `wallet_{snake_case(name)}`. Example: `PersonalSign` → `wallet_personal_sign`, `TransactionSubmitFailed` → `wallet_transaction_submit_failed`. All 31 names fit GA4's 40-character event name limit.",
           "Attach parameters using snake_case. At minimum send `event_category: \"wallet\"`, `wallet_event_name` (original name), `host_domain`, and a host-defined `wallet_surface` (or equivalent) so you can segment embed locations in reports.",
         ],
         codeBlocks: [
@@ -1535,6 +1536,7 @@ const WALLET_FIELD_TO_GA_PARAM: Record<string, string> = {
   txHash: "tx_hash",
   durationMs: "duration_ms",
   chainId: "chain_id",
+  destChainId: "dest_chain_id",
   errorCode: "error_code",
   messageLength: "message_length",
   primaryType: "primary_type",
@@ -2166,9 +2168,9 @@ async function purchaseResource({
           "When a user views **native USDC** on a relayer CCTP source chain, Asset Details shows a **Bridge** action alongside Send and Buy. The bridge modal walks through quote, confirm, burn, and destination mint.",
         ],
         orderedBullets: [
-          "Enter amount, pick destination network, and choose **Fast** or **Standard** transfer speed.",
+          "On the **setup** screen: enter amount, pick destination network, and choose **Fast** or **Standard** transfer speed.",
           "Tap **Get quote** — the wallet fetches CCTP protocol fees, Circle forwarding fees, and the relayer USDC fee.",
-          "Review total burned vs net received, then **Confirm bridge** — one passkey ceremony for approve + burn when needed.",
+          "On the **confirmation** screen: review source, destination, amount, CCTP fee, and relayer fee. Use **Back** to change params, or **Confirm bridge** — one passkey ceremony for approve + burn when needed.",
           "The wallet submits the burn via the relayer, polls Circle Iris for the destination mint, and shows source and destination explorer links on success.",
         ],
         bullets: [
@@ -2179,8 +2181,8 @@ async function purchaseResource({
       {
         heading: "Trigger from your Host app",
         paragraphs: [
-          "Call the custom Branding RPC **`bridge`** after `OWSProxy.create()`. The wallet must be **unlocked** (user has completed passkey unlock). The RPC shows the wallet shell, opens the CCTP bridge modal, and hides the shell when the flow completes or is cancelled.",
-          "Omit optional params to let the user choose amount, destination, or source chain in the UI — useful for a generic \"Bridge USDC\" button in your app.",
+          "Call the custom Branding RPC **`bridge`** after `OWSProxy.create()`. The wallet must be **unlocked** (user has completed passkey unlock). The RPC shows the wallet shell, opens the CCTP bridge modal, and hides the shell when the flow completes, is cancelled, or fails.",
+          "Omit optional params to let the user choose amount, destination, speed, or source chain in the UI. When **`amount`**, **`destinationChainId`**, and **`speed`** are all provided, the wallet skips setup, auto-quotes, and shows the confirmation screen only (secondary action is **Cancel**).",
         ],
         codeBlocks: [
           {
@@ -2193,19 +2195,21 @@ const proxy = await OWSProxy.create(container, "https://wallet.1shotapi.com/");
 // Minimal — user picks everything in the wallet UI
 await proxy.rpc("bridge", {});
 
-// Pre-fill source, destination, and amount
+// Host-driven confirm-only (skips setup when amount + dest + speed are set)
 const result = await proxy.rpc("bridge", {
   amount: "10.50",           // human USDC on source chain
   sourceChainId: 8453,       // decimal; omit → session chain
   destinationChainId: 42161, // decimal; omit → user picks in UI
+  speed: "fast",             // "fast" | "slow"
+  // tokenAddress: "0x…",    // optional; must be native CCTP USDC
 });
 
 // { ok: true, burnTxHash, forwardTxHash? }`,
           },
         ],
         notes: [
-          "**Return value** — resolves when the source burn is submitted. `forwardTxHash` is included when Circle Iris has already completed the destination mint; otherwise the in-wallet UI continues polling.",
-          "**User rejection** — closing the modal before confirm throws `OwsUserRejectedError`. Handle it like other wallet consent cancellations.",
+          "**Return value** — resolves when the bridge succeeds (destination mint included when Iris has completed). `forwardTxHash` is present when available.",
+          "**User rejection** — cancelling before success throws `OwsUserRejectedError`. Fatal execute failures reject the RPC with an error.",
         ],
       },
       {
@@ -2214,9 +2218,11 @@ const result = await proxy.rpc("bridge", {
           "**`amount`** (optional `string`) — human-readable USDC on the source chain (e.g. `\"10.50\"`). Omit to let the user enter the amount. Must parse to a value greater than zero.",
           "**`sourceChainId`** (optional `number`) — decimal EVM chain ID for the burn. Omit to use the wallet's current session chain. Source must be a relayer chain with native CCTP USDC.",
           "**`destinationChainId`** (optional `number`) — decimal EVM chain ID for the mint. Omit to let the user pick in the modal. Must be a valid CCTP destination for the source on the same network type (mainnet/testnet).",
+          "**`speed`** (optional `\"fast\"` | `\"slow\"`) — CCTP finality. Required together with `amount` and `destinationChainId` to skip setup.",
+          "**`tokenAddress`** (optional `string`) — must be native CCTP USDC on the source chain when provided; defaults to that USDC.",
           "**Locked wallet** — `\"Wallet is locked — unlock before bridge\"` if no EVM address is available.",
-          "**`OwsInvalidParamsError`** — no CCTP USDC on source, source is not a relayer chain, invalid destination, or malformed amount.",
-          "**`OwsUserRejectedError`** — user cancelled or closed the bridge before confirming.",
+          "**`OwsInvalidParamsError`** — no CCTP USDC on source, source is not a relayer chain, invalid destination/token, or malformed amount.",
+          "**`OwsUserRejectedError`** — user cancelled or closed the bridge before success.",
         ],
       },
       {
@@ -2272,19 +2278,19 @@ const result = await proxy.rpc("bridge", {
         heading: "Webhooks and analytics",
         bullets: [
           "**Webhooks** — the source burn is a relayer transaction. If you set `destinationUrl` via `configure`, your backend receives signed status webhooks for the burn the same way as Send. See [Embedded Wallet: Webhooks](/docs/embedded-wallet/webhooks).",
-          "**Analytics** — bridge burns surface on `proxy.analytics` as **`TransactionSubmitted`**, **`TransactionSubmitFailed`**, and **`TransactionSubmitCancelled`** with `chainId`, `to`, and `txHash`. See [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics).",
+          "**Analytics** — bridge funnel events on `proxy.analytics`: **`BridgeOpened`**, **`BridgeCompleted`**, **`BridgeFailed`**, **`BridgeCancelled`** (`chainId`, `destChainId`, `txHash`, `durationMs`). The source burn also surfaces as **`TransactionSubmitted`**, **`TransactionSubmitFailed`**, and **`TransactionSubmitCancelled`**. See [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics).",
         ],
       },
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Open the [wallet playground](/playground) and use the **Bridge** panel (or **Onramp / Bridge** when Arc mainnet onramp is enabled). Connect the wallet, pick source and destination chains, optionally pre-fill amount, then click **Bridge** to exercise the same `proxy.rpc(\"bridge\", …)` path your Host app uses.",
+          "Open the [wallet playground](/playground) and use the **Bridge** panel (or **Onramp / Bridge** when Arc mainnet onramp is enabled). Connect the wallet, pick source and destination chains, optionally pre-fill amount and speed, then click **Bridge** to exercise the same `proxy.rpc(\"bridge\", …)` path your Host app uses.",
         ],
         cards: [
           {
             title: "Wallet playground",
             description:
-              "Live bridge RPC with source, destination, and amount pre-fill.",
+              "Live bridge RPC with source, destination, amount, and speed pre-fill.",
             href: "/playground",
           },
           {

@@ -162,6 +162,7 @@ export function WalletPlaygroundApp() {
   );
   const [bridgeDestinationChainId, setBridgeDestinationChainId] = useState("");
   const [bridgeAmount, setBridgeAmount] = useState("");
+  const [bridgeSpeed, setBridgeSpeed] = useState<"" | "fast" | "slow">("");
   const [status, setStatus] = useState("Connecting to wallet…");
   const [statusIsError, setStatusIsError] = useState(false);
   const [signature, setSignature] = useState<string | null>(null);
@@ -249,39 +250,43 @@ export function WalletPlaygroundApp() {
     [],
   );
 
-  useEffect(() => {
-    if (!ready) return;
-    const proxy = proxyRef.current;
-    if (!proxy) return;
+  const attachProviderListeners = useCallback(
+    (proxy: OWSProxy) => {
+      const onChainChanged = (next: unknown) => {
+        try {
+          setChainId(String(normalizeChainIdHex(String(next))));
+        } catch (error) {
+          console.error("[wallet-playground] chainChanged failed", error);
+        }
+      };
+      const onAccountsChanged = (accounts: unknown) => {
+        if (!Array.isArray(accounts)) return;
+        const first = accounts[0];
+        if (first == null || typeof first !== "string") {
+          setAccount(null);
+          reportStatus(
+            "Wallet disconnected — click Connect to link an account.",
+          );
+          return;
+        }
+        try {
+          setAccount(EVMAccountAddress(getAddress(first) as `0x${string}`));
+        } catch (error) {
+          console.error("[wallet-playground] accountsChanged failed", error);
+        }
+      };
 
-    const onChainChanged = (next: unknown) => {
-      try {
-        setChainId(String(normalizeChainIdHex(String(next))));
-      } catch (error) {
-        console.error("[wallet-playground] chainChanged failed", error);
-      }
-    };
-    const onAccountsChanged = (accounts: unknown) => {
-      if (!Array.isArray(accounts)) return;
-      const first = accounts[0];
-      if (first == null || typeof first !== "string") {
-        setAccount(null);
-        return;
-      }
-      try {
-        setAccount(EVMAccountAddress(first as `0x${string}`));
-      } catch (error) {
-        console.error("[wallet-playground] accountsChanged failed", error);
-      }
-    };
+      proxy.ethereum.on("chainChanged", onChainChanged);
+      proxy.ethereum.on("accountsChanged", onAccountsChanged);
+      return () => {
+        proxy.ethereum.removeListener("chainChanged", onChainChanged);
+        proxy.ethereum.removeListener("accountsChanged", onAccountsChanged);
+      };
+    },
+    [reportStatus],
+  );
 
-    proxy.ethereum.on("chainChanged", onChainChanged);
-    proxy.ethereum.on("accountsChanged", onAccountsChanged);
-    return () => {
-      proxy.ethereum.removeListener("chainChanged", onChainChanged);
-      proxy.ethereum.removeListener("accountsChanged", onAccountsChanged);
-    };
-  }, [ready, proxyRef]);
+  const detachProviderListenersRef = useRef<(() => void) | null>(null);
 
   // Credential demo URIs — wallet.1shotapi.com fetches these cross-origin.
   // On localhost, prefer NEXT_PUBLIC_OID4_PUBLIC_ORIGIN (ngrok) when set;
@@ -326,6 +331,8 @@ export function WalletPlaygroundApp() {
     );
 
     void (async () => {
+      detachProviderListenersRef.current?.();
+      detachProviderListenersRef.current = null;
       proxyRef.current?.destroy();
       proxyRef.current = null;
       container.replaceChildren();
@@ -347,6 +354,7 @@ export function WalletPlaygroundApp() {
           return;
         }
         proxyRef.current = proxy;
+        detachProviderListenersRef.current = attachProviderListeners(proxy);
 
         proxy.analytics.on((event) => {
           console.info("[wallet-playground] analytics", event.name, event);
@@ -436,10 +444,12 @@ export function WalletPlaygroundApp() {
 
     return () => {
       cancelled = true;
+      detachProviderListenersRef.current?.();
+      detachProviderListenersRef.current = null;
       proxyRef.current?.destroy();
       proxyRef.current = null;
     };
-  }, [mode, previewMount, refreshChainFromWallet, reportStatus]);
+  }, [attachProviderListeners, mode, previewMount, refreshChainFromWallet, reportStatus]);
 
   // Keep the Show/Hide label in sync when the wallet closes itself (× / menu).
   useEffect(() => {
@@ -470,27 +480,22 @@ export function WalletPlaygroundApp() {
     try {
       const accounts = await proxy.ethereum.request({ method: "eth_accounts" });
       const nextRaw = accounts[0];
-      let next: EVMAccountAddress | null = null;
-      if (nextRaw != null && typeof nextRaw === "string") {
-        next = EVMAccountAddress(nextRaw as `0x${string}`);
+      if (nextRaw == null || typeof nextRaw !== "string") {
+        // Do not clear an existing connection — eth_accounts can briefly return
+        // [] while the flyout is hiding after connect. accountsChanged owns disconnect.
+        return;
       }
-      let disconnected = false;
+      const next = EVMAccountAddress(getAddress(nextRaw) as `0x${string}`);
       setAccount((prev) => {
         const prevAddr = prev ? String(prev) : null;
-        const nextAddr = next ? String(next) : null;
+        const nextAddr = String(next);
         if (prevAddr === nextAddr) return prev;
-        disconnected = prevAddr !== null && nextAddr === null;
         return next;
       });
-      if (disconnected) {
-        reportStatus(
-          "Wallet disconnected — click Connect to link an account.",
-        );
-      }
     } catch {
       // eth_accounts sync is best-effort (e.g. proxy not ready yet).
     }
-  }, [reportStatus]);
+  }, []);
 
   // Sync connect state on ready. While the wallet panel is open, avoid polling
   // eth_accounts — each OWS RPC focuses the wallet iframe and steals focus from
@@ -570,7 +575,7 @@ export function WalletPlaygroundApp() {
         if (!next) {
           throw new Error("No account returned from wallet");
         }
-        setAccount(next);
+        setAccount(EVMAccountAddress(getAddress(next) as `0x${string}`));
         reportStatus(`Connected as ${next}`);
       } catch (error) {
         reportStatus(
@@ -1216,70 +1221,26 @@ export function WalletPlaygroundApp() {
     })();
   };
 
-  const handleAddUsdcArc = () => {
+  const handleAddAsset = (params: {
+    chainId: string;
+    assetAddress: string;
+    iconUrl?: string;
+  }) => {
     const proxy = proxyRef.current;
     if (!proxy) return;
     setBusy(true);
-    reportStatus("Requesting add Arc Testnet USDC…");
+    const iconHint = params.iconUrl ? " (with icon)" : "";
+    reportStatus(`Requesting addAsset${iconHint}…`);
     void (async () => {
       try {
         await proxy.rpc("addAsset", {
-          chainId: FOCUS_USDC_ARC.chainId,
-          assetAddress: FOCUS_USDC_ARC.assetAddress,
+          chainId: params.chainId,
+          assetAddress: params.assetAddress,
+          ...(params.iconUrl ? { iconUrl: params.iconUrl } : {}),
         });
         proxy.showWallet();
         setWalletVisible(true);
-        reportStatus("Arc Testnet USDC added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddUsdtBase = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Base USDT…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: FOCUS_USDT_BASE.chainId,
-          assetAddress: FOCUS_USDT_BASE.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Base USDT added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddUsdgRobinhood = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Robinhood USDG…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: ADD_ASSET_USDG_ROBINHOOD.chainId,
-          assetAddress: ADD_ASSET_USDG_ROBINHOOD.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Robinhood USDG added to tracked assets.");
+        reportStatus("Asset added to tracked assets.");
       } catch (error) {
         reportStatus(
           error instanceof Error ? error.message : "addAsset failed",
@@ -1313,81 +1274,6 @@ export function WalletPlaygroundApp() {
     })();
   };
 
-  const handleAddMusdEthereum = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Ethereum mUSD…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: ADD_ASSET_MUSD_ETHEREUM.chainId,
-          assetAddress: ADD_ASSET_MUSD_ETHEREUM.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Ethereum mUSD added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddUsdcEthereum = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Ethereum USDC…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: ADD_ASSET_USDC_ETHEREUM.chainId,
-          assetAddress: ADD_ASSET_USDC_ETHEREUM.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Ethereum USDC added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleAddUsdtEthereum = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Requesting add Ethereum USDT…");
-    void (async () => {
-      try {
-        await proxy.rpc("addAsset", {
-          chainId: ADD_ASSET_USDT_ETHEREUM.chainId,
-          assetAddress: ADD_ASSET_USDT_ETHEREUM.assetAddress,
-        });
-        proxy.showWallet();
-        setWalletVisible(true);
-        reportStatus("Ethereum USDT added to tracked assets.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error ? error.message : "addAsset failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
   const handleBridge = () => {
     const proxy = proxyRef.current;
     if (!proxy) return;
@@ -1400,6 +1286,9 @@ export function WalletPlaygroundApp() {
     }
     if (bridgeDestinationChainId) {
       params.destinationChainId = chainIdToNumber(bridgeDestinationChainId);
+    }
+    if (bridgeSpeed) {
+      params.speed = bridgeSpeed;
     }
     const paramSummary = Object.keys(params).length
       ? ` (${Object.entries(params)
@@ -1543,20 +1432,17 @@ export function WalletPlaygroundApp() {
     onFocusUsdgRobinhood: handleFocusUsdgRobinhood,
     onFocusMusdEthereum: handleFocusMusdEthereum,
     onUnfocusWallet: handleUnfocusWallet,
-    onAddUsdcArc: handleAddUsdcArc,
-    onAddUsdtBase: handleAddUsdtBase,
-    onAddUsdgRobinhood: handleAddUsdgRobinhood,
-    onAddMusdEthereum: handleAddMusdEthereum,
-    onAddUsdcEthereum: handleAddUsdcEthereum,
-    onAddUsdtEthereum: handleAddUsdtEthereum,
+    onAddAsset: handleAddAsset,
     onOnramp: handleOnramp,
     onBridge: handleBridge,
     bridgeSourceChainId,
     bridgeDestinationChainId,
     bridgeAmount,
+    bridgeSpeed,
     onBridgeSourceChange: setBridgeSourceChainId,
     onBridgeDestinationChange: setBridgeDestinationChainId,
     onBridgeAmountChange: setBridgeAmount,
+    onBridgeSpeedChange: setBridgeSpeed,
     sessionGrants: sessionGrants.map((grant) => ({
       id: grant.id,
       summary: grantSummary(grant.response),

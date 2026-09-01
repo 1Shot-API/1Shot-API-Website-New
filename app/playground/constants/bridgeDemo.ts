@@ -7,6 +7,9 @@ import {
 
 export const BRIDGE_SESSION_SOURCE = "__session__";
 export const BRIDGE_USER_PICKS_DEST = "__user_picks__";
+export const BRIDGE_SPEED_UNSET = "__unset__";
+
+export type BridgeSpeedOption = "fast" | "slow";
 
 export type BridgeNetworkType = "mainnet" | "testnet";
 
