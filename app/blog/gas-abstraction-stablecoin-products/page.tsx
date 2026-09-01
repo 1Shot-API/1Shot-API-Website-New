@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
+import { GasAbstractionLifecycleDiagram } from "../../components/GasAbstractionLifecycleDiagram";
+import { GasAbstractionUserFlowDiagram } from "../../components/GasAbstractionUserFlowDiagram";
 import {
   SITE_NAME,
   SITE_URL,
@@ -34,6 +36,11 @@ const STABLECOIN_ONBOARDING_POST = "/blog/stablecoin-onboarding-conversion";
 const OKX_CASE_STUDY = "/blog/okx-wallet-gas-station";
 const SESSION_KEYS_POST = "/blog/embedded-wallets-session-keys";
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
+
+const EIP_4337 = "https://eips.ethereum.org/EIPS/eip-4337";
+const EIP_7702 = "https://eips.ethereum.org/EIPS/eip-7702";
+const ERC_7710 = "https://eips.ethereum.org/EIPS/eip-7710";
+const ERC_7715 = "https://eips.ethereum.org/EIPS/eip-7715";
 
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
@@ -200,7 +207,7 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                The onboarding showstopper.
+                The onboarding showstopper
               </h2>
               <p>
                 A user can hold the exact asset your product needs and still be
@@ -275,6 +282,11 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 What is gas abstraction?
               </h2>
+              <GasAbstractionLifecycleDiagram />
+              <p>
+                From the user&apos;s perspective, those four stages often
+                collapse into three taps — send, confirm, done.
+              </p>
               <p>
                 Gas abstraction allows an application to hide or change the
                 traditional gas-payment requirement from the user.
@@ -301,6 +313,12 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
               <p>
                 The blockchain still consumes gas. Someone still has to pay for
                 that computation.
+              </p>
+              <p>
+                In a stablecoin fee flow, a relayer infrastructure provider
+                fronts the native gas, relays the transaction to the blockchain,
+                and recovers the cost from the user in USDC or another agreed
+                token.
               </p>
               <p>
                 &ldquo;Gasless&rdquo; therefore doesn&apos;t mean that gas
@@ -377,7 +395,25 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
               </h2>
               <p>
                 The Ethereum ecosystem has taken several approaches to account
-                abstraction. Two of the most important are EIP-4337 and EIP-7702.
+                abstraction. Two of the most important are{" "}
+                <a
+                  href={EIP_4337}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  EIP-4337
+                </a>{" "}
+                and{" "}
+                <a
+                  href={EIP_7702}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  EIP-7702
+                </a>
+                .
               </p>
               <p>
                 EIP-4337 introduced a new transaction flow built around concepts
@@ -404,22 +440,41 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
               </p>
               <p>
                 For applications that primarily need capabilities such as gas
-                sponsorship or stablecoin-denominated transaction fees, an
-                EIP-7702-based architecture can work with EIP-4337 or it can
-                provide an alternative to building around the full EIP-4337
-                paymaster and bundler stack.
+                sponsorship or stablecoin-denominated transaction fees,{" "}
+                <strong>
+                  an EIP-7702-based architecture can work with EIP-4337 or it can
+                  provide an alternative to building around the full EIP-4337
+                  paymaster and bundler stack.
+                </strong>
               </p>
               <p>
-                Coupling EIP-7702 with newer standards like ERC-7710 also make
-                more sophisticated delegation and permissioning models possible.
-                This can be particularly useful for wallets, automated
+                Coupling EIP-7702 with newer standards like{" "}
+                <a
+                  href={ERC_7710}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  ERC-7710
+                </a>{" "}
+                also makes more sophisticated delegation and permissioning models
+                possible. This can be particularly useful for wallets, automated
                 applications, and agentic products that need to authorize
                 transactions without giving an application unrestricted control of
                 an account. See{" "}
                 <Link href={SESSION_KEYS_POST} className={linkClass}>
                   session keys for embedded wallets
                 </Link>{" "}
-                for how ERC-7710 and ERC-7715 fit into that picture.
+                for how ERC-7710 and{" "}
+                <a
+                  href={ERC_7715}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  ERC-7715
+                </a>{" "}
+                fit into that picture.
               </p>
               <p>
                 The implementation details matter because they affect what your
@@ -431,15 +486,10 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 The hidden complexity behind gas abstraction
               </h2>
+              <GasAbstractionUserFlowDiagram />
               <p>
-                The user experience of gas abstraction can look simple:
-              </p>
-              <p className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-800 font-medium text-center">
-                Send 100 USDC → Confirm → Done
-              </p>
-              <p>
-                Behind that interaction, however, the application may need to
-                deal with:
+                That surface flow hides a much heavier backend. Behind those
+                three taps, the application may need to deal with:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-slate-700">
                 <li>native-token balances;</li>
@@ -677,24 +727,11 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
                 experience shouldn&apos;t be.
               </p>
               <p>
-                From the product team&apos;s perspective, however, the
-                implementation should also minimize operational complexity.
+                For product teams, the bar is the eight questions above: support
+                the assets users already hold, disclose execution costs, preserve
+                self-custody, and avoid shifting blockchain complexity into your
+                treasury and operations stack.
               </p>
-              <p>
-                A production gas abstraction solution should ideally:
-              </p>
-              <ul className="list-disc pl-5 space-y-2 text-slate-700">
-                <li>let users transact with assets they already hold;</li>
-                <li>disclose execution costs clearly;</li>
-                <li>avoid unnecessary native-token treasury management;</li>
-                <li>support self-custodial accounts;</li>
-                <li>provide reliable transaction submission and monitoring;</li>
-                <li>avoid unnecessary per-user or per-signature costs;</li>
-                <li>minimize infrastructure dependencies; and</li>
-                <li>
-                  work with the account architecture your product actually uses.
-                </li>
-              </ul>
             </section>
 
             <section className="space-y-4">
@@ -704,9 +741,9 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
               <p>
                 The goal of gas abstraction isn&apos;t to make users understand
                 account abstraction, relayers, paymasters, bundlers, or
-                transaction fee markets.
+                transaction fee markets. In fact, ideally you wouldn&apos;t want
+                your customers to even know these things exist.
               </p>
-              <p>It&apos;s the opposite.</p>
               <p>
                 Users don&apos;t need to know which RPC endpoint submitted their
                 transaction or which token the blockchain used to compensate
@@ -732,8 +769,13 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
 
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                1Shot&apos;s approach
+                The 1Shot approach
               </h2>
+              <p>
+                Evaluating providers against the checklist above, teams typically
+                choose between embedding gas abstraction in the wallet layer or
+                adding relay infrastructure to an existing stack.
+              </p>
               <p>
                 1Shot provides two approaches for teams that want to remove
                 native-token gas requirements from their products.

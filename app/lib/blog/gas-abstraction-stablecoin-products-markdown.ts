@@ -48,42 +48,42 @@ export const BLOG_FAQ = [
     question:
       "Which account standards does a gas abstraction provider support?",
     answer:
-      "Ask whether the provider supports the account architecture you already use — EIP-4337, EIP-7702, ERC-7710, ERC-7715, traditional EOAs, and smart contract accounts — rather than assuming you can adopt its model later. More importantly, confirm whether adopting the provider requires changing your wallet architecture.",
+      "Confirm the provider supports your existing account architecture — EIP-4337, EIP-7702, ERC-7710, ERC-7715, EOAs, or smart contract accounts — and whether adoption requires changing your wallet stack. See the provider checklist above for detail.",
   },
   {
     question: "Who actually pays the gas?",
     answer:
-      "\"Gasless\" is not an economic model. Determine whether your application sponsors the gas, the user pays in USDC or another token, the provider advances gas and charges a fee, the cost is incorporated into your existing transaction fee, or some combination applies. This has a direct impact on unit economics.",
+      "\"Gasless\" is not an economic model. Clarify whether your app sponsors gas, the user pays in USDC, the provider advances gas and charges a fee, or costs are bundled into your pricing — each choice affects unit economics.",
   },
   {
     question: "Does gas abstraction infrastructure require prefunding?",
     answer:
-      "Some architectures require maintaining a balance of native tokens or stablecoins before transactions can be processed. That creates an operational requirement to ensure the gas infrastructure never runs out of funds — a treasury and operations problem across multiple chains. Ask whether you need to pre-fund a paymaster or relayer and who keeps that balance funded.",
+      "Some architectures require pre-funded paymaster or relayer balances before transactions can run. Ask who maintains those balances across chains — see the provider checklist above.",
   },
   {
     question: "Does a gas abstraction provider require an account or API key?",
     answer:
-      "Managed infrastructure often requires an application account and API credentials. Consider what happens if the account is suspended, whether transaction or rate limits apply, whether production approval is required, and what happens if the API is unavailable. A permissionless architecture can eliminate some of these operational dependencies.",
+      "Managed infrastructure often requires application accounts, API keys, and production approval. A permissionless relayer can reduce those dependencies — see the provider checklist above.",
   },
   {
     question: "Can users pay gas fees in stablecoins?",
     answer:
-      "If your application is stablecoin-first, this should be an explicit requirement. A user who holds USDC should ideally transact with USDC without first acquiring a separate native gas token. Ask which tokens can be used for gas payments and whether the provider supports the specific assets and networks your product needs.",
+      "If your product is stablecoin-first, this should be explicit. Confirm which tokens and networks the provider supports for fee payment so users are not forced to acquire native gas tokens first.",
   },
   {
     question: "What does a gas abstraction provider charge?",
     answer:
-      "Do not compare headline gas fees alone. Look for per-transaction fees, gas premiums, per-user or per-signature fees, API fees, minimum monthly commitments, paymaster fees, infrastructure fees, and required account tiers. A provider that appears inexpensive at low volume can have a very different cost profile at millions of transactions.",
+      "Compare more than headline gas fees — include per-transaction premiums, API fees, paymaster costs, and tier minimums. Low-volume pricing can look very different at scale.",
   },
   {
     question: "What happens when the gas abstraction provider is unavailable?",
     answer:
-      "Gas abstraction infrastructure sits directly in the transaction path, so availability is an architectural consideration. Ask whether your application can fall back to another relayer, submit transactions directly, detect provider failures, independently monitor transactions, and recover from partially completed operations.",
+      "Gas infrastructure sits in the transaction path, so plan for fallbacks: alternate relayers, direct submission, failure detection, and recovery from partial operations.",
   },
   {
     question: "Does gas abstraction work with self-custodial accounts?",
     answer:
-      "For wallets and fintech applications, custody architecture matters. A gas abstraction solution should not require giving a third party control over user assets simply to abstract gas payments. If your product is self-custodial, confirm that the gas infrastructure preserves that property.",
+      "Gas abstraction should not require giving a third party control over user assets. If your product is self-custodial, confirm the relay infrastructure preserves that property.",
   },
 ] as const;
 
@@ -99,6 +99,10 @@ export function buildGasAbstractionStablecoinProductsMarkdown(): string {
   );
   const okxCaseStudy = absoluteUrl("/blog/okx-wallet-gas-station");
   const sessionKeys = absoluteUrl("/blog/embedded-wallets-session-keys");
+  const eip4337 = "https://eips.ethereum.org/EIPS/eip-4337";
+  const eip7702 = "https://eips.ethereum.org/EIPS/eip-7702";
+  const erc7710 = "https://eips.ethereum.org/EIPS/eip-7710";
+  const erc7715 = "https://eips.ethereum.org/EIPS/eip-7715";
 
   const faqBlock = BLOG_FAQ.map(
     (item) => `### ${item.question}\n\n${item.answer}`,
@@ -156,9 +160,13 @@ Instead of requiring a user to hold the network's native token, an application c
 
 The blockchain still consumes gas. Someone still has to pay for that computation.
 
+In a stablecoin fee flow, a relayer infrastructure provider fronts the native gas, relays the transaction to the blockchain, and recovers the cost from the user in USDC or another agreed token.
+
 "Gasless" therefore doesn't mean that gas doesn't exist. It means the user doesn't have to manage the native gas token directly.
 
 For stablecoin products, this distinction is particularly important. If USDC is the primary asset in your application, requiring users to acquire ETH, MATIC, BNB, or another native token just to move USDC introduces unnecessary friction.
+
+From the user's perspective, those four stages—hold, initiate, confirm, and execute—often collapse into three taps: send, confirm, done.
 
 ## Gas abstraction is part of account abstraction
 
@@ -183,7 +191,7 @@ That architectural distinction matters when evaluating vendors.
 
 ## EIP-4337 vs. EIP-7702
 
-The Ethereum ecosystem has taken several approaches to account abstraction. Two of the most important are EIP-4337 and EIP-7702.
+The Ethereum ecosystem has taken several approaches to account abstraction. Two of the most important are [EIP-4337](${eip4337}) and [EIP-7702](${eip7702}).
 
 EIP-4337 introduced a new transaction flow built around concepts such as UserOperations, bundlers, an EntryPoint contract, and paymasters. It enabled sophisticated account abstraction without requiring a change to Ethereum's core transaction protocol.
 
@@ -193,19 +201,17 @@ EIP-7702 takes a different approach. It allows an existing EOA to authorize code
 
 For product teams, the question isn't which standard "won." The more useful question is: which account-abstraction architecture gives our product the capabilities we need with an acceptable level of complexity, cost, and infrastructure dependency?
 
-For applications that primarily need capabilities such as gas sponsorship or stablecoin-denominated transaction fees, an EIP-7702-based architecture can work with EIP-4337 or it can provide an alternative to building around the full EIP-4337 paymaster and bundler stack.
+For applications that primarily need capabilities such as gas sponsorship or stablecoin-denominated transaction fees, **an EIP-7702-based architecture can work with EIP-4337 or it can provide an alternative to building around the full EIP-4337 paymaster and bundler stack.**
 
-Coupling EIP-7702 with newer standards like ERC-7710 also make more sophisticated delegation and permissioning models possible. This can be particularly useful for wallets, automated applications, and agentic products that need to authorize transactions without giving an application unrestricted control of an account. See [session keys for embedded wallets](${sessionKeys}) for how ERC-7710 and ERC-7715 fit into that picture.
+Coupling EIP-7702 with newer standards like [ERC-7710](${erc7710}) also makes more sophisticated delegation and permissioning models possible. This can be particularly useful for wallets, automated applications, and agentic products that need to authorize transactions without giving an application unrestricted control of an account. See [session keys for embedded wallets](${sessionKeys}) for how ERC-7710 and [ERC-7715](${erc7715}) fit into that picture.
 
 The implementation details matter because they affect what your engineering and operations teams ultimately have to maintain.
 
 ## The hidden complexity behind gas abstraction
 
-The user experience of gas abstraction can look simple:
+**What the user sees:** Send → Confirm → Done. One asset, one approval, no native gas token.
 
-**Send 100 USDC → Confirm → Done**
-
-Behind that interaction, however, the application may need to deal with:
+That surface flow hides a much heavier backend. Behind those three taps, the application may need to deal with:
 
 - native-token balances;
 - gas-price volatility;
@@ -316,24 +322,11 @@ The user should be able to:
 
 The underlying infrastructure can be sophisticated. The user experience shouldn't be.
 
-From the product team's perspective, however, the implementation should also minimize operational complexity.
-
-A production gas abstraction solution should ideally:
-
-- let users transact with assets they already hold;
-- disclose execution costs clearly;
-- avoid unnecessary native-token treasury management;
-- support self-custodial accounts;
-- provide reliable transaction submission and monitoring;
-- avoid unnecessary per-user or per-signature costs;
-- minimize infrastructure dependencies; and
-- work with the account architecture your product actually uses.
+For product teams, the bar is the eight questions above: support the assets users already hold, disclose execution costs, preserve self-custody, and avoid shifting blockchain complexity into your treasury and operations stack.
 
 ## Gas abstraction should be infrastructure, not a user feature
 
-The goal of gas abstraction isn't to make users understand account abstraction, relayers, paymasters, bundlers, or transaction fee markets.
-
-It's the opposite.
+The goal of gas abstraction isn't to make users understand account abstraction, relayers, paymasters, bundlers, or transaction fee markets. In fact, ideally you wouldn't want your customers to even know these things exist.
 
 Users don't need to know which RPC endpoint submitted their transaction or which token the blockchain used to compensate validators. They need to know what they're doing, what it costs, and that it worked.
 
@@ -343,7 +336,9 @@ For stablecoin products in particular, this matters because a wallet containing 
 
 Gas abstraction closes that gap.
 
-## 1Shot's approach
+## The 1Shot approach
+
+Evaluating providers against the checklist above, teams typically choose between embedding gas abstraction in the wallet layer or adding relay infrastructure to an existing stack.
 
 1Shot provides two approaches for teams that want to remove native-token gas requirements from their products.
 
