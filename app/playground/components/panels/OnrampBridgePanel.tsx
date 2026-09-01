@@ -9,6 +9,7 @@ import {
   isBridgeAmountValid,
   type BridgeSpeedOption,
 } from "../../constants/bridgeDemo";
+import { findPlaygroundChain } from "../../constants/walletCatalog";
 import { EnableArcMainnet } from "../../features";
 import {
   PlaygroundChainSelect,
@@ -71,6 +72,7 @@ export function OnrampBridgePanel({
         label: chain.label,
         logo: chain.logo,
         networkType: chain.networkType,
+        weight: findPlaygroundChain(chain.value)?.weight,
         ...(isSessionChain ? { badge: "Session" } : {}),
       };
     });
@@ -88,6 +90,7 @@ export function OnrampBridgePanel({
         label: chain.label,
         logo: chain.logo,
         networkType: chain.networkType,
+        weight: findPlaygroundChain(chain.value)?.weight,
       })),
     ],
     [destinations],

@@ -22,6 +22,8 @@ export interface IPlaygroundChain {
   nativeSymbol: string;
   isCctpSource: boolean;
   isCctpDestination: boolean;
+  /** Higher weight sorts above peers within the same network type. */
+  weight?: number;
 }
 
 /** Legacy connection-bar / transfers shape. */
@@ -34,6 +36,7 @@ export interface IHostChainMeta {
   stablecoinDecimals: number;
   blockExplorerUrl: string;
   isTestnet: boolean;
+  weight: number;
 }
 
 type IChainSeed = IPlaygroundChain;
@@ -54,6 +57,7 @@ const ALL_CHAINS: readonly IChainSeed[] = [
     nativeSymbol: "ETH",
     isCctpSource: false,
     isCctpDestination: false,
+    weight: 100,
   },
   {
     value: "0x4cef52",
@@ -70,6 +74,7 @@ const ALL_CHAINS: readonly IChainSeed[] = [
     nativeSymbol: "ETH",
     isCctpSource: true,
     isCctpDestination: true,
+    weight: 100,
   },
   {
     value: "0xaa36a7",
@@ -86,6 +91,7 @@ const ALL_CHAINS: readonly IChainSeed[] = [
     nativeSymbol: "ETH",
     isCctpSource: true,
     isCctpDestination: true,
+    weight: 80,
   },
   {
     value: "0x14a34",
@@ -102,6 +108,7 @@ const ALL_CHAINS: readonly IChainSeed[] = [
     nativeSymbol: "ETH",
     isCctpSource: true,
     isCctpDestination: true,
+    weight: 90,
   },
   {
     value: "0x1",
@@ -123,6 +130,7 @@ const ALL_CHAINS: readonly IChainSeed[] = [
     nativeSymbol: "ETH",
     isCctpSource: true,
     isCctpDestination: true,
+    weight: 80,
   },
   {
     value: "0xe708",
@@ -228,6 +236,7 @@ const ALL_CHAINS: readonly IChainSeed[] = [
     nativeSymbol: "ETH",
     isCctpSource: true,
     isCctpDestination: true,
+    weight: 90,
   },
   {
     value: "0x89",
@@ -342,9 +351,18 @@ const ALL_CHAINS: readonly IChainSeed[] = [
   },
 ];
 
-export const PLAYGROUND_CHAINS: readonly IPlaygroundChain[] = ALL_CHAINS.filter(
-  (chain) => chain.enabled,
-);
+export const PLAYGROUND_CHAINS: readonly IPlaygroundChain[] = (() => {
+  const enabled = ALL_CHAINS.filter((chain) => chain.enabled);
+  const compare = (a: IPlaygroundChain, b: IPlaygroundChain) => {
+    const weightDiff = (b.weight ?? 0) - (a.weight ?? 0);
+    if (weightDiff !== 0) return weightDiff;
+    return a.label.localeCompare(b.label);
+  };
+  return [
+    ...enabled.filter((c) => c.networkType === "testnet").sort(compare),
+    ...enabled.filter((c) => c.networkType === "mainnet").sort(compare),
+  ];
+})();
 
 function toHostChainMeta(chain: IPlaygroundChain): IHostChainMeta {
   return {
@@ -356,6 +374,7 @@ function toHostChainMeta(chain: IPlaygroundChain): IHostChainMeta {
     stablecoinDecimals: chain.primaryStablecoin.decimals,
     blockExplorerUrl: chain.blockExplorerUrl,
     isTestnet: chain.networkType === "testnet",
+    weight: chain.weight ?? 0,
   };
 }
 

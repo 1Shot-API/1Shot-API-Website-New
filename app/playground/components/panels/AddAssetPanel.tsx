@@ -4,15 +4,8 @@ import { useState } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select";
 import { ActionSectionHeading } from "../playgroundUi";
-import { HOST_CHAINS } from "../../constants/walletCatalog";
+import { PlaygroundChainSelect } from "../PlaygroundChainSelect";
 import {
   DEMO_ADD_ASSET_ICON_URL,
   FOCUS_USDT_BASE,
@@ -33,8 +26,10 @@ export function AddAssetPanel({
   busy,
   onAddAsset,
 }: IAddAssetPanelProps) {
-  const [chainId, setChainId] = useState(FOCUS_USDT_BASE.chainId);
-  const [assetAddress, setAssetAddress] = useState(FOCUS_USDT_BASE.assetAddress);
+  const [chainId, setChainId] = useState<string>(FOCUS_USDT_BASE.chainId);
+  const [assetAddress, setAssetAddress] = useState<string>(
+    FOCUS_USDT_BASE.assetAddress,
+  );
   const [iconUrl, setIconUrl] = useState(DEMO_ADD_ASSET_ICON_URL);
   const addressValid = /^0x[0-9a-fA-F]{40}$/.test(assetAddress.trim());
   const iconTrimmed = iconUrl.trim();
@@ -50,23 +45,15 @@ export function AddAssetPanel({
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="add-asset-chain">Chain</Label>
-          <Select
+          <PlaygroundChainSelect
+            id="add-asset-chain"
+            ariaLabel="Add asset chain"
             value={chainId}
-            onValueChange={(value) => {
-              if (value) setChainId(value);
-            }}
-          >
-            <SelectTrigger id="add-asset-chain" className="w-full">
-              <SelectValue placeholder="Select chain" />
-            </SelectTrigger>
-            <SelectContent>
-              {HOST_CHAINS.map((chain) => (
-                <SelectItem key={chain.value} value={chain.value}>
-                  {chain.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            disabled={!ready || busy}
+            groupedCatalog
+            triggerClassName="w-full"
+            onValueChange={setChainId}
+          />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="add-asset-address">Token address</Label>
