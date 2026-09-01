@@ -250,39 +250,43 @@ export function WalletPlaygroundApp() {
     [],
   );
 
-  useEffect(() => {
-    if (!ready) return;
-    const proxy = proxyRef.current;
-    if (!proxy) return;
+  const attachProviderListeners = useCallback(
+    (proxy: OWSProxy) => {
+      const onChainChanged = (next: unknown) => {
+        try {
+          setChainId(String(normalizeChainIdHex(String(next))));
+        } catch (error) {
+          console.error("[wallet-playground] chainChanged failed", error);
+        }
+      };
+      const onAccountsChanged = (accounts: unknown) => {
+        if (!Array.isArray(accounts)) return;
+        const first = accounts[0];
+        if (first == null || typeof first !== "string") {
+          setAccount(null);
+          reportStatus(
+            "Wallet disconnected — click Connect to link an account.",
+          );
+          return;
+        }
+        try {
+          setAccount(EVMAccountAddress(getAddress(first) as `0x${string}`));
+        } catch (error) {
+          console.error("[wallet-playground] accountsChanged failed", error);
+        }
+      };
 
-    const onChainChanged = (next: unknown) => {
-      try {
-        setChainId(String(normalizeChainIdHex(String(next))));
-      } catch (error) {
-        console.error("[wallet-playground] chainChanged failed", error);
-      }
-    };
-    const onAccountsChanged = (accounts: unknown) => {
-      if (!Array.isArray(accounts)) return;
-      const first = accounts[0];
-      if (first == null || typeof first !== "string") {
-        setAccount(null);
-        return;
-      }
-      try {
-        setAccount(EVMAccountAddress(first as `0x${string}`));
-      } catch (error) {
-        console.error("[wallet-playground] accountsChanged failed", error);
-      }
-    };
+      proxy.ethereum.on("chainChanged", onChainChanged);
+      proxy.ethereum.on("accountsChanged", onAccountsChanged);
+      return () => {
+        proxy.ethereum.removeListener("chainChanged", onChainChanged);
+        proxy.ethereum.removeListener("accountsChanged", onAccountsChanged);
+      };
+    },
+    [reportStatus],
+  );
 
-    proxy.ethereum.on("chainChanged", onChainChanged);
-    proxy.ethereum.on("accountsChanged", onAccountsChanged);
-    return () => {
-      proxy.ethereum.removeListener("chainChanged", onChainChanged);
-      proxy.ethereum.removeListener("accountsChanged", onAccountsChanged);
-    };
-  }, [ready, proxyRef]);
+  const detachProviderListenersRef = useRef<(() => void) | null>(null);
 
   // Credential demo URIs — wallet.1shotapi.com fetches these cross-origin.
   // On localhost, prefer NEXT_PUBLIC_OID4_PUBLIC_ORIGIN (ngrok) when set;
@@ -327,6 +331,8 @@ export function WalletPlaygroundApp() {
     );
 
     void (async () => {
+      detachProviderListenersRef.current?.();
+      detachProviderListenersRef.current = null;
       proxyRef.current?.destroy();
       proxyRef.current = null;
       container.replaceChildren();
@@ -348,6 +354,7 @@ export function WalletPlaygroundApp() {
           return;
         }
         proxyRef.current = proxy;
+        detachProviderListenersRef.current = attachProviderListeners(proxy);
 
         proxy.analytics.on((event) => {
           console.info("[wallet-playground] analytics", event.name, event);
@@ -437,10 +444,12 @@ export function WalletPlaygroundApp() {
 
     return () => {
       cancelled = true;
+      detachProviderListenersRef.current?.();
+      detachProviderListenersRef.current = null;
       proxyRef.current?.destroy();
       proxyRef.current = null;
     };
-  }, [mode, previewMount, refreshChainFromWallet, reportStatus]);
+  }, [attachProviderListeners, mode, previewMount, refreshChainFromWallet, reportStatus]);
 
   // Keep the Show/Hide label in sync when the wallet closes itself (× / menu).
   useEffect(() => {
@@ -471,27 +480,22 @@ export function WalletPlaygroundApp() {
     try {
       const accounts = await proxy.ethereum.request({ method: "eth_accounts" });
       const nextRaw = accounts[0];
-      let next: EVMAccountAddress | null = null;
-      if (nextRaw != null && typeof nextRaw === "string") {
-        next = EVMAccountAddress(nextRaw as `0x${string}`);
+      if (nextRaw == null || typeof nextRaw !== "string") {
+        // Do not clear an existing connection — eth_accounts can briefly return
+        // [] while the flyout is hiding after connect. accountsChanged owns disconnect.
+        return;
       }
-      let disconnected = false;
+      const next = EVMAccountAddress(getAddress(nextRaw) as `0x${string}`);
       setAccount((prev) => {
         const prevAddr = prev ? String(prev) : null;
-        const nextAddr = next ? String(next) : null;
+        const nextAddr = String(next);
         if (prevAddr === nextAddr) return prev;
-        disconnected = prevAddr !== null && nextAddr === null;
         return next;
       });
-      if (disconnected) {
-        reportStatus(
-          "Wallet disconnected — click Connect to link an account.",
-        );
-      }
     } catch {
       // eth_accounts sync is best-effort (e.g. proxy not ready yet).
     }
-  }, [reportStatus]);
+  }, []);
 
   // Sync connect state on ready. While the wallet panel is open, avoid polling
   // eth_accounts — each OWS RPC focuses the wallet iframe and steals focus from
@@ -571,7 +575,7 @@ export function WalletPlaygroundApp() {
         if (!next) {
           throw new Error("No account returned from wallet");
         }
-        setAccount(next);
+        setAccount(EVMAccountAddress(getAddress(next) as `0x${string}`));
         reportStatus(`Connected as ${next}`);
       } catch (error) {
         reportStatus(
