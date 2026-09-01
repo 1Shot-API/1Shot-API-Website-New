@@ -374,6 +374,12 @@ function PublicRelayerSupportedNetworksTable() {
       logo: "/images/logos/networks/celo-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
+    {
+      network: "Robinhood",
+      chainId: 4663,
+      logo: "/images/logos/networks/robinhood-logo.png",
+      support: { usdc: false, usdt: false, usdg: true, musd: false },
+    },
   ];
 
   const testnetRows: NetworkRow[] = [
