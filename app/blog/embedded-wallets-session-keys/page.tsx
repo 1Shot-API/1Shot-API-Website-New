@@ -219,6 +219,9 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
 
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                Sessions remove approval fatigue
+              </h2>
               <p>
                 Session keys let embedded wallets act without asking the user to
                 approve every transaction. Their value, however, is not merely

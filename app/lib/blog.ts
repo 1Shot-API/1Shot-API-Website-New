@@ -27,6 +27,12 @@ import {
   EMBEDDED_WALLETS_SESSION_KEYS_SLUG,
   SEO_CATEGORY as SESSION_KEYS_SEO_CATEGORY,
 } from "./blog/embedded-wallets-session-keys-markdown";
+import {
+  SEO_DESCRIPTION as GAS_ABSTRACTION_SEO_DESCRIPTION,
+  SEO_HEADLINE as GAS_ABSTRACTION_SEO_HEADLINE,
+  GAS_ABSTRACTION_STABLECOIN_PRODUCTS_SLUG,
+  SEO_CATEGORY as GAS_ABSTRACTION_SEO_CATEGORY,
+} from "./blog/gas-abstraction-stablecoin-products-markdown";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
   name: "The 1Shot API Team",
@@ -36,6 +42,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: GAS_ABSTRACTION_STABLECOIN_PRODUCTS_SLUG,
+    title: GAS_ABSTRACTION_SEO_HEADLINE,
+    description: GAS_ABSTRACTION_SEO_DESCRIPTION,
+    date: "2026-09-01",
+    modifiedDate: "2026-09-01",
+    seoCategory: GAS_ABSTRACTION_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: EMBEDDED_WALLETS_SESSION_KEYS_SLUG,
     title: SESSION_KEYS_SEO_HEADLINE,
