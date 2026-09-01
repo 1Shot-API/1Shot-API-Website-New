@@ -359,8 +359,8 @@ export const PLAYGROUND_CHAINS: readonly IPlaygroundChain[] = (() => {
     return a.label.localeCompare(b.label);
   };
   return [
-    ...enabled.filter((c) => c.networkType === "testnet").sort(compare),
     ...enabled.filter((c) => c.networkType === "mainnet").sort(compare),
+    ...enabled.filter((c) => c.networkType === "testnet").sort(compare),
   ];
 })();
 

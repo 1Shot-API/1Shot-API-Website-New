@@ -168,7 +168,7 @@ export interface IPlaygroundChainSelectProps {
   groupedCatalog?: boolean;
   /** Flat option list (bridge source/destination). */
   options?: readonly IPlaygroundChainSelectOption[];
-  /** Group flat options by networkType (Testnet / Mainnet). */
+  /** Group flat options by networkType (Mainnet / Testnet). */
   groupByNetworkType?: boolean;
   triggerClassName?: string;
   contentClassName?: string;
@@ -230,14 +230,14 @@ export function PlaygroundChainSelect({
       >
         {groupedCatalog ? (
           <>
-            <GroupedCatalogItems testnet />
             <GroupedCatalogItems testnet={false} />
+            <GroupedCatalogItems testnet />
           </>
         ) : groupByNetworkType ? (
           <>
             <UngroupedOptionItems options={options} />
-            <GroupedOptionItems options={options} testnet />
             <GroupedOptionItems options={options} testnet={false} />
+            <GroupedOptionItems options={options} testnet />
           </>
         ) : (
           flatOptions.map((option) => (
