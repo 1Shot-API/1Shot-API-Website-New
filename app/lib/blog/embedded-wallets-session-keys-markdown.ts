@@ -105,6 +105,8 @@ description: ${SEO_DESCRIPTION}
 
 # ${SEO_HEADLINE}
 
+## Sessions remove approval fatigue
+
 Session keys let embedded wallets act without asking the user to approve every transaction. Their value, however, is not merely fewer prompts.
 
 Our [embedded-wallet overview](${embeddedWallets}) explains the category; this article focuses on how scoped automation works once a wallet is embedded.
