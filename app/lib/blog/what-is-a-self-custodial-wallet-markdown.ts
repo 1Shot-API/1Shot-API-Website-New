@@ -15,11 +15,11 @@ export const SEO_DESCRIPTION =
 
 export const SEO_CATEGORY = "Self-custody";
 
-export const OG_IMAGE = "/images/preview/Default-preview.png";
-export const OG_IMAGE_WIDTH = 1280;
-export const OG_IMAGE_HEIGHT = 720;
+export const OG_IMAGE = "/images/preview/What-is-a-self-custodial-wallet.png";
+export const OG_IMAGE_WIDTH = 1536;
+export const OG_IMAGE_HEIGHT = 1024;
 export const OG_IMAGE_ALT =
-  "Self-custodial wallet: keys, signatures, and user control of blockchain assets";
+  "What is a self-custodial wallet? Private key to wallet to signature to blockchain address";
 
 export const SEO_KEYWORDS = [
   "self-custodial wallet",
