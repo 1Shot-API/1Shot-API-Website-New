@@ -65,8 +65,14 @@ Primary themes:
 - https://www.1shotapi.com/blog/introducing-agent-governance-discovery
   - Announcement of Agent Governance Discovery (AGD): machine-readable governance metadata at /.well-known/api-governance and HTTP Link relations for APIs, relayers, and MCP servers.
 
+- https://www.1shotapi.com/blog/gas-abstraction-stablecoin-products
+  - Gas abstraction for stablecoin products: what gas is, how abstraction works, EIP-4337 vs EIP-7702, hidden operational complexity, an 8-point provider evaluation checklist, and 1Shot Wallet / Gas Relayer approaches.
+
 - https://www.1shotapi.com/blog/stablecoin-onboarding-conversion
   - Why stablecoin onboarding loses most users before the first transaction: onramp conversion data, funnel failure points, and metrics for the full signup-to-transaction path.
+
+- https://www.1shotapi.com/blog/what-is-a-self-custodial-wallet
+  - Foundational explainer on self-custody: how blockchain addresses and digital signatures work, the difference between keys and wallet software, hardware vs software wallets, and how embedded wallets and secret-sharing recovery fit the model.
 
 - https://www.1shotapi.com/blog/what-are-embedded-wallets
   - Explainer on embedded wallets for stablecoin payments: how provider-managed wallets work, their tradeoffs, and permissionless passkey-based alternatives.
@@ -306,8 +312,14 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
 
 ## Suggested query-to-page routing
 
+- Query intent: "self-custodial wallet", "what is self-custody", "non-custodial wallet", "private key wallet", "seed phrase wallet", "hardware wallet vs software wallet"
+  - Start at: https://www.1shotapi.com/blog/what-is-a-self-custodial-wallet
+  - Then: https://www.1shotapi.com/blog/what-are-embedded-wallets
+  - Product: https://www.1shotapi.com/solutions/1shot-wallet
+
 - Query intent: "embedded wallet solution", "enterprise embedded wallet", "embedded wallet alternatives", "Privy alternative", "Thirdweb embedded wallet alternative", "WebAuthn PRF wallet", "passkey wallet for fintech", "non-custodial embedded wallet"
   - Start at: https://www.1shotapi.com/solutions/1shot-wallet
+  - Primer: https://www.1shotapi.com/blog/what-is-a-self-custodial-wallet
   - Then: https://www.1shotapi.com/blog/what-are-embedded-wallets
   - Then: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
@@ -318,8 +330,9 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Wallet quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
   - Protocol reference: https://docs.x402.org/getting-started/quickstart-for-buyers
 
-- Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation"
+- Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation", "gas abstraction stablecoin", "USDC gas fees", "gas abstraction evaluation"
   - Start at: https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
+  - Guide: https://www.1shotapi.com/blog/gas-abstraction-stablecoin-products
   - Then: https://www.1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
   - Spec: https://www.1shotapi.com/openrpc/openrpc.json
   - Endpoint: https://relayer.1shotapi.com/relayers

@@ -17,6 +17,7 @@ export const RELAYER_CHAIN_OPTIONS: ChainSelectorOption[] = [
   { id: "137", label: "Polygon", logo: "/images/logos/networks/polygon-logo.png" },
   { id: "146", label: "Sonic", logo: "/images/logos/networks/Sonic-logo.jpg" },
   { id: "143", label: "Monad", logo: "/images/logos/networks/monad-logo.png" },
+  { id: "4663", label: "Robinhood", logo: "/images/logos/networks/robinhood-logo.png" },
   { id: "84532", label: "Base Sepolia", logo: "/images/logos/networks/coinbase-base-logo.png" },
   { id: "5042002", label: "Arc Testnet", logo: "/images/logos/networks/Arc_network.png" },
   { id: "11155111", label: "Sepolia", logo: "/images/logos/networks/ethereum-eth-logo.png" },

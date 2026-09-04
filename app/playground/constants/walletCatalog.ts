@@ -407,6 +407,12 @@ export function findPlaygroundChain(
   );
 }
 
+export function usdcAddressForChain(chainId: string): string {
+  const chain = findPlaygroundChain(chainId);
+  if (!chain || chain.primaryStablecoin.symbol !== "USDC") return "";
+  return chain.primaryStablecoin.address;
+}
+
 export function hostChainMeta(chainId: string): IHostChainMeta | null {
   const chain = findPlaygroundChain(chainId);
   return chain ? toHostChainMeta(chain) : null;

@@ -31,6 +31,7 @@ const PATH = `/blog/${SLUG}`;
 const PREVIEW_IMAGE = "/images/blog/Who-Controls-The-Wallet.jpg";
 const WALLET_PAGE = "/solutions/1shot-wallet";
 const EMBEDDED_WALLETS_POST = "/blog/what-are-embedded-wallets";
+const SELF_CUSTODIAL_WALLET_POST = "/blog/what-is-a-self-custodial-wallet";
 const RIP_EMBEDDED_WALLETS_POST = "/blog/rip-embedded-wallets-stop-paying-privy";
 const STABLECOIN_ONBOARDING_POST = "/blog/stablecoin-onboarding-conversion";
 const WALLET_QUICKSTART = "/docs/quickstarts/1shot-wallet";
@@ -643,6 +644,14 @@ export default function WhoControlsEmbeddedWalletBlogPage() {
                 Related reading
               </h2>
               <ul className="space-y-2 text-sm">
+                <li>
+                  <Link
+                    href={SELF_CUSTODIAL_WALLET_POST}
+                    className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                  >
+                    What is a self-custodial wallet?
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href={EMBEDDED_WALLETS_POST}

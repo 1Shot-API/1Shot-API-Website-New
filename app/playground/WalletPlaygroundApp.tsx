@@ -34,6 +34,7 @@ import { fetchRelayerTargetAddress } from "./lib/relayerCapabilities";
 import { IssuerPanel } from "./components/IssuerPanel";
 import { TestPanel } from "./components/TestPanel";
 import { VerifierPanel } from "./components/VerifierPanel";
+import type { IPlaygroundDelegationRequest } from "./components/panels/DelegationsPanel";
 import { Footer } from "../components/Footer";
 import {
   ADD_ASSET_MUSD_ETHEREUM,
@@ -631,14 +632,9 @@ export function WalletPlaygroundApp() {
     clearUsdcOutputs();
   };
 
-  const handleRequestDelegation = () => {
+  const handleRequestDelegation = (request: IPlaygroundDelegationRequest) => {
     const proxy = proxyRef.current;
     if (!proxy) return;
-    const delegateTrimmed = delegationDelegateAddress.trim();
-    if (!isAddress(delegateTrimmed)) {
-      reportStatus("Enter a valid delegate address first.", true);
-      return;
-    }
     setBusy(true);
     setDelegationsOutput(null);
     reportStatus("Requesting EIP-7715 execution permission…");
@@ -648,28 +644,13 @@ export function WalletPlaygroundApp() {
         setWalletVisible(true);
         const nextAccount = await resolveAccount(proxy);
         const activeChain = await refreshChainFromWallet(proxy);
-        const meta = hostChainMeta(String(activeChain));
-        if (!meta) {
-          throw new Error(
-            `No USDC fixture for chain ${activeChain}. Switch to a listed chain.`,
-          );
-        }
         const responses = await proxy.ethereum.request({
           method: "wallet_requestExecutionPermissions",
           params: [
             {
+              ...request,
               chainId: activeChain,
               from: nextAccount,
-              to: EVMAccountAddress(getAddress(delegateTrimmed)),
-              permission: {
-                type: "erc20-token-periodic",
-                isAdjustmentAllowed: true,
-                data: {
-                  tokenAddress: meta.usdc,
-                  periodAmount: TEN_USDC_ATOMS_HEX,
-                  periodDuration: 86_400,
-                },
-              },
             },
           ],
         });
@@ -830,31 +811,6 @@ export function WalletPlaygroundApp() {
           error instanceof Error
             ? error.message
             : "revokeExecutionPermission failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleGetSupportedPermissions = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    setBusy(true);
-    reportStatus("Fetching supported execution permissions…");
-    void (async () => {
-      try {
-        const result = await proxy.ethereum.request({
-          method: "wallet_getSupportedExecutionPermissions",
-        });
-        setDelegationsOutput(JSON.stringify(result, null, 2));
-        reportStatus("Supported permissions loaded.");
-      } catch (error) {
-        reportStatus(
-          error instanceof Error
-            ? error.message
-            : "getSupportedExecutionPermissions failed",
           true,
         );
       } finally {
@@ -1562,7 +1518,6 @@ export function WalletPlaygroundApp() {
     onRequestDelegation: handleRequestDelegation,
     onRequestLiFiDelegation: handleRequestLiFiDelegation,
     onCancelDelegation: handleCancelDelegation,
-    onGetSupportedPermissions: handleGetSupportedPermissions,
     onGetGrantedPermissions: handleGetGrantedPermissions,
     getEthereumProvider,
   };

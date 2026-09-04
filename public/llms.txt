@@ -13,7 +13,11 @@
 - [Blog index](https://www.1shotapi.com/blog)
 - [Circle Alliance Partner announcement](https://www.1shotapi.com/blog/circle-alliance-partner)
 - [Agent Governance Discovery (AGD) announcement](https://www.1shotapi.com/blog/introducing-agent-governance-discovery)
+- [Gas abstraction for stablecoin products](https://www.1shotapi.com/blog/gas-abstraction-stablecoin-products)
+  - Provider guide for wallets, exchanges, and fintechs: gas abstraction, EIP-4337 vs EIP-7702, hidden operational complexity, and an 8-point vendor checklist.
 - [Stablecoin onboarding conversion](https://www.1shotapi.com/blog/stablecoin-onboarding-conversion)
+- [What is a self-custodial wallet?](https://www.1shotapi.com/blog/what-is-a-self-custodial-wallet)
+  - Foundational explainer: addresses, private keys, signatures, wallet software vs keys, hardware vs software wallets, and how embedded wallets and recovery fit self-custody.
 - [What are embedded wallets?](https://www.1shotapi.com/blog/what-are-embedded-wallets)
 - [Who controls an embedded wallet?](https://www.1shotapi.com/blog/who-actually-controls-an-embedded-wallet)
   - Enterprise guide to evaluating embedded wallets across three tests: genuine non-custody, access that survives the provider, and economics aligned with growth.
