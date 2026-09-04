@@ -43,6 +43,9 @@ export function buildWhatAreEmbeddedWalletsMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
   const alternatives = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
   const onboarding = absoluteUrl("/blog/stablecoin-onboarding-conversion");
+  const selfCustodialWallet = absoluteUrl(
+    "/blog/what-is-a-self-custodial-wallet",
+  );
   const prfExplainer =
     "https://bitwarden.com/blog/prf-webauthn-and-its-role-in-passkeys/";
 
@@ -61,7 +64,7 @@ ${SEO_DESCRIPTION}
 
 ## Why Businesses Use Embedded Wallets
 
-An embedded wallet is a blockchain wallet built directly into a web or mobile app, so users can hold and spend digital assets without installing separate wallet software.
+An embedded wallet is a blockchain wallet built directly into a web or mobile app, so users can hold and spend digital assets without installing separate wallet software. For background on how self-custody and cryptographic keys work, see our [guide to self-custodial wallets](${selfCustodialWallet}).
 
 More and more businesses are starting to accept stablecoin payments. Stablecoins allow them to receive payments from customers around the world, settle transactions quickly, and avoid some of the cost and complexity of traditional payment systems.
 
@@ -146,6 +149,7 @@ ${faqBlock}
 
 ## Related
 
+- [What is a self-custodial wallet?](${selfCustodialWallet})
 - [Explore the 1Shot Wallet](${wallet})
 - [Passkey wallet quickstart](${quickstart})
 - [Embedded wallet alternatives analysis](${alternatives})

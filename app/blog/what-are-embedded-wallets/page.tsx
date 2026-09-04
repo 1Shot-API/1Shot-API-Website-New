@@ -213,7 +213,15 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
               <p>
                 An embedded wallet is a blockchain wallet built directly into a
                 web or mobile app, so users can hold and spend digital assets
-                without installing separate wallet software.
+                without installing separate wallet software. For background on
+                how self-custody and cryptographic keys work, see our{" "}
+                <Link
+                  href="/blog/what-is-a-self-custodial-wallet"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  guide to self-custodial wallets
+                </Link>
+                .
               </p>
               <p>
                 More and more businesses are starting to accept stablecoin

@@ -33,6 +33,12 @@ import {
   GAS_ABSTRACTION_STABLECOIN_PRODUCTS_SLUG,
   SEO_CATEGORY as GAS_ABSTRACTION_SEO_CATEGORY,
 } from "./blog/gas-abstraction-stablecoin-products-markdown";
+import {
+  SEO_DESCRIPTION as SELF_CUSTODIAL_WALLET_SEO_DESCRIPTION,
+  SEO_HEADLINE as SELF_CUSTODIAL_WALLET_SEO_HEADLINE,
+  WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG,
+  SEO_CATEGORY as SELF_CUSTODIAL_WALLET_SEO_CATEGORY,
+} from "./blog/what-is-a-self-custodial-wallet-markdown";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
   name: "The 1Shot API Team",
@@ -42,6 +48,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG,
+    title: SELF_CUSTODIAL_WALLET_SEO_HEADLINE,
+    description: SELF_CUSTODIAL_WALLET_SEO_DESCRIPTION,
+    date: "2026-09-03",
+    modifiedDate: "2026-09-03",
+    seoCategory: SELF_CUSTODIAL_WALLET_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: GAS_ABSTRACTION_STABLECOIN_PRODUCTS_SLUG,
     title: GAS_ABSTRACTION_SEO_HEADLINE,
