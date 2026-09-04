@@ -72,7 +72,7 @@ import {
   type MockVerifierResult,
 } from "./oid4/validate";
 import { WALLET_IFRAME_URL } from "./wallet";
-import { ACME_PRESET, type IStyleFormState } from "./styleForm";
+import { ACME_PRESET, mergeConfigurePayload, type IStyleFormState } from "./styleForm";
 
 /**
  * Minimal shape for in-memory EIP-7715 grants.
@@ -988,8 +988,13 @@ export function WalletPlaygroundApp() {
   };
 
   const handleApplyStyle = useCallback(
-    async (options: Record<string, unknown>) => {
-      lastStyleRef.current = options;
+    async (
+      options: Record<string, unknown>,
+      applyOptions?: { replace?: boolean },
+    ) => {
+      lastStyleRef.current = applyOptions?.replace
+        ? options
+        : mergeConfigurePayload(lastStyleRef.current, options);
       const proxy = proxyRef.current;
       if (!proxy) {
         throw new Error("Wallet not connected");

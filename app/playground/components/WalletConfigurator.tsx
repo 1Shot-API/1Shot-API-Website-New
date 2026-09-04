@@ -27,6 +27,8 @@ import {
   DEFAULTS_PRESET,
   OCEAN_PRESET,
   buildConfigurePayload,
+  buildConfigurePayloadForSection,
+  type ConfigurePayloadSection,
   formatConfigureExportJson,
   parseConfigureImportJson,
   type IStyleFormState,
@@ -34,6 +36,24 @@ import {
 import { cn } from "../lib/utils";
 
 const DISCRETE_APPLY_DEBOUNCE_MS = 600;
+
+const FEATURE_FORM_KEYS = new Set<keyof IStyleFormState>([
+  "hideCloseBox",
+  "disableCredentials",
+  "disableDelegations",
+  "allowedChainIds",
+]);
+
+function blurSectionForTab(tab: string): ConfigurePayloadSection {
+  switch (tab) {
+    case "style":
+      return "theme";
+    case "text":
+      return "copy";
+    default:
+      return "basic";
+  }
+}
 
 const StyleConfiguratorApplyContext = createContext<{
   onTextBlur: () => void;
@@ -103,7 +123,10 @@ export interface IWalletConfiguratorProps {
   onFormChange: (next: IStyleFormState) => void;
   activeTab: string;
   onActiveTabChange: (tab: string) => void;
-  onApply: (options: Record<string, unknown>) => Promise<void>;
+  onApply: (
+    options: Record<string, unknown>,
+    applyOptions?: { replace?: boolean },
+  ) => Promise<void>;
 }
 
 /**
@@ -139,7 +162,12 @@ export function WalletConfigurator({
     onFormChange({ ...form, [key]: value });
   };
 
-  const applyNow = useCallback(async (payloadForm: IStyleFormState) => {
+  const applyNow = useCallback(
+    async (
+      payloadForm: IStyleFormState,
+      section: ConfigurePayloadSection,
+      applyOptions?: { replace?: boolean },
+    ) => {
     const root = configuratorRootRef.current;
     const active = document.activeElement;
     const shouldRestoreFocus =
@@ -165,7 +193,11 @@ export function WalletConfigurator({
     setIsError(false);
     setStatus("Applying…");
     try {
-      await onApply(buildConfigurePayload(payloadForm));
+      const payload =
+        section === "all"
+          ? buildConfigurePayload(payloadForm)
+          : buildConfigurePayloadForSection(payloadForm, section);
+      await onApply(payload, applyOptions);
       if (generation !== applyGenerationRef.current) {
         return;
       }
@@ -196,7 +228,9 @@ export function WalletConfigurator({
         }
       }
     }
-  }, [onApply]);
+  },
+    [onApply],
+  );
 
   const applyOnBlur = useCallback(() => {
     if (!ready) {
@@ -206,8 +240,8 @@ export function WalletConfigurator({
       window.clearTimeout(discreteApplyTimerRef.current);
       discreteApplyTimerRef.current = undefined;
     }
-    void applyNow(formRef.current);
-  }, [ready, applyNow]);
+    void applyNow(formRef.current, blurSectionForTab(activeTab));
+  }, [ready, applyNow, activeTab]);
 
   const patchDiscrete = <K extends keyof IStyleFormState>(
     key: K,
@@ -221,8 +255,14 @@ export function WalletConfigurator({
     if (discreteApplyTimerRef.current !== undefined) {
       window.clearTimeout(discreteApplyTimerRef.current);
     }
+    const section: ConfigurePayloadSection =
+      key === "dark"
+        ? "theme"
+        : FEATURE_FORM_KEYS.has(key)
+          ? "features"
+          : blurSectionForTab(activeTab);
     discreteApplyTimerRef.current = window.setTimeout(() => {
-      void applyNow(next);
+      void applyNow(next, section);
     }, DISCRETE_APPLY_DEBOUNCE_MS);
   };
 
@@ -239,7 +279,7 @@ export function WalletConfigurator({
       window.clearTimeout(discreteApplyTimerRef.current);
       discreteApplyTimerRef.current = undefined;
     }
-    void applyNow(next);
+    void applyNow(next, "theme");
   };
 
   const applyPreset = (preset: IStyleFormState) => {
@@ -248,7 +288,7 @@ export function WalletConfigurator({
       discreteApplyTimerRef.current = undefined;
     }
     onFormChange(preset);
-    void applyNow(preset);
+    void applyNow(preset, "all", { replace: true });
   };
 
   const exportJson = formatConfigureExportJson(form);
@@ -286,7 +326,7 @@ export function WalletConfigurator({
       setImportOpen(false);
       setImportText("");
       setImportError(null);
-      void applyNow(imported);
+      void applyNow(imported, "all", { replace: true });
     } catch (error) {
       setImportError(
         error instanceof Error ? error.message : "Import failed",

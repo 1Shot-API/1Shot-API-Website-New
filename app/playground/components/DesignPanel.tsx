@@ -66,8 +66,8 @@ function PreviewSection({
   previewMountRef: RefCallback<HTMLDivElement>;
 }) {
   return (
-    <>
-      <div className="mb-4 flex items-start justify-between gap-3">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="mb-4 flex shrink-0 items-start justify-between gap-3">
         <div>
           <h2 className="font-heading text-lg font-semibold">Preview</h2>
           <p className="text-muted-foreground mt-1 text-sm">
@@ -80,8 +80,8 @@ function PreviewSection({
         </span>
       </div>
 
-      <div className="relative flex flex-1 items-center justify-center overflow-auto rounded-2xl border-2 border-dashed border-slate-300/80 bg-white shadow-sm">
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-center gap-1.5 border-b border-slate-100 bg-slate-50/90 px-3">
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-2 border-dashed border-slate-300/80 bg-white shadow-sm">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 shrink-0 items-center gap-1.5 border-b border-slate-100 bg-slate-50/90 px-3">
           <span className="size-2.5 rounded-full bg-red-300" />
           <span className="size-2.5 rounded-full bg-amber-300" />
           <span className="size-2.5 rounded-full bg-emerald-300" />
@@ -90,9 +90,9 @@ function PreviewSection({
           </span>
         </div>
 
-        <div className="flex min-h-[24rem] w-full items-center justify-center px-3 pt-12 pb-6 lg:min-h-[36rem] lg:px-6 lg:pb-8">
+        <div className="grid min-h-0 flex-1 place-items-center overflow-auto px-3 pt-12 pb-4 lg:px-6 lg:pb-6">
           <div
-            className="relative aspect-[360/600] w-full max-w-[360px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md lg:aspect-auto lg:h-[600px] lg:w-[360px] lg:max-w-none lg:shrink-0"
+            className="relative aspect-[360/600] max-h-full w-auto max-w-[min(360px,100%)] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md [height:min(600px,100%)]"
             aria-label="Wallet inline mount"
           >
             <div ref={previewMountRef} className="absolute inset-0" />
@@ -104,7 +104,7 @@ function PreviewSection({
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -133,7 +133,7 @@ export function DesignPanel({
   };
 
   return (
-    <div className="flex min-h-[calc(100dvh-12rem)] flex-col lg:h-[calc(100svh-8.5rem)]">
+    <div className="flex min-h-[calc(100dvh-12rem)] flex-col lg:h-[calc(100svh-var(--site-header-height)-3.5rem)]">
       <div className="border-border bg-background sticky top-[calc(var(--site-header-height)+3.5rem)] z-30 flex shrink-0 gap-2 border-b px-4 py-3 max-lg:shadow-sm lg:hidden">
         <Button
           type="button"
@@ -165,7 +165,7 @@ export function DesignPanel({
 
         <section
           className={cn(
-            "relative flex min-h-[28rem] flex-col bg-[#f8fafc] p-4 lg:min-h-0 lg:p-6",
+            "relative flex min-h-[28rem] flex-1 flex-col bg-[#f8fafc] p-4 lg:min-h-0 lg:p-6",
             mobilePane !== "preview" && "hidden lg:flex",
           )}
           aria-label="Wallet preview"
