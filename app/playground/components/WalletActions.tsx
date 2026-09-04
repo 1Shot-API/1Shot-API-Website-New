@@ -38,9 +38,9 @@ export const FOCUS_USDT_BASE = {
   label: "Tether (Base)",
 } as const;
 
-/** Default HTTPS icon for addAsset playground demos (Trust Wallet assets). */
+/** Default HTTPS icon for addAsset playground demos (Circle USDC). */
 export const DEMO_ADD_ASSET_ICON_URL =
-  "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png";
+  "https://raw.githubusercontent.com/1Shot-API/embedded-wallet/refs/heads/develop/src/assets/images/tokens/CircleUSDC.svg";
 
 /** Add-asset demo: Robinhood USDG. */
 export const ADD_ASSET_USDG_ROBINHOOD = {
@@ -245,6 +245,8 @@ export function WalletActions({
         <AddAssetPanel
           ready={ready}
           busy={busy}
+          chainId={chainId}
+          onChainChange={onChainChange}
           onAddAsset={onAddAsset}
         />
       ) : null}
@@ -253,6 +255,7 @@ export function WalletActions({
         <OnrampBridgePanel
           ready={ready}
           busy={busy}
+          account={account}
           sessionChainId={chainId}
           bridgeSourceChainId={bridgeSourceChainId}
           bridgeDestinationChainId={bridgeDestinationChainId}
@@ -262,6 +265,7 @@ export function WalletActions({
           onBridgeDestinationChange={onBridgeDestinationChange}
           onBridgeAmountChange={onBridgeAmountChange}
           onBridgeSpeedChange={onBridgeSpeedChange}
+          onConnect={onConnect}
           onOnramp={onOnramp}
           onBridge={onBridge}
         />

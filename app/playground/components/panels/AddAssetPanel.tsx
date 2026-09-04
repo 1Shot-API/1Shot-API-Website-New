@@ -1,19 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { ActionSectionHeading } from "../playgroundUi";
 import { PlaygroundChainSelect } from "../PlaygroundChainSelect";
-import {
-  DEMO_ADD_ASSET_ICON_URL,
-  FOCUS_USDT_BASE,
-} from "../WalletActions";
+import { usdcAddressForChain } from "../../constants/walletCatalog";
+import { DEMO_ADD_ASSET_ICON_URL } from "../WalletActions";
 
 export interface IAddAssetPanelProps {
   ready: boolean;
   busy: boolean;
+  chainId: string;
+  onChainChange: (chainId: string) => void;
   onAddAsset: (params: {
     chainId: string;
     assetAddress: string;
@@ -24,13 +24,19 @@ export interface IAddAssetPanelProps {
 export function AddAssetPanel({
   ready,
   busy,
+  chainId,
+  onChainChange,
   onAddAsset,
 }: IAddAssetPanelProps) {
-  const [chainId, setChainId] = useState<string>(FOCUS_USDT_BASE.chainId);
   const [assetAddress, setAssetAddress] = useState<string>(
-    FOCUS_USDT_BASE.assetAddress,
+    usdcAddressForChain(chainId),
   );
   const [iconUrl, setIconUrl] = useState(DEMO_ADD_ASSET_ICON_URL);
+
+  useEffect(() => {
+    setAssetAddress(usdcAddressForChain(chainId));
+  }, [chainId]);
+
   const addressValid = /^0x[0-9a-fA-F]{40}$/.test(assetAddress.trim());
   const iconTrimmed = iconUrl.trim();
   const iconValid =
@@ -52,7 +58,7 @@ export function AddAssetPanel({
             disabled={!ready || busy}
             groupedCatalog
             triggerClassName="w-full"
-            onValueChange={setChainId}
+            onValueChange={onChainChange}
           />
         </div>
         <div className="flex flex-col gap-1.5">
