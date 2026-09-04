@@ -6,6 +6,7 @@ import type { SignMode } from "../constants/signDemo";
 import { WalletConnectionBar } from "./WalletConnectionBar";
 import { AddAssetPanel } from "./panels/AddAssetPanel";
 import { DelegationsPanel } from "./panels/DelegationsPanel";
+import type { IPlaygroundDelegationRequest } from "./panels/DelegationsPanel";
 import { FocusModePanel } from "./panels/FocusModePanel";
 import { OnrampBridgePanel } from "./panels/OnrampBridgePanel";
 import { SigningPanel } from "./panels/SigningPanel";
@@ -147,9 +148,8 @@ export interface IWalletActionsProps {
   delegationDelegateLoading: boolean;
   delegationDelegateError: string | null;
   onDelegationDelegateChange: (address: string) => void;
-  onRequestDelegation: () => void;
+  onRequestDelegation: (request: IPlaygroundDelegationRequest) => void;
   onCancelDelegation: (id: string) => void;
-  onGetSupportedPermissions: () => void;
   onGetGrantedPermissions: () => void;
   getEthereumProvider: () => EIP1193Provider | null;
 }
@@ -210,7 +210,6 @@ export function WalletActions({
   onDelegationDelegateChange,
   onRequestDelegation,
   onCancelDelegation,
-  onGetSupportedPermissions,
   onGetGrantedPermissions,
   getEthereumProvider,
 }: IWalletActionsProps) {
@@ -312,6 +311,7 @@ export function WalletActions({
         <DelegationsPanel
           ready={ready}
           busy={busy}
+          chainId={chainId}
           status={status}
           statusIsError={statusIsError}
           sessionGrants={sessionGrants}
@@ -319,10 +319,10 @@ export function WalletActions({
           delegationDelegateAddress={delegationDelegateAddress}
           delegationDelegateLoading={delegationDelegateLoading}
           delegationDelegateError={delegationDelegateError}
+          getEthereumProvider={getEthereumProvider}
           onDelegationDelegateChange={onDelegationDelegateChange}
           onRequestDelegation={onRequestDelegation}
           onCancelDelegation={onCancelDelegation}
-          onGetSupportedPermissions={onGetSupportedPermissions}
           onGetGrantedPermissions={onGetGrantedPermissions}
         />
       ) : null}
