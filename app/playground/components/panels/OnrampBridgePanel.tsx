@@ -30,6 +30,7 @@ import { ActionSectionHeading } from "../playgroundUi";
 export interface IOnrampBridgePanelProps {
   ready: boolean;
   busy: boolean;
+  account: string | null;
   sessionChainId: string;
   bridgeSourceChainId: string;
   bridgeDestinationChainId: string;
@@ -39,6 +40,7 @@ export interface IOnrampBridgePanelProps {
   onBridgeDestinationChange: (value: string) => void;
   onBridgeAmountChange: (value: string) => void;
   onBridgeSpeedChange: (value: BridgeSpeedOption | "") => void;
+  onConnect: () => void;
   onOnramp: () => void;
   onBridge: () => void;
 }
@@ -46,6 +48,7 @@ export interface IOnrampBridgePanelProps {
 export function OnrampBridgePanel({
   ready,
   busy,
+  account,
   sessionChainId,
   bridgeSourceChainId,
   bridgeDestinationChainId,
@@ -55,6 +58,7 @@ export function OnrampBridgePanel({
   onBridgeDestinationChange,
   onBridgeAmountChange,
   onBridgeSpeedChange,
+  onConnect,
   onOnramp,
   onBridge,
 }: IOnrampBridgePanelProps) {
@@ -97,7 +101,10 @@ export function OnrampBridgePanel({
   );
 
   const amountValid = isBridgeAmountValid(bridgeAmount);
+  const isConnected = Boolean(account);
   const bridgeDisabled = !ready || busy || !amountValid;
+  const connectDisabled = !ready || busy;
+  const actionButtonWidthClass = EnableArcMainnet ? "w-full" : "col-span-2 w-full";
 
   function handleSourceChange(value: string): void {
     onBridgeSourceChange(value);
@@ -226,12 +233,16 @@ export function OnrampBridgePanel({
         ) : null}
         <Button
           type="button"
-          variant="outline"
-          className={EnableArcMainnet ? "w-full" : "col-span-2 w-full"}
-          disabled={bridgeDisabled}
-          onClick={onBridge}
+          variant={isConnected ? "outline" : "default"}
+          className={
+            isConnected
+              ? actionButtonWidthClass
+              : `${actionButtonWidthClass} border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]`
+          }
+          disabled={isConnected ? bridgeDisabled : connectDisabled}
+          onClick={isConnected ? onBridge : onConnect}
         >
-          Bridge
+          {isConnected ? "Bridge" : "Connect"}
         </Button>
       </div>
     </div>

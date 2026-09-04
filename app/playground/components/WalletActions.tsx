@@ -6,6 +6,7 @@ import type { SignMode } from "../constants/signDemo";
 import { WalletConnectionBar } from "./WalletConnectionBar";
 import { AddAssetPanel } from "./panels/AddAssetPanel";
 import { DelegationsPanel } from "./panels/DelegationsPanel";
+import type { IPlaygroundDelegationRequest } from "./panels/DelegationsPanel";
 import { FocusModePanel } from "./panels/FocusModePanel";
 import { OnrampBridgePanel } from "./panels/OnrampBridgePanel";
 import { SigningPanel } from "./panels/SigningPanel";
@@ -38,9 +39,9 @@ export const FOCUS_USDT_BASE = {
   label: "Tether (Base)",
 } as const;
 
-/** Default HTTPS icon for addAsset playground demos (Trust Wallet assets). */
+/** Default HTTPS icon for addAsset playground demos (Circle USDC). */
 export const DEMO_ADD_ASSET_ICON_URL =
-  "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png";
+  "https://raw.githubusercontent.com/1Shot-API/embedded-wallet/refs/heads/develop/src/assets/images/tokens/CircleUSDC.svg";
 
 /** Add-asset demo: Robinhood USDG. */
 export const ADD_ASSET_USDG_ROBINHOOD = {
@@ -147,9 +148,8 @@ export interface IWalletActionsProps {
   delegationDelegateLoading: boolean;
   delegationDelegateError: string | null;
   onDelegationDelegateChange: (address: string) => void;
-  onRequestDelegation: () => void;
+  onRequestDelegation: (request: IPlaygroundDelegationRequest) => void;
   onCancelDelegation: (id: string) => void;
-  onGetSupportedPermissions: () => void;
   onGetGrantedPermissions: () => void;
   getEthereumProvider: () => EIP1193Provider | null;
 }
@@ -210,7 +210,6 @@ export function WalletActions({
   onDelegationDelegateChange,
   onRequestDelegation,
   onCancelDelegation,
-  onGetSupportedPermissions,
   onGetGrantedPermissions,
   getEthereumProvider,
 }: IWalletActionsProps) {
@@ -245,6 +244,8 @@ export function WalletActions({
         <AddAssetPanel
           ready={ready}
           busy={busy}
+          chainId={chainId}
+          onChainChange={onChainChange}
           onAddAsset={onAddAsset}
         />
       ) : null}
@@ -253,6 +254,7 @@ export function WalletActions({
         <OnrampBridgePanel
           ready={ready}
           busy={busy}
+          account={account}
           sessionChainId={chainId}
           bridgeSourceChainId={bridgeSourceChainId}
           bridgeDestinationChainId={bridgeDestinationChainId}
@@ -262,6 +264,7 @@ export function WalletActions({
           onBridgeDestinationChange={onBridgeDestinationChange}
           onBridgeAmountChange={onBridgeAmountChange}
           onBridgeSpeedChange={onBridgeSpeedChange}
+          onConnect={onConnect}
           onOnramp={onOnramp}
           onBridge={onBridge}
         />
@@ -308,6 +311,7 @@ export function WalletActions({
         <DelegationsPanel
           ready={ready}
           busy={busy}
+          chainId={chainId}
           status={status}
           statusIsError={statusIsError}
           sessionGrants={sessionGrants}
@@ -315,10 +319,10 @@ export function WalletActions({
           delegationDelegateAddress={delegationDelegateAddress}
           delegationDelegateLoading={delegationDelegateLoading}
           delegationDelegateError={delegationDelegateError}
+          getEthereumProvider={getEthereumProvider}
           onDelegationDelegateChange={onDelegationDelegateChange}
           onRequestDelegation={onRequestDelegation}
           onCancelDelegation={onCancelDelegation}
-          onGetSupportedPermissions={onGetSupportedPermissions}
           onGetGrantedPermissions={onGetGrantedPermissions}
         />
       ) : null}
