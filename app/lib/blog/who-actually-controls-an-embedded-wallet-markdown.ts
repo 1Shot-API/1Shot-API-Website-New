@@ -73,6 +73,9 @@ export function buildWhoControlsEmbeddedWalletMarkdown(): string {
   const wallet = absoluteUrl("/solutions/1shot-wallet");
   const walletQuickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
   const embeddedWallets = absoluteUrl("/blog/what-are-embedded-wallets");
+  const selfCustodialWallet = absoluteUrl(
+    "/blog/what-is-a-self-custodial-wallet",
+  );
   const ripEmbedded = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
   const stablecoinOnboarding = absoluteUrl(
     "/blog/stablecoin-onboarding-conversion",
@@ -196,6 +199,7 @@ ${faqBlock}
 
 ## Related reading
 
+- [What is a self-custodial wallet?](${selfCustodialWallet})
 - [What are embedded wallets?](${embeddedWallets})
 - [RIP Embedded Wallets: Stop Paying Privy](${ripEmbedded})
 - [Why stablecoin onboarding loses most users before the first transaction](${stablecoinOnboarding})
