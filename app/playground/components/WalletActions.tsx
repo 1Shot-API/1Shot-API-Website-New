@@ -148,6 +148,7 @@ export interface IWalletActionsProps {
   delegationDelegateError: string | null;
   onDelegationDelegateChange: (address: string) => void;
   onRequestDelegation: () => void;
+  onRequestLiFiDelegation: () => void;
   onCancelDelegation: (id: string) => void;
   onGetSupportedPermissions: () => void;
   onGetGrantedPermissions: () => void;
@@ -209,6 +210,7 @@ export function WalletActions({
   delegationDelegateError,
   onDelegationDelegateChange,
   onRequestDelegation,
+  onRequestLiFiDelegation,
   onCancelDelegation,
   onGetSupportedPermissions,
   onGetGrantedPermissions,
@@ -317,6 +319,7 @@ export function WalletActions({
           delegationDelegateError={delegationDelegateError}
           onDelegationDelegateChange={onDelegationDelegateChange}
           onRequestDelegation={onRequestDelegation}
+          onRequestLiFiDelegation={onRequestLiFiDelegation}
           onCancelDelegation={onCancelDelegation}
           onGetSupportedPermissions={onGetSupportedPermissions}
           onGetGrantedPermissions={onGetGrantedPermissions}

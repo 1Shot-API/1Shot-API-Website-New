@@ -24,6 +24,7 @@ export interface IDelegationsPanelProps {
   delegationDelegateError: string | null;
   onDelegationDelegateChange: (address: string) => void;
   onRequestDelegation: () => void;
+  onRequestLiFiDelegation: () => void;
   onCancelDelegation: (id: string) => void;
   onGetSupportedPermissions: () => void;
   onGetGrantedPermissions: () => void;
@@ -41,6 +42,7 @@ export function DelegationsPanel({
   delegationDelegateError,
   onDelegationDelegateChange,
   onRequestDelegation,
+  onRequestLiFiDelegation,
   onCancelDelegation,
   onGetSupportedPermissions,
   onGetGrantedPermissions,
@@ -116,6 +118,15 @@ export function DelegationsPanel({
             type="button"
             variant="outline"
             className="w-full"
+            disabled={requestDisabled}
+            onClick={onRequestLiFiDelegation}
+          >
+            Request LiFi (Base)
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
             disabled={!ready || busy}
             onClick={onGetSupportedPermissions}
           >
@@ -124,7 +135,7 @@ export function DelegationsPanel({
           <Button
             type="button"
             variant="outline"
-            className="col-span-2 w-full"
+            className="w-full"
             disabled={!ready || busy}
             onClick={onGetGrantedPermissions}
           >
