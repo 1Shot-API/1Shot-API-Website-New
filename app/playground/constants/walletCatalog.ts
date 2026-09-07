@@ -428,12 +428,10 @@ export const CATALOG_CHAIN_OPTIONS: ReadonlyArray<{
   label: chain.label,
 }));
 
-export const PLAYGROUND_CHAIN_IDS: readonly number[] = PLAYGROUND_CHAINS.map(
-  (chain) =>
-    chain.value.startsWith("0x")
-      ? Number.parseInt(chain.value, 16)
-      : Number.parseInt(chain.value, 10),
-);
+/** Decimal EIP-155 chain ids for EVM playground chains only (excludes Bitcoin sentinels). */
+export const PLAYGROUND_CHAIN_IDS: readonly number[] = PLAYGROUND_CHAINS.filter(
+  (chain) => chain.value.startsWith("0x"),
+).map((chain) => Number.parseInt(chain.value, 16));
 
 export function findPlaygroundChain(
   chainId: string,
