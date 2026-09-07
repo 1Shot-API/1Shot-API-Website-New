@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 import {
+  ConversionUtils,
   CredentialIssuer,
   CredentialOfferUri,
   EVMAccountAddress,
@@ -55,7 +56,12 @@ import {
   type SignMode,
 } from "./constants/signDemo";
 import { BRIDGE_SESSION_SOURCE } from "./constants/bridgeDemo";
-import { chainIdToNumber } from "./constants/walletCatalog";
+import {
+  chainIdToNumber,
+  DEMO_LIFI_DIAMOND_BASE,
+  DEMO_LIFI_QUOTE_SIGNER,
+  DEMO_WETH_BASE,
+} from "./constants/walletCatalog";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { TooltipProvider } from "./components/ui/tooltip";
 import { DEMO_ISSUER_PUBLIC_JWK } from "./oid4/demo-keys";
@@ -73,6 +79,9 @@ import {
 } from "./oid4/validate";
 import { WALLET_IFRAME_URL } from "./wallet";
 import { ACME_PRESET, type IStyleFormState } from "./styleForm";
+
+const TEN_USDC_ATOMS_HEX = HexString(`0x${(10_000_000).toString(16)}`);
+const BASE_CHAIN_ID = "0x2105";
 
 /**
  * Minimal shape for in-memory EIP-7715 grants.
@@ -669,6 +678,105 @@ export function WalletPlaygroundApp() {
           error instanceof Error
             ? error.message
             : "requestExecutionPermissions failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  const handleRequestLiFiDelegation = () => {
+    const proxy = proxyRef.current;
+    if (!proxy) return;
+    const delegateTrimmed = delegationDelegateAddress.trim();
+    if (!isAddress(delegateTrimmed)) {
+      reportStatus("Enter a valid delegate address first.", true);
+      return;
+    }
+    setBusy(true);
+    setDelegationsOutput(null);
+    reportStatus("Requesting LiFi EIP-7715 permissions (approve + swap)…");
+    void (async () => {
+      try {
+        proxy.showWallet();
+        setWalletVisible(true);
+        const nextAccount = await resolveAccount(proxy);
+        const activeChain = await refreshChainFromWallet(proxy);
+        if (String(activeChain).toLowerCase() !== BASE_CHAIN_ID) {
+          throw new Error(
+            "LiFi playground grants require Base (0x2105). Switch chain first.",
+          );
+        }
+        const meta = hostChainMeta(String(activeChain));
+        if (!meta) {
+          throw new Error(`No USDC fixture for chain ${activeChain}.`);
+        }
+        const to = EVMAccountAddress(getAddress(delegateTrimmed));
+        const outputRecipient =
+          ConversionUtils.addressToBytes32Hex(nextAccount);
+        const outputAssetId =
+          ConversionUtils.addressToBytes32Hex(DEMO_WETH_BASE);
+        const responses = await proxy.ethereum.request({
+          method: "wallet_requestExecutionPermissions",
+          params: [
+            {
+              chainId: activeChain,
+              from: nextAccount,
+              to,
+              permission: {
+                type: "lifi-swap-approve",
+                isAdjustmentAllowed: true,
+                data: {
+                  tokenAddress: meta.usdc,
+                  spender: DEMO_LIFI_DIAMOND_BASE,
+                },
+              },
+            },
+            {
+              chainId: activeChain,
+              from: nextAccount,
+              to,
+              permission: {
+                type: "lifi-swap-periodic",
+                isAdjustmentAllowed: true,
+                data: {
+                  lifiDiamond: DEMO_LIFI_DIAMOND_BASE,
+                  tokenAddress: meta.usdc,
+                  outputAssetId,
+                  outputRecipient,
+                  destinationChainId: "8453",
+                  quoteSigner: DEMO_LIFI_QUOTE_SIGNER,
+                  periodAmount: TEN_USDC_ATOMS_HEX,
+                  periodDuration: 86_400,
+                  slippageBps: 50,
+                },
+              },
+            },
+          ],
+        });
+        const list = (Array.isArray(responses) ? responses : []).filter(
+          isSessionExecutionPermission,
+        );
+        if (list.length === 0) {
+          throw new Error("No valid permissions in wallet response.");
+        }
+        const next: SessionGrant[] = list.map((response) => {
+          grantSeqRef.current += 1;
+          return {
+            id: `grant-${grantSeqRef.current}`,
+            response,
+          };
+        });
+        setSessionGrants((prev) => [...next, ...prev]);
+        reportStatus(
+          `${next.length} LiFi permissions granted (approve + swap; kept in memory).`,
+        );
+      } catch (error) {
+        reportStatus(
+          error instanceof Error
+            ? error.message
+            : "LiFi requestExecutionPermissions failed",
           true,
         );
       } finally {
@@ -1408,6 +1516,7 @@ export function WalletPlaygroundApp() {
     delegationDelegateError,
     onDelegationDelegateChange: setDelegationDelegateAddress,
     onRequestDelegation: handleRequestDelegation,
+    onRequestLiFiDelegation: handleRequestLiFiDelegation,
     onCancelDelegation: handleCancelDelegation,
     onGetGrantedPermissions: handleGetGrantedPermissions,
     getEthereumProvider,

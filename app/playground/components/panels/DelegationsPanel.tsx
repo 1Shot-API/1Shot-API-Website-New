@@ -61,6 +61,7 @@ export interface IDelegationsPanelProps {
   getEthereumProvider: () => EIP1193Provider | null;
   onDelegationDelegateChange: (address: string) => void;
   onRequestDelegation: (request: IPlaygroundDelegationRequest) => void;
+  onRequestLiFiDelegation: () => void;
   onCancelDelegation: (id: string) => void;
   onGetGrantedPermissions: () => void;
 }
@@ -84,6 +85,7 @@ export function DelegationsPanel({
   getEthereumProvider,
   onDelegationDelegateChange,
   onRequestDelegation,
+  onRequestLiFiDelegation,
   onCancelDelegation,
   onGetGrantedPermissions,
 }: IDelegationsPanelProps) {
@@ -392,6 +394,20 @@ export function DelegationsPanel({
                     onClick={handleRequestPermission}
                   >
                     Request permission
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    disabled={
+                      !ready ||
+                      busy ||
+                      delegationDelegateLoading ||
+                      !isAddress(delegateTrimmed)
+                    }
+                    onClick={onRequestLiFiDelegation}
+                  >
+                    Request LiFi (Base)
                   </Button>
                   <Button
                     type="button"

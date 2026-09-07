@@ -149,6 +149,7 @@ export interface IWalletActionsProps {
   delegationDelegateError: string | null;
   onDelegationDelegateChange: (address: string) => void;
   onRequestDelegation: (request: IPlaygroundDelegationRequest) => void;
+  onRequestLiFiDelegation: () => void;
   onCancelDelegation: (id: string) => void;
   onGetGrantedPermissions: () => void;
   getEthereumProvider: () => EIP1193Provider | null;
@@ -209,6 +210,7 @@ export function WalletActions({
   delegationDelegateError,
   onDelegationDelegateChange,
   onRequestDelegation,
+  onRequestLiFiDelegation,
   onCancelDelegation,
   onGetGrantedPermissions,
   getEthereumProvider,
@@ -322,6 +324,7 @@ export function WalletActions({
           getEthereumProvider={getEthereumProvider}
           onDelegationDelegateChange={onDelegationDelegateChange}
           onRequestDelegation={onRequestDelegation}
+          onRequestLiFiDelegation={onRequestLiFiDelegation}
           onCancelDelegation={onCancelDelegation}
           onGetGrantedPermissions={onGetGrantedPermissions}
         />
