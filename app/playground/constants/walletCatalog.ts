@@ -43,6 +43,40 @@ type IChainSeed = IPlaygroundChain;
 
 const ALL_CHAINS: readonly IChainSeed[] = [
   {
+    value: "Bitcoin",
+    label: "Bitcoin",
+    logo: "/images/logos/networks/bitcoin-logo.svg",
+    blockExplorerUrl: "https://mempool.space",
+    networkType: "mainnet",
+    enabled: true,
+    primaryStablecoin: {
+      address: "",
+      symbol: "",
+      decimals: 8,
+    },
+    nativeSymbol: "BTC",
+    isCctpSource: false,
+    isCctpDestination: false,
+    weight: 85,
+  },
+  {
+    value: "BitcoinTestnet",
+    label: "Bitcoin Testnet",
+    logo: "/images/logos/networks/bitcoin-logo.svg",
+    blockExplorerUrl: "https://mempool.space/testnet",
+    networkType: "testnet",
+    enabled: true,
+    primaryStablecoin: {
+      address: "",
+      symbol: "",
+      decimals: 8,
+    },
+    nativeSymbol: "tBTC",
+    isCctpSource: false,
+    isCctpDestination: false,
+    weight: 75,
+  },
+  {
     value: "0x13b2",
     label: "Arc",
     logo: "/images/logos/networks/Arc_network.png",
@@ -395,7 +429,10 @@ export const CATALOG_CHAIN_OPTIONS: ReadonlyArray<{
 }));
 
 export const PLAYGROUND_CHAIN_IDS: readonly number[] = PLAYGROUND_CHAINS.map(
-  (chain) => Number.parseInt(chain.value, 16),
+  (chain) =>
+    chain.value.startsWith("0x")
+      ? Number.parseInt(chain.value, 16)
+      : Number.parseInt(chain.value, 10),
 );
 
 export function findPlaygroundChain(
