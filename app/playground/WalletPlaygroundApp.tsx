@@ -604,17 +604,15 @@ export function WalletPlaygroundApp() {
   const handleChainChange = (next: string) => {
     const proxy = proxyRef.current;
     if (!proxy) return;
-    const selected = EVMChainId(next as `0x${string}`);
     setBusy(true);
     clearUsdcOutputs();
     void (async () => {
       try {
-        await proxy.ethereum.request({
-          method: "wallet_switchEthereumChain",
-          params: [{ chainId: selected }],
-        });
-        setChainId(String(selected));
-        reportStatus(`Switched to ${selected}`);
+        // Custom RPC accepts EVM hex and Bitcoin `Bitcoin` / `BitcoinTestnet`
+        // (EIP-1193 is hex-only).
+        await proxy.rpc("switchChain", { chainId: next });
+        setChainId(next);
+        reportStatus(`Switched to ${next}`);
       } catch (error) {
         await refreshChainFromWallet(proxy).catch(() => undefined);
         reportStatus(
@@ -925,7 +923,7 @@ export function WalletPlaygroundApp() {
     const proxy = proxyRef.current;
     if (!proxy) return;
     const meta = hostChainMeta(chainId);
-    if (!meta) {
+    if (!meta?.usdc) {
       reportStatus("USDC is not configured for this chain.", true);
       clearUsdcOutputs();
       return;
@@ -998,7 +996,7 @@ export function WalletPlaygroundApp() {
     const proxy = proxyRef.current;
     if (!proxy) return;
     const meta = hostChainMeta(chainId);
-    if (!meta) {
+    if (!meta?.usdc) {
       reportStatus("USDC is not configured for this chain.", true);
       clearUsdcOutputs();
       return;

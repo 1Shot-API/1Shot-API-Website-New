@@ -24,7 +24,7 @@ export interface IStyleFormState {
   fontSans: string;
   dark: boolean;
   /**
-   * Hex chain ids to pass as `features.allowedChains`.
+   * Chain ids to pass as `features.allowedChains` (hex `0x…`, or `Bitcoin` / `BitcoinTestnet`).
    * Empty ⇒ omit (all catalog-enabled chains).
    */
   allowedChainIds: string[];
@@ -189,6 +189,15 @@ export interface IStyleFormState {
   passkeyPromptDecryptTitle: string;
   passkeyPromptRelayerTitle: string;
   passkeyPromptBackupTitle: string;
+
+  // Text — Bitcoin
+  bitcoinAssetName: string;
+  bitcoinAssetSymbol: string;
+  bitcoinLoadingBody: string;
+  bitcoinLoadFailedError: string;
+  bitcoinRecipientPlaceholder: string;
+  bitcoinInvalidAddressError: string;
+  bitcoinUnconfirmedLabel: string;
 }
 
 export const ACME_PRESET: IStyleFormState = {
@@ -336,6 +345,13 @@ export const ACME_PRESET: IStyleFormState = {
   passkeyPromptDecryptTitle: "Decrypt with passkey",
   passkeyPromptRelayerTitle: "Authenticate with passkey",
   passkeyPromptBackupTitle: "Confirm backup",
+  bitcoinAssetName: "Bitcoin",
+  bitcoinAssetSymbol: "BTC",
+  bitcoinLoadingBody: "Loading…",
+  bitcoinLoadFailedError: "Failed to load Bitcoin balance",
+  bitcoinRecipientPlaceholder: "bc1q… or tb1q…",
+  bitcoinInvalidAddressError: "Enter a valid SegWit (bc1q / tb1q) address.",
+  bitcoinUnconfirmedLabel: "(Unconfirmed)",
 };
 
 export const OCEAN_PRESET: IStyleFormState = {
@@ -485,6 +501,13 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   passkeyPromptDecryptTitle: "Decrypt with passkey",
   passkeyPromptRelayerTitle: "Authenticate with passkey",
   passkeyPromptBackupTitle: "Confirm backup",
+  bitcoinAssetName: "",
+  bitcoinAssetSymbol: "",
+  bitcoinLoadingBody: "",
+  bitcoinLoadFailedError: "",
+  bitcoinRecipientPlaceholder: "",
+  bitcoinInvalidAddressError: "",
+  bitcoinUnconfirmedLabel: "",
 };
 
 function put(
@@ -734,6 +757,16 @@ export function buildConfigurePayload(
   put(cctpBridge, "successTitle", form.cctpBridgeSentTitle);
   if (Object.keys(cctpBridge).length > 0) copy.cctpBridge = cctpBridge;
 
+  const bitcoin: Record<string, string> = {};
+  put(bitcoin, "assetName", form.bitcoinAssetName);
+  put(bitcoin, "assetSymbol", form.bitcoinAssetSymbol);
+  put(bitcoin, "loadingBody", form.bitcoinLoadingBody);
+  put(bitcoin, "loadFailedError", form.bitcoinLoadFailedError);
+  put(bitcoin, "recipientPlaceholder", form.bitcoinRecipientPlaceholder);
+  put(bitcoin, "invalidAddressError", form.bitcoinInvalidAddressError);
+  put(bitcoin, "unconfirmedLabel", form.bitcoinUnconfirmedLabel);
+  if (Object.keys(bitcoin).length > 0) copy.bitcoin = bitcoin;
+
   const payload: Record<string, unknown> = { dark: form.dark };
   if (Object.keys(theme).length > 0) payload.theme = theme;
   if (Object.keys(copy).length > 0) payload.copy = copy;
@@ -772,7 +805,7 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
   return undefined;
 }
 
-const HEX_CHAIN_ID = /^0x[0-9a-fA-F]+$/;
+const ALLOWED_CHAIN_ID_RE = /^(0x[0-9a-fA-F]+|Bitcoin|BitcoinTestnet)$/;
 
 /** Parse pasted `configure` JSON into flat playground form state (DEFAULTS base). */
 export function parseConfigureImportJson(json: string): IStyleFormState {
@@ -805,9 +838,12 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       next.disableDelegations = features.disableDelegations;
     }
     if (Array.isArray(features.allowedChains)) {
-      next.allowedChainIds = features.allowedChains.filter(
-        (id): id is string => typeof id === "string" && HEX_CHAIN_ID.test(id),
-      );
+      next.allowedChainIds = features.allowedChains
+        .map((id) => (typeof id === "number" ? String(id) : id))
+        .filter(
+          (id): id is string =>
+            typeof id === "string" && ALLOWED_CHAIN_ID_RE.test(id),
+        );
     }
   }
 
