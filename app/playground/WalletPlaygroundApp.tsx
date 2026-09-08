@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 import {
   ChainUtils,
-  ConversionUtils,
   CredentialIssuer,
   CredentialOfferUri,
   EVMAccountAddress,
@@ -58,12 +57,7 @@ import {
   type SignMode,
 } from "./constants/signDemo";
 import { BRIDGE_SESSION_SOURCE } from "./constants/bridgeDemo";
-import {
-  chainIdToNumber,
-  DEMO_LIFI_DIAMOND_BASE,
-  DEMO_LIFI_QUOTE_SIGNER,
-  DEMO_WETH_BASE,
-} from "./constants/walletCatalog";
+import { chainIdToNumber } from "./constants/walletCatalog";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { TooltipProvider } from "./components/ui/tooltip";
 import { DEMO_ISSUER_PUBLIC_JWK } from "./oid4/demo-keys";
@@ -81,9 +75,6 @@ import {
 } from "./oid4/validate";
 import { WALLET_IFRAME_URL } from "./wallet";
 import { ACME_PRESET, type IStyleFormState } from "./styleForm";
-
-const TEN_USDC_ATOMS_HEX = HexString(`0x${(10_000_000).toString(16)}`);
-const BASE_CHAIN_ID = "0x2105";
 
 /**
  * Minimal shape for in-memory EIP-7715 grants.
@@ -346,6 +337,9 @@ export function WalletPlaygroundApp() {
       mode,
       WALLET_IFRAME_URL,
     );
+    console.debug(
+      "[wallet-playground] OWSProxy only — MetaMask inpage.js errors are from the browser extension, not this app.",
+    );
 
     void (async () => {
       detachProviderListenersRef.current?.();
@@ -392,6 +386,10 @@ export function WalletPlaygroundApp() {
         }
 
         setReady(true);
+        // OWSProxy runs prepareForRpcAccess on every RPC (including silent reads),
+        // which briefly wakes the hidden iframe — not extension wallets. A future
+        // ows-provider silent-method allowlist will reduce this. MetaMask inpage.js
+        // console noise, if present, comes from the browser extension, not this app.
         try {
           const defaultChain = EVMChainId(
             DEFAULT_HOST_CHAIN_ID as `0x${string}`,
@@ -401,40 +399,30 @@ export function WalletPlaygroundApp() {
             params: [{ chainId: defaultChain }],
           });
           setChainId(DEFAULT_HOST_CHAIN_ID);
-          try {
-            const accounts = await proxy.ethereum.request({
-              method: "eth_accounts",
-            });
-            if (!cancelled && accounts[0]) {
-              setAccount(accounts[0]);
-            }
-          } catch {
-            // eth_accounts is best-effort; keep null until an action resolves it.
-          }
           const readyMessage =
             mode === "design"
-              ? `Design preview connected on ${defaultChain}. Changes apply automatically.`
+              ? `Design preview ready on ${defaultChain}. Changes apply automatically.`
               : mode === "analytics"
                 ? "Live analytics — switch to Test or Credentials to generate events."
                 : mode === "issue"
                   ? "Ready — send a demo KYC offer to the wallet."
                   : mode === "verify"
                     ? "Ready — request a presentation (issue a credential first if needed)."
-                    : `Wallet connected on ${defaultChain}. Enter a message or typed data payload and click Sign.`;
+                    : `Wallet ready on ${defaultChain}. Click Connect to link an account.`;
           reportStatus(readyMessage);
         } catch (error) {
           try {
             const connectedChain = await refreshChainFromWallet(proxy);
             const readyMessage =
               mode === "design"
-                ? `Design preview connected on ${connectedChain}. Changes apply automatically.`
+                ? `Design preview ready on ${connectedChain}. Changes apply automatically.`
                 : mode === "analytics"
                   ? "Live analytics — switch to Test or Credentials to generate events."
                   : mode === "issue"
                     ? "Ready — send a demo KYC offer to the wallet."
                 : mode === "verify"
                   ? "Ready — request a presentation (issue a credential first if needed)."
-                  : `Wallet connected on ${connectedChain}. Enter a message or typed data payload and click Sign.`;
+                  : `Wallet ready on ${connectedChain}. Click Connect to link an account.`;
             reportStatus(readyMessage);
           } catch (refreshError) {
             reportStatus(
@@ -490,50 +478,6 @@ export function WalletPlaygroundApp() {
     observer.observe(container);
     return () => observer.disconnect();
   }, [mode, ready]);
-
-  const refreshConnectedAccount = useCallback(async () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    try {
-      const accounts = await proxy.ethereum.request({ method: "eth_accounts" });
-      const nextRaw = accounts[0];
-      if (nextRaw == null || typeof nextRaw !== "string") {
-        // Do not clear an existing connection — eth_accounts can briefly return
-        // [] while the flyout is hiding after connect. accountsChanged owns disconnect.
-        return;
-      }
-      const next = EVMAccountAddress(getAddress(nextRaw) as `0x${string}`);
-      setAccount((prev) => {
-        const prevAddr = prev ? String(prev) : null;
-        const nextAddr = String(next);
-        if (prevAddr === nextAddr) return prev;
-        return next;
-      });
-    } catch {
-      // eth_accounts sync is best-effort (e.g. proxy not ready yet).
-    }
-  }, []);
-
-  // Sync connect state on ready. While the wallet panel is open, avoid polling
-  // eth_accounts — each OWS RPC focuses the wallet iframe and steals focus from
-  // host inputs (e.g. the Swaps tab). Reconcile once when the panel closes
-  // (account may change without accountsChanged).
-  const walletVisibleRef = useRef(walletVisible);
-  useEffect(() => {
-    if (!ready) return;
-    void refreshConnectedAccount();
-  }, [ready, refreshConnectedAccount]);
-
-  useEffect(() => {
-    const wasVisible = walletVisibleRef.current;
-    walletVisibleRef.current = walletVisible;
-    if (!ready || wasVisible === walletVisible) {
-      return;
-    }
-    if (wasVisible && !walletVisible) {
-      void refreshConnectedAccount();
-    }
-  }, [ready, walletVisible, refreshConnectedAccount]);
 
   const resolveAccount = async (
     proxy: OWSProxy,
@@ -639,12 +583,21 @@ export function WalletPlaygroundApp() {
     clearUsdcOutputs();
   };
 
-  const handleRequestDelegation = (request: IPlaygroundDelegationRequest) => {
+  const handleRequestDelegation = (
+    request:
+      | IPlaygroundDelegationRequest
+      | readonly IPlaygroundDelegationRequest[],
+  ) => {
     const proxy = proxyRef.current;
     if (!proxy) return;
+    const requests = Array.isArray(request) ? request : [request];
     setBusy(true);
     setDelegationsOutput(null);
-    reportStatus("Requesting EIP-7715 execution permission…");
+    reportStatus(
+      requests.length === 1
+        ? "Requesting EIP-7715 execution permission…"
+        : `Requesting ${requests.length} EIP-7715 execution permissions…`,
+    );
     void (async () => {
       try {
         proxy.showWallet();
@@ -658,13 +611,11 @@ export function WalletPlaygroundApp() {
         }
         const responses = await proxy.ethereum.request({
           method: "wallet_requestExecutionPermissions",
-          params: [
-            {
-              ...request,
-              chainId: activeChain,
-              from: nextAccount,
-            },
-          ],
+          params: requests.map((entry) => ({
+            ...entry,
+            chainId: activeChain,
+            from: nextAccount,
+          })),
         });
         const list = (Array.isArray(responses) ? responses : []).filter(
           isSessionExecutionPermission,
@@ -690,110 +641,6 @@ export function WalletPlaygroundApp() {
           error instanceof Error
             ? error.message
             : "requestExecutionPermissions failed",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleRequestLiFiDelegation = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    const delegateTrimmed = delegationDelegateAddress.trim();
-    if (!isAddress(delegateTrimmed)) {
-      reportStatus("Enter a valid delegate address first.", true);
-      return;
-    }
-    setBusy(true);
-    setDelegationsOutput(null);
-    reportStatus("Requesting LiFi EIP-7715 permissions (approve + swap)…");
-    void (async () => {
-      try {
-        proxy.showWallet();
-        setWalletVisible(true);
-        const nextAccount = await resolveAccount(proxy);
-        const activeChain = await refreshChainFromWallet(proxy);
-        if (!ChainUtils.isEVMChainId(activeChain)) {
-          throw new Error(
-            "LiFi playground grants require Base (0x2105). Switch chain first.",
-          );
-        }
-        if (String(activeChain).toLowerCase() !== BASE_CHAIN_ID) {
-          throw new Error(
-            "LiFi playground grants require Base (0x2105). Switch chain first.",
-          );
-        }
-        const meta = hostChainMeta(String(activeChain));
-        if (!meta) {
-          throw new Error(`No USDC fixture for chain ${activeChain}.`);
-        }
-        const to = EVMAccountAddress(getAddress(delegateTrimmed));
-        const outputRecipient =
-          ConversionUtils.addressToBytes32Hex(nextAccount);
-        const outputAssetId =
-          ConversionUtils.addressToBytes32Hex(DEMO_WETH_BASE);
-        const responses = await proxy.ethereum.request({
-          method: "wallet_requestExecutionPermissions",
-          params: [
-            {
-              chainId: activeChain,
-              from: nextAccount,
-              to,
-              permission: {
-                type: "lifi-swap-approve",
-                isAdjustmentAllowed: true,
-                data: {
-                  tokenAddress: meta.usdc,
-                  spender: DEMO_LIFI_DIAMOND_BASE,
-                },
-              },
-            },
-            {
-              chainId: activeChain,
-              from: nextAccount,
-              to,
-              permission: {
-                type: "lifi-swap-periodic",
-                isAdjustmentAllowed: true,
-                data: {
-                  lifiDiamond: DEMO_LIFI_DIAMOND_BASE,
-                  tokenAddress: meta.usdc,
-                  outputAssetId,
-                  outputRecipient,
-                  destinationChainId: "8453",
-                  quoteSigner: DEMO_LIFI_QUOTE_SIGNER,
-                  periodAmount: TEN_USDC_ATOMS_HEX,
-                  periodDuration: 86_400,
-                  slippageBps: 50,
-                },
-              },
-            },
-          ],
-        });
-        const list = (Array.isArray(responses) ? responses : []).filter(
-          isSessionExecutionPermission,
-        );
-        if (list.length === 0) {
-          throw new Error("No valid permissions in wallet response.");
-        }
-        const next: SessionGrant[] = list.map((response) => {
-          grantSeqRef.current += 1;
-          return {
-            id: `grant-${grantSeqRef.current}`,
-            response,
-          };
-        });
-        setSessionGrants((prev) => [...next, ...prev]);
-        reportStatus(
-          `${next.length} LiFi permissions granted (approve + swap; kept in memory).`,
-        );
-      } catch (error) {
-        reportStatus(
-          error instanceof Error
-            ? error.message
-            : "LiFi requestExecutionPermissions failed",
           true,
         );
       } finally {
@@ -1533,7 +1380,6 @@ export function WalletPlaygroundApp() {
     delegationDelegateError,
     onDelegationDelegateChange: setDelegationDelegateAddress,
     onRequestDelegation: handleRequestDelegation,
-    onRequestLiFiDelegation: handleRequestLiFiDelegation,
     onCancelDelegation: handleCancelDelegation,
     onGetGrantedPermissions: handleGetGrantedPermissions,
     getEthereumProvider,

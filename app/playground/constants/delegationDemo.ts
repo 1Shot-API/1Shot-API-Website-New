@@ -1,13 +1,23 @@
 import {
+  ConversionUtils,
   EVMAccountAddress,
   EVMChainId,
   type IExecutionPermissionRequest,
   type SupportedExecutionPermissions,
 } from "@1shotapi/ows-types";
-import { getAddress, parseUnits } from "viem";
-import { findPlaygroundChain } from "./walletCatalog";
+import { getAddress, isAddress, isHex, parseUnits } from "viem";
+import {
+  chainIdToNumber,
+  DEMO_LIFI_DIAMOND_BASE,
+  findPlaygroundChain,
+} from "./walletCatalog";
 
 export const ERC20_TOKEN_PERIODIC = "erc20-token-periodic";
+export const LIFI_SWAP_PERIODIC = "lifi-swap-periodic";
+export const LIFI_SWAP_APPROVE = "lifi-swap-approve";
+
+export const DEFAULT_LIFI_SLIPPAGE_BPS = 50;
+export const DEFAULT_LIFI_PERIOD_AMOUNT = "1.0";
 
 export const PERIOD_INTERVAL_OPTIONS = [
   { label: "Hour", seconds: 3600 },
@@ -78,7 +88,203 @@ export function permissionTypeLabel(type: string): string {
   if (type === ERC20_TOKEN_PERIODIC) {
     return "ERC-20 periodic transfer";
   }
+  if (type === LIFI_SWAP_PERIODIC) {
+    return "LiFi periodic swap";
+  }
+  if (type === LIFI_SWAP_APPROVE) {
+    return "LiFi ERC-20 approve";
+  }
   return type;
+}
+
+export interface ILiFiSwapPeriodicFormValues {
+  lifiDiamond: string;
+  inputToken: string;
+  outputAssetId: string;
+  outputRecipient: string;
+  destinationChainId: string;
+  quoteSigner: string;
+  periodAmount: string;
+  periodDuration: number;
+  startDateSeconds: number;
+  slippageBps: string;
+}
+
+export function defaultLiFiSwapPeriodicValues(
+  chainId: string,
+  account: string | null,
+): ILiFiSwapPeriodicFormValues {
+  const chain = findPlaygroundChain(chainId);
+  const tokens = delegationTokensForChain(chainId);
+  const inputToken = tokens[0]?.address ?? "";
+  const usdtAddress = chain?.usdt?.address;
+  const outputAssetId =
+    usdtAddress != null
+      ? ConversionUtils.addressToBytes32Hex(
+          getAddress(usdtAddress as `0x${string}`),
+        )
+      : "";
+  const accountAddress =
+    account != null && isAddress(account)
+      ? getAddress(account as `0x${string}`)
+      : null;
+  const outputRecipient =
+    accountAddress != null
+      ? ConversionUtils.addressToBytes32Hex(accountAddress)
+      : "";
+  return {
+    lifiDiamond: DEMO_LIFI_DIAMOND_BASE,
+    inputToken,
+    outputAssetId,
+    outputRecipient,
+    destinationChainId: String(chainIdToNumber(chainId)),
+    quoteSigner: accountAddress ?? "",
+    periodAmount: DEFAULT_LIFI_PERIOD_AMOUNT,
+    periodDuration: DEFAULT_PERIOD_INTERVAL_SECONDS,
+    startDateSeconds: defaultStartDateSeconds(),
+    slippageBps: String(DEFAULT_LIFI_SLIPPAGE_BPS),
+  };
+}
+
+function isBytes32Hex(value: string): boolean {
+  if (!isHex(value)) return false;
+  return (value.length - 2) / 2 === 32;
+}
+
+export function isLiFiSwapPeriodicFormValid(params: {
+  tokens: readonly IDelegationTokenOption[];
+  lifiDiamond: string;
+  inputToken: string;
+  outputAssetId: string;
+  outputRecipient: string;
+  destinationChainId: string;
+  quoteSigner: string;
+  periodAmount: string;
+  periodDuration: number;
+  startDateSeconds: number;
+  slippageBps: string;
+}): boolean {
+  if (params.tokens.length === 0) return false;
+  if (!isAddress(params.lifiDiamond)) return false;
+  if (
+    !params.tokens.some(
+      (token) =>
+        token.address.toLowerCase() === params.inputToken.toLowerCase(),
+    )
+  ) {
+    return false;
+  }
+  if (!isBytes32Hex(params.outputAssetId)) return false;
+  if (!isBytes32Hex(params.outputRecipient)) return false;
+  if (!isAddress(params.quoteSigner)) return false;
+  const destChainId = Number(params.destinationChainId.trim());
+  if (!Number.isFinite(destChainId) || destChainId <= 0) return false;
+  const amount = Number(params.periodAmount.trim());
+  if (!Number.isFinite(amount) || amount <= 0) return false;
+  if (
+    !PERIOD_INTERVAL_OPTIONS.some(
+      (option) => option.seconds === params.periodDuration,
+    )
+  ) {
+    return false;
+  }
+  if (params.startDateSeconds <= 0) return false;
+  const slippage = Number(params.slippageBps.trim());
+  if (
+    !Number.isFinite(slippage) ||
+    !Number.isInteger(slippage) ||
+    slippage < 0 ||
+    slippage >= 10_000
+  ) {
+    return false;
+  }
+  return true;
+}
+
+export interface ILiFiSwapPeriodicDelegationParams {
+  chainId: string;
+  delegateAddress: string;
+  lifiDiamond: string;
+  inputToken: string;
+  tokenDecimals: number;
+  outputAssetId: string;
+  outputRecipient: string;
+  destinationChainId: string;
+  quoteSigner: string;
+  periodAmount: string;
+  periodDuration: number;
+  startDateSeconds: number;
+  slippageBps: string;
+}
+
+export function buildLiFiSwapPeriodicRequest(
+  params: ILiFiSwapPeriodicDelegationParams,
+): Omit<IExecutionPermissionRequest, "from"> {
+  const amountTrimmed = params.periodAmount.trim();
+  const periodAmount = parseUnits(amountTrimmed, params.tokenDecimals);
+  const slippageBps = Number(params.slippageBps.trim());
+
+  return {
+    chainId: EVMChainId(params.chainId as `0x${string}`),
+    to: EVMAccountAddress(getAddress(params.delegateAddress as `0x${string}`)),
+    permission: {
+      type: LIFI_SWAP_PERIODIC,
+      isAdjustmentAllowed: true,
+      data: {
+        lifiDiamond: getAddress(params.lifiDiamond as `0x${string}`),
+        tokenAddress: getAddress(params.inputToken as `0x${string}`),
+        outputAssetId: params.outputAssetId,
+        outputRecipient: params.outputRecipient,
+        destinationChainId: params.destinationChainId.trim(),
+        quoteSigner: getAddress(params.quoteSigner as `0x${string}`),
+        periodAmount: `0x${periodAmount.toString(16)}`,
+        periodDuration: params.periodDuration,
+        startDate: params.startDateSeconds,
+        slippageBps,
+      },
+    },
+  };
+}
+
+export interface ILiFiSwapApproveDelegationParams {
+  chainId: string;
+  delegateAddress: string;
+  tokenAddress: string;
+  spender: string;
+}
+
+export function buildLiFiSwapApproveRequest(
+  params: ILiFiSwapApproveDelegationParams,
+): Omit<IExecutionPermissionRequest, "from"> {
+  return {
+    chainId: EVMChainId(params.chainId as `0x${string}`),
+    to: EVMAccountAddress(getAddress(params.delegateAddress as `0x${string}`)),
+    permission: {
+      type: LIFI_SWAP_APPROVE,
+      isAdjustmentAllowed: true,
+      data: {
+        tokenAddress: getAddress(params.tokenAddress as `0x${string}`),
+        spender: getAddress(params.spender as `0x${string}`),
+      },
+    },
+  };
+}
+
+export function isLiFiSwapApproveFormValid(params: {
+  tokens: readonly IDelegationTokenOption[];
+  tokenAddress: string;
+  spender: string;
+}): boolean {
+  if (params.tokens.length === 0) return false;
+  if (
+    !params.tokens.some(
+      (token) =>
+        token.address.toLowerCase() === params.tokenAddress.toLowerCase(),
+    )
+  ) {
+    return false;
+  }
+  return isAddress(params.spender);
 }
 
 export function unixToDatetimeLocalValue(unixSeconds: number): string {
