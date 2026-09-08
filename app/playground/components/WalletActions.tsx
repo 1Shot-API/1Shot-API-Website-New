@@ -148,8 +148,11 @@ export interface IWalletActionsProps {
   delegationDelegateLoading: boolean;
   delegationDelegateError: string | null;
   onDelegationDelegateChange: (address: string) => void;
-  onRequestDelegation: (request: IPlaygroundDelegationRequest) => void;
-  onRequestLiFiDelegation: () => void;
+  onRequestDelegation: (
+    request:
+      | IPlaygroundDelegationRequest
+      | readonly IPlaygroundDelegationRequest[],
+  ) => void;
   onCancelDelegation: (id: string) => void;
   onGetGrantedPermissions: () => void;
   getEthereumProvider: () => EIP1193Provider | null;
@@ -210,7 +213,6 @@ export function WalletActions({
   delegationDelegateError,
   onDelegationDelegateChange,
   onRequestDelegation,
-  onRequestLiFiDelegation,
   onCancelDelegation,
   onGetGrantedPermissions,
   getEthereumProvider,
@@ -313,6 +315,7 @@ export function WalletActions({
         <DelegationsPanel
           ready={ready}
           busy={busy}
+          account={account}
           chainId={chainId}
           status={status}
           statusIsError={statusIsError}
@@ -324,7 +327,6 @@ export function WalletActions({
           getEthereumProvider={getEthereumProvider}
           onDelegationDelegateChange={onDelegationDelegateChange}
           onRequestDelegation={onRequestDelegation}
-          onRequestLiFiDelegation={onRequestLiFiDelegation}
           onCancelDelegation={onCancelDelegation}
           onGetGrantedPermissions={onGetGrantedPermissions}
         />

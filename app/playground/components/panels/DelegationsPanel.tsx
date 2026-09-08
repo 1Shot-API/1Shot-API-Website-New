@@ -6,16 +6,23 @@ import type {
   SupportedExecutionPermissions,
 } from "@1shotapi/ows-types";
 import { isAddress } from "viem";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   buildErc20PeriodicRequest,
+  buildLiFiSwapApproveRequest,
+  buildLiFiSwapPeriodicRequest,
   DEFAULT_AMOUNT_PER_PERIOD,
   DEFAULT_ERC20_PERIODIC_MEMO,
   DEFAULT_LIFETIME_SECONDS,
   DEFAULT_PERIOD_INTERVAL_SECONDS,
+  defaultLiFiSwapPeriodicValues,
   delegationTokensForChain,
   ERC20_TOKEN_PERIODIC,
   isErc20PeriodicFormValid,
+  isLiFiSwapApproveFormValid,
+  isLiFiSwapPeriodicFormValid,
+  LIFI_SWAP_APPROVE,
+  LIFI_SWAP_PERIODIC,
   permissionTypeLabel,
   supportedTypesForChain,
   defaultStartDateSeconds,
@@ -37,6 +44,7 @@ import {
   SectionLabel,
 } from "../playgroundUi";
 import { Erc20PeriodicDelegationFields } from "./Erc20PeriodicDelegationFields";
+import { LiFiSwapPeriodicDelegationFields } from "./LiFiSwapPeriodicDelegationFields";
 
 export type IPlaygroundDelegationRequest = Omit<
   IExecutionPermissionRequest,
@@ -46,6 +54,7 @@ export type IPlaygroundDelegationRequest = Omit<
 export interface IDelegationsPanelProps {
   ready: boolean;
   busy: boolean;
+  account: string | null;
   chainId: string;
   status: string;
   statusIsError: boolean;
@@ -60,8 +69,11 @@ export interface IDelegationsPanelProps {
   delegationDelegateError: string | null;
   getEthereumProvider: () => EIP1193Provider | null;
   onDelegationDelegateChange: (address: string) => void;
-  onRequestDelegation: (request: IPlaygroundDelegationRequest) => void;
-  onRequestLiFiDelegation: () => void;
+  onRequestDelegation: (
+    request:
+      | IPlaygroundDelegationRequest
+      | readonly IPlaygroundDelegationRequest[],
+  ) => void;
   onCancelDelegation: (id: string) => void;
   onGetGrantedPermissions: () => void;
 }
@@ -74,6 +86,7 @@ type SupportedLoadState =
 export function DelegationsPanel({
   ready,
   busy,
+  account,
   chainId,
   status,
   statusIsError,
@@ -85,7 +98,6 @@ export function DelegationsPanel({
   getEthereumProvider,
   onDelegationDelegateChange,
   onRequestDelegation,
-  onRequestLiFiDelegation,
   onCancelDelegation,
   onGetGrantedPermissions,
 }: IDelegationsPanelProps) {
@@ -105,6 +117,22 @@ export function DelegationsPanel({
     DEFAULT_LIFETIME_SECONDS,
   );
   const [userMemo, setUserMemo] = useState(DEFAULT_ERC20_PERIODIC_MEMO);
+  const [lifiDiamond, setLifiDiamond] = useState("");
+  const [lifiInputToken, setLifiInputToken] = useState("");
+  const [lifiOutputAssetId, setLifiOutputAssetId] = useState("");
+  const [lifiOutputRecipient, setLifiOutputRecipient] = useState("");
+  const [lifiDestinationChainId, setLifiDestinationChainId] = useState("");
+  const [lifiQuoteSigner, setLifiQuoteSigner] = useState("");
+  const [lifiPeriodAmount, setLifiPeriodAmount] = useState("");
+  const [lifiPeriodDuration, setLifiPeriodDuration] = useState(
+    DEFAULT_PERIOD_INTERVAL_SECONDS,
+  );
+  const [lifiStartDateSeconds, setLifiStartDateSeconds] = useState(
+    defaultStartDateSeconds,
+  );
+  const [lifiSlippageBps, setLifiSlippageBps] = useState("");
+  const [approveSpender, setApproveSpender] = useState("");
+  const [approveTokenAddress, setApproveTokenAddress] = useState("");
 
   const tokens = useMemo(
     () => delegationTokensForChain(chainId),
@@ -120,41 +148,53 @@ export function DelegationsPanel({
     selectedPermissionType !== "" &&
     availableTypes.includes(selectedPermissionType);
 
-  const loadSupported = useCallback(() => {
-    const provider = getEthereumProvider();
-    if (!ready || !provider) {
-      setSupportedState({ kind: "loading" });
-      return;
-    }
+  const hasLoadedSupportedRef = useRef(false);
 
-    setSupportedState({ kind: "loading" });
-    void (async () => {
-      try {
-        const result = await provider.request({
-          method: "wallet_getSupportedExecutionPermissions",
-        });
-        if (
-          result == null ||
-          typeof result !== "object" ||
-          Array.isArray(result)
-        ) {
-          throw new Error("Invalid supported permissions response.");
-        }
-        setSupportedState({
-          kind: "ready",
-          supported: result as SupportedExecutionPermissions,
-        });
-      } catch (error) {
-        setSupportedState({
-          kind: "error",
-          message:
-            error instanceof Error
-              ? error.message
-              : "Failed to load supported permissions.",
-        });
+  const loadSupported = useCallback(
+    (force = false) => {
+      const provider = getEthereumProvider();
+      if (!ready || !provider) {
+        hasLoadedSupportedRef.current = false;
+        setSupportedState({ kind: "loading" });
+        return;
       }
-    })();
-  }, [getEthereumProvider, ready]);
+
+      if (!force && hasLoadedSupportedRef.current) {
+        return;
+      }
+
+      setSupportedState({ kind: "loading" });
+      void (async () => {
+        try {
+          const result = await provider.request({
+            method: "wallet_getSupportedExecutionPermissions",
+          });
+          if (
+            result == null ||
+            typeof result !== "object" ||
+            Array.isArray(result)
+          ) {
+            throw new Error("Invalid supported permissions response.");
+          }
+          hasLoadedSupportedRef.current = true;
+          setSupportedState({
+            kind: "ready",
+            supported: result as SupportedExecutionPermissions,
+          });
+        } catch (error) {
+          hasLoadedSupportedRef.current = false;
+          setSupportedState({
+            kind: "error",
+            message:
+              error instanceof Error
+                ? error.message
+                : "Failed to load supported permissions.",
+          });
+        }
+      })();
+    },
+    [getEthereumProvider, ready],
+  );
 
   useEffect(() => {
     loadSupported();
@@ -181,6 +221,7 @@ export function DelegationsPanel({
   useEffect(() => {
     if (tokens.length === 0) {
       setTokenAddress("");
+      setApproveTokenAddress("");
       return;
     }
     setTokenAddress((current) => {
@@ -192,7 +233,37 @@ export function DelegationsPanel({
       }
       return tokens[0]!.address;
     });
+    setApproveTokenAddress((current) => {
+      if (
+        current &&
+        tokens.some((token) => token.address.toLowerCase() === current.toLowerCase())
+      ) {
+        return current;
+      }
+      return tokens[0]!.address;
+    });
   }, [tokens]);
+
+  useEffect(() => {
+    if (
+      selectedPermissionType !== LIFI_SWAP_PERIODIC &&
+      selectedPermissionType !== LIFI_SWAP_APPROVE
+    ) {
+      return;
+    }
+    const defaults = defaultLiFiSwapPeriodicValues(chainId, account);
+    setLifiDiamond(defaults.lifiDiamond);
+    setLifiInputToken(defaults.inputToken);
+    setLifiOutputAssetId(defaults.outputAssetId);
+    setLifiOutputRecipient(defaults.outputRecipient);
+    setLifiDestinationChainId(defaults.destinationChainId);
+    setLifiQuoteSigner(defaults.quoteSigner);
+    setLifiPeriodAmount(defaults.periodAmount);
+    setLifiPeriodDuration(defaults.periodDuration);
+    setLifiStartDateSeconds(defaults.startDateSeconds);
+    setLifiSlippageBps(defaults.slippageBps);
+    setApproveSpender(defaults.lifiDiamond);
+  }, [account, chainId, selectedPermissionType]);
 
   const delegateTrimmed = delegationDelegateAddress.trim();
   const delegateAddressError =
@@ -205,6 +276,17 @@ export function DelegationsPanel({
       (token) => token.address.toLowerCase() === tokenAddress.toLowerCase(),
     ) ?? tokens[0];
 
+  const selectedLiFiInputToken =
+    tokens.find(
+      (token) => token.address.toLowerCase() === lifiInputToken.toLowerCase(),
+    ) ?? tokens[0];
+
+  const selectedApproveToken =
+    tokens.find(
+      (token) =>
+        token.address.toLowerCase() === approveTokenAddress.toLowerCase(),
+    ) ?? tokens[0];
+
   const erc20FormValid = isErc20PeriodicFormValid({
     tokens,
     tokenAddress,
@@ -214,6 +296,35 @@ export function DelegationsPanel({
     lifetimeSeconds,
   });
 
+  const lifiPeriodicFormValid = isLiFiSwapPeriodicFormValid({
+    tokens,
+    lifiDiamond,
+    inputToken: lifiInputToken,
+    outputAssetId: lifiOutputAssetId,
+    outputRecipient: lifiOutputRecipient,
+    destinationChainId: lifiDestinationChainId,
+    quoteSigner: lifiQuoteSigner,
+    periodAmount: lifiPeriodAmount,
+    periodDuration: lifiPeriodDuration,
+    startDateSeconds: lifiStartDateSeconds,
+    slippageBps: lifiSlippageBps,
+  });
+
+  const lifiApproveFormValid = isLiFiSwapApproveFormValid({
+    tokens,
+    tokenAddress: approveTokenAddress,
+    spender: approveSpender,
+  });
+
+  const typeFormValid =
+    selectedPermissionType === ERC20_TOKEN_PERIODIC
+      ? erc20FormValid
+      : selectedPermissionType === LIFI_SWAP_PERIODIC
+        ? lifiPeriodicFormValid
+        : selectedPermissionType === LIFI_SWAP_APPROVE
+          ? lifiApproveFormValid
+          : false;
+
   const requestDisabled =
     !ready ||
     busy ||
@@ -221,7 +332,7 @@ export function DelegationsPanel({
     supportedState.kind !== "ready" ||
     !chainSupportedForType ||
     !isAddress(delegateTrimmed) ||
-    (selectedPermissionType === ERC20_TOKEN_PERIODIC && !erc20FormValid);
+    !typeFormValid;
 
   function handleRequestPermission(): void {
     if (!isAddress(delegateTrimmed) || !chainSupportedForType) return;
@@ -241,6 +352,47 @@ export function DelegationsPanel({
           userMemo,
         }),
       );
+      return;
+    }
+
+    if (selectedPermissionType === LIFI_SWAP_APPROVE) {
+      if (!selectedApproveToken || !lifiApproveFormValid) return;
+      onRequestDelegation(
+        buildLiFiSwapApproveRequest({
+          chainId,
+          delegateAddress: delegateTrimmed,
+          tokenAddress: selectedApproveToken.address,
+          spender: approveSpender.trim(),
+        }),
+      );
+      return;
+    }
+
+    if (selectedPermissionType === LIFI_SWAP_PERIODIC) {
+      if (!selectedLiFiInputToken || !lifiPeriodicFormValid) return;
+      onRequestDelegation([
+        buildLiFiSwapApproveRequest({
+          chainId,
+          delegateAddress: delegateTrimmed,
+          tokenAddress: selectedLiFiInputToken.address,
+          spender: lifiDiamond.trim(),
+        }),
+        buildLiFiSwapPeriodicRequest({
+          chainId,
+          delegateAddress: delegateTrimmed,
+          lifiDiamond: lifiDiamond.trim(),
+          inputToken: selectedLiFiInputToken.address,
+          tokenDecimals: selectedLiFiInputToken.decimals,
+          outputAssetId: lifiOutputAssetId.trim(),
+          outputRecipient: lifiOutputRecipient.trim(),
+          destinationChainId: lifiDestinationChainId.trim(),
+          quoteSigner: lifiQuoteSigner.trim(),
+          periodAmount: lifiPeriodAmount,
+          periodDuration: lifiPeriodDuration,
+          startDateSeconds: lifiStartDateSeconds,
+          slippageBps: lifiSlippageBps,
+        }),
+      ]);
     }
   }
 
@@ -270,7 +422,7 @@ export function DelegationsPanel({
               variant="outline"
               className="w-fit"
               disabled={!ready || busy}
-              onClick={loadSupported}
+              onClick={() => loadSupported(true)}
             >
               Retry
             </Button>
@@ -378,12 +530,85 @@ export function DelegationsPanel({
                     onStartDateSecondsChange={setStartDateSeconds}
                     onLifetimeSecondsChange={setLifetimeSeconds}
                   />
-                ) : (
+                ) : null}
+
+                {selectedPermissionType === LIFI_SWAP_PERIODIC ? (
+                  <LiFiSwapPeriodicDelegationFields
+                    disabled={!ready || busy}
+                    tokens={tokens}
+                    lifiDiamond={lifiDiamond}
+                    inputToken={lifiInputToken}
+                    outputAssetId={lifiOutputAssetId}
+                    outputRecipient={lifiOutputRecipient}
+                    destinationChainId={lifiDestinationChainId}
+                    quoteSigner={lifiQuoteSigner}
+                    periodAmount={lifiPeriodAmount}
+                    periodDuration={lifiPeriodDuration}
+                    startDateSeconds={lifiStartDateSeconds}
+                    slippageBps={lifiSlippageBps}
+                    onLifiDiamondChange={setLifiDiamond}
+                    onInputTokenChange={setLifiInputToken}
+                    onOutputAssetIdChange={setLifiOutputAssetId}
+                    onOutputRecipientChange={setLifiOutputRecipient}
+                    onDestinationChainIdChange={setLifiDestinationChainId}
+                    onQuoteSignerChange={setLifiQuoteSigner}
+                    onPeriodAmountChange={setLifiPeriodAmount}
+                    onPeriodDurationChange={setLifiPeriodDuration}
+                    onStartDateSecondsChange={setLifiStartDateSeconds}
+                    onSlippageBpsChange={setLifiSlippageBps}
+                  />
+                ) : null}
+
+                {selectedPermissionType === LIFI_SWAP_APPROVE ? (
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-1.5">
+                      <Label htmlFor="lifi-approve-token">Input token</Label>
+                      <Select
+                        value={approveTokenAddress || selectedApproveToken?.address}
+                        disabled={!ready || busy}
+                        onValueChange={setApproveTokenAddress}
+                      >
+                        <SelectTrigger id="lifi-approve-token" className="w-full">
+                          <SelectValue placeholder="Select token" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {tokens.map((token) => (
+                            <SelectItem key={token.address} value={token.address}>
+                              {token.symbol}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <Label htmlFor="lifi-approve-spender">Spender</Label>
+                      <Input
+                        id="lifi-approve-spender"
+                        className="font-mono text-[0.85rem]"
+                        spellCheck={false}
+                        autoComplete="off"
+                        placeholder="0x…"
+                        value={approveSpender}
+                        disabled={!ready || busy}
+                        onChange={(event) =>
+                          setApproveSpender(event.target.value)
+                        }
+                      />
+                      <p className="text-muted-foreground m-0 text-xs">
+                        Defaults to the LiFi Diamond contract address.
+                      </p>
+                    </div>
+                  </div>
+                ) : null}
+
+                {selectedPermissionType !== ERC20_TOKEN_PERIODIC &&
+                selectedPermissionType !== LIFI_SWAP_PERIODIC &&
+                selectedPermissionType !== LIFI_SWAP_APPROVE ? (
                   <p className="text-muted-foreground m-0 text-xs">
                     Supported by wallet; playground UI not implemented yet for
                     this permission type.
                   </p>
-                )}
+                ) : null}
 
                 <div className="grid grid-cols-2 gap-2">
                   <Button
@@ -394,20 +619,6 @@ export function DelegationsPanel({
                     onClick={handleRequestPermission}
                   >
                     Request permission
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full"
-                    disabled={
-                      !ready ||
-                      busy ||
-                      delegationDelegateLoading ||
-                      !isAddress(delegateTrimmed)
-                    }
-                    onClick={onRequestLiFiDelegation}
-                  >
-                    Request LiFi (Base)
                   </Button>
                   <Button
                     type="button"
