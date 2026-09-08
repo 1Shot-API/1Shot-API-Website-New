@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 import {
+  ChainUtils,
   ConversionUtils,
   CredentialIssuer,
   CredentialOfferUri,
@@ -12,6 +13,7 @@ import {
   PresentationRequestUri,
   type EVMTransactionHash,
   type IOWSAnalyticsEvent,
+  type OWSChainId,
 } from "@1shotapi/ows-types";
 import {
   createPublicClient,
@@ -138,8 +140,15 @@ function isSessionExecutionPermission(
   return true;
 }
 
-function normalizeChainIdHex(value: string): EVMChainId {
-  return EVMChainId(`0x${BigInt(value).toString(16)}`);
+/** Normalize EIP-1193 / session chain ids (EVM hex/decimal or Bitcoin sentinels). */
+function normalizeHostChainId(value: string): OWSChainId {
+  if (ChainUtils.isBitcoinChainId(value)) {
+    return ChainUtils.asBitcoinChainId(value);
+  }
+  if (ChainUtils.isSolanaChainId(value)) {
+    return ChainUtils.asSolanaChainId(value);
+  }
+  return ChainUtils.asEVMChainId(`0x${BigInt(value).toString(16)}`);
 }
 
 /** MetaMask-like branding panel size (also default in ows-provider). */
@@ -248,10 +257,10 @@ export function WalletPlaygroundApp() {
   }, [chainId]);
 
   const refreshChainFromWallet = useCallback(
-    async (proxy: OWSProxy): Promise<EVMChainId> => {
-      const next = normalizeChainIdHex(
-        await proxy.ethereum.request({ method: "eth_chainId" }),
-      );
+    async (proxy: OWSProxy): Promise<OWSChainId> => {
+      // Session chain (EVM or Bitcoin) — `eth_chainId` cannot represent Bitcoin.
+      const result = (await proxy.rpc("getChainId")) as { chainId?: unknown };
+      const next = normalizeHostChainId(String(result?.chainId ?? ""));
       setChainId(String(next));
       return next;
     },
@@ -262,7 +271,7 @@ export function WalletPlaygroundApp() {
     (proxy: OWSProxy) => {
       const onChainChanged = (next: unknown) => {
         try {
-          setChainId(String(normalizeChainIdHex(String(next))));
+          setChainId(String(normalizeHostChainId(String(next))));
         } catch (error) {
           console.error("[wallet-playground] chainChanged failed", error);
         }
@@ -642,6 +651,11 @@ export function WalletPlaygroundApp() {
         setWalletVisible(true);
         const nextAccount = await resolveAccount(proxy);
         const activeChain = await refreshChainFromWallet(proxy);
+        if (!ChainUtils.isEVMChainId(activeChain)) {
+          throw new Error(
+            `EIP-7715 grants require an EVM chain (got ${activeChain}). Switch chain first.`,
+          );
+        }
         const responses = await proxy.ethereum.request({
           method: "wallet_requestExecutionPermissions",
           params: [
@@ -701,6 +715,11 @@ export function WalletPlaygroundApp() {
         setWalletVisible(true);
         const nextAccount = await resolveAccount(proxy);
         const activeChain = await refreshChainFromWallet(proxy);
+        if (!ChainUtils.isEVMChainId(activeChain)) {
+          throw new Error(
+            "LiFi playground grants require Base (0x2105). Switch chain first.",
+          );
+        }
         if (String(activeChain).toLowerCase() !== BASE_CHAIN_ID) {
           throw new Error(
             "LiFi playground grants require Base (0x2105). Switch chain first.",
