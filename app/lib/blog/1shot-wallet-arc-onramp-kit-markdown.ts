@@ -16,11 +16,11 @@ export const SEO_DESCRIPTION =
 
 export const SEO_CATEGORY = "Embedded wallet";
 
-export const OG_IMAGE = "/images/preview/1Shot Wallet Link Preview.png";
-export const OG_IMAGE_WIDTH = 1280;
-export const OG_IMAGE_HEIGHT = 720;
+export const OG_IMAGE = "/images/preview/Arc-Launch.png";
+export const OG_IMAGE_WIDTH = 1400;
+export const OG_IMAGE_HEIGHT = 800;
 export const OG_IMAGE_ALT =
-  "1Shot Wallet embedded passkey wallet with Arc Onramp Kit and gas abstraction";
+  "From signup to usable USDC: 1Shot Wallet with Arc Onramp Kit";
 
 export const SEO_KEYWORDS = [
   "Arc Onramp Kit",
