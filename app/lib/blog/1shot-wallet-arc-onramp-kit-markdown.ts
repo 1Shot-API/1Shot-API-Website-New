@@ -17,8 +17,8 @@ export const SEO_DESCRIPTION =
 export const SEO_CATEGORY = "Embedded wallet";
 
 export const OG_IMAGE = "/images/preview/Arc-Launch.png";
-export const OG_IMAGE_WIDTH = 1400;
-export const OG_IMAGE_HEIGHT = 800;
+export const OG_IMAGE_WIDTH = 1280;
+export const OG_IMAGE_HEIGHT = 731;
 export const OG_IMAGE_ALT =
   "From signup to usable USDC: 1Shot Wallet with Arc Onramp Kit";
 

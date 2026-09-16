@@ -81,7 +81,7 @@ export const metadata: Metadata = postMeta
         tags: [...SEO_KEYWORDS],
         images: [
           {
-            url: absoluteUrl(OG_IMAGE),
+            url: OG_IMAGE,
             width: OG_IMAGE_WIDTH,
             height: OG_IMAGE_HEIGHT,
             alt: OG_IMAGE_ALT,
@@ -92,7 +92,7 @@ export const metadata: Metadata = postMeta
         ...TWITTER_CARD_BASE,
         title: SEO_HEADLINE,
         description: SEO_DESCRIPTION,
-        images: [{ url: absoluteUrl(OG_IMAGE), alt: OG_IMAGE_ALT }],
+        images: [{ url: OG_IMAGE, alt: OG_IMAGE_ALT }],
       },
     }
   : { title: "Not found", robots: { index: false, follow: false } };
