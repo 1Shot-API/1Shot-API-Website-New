@@ -11,6 +11,8 @@
 
 - [Home](https://www.1shotapi.com/)
 - [Blog index](https://www.1shotapi.com/blog)
+- [1Shot Wallet + Arc Onramp Kit announcement](https://www.1shotapi.com/blog/1shot-wallet-arc-onramp-kit)
+  - Signup to funded USDC and gas-abstracted first transactions: embedded passkey wallet, Arc Onramp Kit, CCTP, and delegations without per-user wallet fees.
 - [Circle Alliance Partner announcement](https://www.1shotapi.com/blog/circle-alliance-partner)
 - [Agent Governance Discovery (AGD) announcement](https://www.1shotapi.com/blog/introducing-agent-governance-discovery)
 - [Gas abstraction for stablecoin products](https://www.1shotapi.com/blog/gas-abstraction-stablecoin-products)

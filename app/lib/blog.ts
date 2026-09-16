@@ -39,6 +39,12 @@ import {
   WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG,
   SEO_CATEGORY as SELF_CUSTODIAL_WALLET_SEO_CATEGORY,
 } from "./blog/what-is-a-self-custodial-wallet-markdown";
+import {
+  SEO_DESCRIPTION as ARC_ONRAMP_SEO_DESCRIPTION,
+  SEO_HEADLINE as ARC_ONRAMP_SEO_HEADLINE,
+  ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG,
+  SEO_CATEGORY as ARC_ONRAMP_SEO_CATEGORY,
+} from "./blog/1shot-wallet-arc-onramp-kit-markdown";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
   name: "The 1Shot API Team",
@@ -48,6 +54,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG,
+    title: ARC_ONRAMP_SEO_HEADLINE,
+    description: ARC_ONRAMP_SEO_DESCRIPTION,
+    date: "2026-09-16",
+    modifiedDate: "2026-09-16",
+    seoCategory: ARC_ONRAMP_SEO_CATEGORY,
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG,
     title: SELF_CUSTODIAL_WALLET_SEO_HEADLINE,
