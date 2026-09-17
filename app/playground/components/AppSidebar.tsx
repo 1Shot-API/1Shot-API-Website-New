@@ -1,10 +1,11 @@
+import type { LucideIcon } from "lucide-react";
 import {
   BarChart3Icon,
   FlaskConicalIcon,
-  PenLineIcon,
   ShieldCheckIcon,
   ShieldPlusIcon,
 } from "lucide-react";
+import { ICON_MAP } from "../../lib/icon-map";
 import { Button } from "./ui/button";
 import {
   Sidebar,
@@ -49,8 +50,10 @@ type NavItem = {
   mode: HostMode;
   label: string;
   description: string;
-  icon: typeof FlaskConicalIcon;
+  icon: LucideIcon;
 };
+
+const DesignNavIcon = ICON_MAP.draw;
 
 const MAIN_OPERATION_ITEMS: NavItem[] = [
   {
@@ -63,7 +66,7 @@ const MAIN_OPERATION_ITEMS: NavItem[] = [
     mode: "design",
     label: "Design",
     description: "Live configure playground",
-    icon: PenLineIcon,
+    icon: DesignNavIcon,
   },
   {
     mode: "analytics",

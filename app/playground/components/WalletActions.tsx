@@ -9,6 +9,7 @@ import { DelegationsPanel } from "./panels/DelegationsPanel";
 import type { IPlaygroundDelegationRequest } from "./panels/DelegationsPanel";
 import { FocusModePanel } from "./panels/FocusModePanel";
 import { OnrampBridgePanel } from "./panels/OnrampBridgePanel";
+import { OnrampPanel } from "./panels/OnrampPanel";
 import { SigningPanel } from "./panels/SigningPanel";
 import { TransfersPanel } from "./panels/TransfersPanel";
 import { ActionSectionHeading } from "./playgroundUi";
@@ -23,14 +24,12 @@ const X402PanelContent = lazy(async () => {
   return { default: mod.X402PanelContent };
 });
 
-export { DEFAULT_HOST_CHAIN_ID, HOST_CHAINS, hostChainMeta } from "../constants/walletCatalog";
-
-/** Focus demo: Arc Testnet USDC. */
-export const FOCUS_USDC_ARC = {
-  chainId: "0x4cef52",
-  assetAddress: "0x3600000000000000000000000000000000000000",
-  label: "USDC (Arc)",
-} as const;
+export {
+  DEFAULT_HOST_CHAIN_ID,
+  FOCUS_USDC_ARC,
+  HOST_CHAINS,
+  hostChainMeta,
+} from "../constants/walletCatalog";
 
 /** Focus demo: Base mainnet USDT. */
 export const FOCUS_USDT_BASE = {
@@ -82,6 +81,7 @@ export type TestActionSection =
   | "focus"
   | "addAsset"
   | "onrampBridge"
+  | "onramp"
   | TestTaskTab;
 export type { SignMode } from "../constants/signDemo";
 
@@ -269,8 +269,18 @@ export function WalletActions({
           onBridgeAmountChange={onBridgeAmountChange}
           onBridgeSpeedChange={onBridgeSpeedChange}
           onConnect={onConnect}
-          onOnramp={onOnramp}
           onBridge={onBridge}
+        />
+      ) : null}
+
+      {activeSection === "onramp" ? (
+        <OnrampPanel
+          ready={ready}
+          busy={busy}
+          account={account}
+          sessionChainId={chainId}
+          onConnect={onConnect}
+          onOnramp={onOnramp}
         />
       ) : null}
 

@@ -1,6 +1,9 @@
 import { WalletIcon } from "lucide-react";
 import { Button } from "./ui/button";
-import { PlaygroundChainSelect } from "./PlaygroundChainSelect";
+import {
+  PlaygroundChainSelect,
+  playgroundConnectionBarChainSelectTriggerClassName,
+} from "./PlaygroundChainSelect";
 
 function truncateAddress(value: string) {
   if (value.length <= 13) return value;
@@ -56,7 +59,9 @@ export function WalletConnectionBar({
           value={chainId}
           disabled={!ready || busy}
           groupedCatalog
-          triggerClassName="w-fit"
+          triggerClassName={
+            playgroundConnectionBarChainSelectTriggerClassName
+          }
           onValueChange={onChainChange}
         />
       </div>

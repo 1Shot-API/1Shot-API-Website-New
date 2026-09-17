@@ -2284,7 +2284,7 @@ const result = await proxy.rpc("bridge", {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Open the [wallet playground](/playground) and use the **Bridge** panel (or **Onramp / Bridge** when Arc mainnet onramp is enabled). Connect the wallet, pick source and destination chains, optionally pre-fill amount and speed, then click **Bridge** to exercise the same `proxy.rpc(\"bridge\", …)` path your Host app uses.",
+          "Open the [wallet playground](/playground) and use the **Bridge** and **Onramp** wallet actions in the Test tab. For CCTP, connect the wallet, pick source and destination chains, optionally pre-fill amount and speed, then click **Bridge** to exercise the same `proxy.rpc(\"bridge\", …)` path your Host app uses. For fiat USDC, use **Onramp** with your connection-bar chain and `proxy.rpc(\"onramp\", { chainId })`.",
         ],
         cards: [
           {

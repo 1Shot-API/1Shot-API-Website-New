@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {
-  BadgeCheckIcon,
   FileTextIcon,
   LifeBuoyIcon,
+  ShieldPlusIcon,
   WalletIcon,
 } from "lucide-react";
 import { Button } from "./ui/button";
@@ -32,7 +32,7 @@ function IssuerPanelHeader({ className }: { className?: string }) {
   return (
     <div className={cn(className)}>
       <div className="flex items-center gap-2.5">
-        <BadgeCheckIcon className="text-primary size-6 shrink-0" />
+        <ShieldPlusIcon className="text-primary size-6 shrink-0" />
         <h2 className="font-heading text-2xl font-semibold">Credential Issuer</h2>
       </div>
       <p className="text-muted-foreground mt-1.5 text-sm">

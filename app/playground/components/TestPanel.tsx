@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { FileTextIcon, LifeBuoyIcon, SquareTerminalIcon } from "lucide-react";
+import { FileTextIcon, FlaskConicalIcon, LifeBuoyIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import {
   Card,
@@ -25,7 +25,7 @@ function TestPanelHeader({ className }: { className?: string }) {
   return (
     <div className={cn(className)}>
       <div className="flex items-center gap-2.5">
-        <SquareTerminalIcon className="text-primary size-6 shrink-0" />
+        <FlaskConicalIcon className="text-primary size-6 shrink-0" />
         <h2 className="font-heading text-xl font-semibold sm:text-2xl">
           Wallet Playground
         </h2>

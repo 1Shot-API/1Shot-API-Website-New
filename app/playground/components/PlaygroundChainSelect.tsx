@@ -177,6 +177,10 @@ export interface IPlaygroundChainSelectProps {
 export const playgroundChainSelectTriggerClassName =
   "h-9 min-w-0 shrink-0 rounded-lg border-border bg-white px-2 shadow-sm hover:bg-white data-[size=default]:h-9";
 
+/** Fixed width for connection bar — fits longest catalog label (e.g. Bitcoin Testnet) + chain icon. */
+export const playgroundConnectionBarChainSelectTriggerClassName =
+  "w-44 max-w-44 min-w-44 *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate";
+
 export function PlaygroundChainSelect({
   id,
   ariaLabel,

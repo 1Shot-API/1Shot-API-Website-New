@@ -2,6 +2,7 @@
 
 import {
   ArrowLeftRightIcon,
+  BanknoteIcon,
   ChevronRightIcon,
   CoinsIcon,
   LandmarkIcon,
@@ -79,6 +80,12 @@ export function TestActionsSidebar({
       label: "Bridge",
       icon: LandmarkIcon,
       subtitle: "CCTP",
+    },
+    {
+      section: "onramp",
+      label: "Onramp",
+      icon: BanknoteIcon,
+      subtitle: "USDC",
     },
   ];
 
