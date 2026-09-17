@@ -24,6 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import { ActionSectionHeading } from "../playgroundUi";
 
 export interface IOnrampBridgePanelProps {
@@ -119,8 +120,7 @@ export function OnrampBridgePanel({
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
-        title="Bridge"
-        description="Open gasless CCTP USDC bridge via the host bridge RPC."
+        description={testActionSectionDescription("onrampBridge")}
       />
 
       <p className="text-muted-foreground text-xs">

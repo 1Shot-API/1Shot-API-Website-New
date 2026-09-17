@@ -11,6 +11,7 @@ import {
 } from "../ui/select";
 import type { UsdcMode } from "../WalletActions";
 import { hostChainMeta } from "../WalletActions";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import {
   ActionSectionHeading,
   ResponsePanel,
@@ -68,8 +69,7 @@ export function TransfersPanel({
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
-        title="Transfers"
-        description="Read token balance or send stablecoins on the selected chain."
+        description={testActionSectionDescription("transfers")}
       />
 
       <div className="flex flex-col gap-1.5">

@@ -8,8 +8,6 @@ import {
   type DesignConfiguratorTab,
   type PlaygroundAnchorState,
   parsePlaygroundSearchParams,
-  playgroundScrollTargetId,
-  scrollPlaygroundPanelIntoView,
   serializePlaygroundAnchor,
 } from "../lib/playgroundAnchors";
 
@@ -31,30 +29,17 @@ export function usePlaygroundAnchor() {
   );
 
   const setAnchor = useCallback(
-    (next: PlaygroundAnchorState, options?: { scroll?: boolean }) => {
+    (next: PlaygroundAnchorState) => {
       setAnchorState(next);
       applyAnchorToUrl(pathname, next);
-      if (options?.scroll) {
-        scrollPlaygroundPanelIntoView(playgroundScrollTargetId(next));
-      }
     },
     [pathname],
   );
 
   useEffect(() => {
-    scrollPlaygroundPanelIntoView(
-      playgroundScrollTargetId(parsePlaygroundSearchParams(searchParams)),
-    );
-    // Deep-link scroll on first paint only.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
     const onPopState = () => {
       const params = new URLSearchParams(window.location.search);
-      const parsed = parsePlaygroundSearchParams(params);
-      setAnchorState(parsed);
-      scrollPlaygroundPanelIntoView(playgroundScrollTargetId(parsed));
+      setAnchorState(parsePlaygroundSearchParams(params));
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -62,28 +47,22 @@ export function usePlaygroundAnchor() {
 
   const setHostMode = useCallback(
     (mode: HostMode) => {
-      setAnchor(
-        {
-          mode,
-          testSection: anchor.testSection,
-          designTab: anchor.designTab,
-        },
-        { scroll: mode === "issue" || mode === "verify" },
-      );
+      setAnchor({
+        mode,
+        testSection: anchor.testSection,
+        designTab: anchor.designTab,
+      });
     },
     [anchor.designTab, anchor.testSection, setAnchor],
   );
 
   const setTestSection = useCallback(
     (testSection: TestActionSection) => {
-      setAnchor(
-        {
-          mode: "test",
-          testSection,
-          designTab: anchor.designTab,
-        },
-        { scroll: true },
-      );
+      setAnchor({
+        mode: "test",
+        testSection,
+        designTab: anchor.designTab,
+      });
     },
     [anchor.designTab, setAnchor],
   );

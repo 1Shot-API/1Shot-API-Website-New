@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { hostChainMeta } from "../../constants/walletCatalog";
 import { Button } from "../ui/button";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import { ActionSectionHeading } from "../playgroundUi";
 
 export interface IOnrampPanelProps {
@@ -35,8 +36,7 @@ export function OnrampPanel({
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
-        title="Onramp"
-        description="Open Circle fiat onramp for USDC via the host onramp RPC."
+        description={testActionSectionDescription("onramp")}
       />
 
       <p className="text-muted-foreground text-xs">
