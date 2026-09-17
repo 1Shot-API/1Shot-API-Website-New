@@ -1,3 +1,4 @@
+import { FOCUS_USDC_ARC } from "../../constants/walletCatalog";
 import { Button } from "../ui/button";
 import { ActionSectionHeading } from "../playgroundUi";
 
@@ -38,7 +39,7 @@ export function FocusModePanel({
           disabled={!ready || busy}
           onClick={onFocusUsdcArc}
         >
-          Arc Testnet USDC
+          {FOCUS_USDC_ARC.label}
         </Button>
         <Button
           type="button"

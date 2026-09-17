@@ -975,7 +975,7 @@ export function WalletPlaygroundApp() {
     const proxy = proxyRef.current;
     if (!proxy) return;
     setBusy(true);
-    reportStatus("Focusing wallet on Arc Testnet USDC…");
+    reportStatus("Focusing wallet on Arc USDC…");
     void (async () => {
       try {
         await proxy.rpc("focusWallet", {
@@ -985,7 +985,7 @@ export function WalletPlaygroundApp() {
         setChainId(FOCUS_USDC_ARC.chainId);
         proxy.showWallet();
         setWalletVisible(true);
-        reportStatus("Wallet focused on Arc Testnet USDC.");
+        reportStatus("Wallet focused on USDC (Arc).");
       } catch (error) {
         reportStatus(
           error instanceof Error ? error.message : "focusWallet failed",
@@ -1181,11 +1181,17 @@ export function WalletPlaygroundApp() {
   const handleOnramp = () => {
     const proxy = proxyRef.current;
     if (!proxy) return;
+    if (!chainId.startsWith("0x")) {
+      reportStatus("Onramp requires an EVM chain — pick one in Select chain.", true);
+      return;
+    }
     setBusy(true);
     reportStatus("Opening onramp…");
     void (async () => {
       try {
-        await proxy.rpc("onramp", {});
+        await proxy.rpc("onramp", {
+          chainId: chainIdToNumber(chainId),
+        });
         proxy.showWallet();
         setWalletVisible(true);
         reportStatus("Onramp closed.");

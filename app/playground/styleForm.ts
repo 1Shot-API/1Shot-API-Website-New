@@ -1,5 +1,4 @@
 import { CATALOG_CHAIN_OPTIONS } from "./constants/walletCatalog";
-import { EnableArcMainnet } from "./features";
 
 export { CATALOG_CHAIN_OPTIONS };
 

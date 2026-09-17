@@ -96,6 +96,10 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
     links: [
       { label: "Architecture", href: "/docs/embedded-wallet/architecture" },
       {
+        label: "USDC Onramp",
+        href: "/docs/embedded-wallet/usdc-onramp",
+      },
+      {
         label: "USDC Bridging",
         href: "/docs/embedded-wallet/usdc-bridging",
       },
@@ -974,10 +978,22 @@ async function verifyRelayerWebhook(body, jwksUrl) {
         ],
       },
       {
+        heading: "USDC onramp",
+        paragraphs: [
+          "The wallet includes built-in Circle fiat on-ramp for USDC. Users can fund from Asset Details **Buy**, or your Host can open the same flow with the **`onramp`** RPC — sessions are minted by the Relayer; the Circle kit key never ships to your app.",
+          "See [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) for supported networks, Arc mainnet pricing, parameters, and playground testing.",
+        ],
+        bullets: [
+          "`await proxy.rpc(\"onramp\", {})` — open on-ramp for the session chain.",
+          "`await proxy.rpc(\"onramp\", { chainId?, amount? })` — decimal EIP-155 `chainId` and optional amount hint.",
+          "Returns `{ ok: true }` when the user closes the on-ramp view.",
+        ],
+      },
+      {
         heading: "USDC bridging",
         paragraphs: [
           "The wallet includes built-in [Circle CCTP V2](https://www.circle.com/cross-chain-transfer-protocol) bridging for native USDC. Users can bridge from Asset Details, or your Host can open the same flow with the **`bridge`** RPC — gasless source burns via the Public Relayer, destination mint via Circle Forwarding Service.",
-          "See [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the full in-wallet flow, fee breakdown, customization, and webhooks.",
+          "Fund accounts first with [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) when users need fiat → USDC. See [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the full in-wallet flow, fee breakdown, customization, and webhooks.",
         ],
         bullets: [
           "`await proxy.rpc(\"bridge\", {})` — open the bridge modal; user picks amount, destination, and speed.",
@@ -988,7 +1004,7 @@ async function verifyRelayerWebhook(body, jwksUrl) {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, bridge USDC cross-chain via CCTP, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide and [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the host `bridge` RPC.",
+          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, on-ramp USDC via **Onramp**, bridge USDC cross-chain via CCTP, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide, [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) for the host `onramp` RPC, and [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the host `bridge` RPC.",
         ],
       },
       {
@@ -2148,6 +2164,131 @@ async function purchaseResource({
       },
     ],
   },
+  "/docs/embedded-wallet/usdc-onramp": {
+    title: "Embedded Wallet: Built-in USDC Onramp",
+    description:
+      "Fiat to USDC onramp ships with the 1Shot embedded wallet. No onramp fees on Arc mainnet.",
+    category: "Embedded Wallet",
+    socialPreview: walletDocSocialPreview(
+      "Embedded Wallet: Built-in USDC Onramp",
+    ),
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "USDC on-ramping is built into the 1Shot embedded wallet. Host applications can open the same Circle-powered fiat → USDC flow that users reach from Asset Details **Buy**, scoped to the user's unlocked EVM address on a supported network.",
+          "Pass an optional decimal **`chainId`** so the widget targets the chain your product uses (session chain, checkout network, or Arc mainnet). On **Arc mainnet (5042)**, 1Shot on-ramp is offered with **no on-ramp fees** from 1Shot for that network — card, bank, or other payment-provider charges from Circle or your user's financial institution may still apply.",
+        ],
+      },
+      {
+        heading: "In-wallet experience",
+        paragraphs: [
+          "When the wallet is unlocked, Asset Details for a **USDC** tracked asset shows **Buy** alongside Send (and **Bridge** on native USDC when CCTP applies). Buy opens the Circle AppKit on-ramp fullscreen view inside the Branding Layer, prefilled with that asset's chain and the user's address.",
+        ],
+        bullets: [
+          "**Destination** — USDC is delivered to the passkey-derived address already active in the wallet; the Host never receives private keys.",
+          "**Presentation** — top-level Branding typically mounts an iframe; when Branding runs nested in a Host iframe, the wallet prefers AppKit `openWindow` so third-party `frame-ancestors` policies do not block the provider UI.",
+        ],
+      },
+      {
+        heading: "Trigger from your Host app",
+        paragraphs: [
+          "Call the custom Branding RPC **`onramp`** after `OWSProxy.create()`. The wallet must be **unlocked** (user has completed passkey unlock). The RPC shows the wallet shell, opens the on-ramp view, and hides the shell when the flow completes, is cancelled, or fails.",
+          "Omit optional params to use the session chain and let the user complete amount and payment method in Circle's UI. Provide **`chainId`** (decimal EIP-155) to align with your Host's selected network.",
+        ],
+        codeBlocks: [
+          {
+            label: "Host onramp RPC",
+            language: "typescript",
+            code: `import { OWSProxy } from "@1shotapi/ows-provider";
+
+const proxy = await OWSProxy.create(container, "https://wallet.1shotapi.com/");
+
+// Minimal — session chain; user completes purchase in Circle UI
+await proxy.rpc("onramp", {});
+
+// Host-driven chain (and optional amount hint)
+const result = await proxy.rpc("onramp", {
+  chainId: 5042, // Arc mainnet — decimal EIP-155
+  amount: "50",  // optional string hint when supported by the kit
+});
+
+// { ok: true }`,
+          },
+        ],
+        notes: [
+          "**Return value** — resolves with `{ ok: true }` when the user closes the on-ramp view after completing or abandoning the flow.",
+          "**User rejection** — cancelling before close throws `OwsUserRejectedError`.",
+        ],
+      },
+      {
+        heading: "Parameters and errors",
+        bullets: [
+          "**`chainId`** (optional `number`) — decimal EVM chain ID for Circle network scoping (e.g. `5042` for Arc mainnet, `8453` for Base). Omit to use the wallet session chain. When the chain is not in the wallet's Circle map, the widget may show Circle's full catalog.",
+          "**`amount`** (optional `string`) — human-readable amount hint (e.g. `\"50\"`) when supported by AppKit.",
+          "**Locked wallet** — `\"Wallet is locked — unlock before onramp\"` if no EVM address is available.",
+          "**`OwsUserRejectedError`** — user closed or cancelled the on-ramp before the RPC settled.",
+        ],
+      },
+      {
+        heading: "Supported networks",
+        paragraphs: [
+          "The wallet maps these decimal chain IDs to Circle on-ramp network ids. Hosts should pass the id that matches the chain the user is funding:",
+        ],
+        bullets: [
+          "**Ethereum** — `1`",
+          "**Optimism** — `10`",
+          "**Polygon** — `137`",
+          "**Base** — `8453`",
+          "**Arbitrum** — `42161`",
+          "**Avalanche** — `43114`",
+          "**Linea** — `59144`",
+          "**Unichain** — `130`",
+          "**Arc** — `5042` (mainnet)",
+        ],
+        notes: [
+          "Other 1Shot wallet catalog chains may still appear in the product UI; on-ramp availability follows Circle AppKit and Relayer session rules for the selected network.",
+        ],
+      },
+      {
+        heading: "Security and sessions",
+        paragraphs: [
+          "On-ramp sessions are minted by the [1Shot Public Relayer](https://www.1shotapi.com/docs/relayer/get-started/overview) (`POST /wallet/onramp`). The Circle kit key stays on the Relayer — never embed it in your Host app or fork the Branding Layer.",
+        ],
+        bullets: [
+          "**Single-use sessions** — the browser receives a short-lived session from the Relayer, not long-lived Circle credentials.",
+          "**Nested Host iframes** — Buy and `onramp` prefer a popup window when Branding is embedded cross-origin; override locally with `localStorage.setItem(\"circlePopup\", \"true\"|\"false\")` while testing.",
+        ],
+      },
+      {
+        heading: "Test in the playground",
+        paragraphs: [
+          "Open the [wallet playground](/playground) → **Test** → **Onramp**. Pick an EVM chain in the connection bar, connect the wallet, then **Open onramp** to call the same `proxy.rpc(\"onramp\", { chainId })` path your Host uses.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground",
+            description: "Live onramp RPC with connection-bar chain selection.",
+            href: "/playground",
+          },
+          {
+            title: "Quickstart: 1Shot Wallet",
+            description:
+              "Embed the wallet with @1shotapi/ows-provider and EIP-1193.",
+            href: "/docs/quickstarts/1shot-wallet",
+          },
+        ],
+      },
+      {
+        heading: "Related flows",
+        bullets: [
+          "**Fund then bridge** — after on-ramping USDC on a source chain, users can move funds cross-chain with [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) (CCTP `bridge` RPC or in-wallet Bridge).",
+          "**Branding** — product name, colors, and consent copy via [Embedded Wallet: Customization](/docs/embedded-wallet/customization) (`configure` RPC).",
+          "**Balances** — after Circle completes mint, refresh Asset Details or rely on normal wallet balance polling; use [Embedded Wallet: Analytics](/docs/embedded-wallet/analytics) for Host-side product telemetry on sign, send, and other wallet actions.",
+        ],
+      },
+    ],
+  },
   "/docs/embedded-wallet/usdc-bridging": {
     title: "Embedded Wallet: USDC Bridging",
     description:
@@ -2159,7 +2300,7 @@ async function purchaseResource({
         heading: "Overview",
         paragraphs: [
           "The 1Shot embedded wallet ships a built-in [Circle CCTP V2](https://www.circle.com/cross-chain-transfer-protocol) bridge for native USDC. Source burns use `TokenMessengerV2.depositForBurnWithHook` and are submitted **gaslessly** through the [1Shot Public Relayer](https://www.1shotapi.com/docs/relayer/get-started/overview) — the same USDC fee path as Send. Destination mints are handled by Circle's **Forwarding Service**, so users never sign on the destination chain and never need native gas there.",
-          "This is native CCTP integration — not Circle BridgeKit. Mainnet and testnet destinations must match the source network type (mainnet → mainnet, testnet → testnet).",
+          "This is native CCTP integration — not Circle BridgeKit. Mainnet and testnet destinations must match the source network type (mainnet → mainnet, testnet → testnet). Users who need fiat first can fund via [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) before bridging.",
         ],
       },
       {
@@ -2284,7 +2425,7 @@ const result = await proxy.rpc("bridge", {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Open the [wallet playground](/playground) and use the **Bridge** panel (or **Onramp / Bridge** when Arc mainnet onramp is enabled). Connect the wallet, pick source and destination chains, optionally pre-fill amount and speed, then click **Bridge** to exercise the same `proxy.rpc(\"bridge\", …)` path your Host app uses.",
+          "Open the [wallet playground](/playground) and use the **Bridge** and **Onramp** wallet actions in the Test tab. For CCTP, connect the wallet, pick source and destination chains, optionally pre-fill amount and speed, then click **Bridge** to exercise the same `proxy.rpc(\"bridge\", …)` path your Host app uses. For fiat USDC, use **Onramp** with your connection-bar chain and `proxy.rpc(\"onramp\", { chainId })` — see [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) for parameters and supported networks.",
         ],
         cards: [
           {

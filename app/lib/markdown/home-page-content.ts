@@ -40,7 +40,6 @@ export const HOME_JOURNEY_STEPS = [
   },
 ] as const;
 
-export const HOME_ONRAMP_BADGE = "Coming soon";
 export const HOME_ONRAMP_TITLE = "USDC on-ramping";
 export const HOME_ONRAMP_BODY =
   "A funding path that brings USDC into the embedded account without sending users to a separate wallet or exchange.";
@@ -339,8 +338,6 @@ ${HOME_HERO_SUBCOPY}
 ${HOME_JOURNEY_INTRO}
 
 ${journeySteps}
-
-**${HOME_ONRAMP_BADGE}**
 
 **${HOME_ONRAMP_TITLE}:** ${HOME_ONRAMP_BODY}
 
