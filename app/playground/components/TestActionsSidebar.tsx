@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon, FlaskConicalIcon } from "lucide-react";
 import type { SignMode } from "../constants/signDemo";
 import {
   TEST_ACTION_SECTION_ICONS,
@@ -10,6 +10,7 @@ import {
 import { hrefForTestSection } from "../lib/playgroundAnchors";
 import { cn } from "../lib/utils";
 import type { TestActionSection, UsdcMode } from "./WalletActions";
+import { PlaygroundAsideSectionHeader } from "./PlaygroundAsideSectionHeader";
 import { Separator } from "./ui/separator";
 
 const NAV_ROW_CLASS = cn(
@@ -112,11 +113,17 @@ export function TestActionsSidebar({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="border-border shrink-0 border-b px-4 py-4">
-        <p className="text-muted-foreground text-[11px] font-semibold tracking-[0.14em] uppercase">
-          Wallet Actions
-        </p>
-      </div>
+      <PlaygroundAsideSectionHeader icon={FlaskConicalIcon} title="Test">
+        Wallet stays hidden until needed. Use the actions below to exercise
+        EIP-1193. See{" "}
+        <Link
+          href="/docs/quickstarts/1shot-wallet"
+          className="text-primary underline underline-offset-2"
+        >
+          Quickstart: 1Shot Wallet
+        </Link>{" "}
+        to integrate.
+      </PlaygroundAsideSectionHeader>
       <nav
         aria-label="Wallet actions"
         className="min-h-0 flex-1 overflow-y-auto py-3"
