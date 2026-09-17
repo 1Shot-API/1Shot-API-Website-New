@@ -5,6 +5,7 @@ import { useState, type RefCallback } from "react";
 import { ICON_MAP } from "../../lib/icon-map";
 import type { IStyleFormState } from "../styleForm";
 import { cn } from "../lib/utils";
+import { PlaygroundAsideSectionHeader } from "./PlaygroundAsideSectionHeader";
 import { WalletConfigurator } from "./WalletConfigurator";
 import { Button } from "./ui/button";
 
@@ -33,25 +34,17 @@ function ConfigureSection({
 }: Omit<IDesignPanelProps, "previewMountRef">) {
   return (
     <>
-      <div className="border-border border-b px-4 py-4 lg:px-5">
-        <div className="flex items-center gap-2.5">
-          <DesignNavIcon className="text-primary size-6 shrink-0" />
-          <h2 className="font-heading text-xl font-semibold sm:text-2xl">
-            Design
-          </h2>
-        </div>
-        <p className="text-muted-foreground mt-1.5 text-sm">
-          Tune copy and theme for the Branding Layer. Changes apply
-          automatically to the preview. See{" "}
-          <Link
-            href="/docs/embedded-wallet/customization"
-            className="text-primary underline underline-offset-2"
-          >
-            Embedded Wallet: Customization
-          </Link>{" "}
-          for the full `theme`, `copy`, and `features` reference.
-        </p>
-      </div>
+      <PlaygroundAsideSectionHeader icon={DesignNavIcon} title="Design">
+        Tune copy and theme for the Branding Layer. Changes apply
+        automatically to the preview. See{" "}
+        <Link
+          href="/docs/embedded-wallet/customization"
+          className="text-primary underline underline-offset-2"
+        >
+          Embedded Wallet: Customization
+        </Link>{" "}
+        for the full `theme`, `copy`, and `features` reference.
+      </PlaygroundAsideSectionHeader>
       <div className="px-4 py-4 lg:px-5">
         <WalletConfigurator
           ready={ready}
