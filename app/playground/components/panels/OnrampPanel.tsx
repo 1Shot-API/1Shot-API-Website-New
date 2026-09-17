@@ -46,12 +46,12 @@ export function OnrampPanel({
         <code className="text-xs">proxy.rpc(&quot;onramp&quot;, {"{ chainId }"})</code>{" "}
         with the decimal EIP-155 id for that network. See{" "}
         <Link
-          href="/docs/embedded-wallet/customization"
+          href="/docs/embedded-wallet/usdc-onramp"
           className="text-primary underline underline-offset-2"
         >
-          Embedded Wallet: Customization
+          Embedded Wallet: Built-in USDC Onramp
         </Link>{" "}
-        for host RPC reference.
+        for supported networks, parameters, and integration details.
       </p>
 
       {!evmChain ? (
