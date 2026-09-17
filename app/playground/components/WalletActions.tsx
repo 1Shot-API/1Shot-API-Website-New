@@ -1,7 +1,7 @@
 "use client";
 
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import type { SignMode } from "../constants/signDemo";
 import { WalletConnectionBar } from "./WalletConnectionBar";
 import { AddAssetPanel } from "./panels/AddAssetPanel";
@@ -84,6 +84,20 @@ export type TestActionSection =
   | "onramp"
   | TestTaskTab;
 export type { SignMode } from "../constants/signDemo";
+
+function PlaygroundPanelAnchor({
+  section,
+  children,
+}: {
+  section: TestActionSection;
+  children: ReactNode;
+}) {
+  return (
+    <div id={`playground-${section}`} data-playground-panel={section}>
+      {children}
+    </div>
+  );
+}
 
 export interface IWalletActionsProps {
   activeSection: TestActionSection;
@@ -231,118 +245,133 @@ export function WalletActions({
       />
 
       {activeSection === "focus" ? (
-        <FocusModePanel
-          ready={ready}
-          busy={busy}
-          onFocusUsdcArc={onFocusUsdcArc}
-          onFocusUsdtBase={onFocusUsdtBase}
-          onFocusUsdcEthereum={onFocusUsdcEthereum}
-          onFocusUsdtEthereum={onFocusUsdtEthereum}
-          onFocusUsdgRobinhood={onFocusUsdgRobinhood}
-          onFocusMusdEthereum={onFocusMusdEthereum}
-          onUnfocusWallet={onUnfocusWallet}
-        />
+        <PlaygroundPanelAnchor section="focus">
+          <FocusModePanel
+            ready={ready}
+            busy={busy}
+            onFocusUsdcArc={onFocusUsdcArc}
+            onFocusUsdtBase={onFocusUsdtBase}
+            onFocusUsdcEthereum={onFocusUsdcEthereum}
+            onFocusUsdtEthereum={onFocusUsdtEthereum}
+            onFocusUsdgRobinhood={onFocusUsdgRobinhood}
+            onFocusMusdEthereum={onFocusMusdEthereum}
+            onUnfocusWallet={onUnfocusWallet}
+          />
+        </PlaygroundPanelAnchor>
       ) : null}
 
       {activeSection === "addAsset" ? (
-        <AddAssetPanel
-          ready={ready}
-          busy={busy}
-          chainId={chainId}
-          onChainChange={onChainChange}
-          onAddAsset={onAddAsset}
-        />
+        <PlaygroundPanelAnchor section="addAsset">
+          <AddAssetPanel
+            ready={ready}
+            busy={busy}
+            chainId={chainId}
+            onChainChange={onChainChange}
+            onAddAsset={onAddAsset}
+          />
+        </PlaygroundPanelAnchor>
       ) : null}
 
       {activeSection === "onrampBridge" ? (
-        <OnrampBridgePanel
-          ready={ready}
-          busy={busy}
-          account={account}
-          sessionChainId={chainId}
-          bridgeSourceChainId={bridgeSourceChainId}
-          bridgeDestinationChainId={bridgeDestinationChainId}
-          bridgeAmount={bridgeAmount}
-          bridgeSpeed={bridgeSpeed}
-          onBridgeSourceChange={onBridgeSourceChange}
-          onBridgeDestinationChange={onBridgeDestinationChange}
-          onBridgeAmountChange={onBridgeAmountChange}
-          onBridgeSpeedChange={onBridgeSpeedChange}
-          onConnect={onConnect}
-          onBridge={onBridge}
-        />
+        <PlaygroundPanelAnchor section="onrampBridge">
+          <OnrampBridgePanel
+            ready={ready}
+            busy={busy}
+            account={account}
+            sessionChainId={chainId}
+            bridgeSourceChainId={bridgeSourceChainId}
+            bridgeDestinationChainId={bridgeDestinationChainId}
+            bridgeAmount={bridgeAmount}
+            bridgeSpeed={bridgeSpeed}
+            onBridgeSourceChange={onBridgeSourceChange}
+            onBridgeDestinationChange={onBridgeDestinationChange}
+            onBridgeAmountChange={onBridgeAmountChange}
+            onBridgeSpeedChange={onBridgeSpeedChange}
+            onConnect={onConnect}
+            onBridge={onBridge}
+          />
+        </PlaygroundPanelAnchor>
       ) : null}
 
       {activeSection === "onramp" ? (
-        <OnrampPanel
-          ready={ready}
-          busy={busy}
-          account={account}
-          sessionChainId={chainId}
-          onConnect={onConnect}
-          onOnramp={onOnramp}
-        />
+        <PlaygroundPanelAnchor section="onramp">
+          <OnrampPanel
+            ready={ready}
+            busy={busy}
+            account={account}
+            sessionChainId={chainId}
+            onConnect={onConnect}
+            onOnramp={onOnramp}
+          />
+        </PlaygroundPanelAnchor>
       ) : null}
 
       {activeSection === "signing" ? (
-        <SigningPanel
-          ready={ready}
-          busy={busy}
-          message={message}
-          signMode={signMode}
-          typedDataJson={typedDataJson}
-          status={status}
-          statusIsError={statusIsError}
-          signature={signature}
-          onMessageChange={onMessageChange}
-          onSignModeChange={onSignModeChange}
-          onTypedDataJsonChange={onTypedDataJsonChange}
-          onSign={onSign}
-        />
+        <PlaygroundPanelAnchor section="signing">
+          <SigningPanel
+            ready={ready}
+            busy={busy}
+            message={message}
+            signMode={signMode}
+            typedDataJson={typedDataJson}
+            status={status}
+            statusIsError={statusIsError}
+            signature={signature}
+            onMessageChange={onMessageChange}
+            onSignModeChange={onSignModeChange}
+            onTypedDataJsonChange={onTypedDataJsonChange}
+            onSign={onSign}
+          />
+        </PlaygroundPanelAnchor>
       ) : null}
 
       {activeSection === "transfers" ? (
-        <TransfersPanel
-          ready={ready}
-          busy={busy}
-          chainId={chainId}
-          usdcMode={usdcMode}
-          usdcDestination={usdcDestination}
-          usdcAmount={usdcAmount}
-          status={status}
-          statusIsError={statusIsError}
-          usdcOutput={usdcOutput}
-          txHash={txHash}
-          txExplorerUrl={txExplorerUrl}
-          onUsdcModeChange={onUsdcModeChange}
-          onUsdcDestinationChange={onUsdcDestinationChange}
-          onUsdcAmountChange={onUsdcAmountChange}
-          onUsdcAction={onUsdcAction}
-        />
+        <PlaygroundPanelAnchor section="transfers">
+          <TransfersPanel
+            ready={ready}
+            busy={busy}
+            chainId={chainId}
+            usdcMode={usdcMode}
+            usdcDestination={usdcDestination}
+            usdcAmount={usdcAmount}
+            status={status}
+            statusIsError={statusIsError}
+            usdcOutput={usdcOutput}
+            txHash={txHash}
+            txExplorerUrl={txExplorerUrl}
+            onUsdcModeChange={onUsdcModeChange}
+            onUsdcDestinationChange={onUsdcDestinationChange}
+            onUsdcAmountChange={onUsdcAmountChange}
+            onUsdcAction={onUsdcAction}
+          />
+        </PlaygroundPanelAnchor>
       ) : null}
 
       {activeSection === "delegations" ? (
-        <DelegationsPanel
-          ready={ready}
-          busy={busy}
-          account={account}
-          chainId={chainId}
-          status={status}
-          statusIsError={statusIsError}
-          sessionGrants={sessionGrants}
-          delegationsOutput={delegationsOutput}
-          delegationDelegateAddress={delegationDelegateAddress}
-          delegationDelegateLoading={delegationDelegateLoading}
-          delegationDelegateError={delegationDelegateError}
-          getEthereumProvider={getEthereumProvider}
-          onDelegationDelegateChange={onDelegationDelegateChange}
-          onRequestDelegation={onRequestDelegation}
-          onCancelDelegation={onCancelDelegation}
-          onGetGrantedPermissions={onGetGrantedPermissions}
-        />
+        <PlaygroundPanelAnchor section="delegations">
+          <DelegationsPanel
+            ready={ready}
+            busy={busy}
+            account={account}
+            chainId={chainId}
+            status={status}
+            statusIsError={statusIsError}
+            sessionGrants={sessionGrants}
+            delegationsOutput={delegationsOutput}
+            delegationDelegateAddress={delegationDelegateAddress}
+            delegationDelegateLoading={delegationDelegateLoading}
+            delegationDelegateError={delegationDelegateError}
+            getEthereumProvider={getEthereumProvider}
+            onDelegationDelegateChange={onDelegationDelegateChange}
+            onRequestDelegation={onRequestDelegation}
+            onCancelDelegation={onCancelDelegation}
+            onGetGrantedPermissions={onGetGrantedPermissions}
+          />
+        </PlaygroundPanelAnchor>
       ) : null}
 
       {activeSection === "swaps" ? (
+        <PlaygroundPanelAnchor section="swaps">
         <div className="flex flex-col gap-4 [overflow-anchor:none]">
           <ActionSectionHeading
             title="Swaps"
@@ -361,9 +390,11 @@ export function WalletActions({
             />
           </Suspense>
         </div>
+        </PlaygroundPanelAnchor>
       ) : null}
 
       {activeSection === "x402" ? (
+        <PlaygroundPanelAnchor section="x402">
         <div className="flex flex-col gap-4 [overflow-anchor:none]">
           <ActionSectionHeading
             title="x402"
@@ -382,6 +413,7 @@ export function WalletActions({
             />
           </Suspense>
         </div>
+        </PlaygroundPanelAnchor>
       ) : null}
     </section>
   );

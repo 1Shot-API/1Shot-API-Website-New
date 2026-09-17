@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
   BarChart3Icon,
@@ -21,6 +22,7 @@ import {
   SidebarRail,
   useSidebar,
 } from "./ui/sidebar";
+import { hrefForHostMode } from "../lib/playgroundAnchors";
 import { cn } from "../lib/utils";
 
 const TELEGRAM_CHANNEL_URL = "https://t.me/oneshotapi";
@@ -143,13 +145,21 @@ function NavGroup({
           {items.map((item) => (
             <SidebarMenuItem key={item.mode}>
               <SidebarMenuButton
+                asChild
                 isActive={mode === item.mode}
                 tooltip={item.description}
-                onClick={() => handleSelect(item.mode)}
                 className={NAV_BUTTON_CLASS}
               >
-                <item.icon />
-                <span>{item.label}</span>
+                <Link
+                  href={hrefForHostMode(item.mode)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleSelect(item.mode);
+                  }}
+                >
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

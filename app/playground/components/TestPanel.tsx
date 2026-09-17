@@ -77,14 +77,21 @@ function TestPanelFooter({ className }: { className?: string }) {
   );
 }
 
+export interface ITestPanelProps extends Omit<IWalletActionsProps, "activeSection"> {
+  activeSection: TestActionSection;
+  onSectionChange: (section: TestActionSection) => void;
+}
+
 /** Test mode: EIP-1193 actions with the branding wallet hidden. */
-export function TestPanel(props: Omit<IWalletActionsProps, "activeSection">) {
-  const [activeSection, setActiveSection] =
-    useState<TestActionSection>("signing");
+export function TestPanel({
+  activeSection,
+  onSectionChange,
+  ...props
+}: ITestPanelProps) {
   const [mobilePane, setMobilePane] = useState<MobilePane>("panel");
 
   const handleSectionChange = (section: TestActionSection) => {
-    setActiveSection(section);
+    onSectionChange(section);
     setMobilePane("panel");
   };
 

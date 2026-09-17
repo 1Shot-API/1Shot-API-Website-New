@@ -28,7 +28,7 @@ import {
 } from "viem";
 import { AppHeader } from "./components/AppHeader";
 import { AnalyticsPanel } from "./components/AnalyticsPanel";
-import { AppSidebar, type HostMode } from "./components/AppSidebar";
+import { AppSidebar } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
 import { trackWalletAnalyticsEvent } from "../lib/wallet-analytics";
 import { fetchRelayerTargetAddress } from "./lib/relayerCapabilities";
@@ -73,6 +73,7 @@ import {
   validateMockPresentation,
   type MockVerifierResult,
 } from "./oid4/validate";
+import { usePlaygroundAnchor } from "./hooks/usePlaygroundAnchor";
 import { WALLET_IFRAME_URL } from "./wallet";
 import { ACME_PRESET, type IStyleFormState } from "./styleForm";
 
@@ -155,7 +156,14 @@ export function WalletPlaygroundApp() {
   const grantSeqRef = useRef(0);
   const [previewMount, setPreviewMount] = useState<HTMLDivElement | null>(null);
 
-  const [mode, setMode] = useState<HostMode>("test");
+  const {
+    mode,
+    testSection,
+    designTab: styleConfiguratorTab,
+    setHostMode: setMode,
+    setTestSection,
+    setDesignTab: setStyleConfiguratorTab,
+  } = usePlaygroundAnchor();
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [chainId, setChainId] = useState<string>(DEFAULT_HOST_CHAIN_ID);
@@ -202,7 +210,6 @@ export function WalletPlaygroundApp() {
   const [oid4Origin, setOid4Origin] = useState("");
   const [loopbackOid4, setLoopbackOid4] = useState(false);
   const [styleForm, setStyleForm] = useState<IStyleFormState>(ACME_PRESET);
-  const [styleConfiguratorTab, setStyleConfiguratorTab] = useState("basic");
   const [analyticsEvents, setAnalyticsEvents] = useState<IOWSAnalyticsEvent[]>(
     [],
   );
@@ -1399,7 +1406,11 @@ export function WalletPlaygroundApp() {
         <SidebarInset className="bg-muted flex min-h-svh flex-col">
           <AppHeader />
           {mode === "test" ? (
-            <TestPanel {...walletActionProps} />
+            <TestPanel
+              {...walletActionProps}
+              activeSection={testSection}
+              onSectionChange={setTestSection}
+            />
           ) : mode === "design" ? (
             <DesignPanel
               ready={ready}

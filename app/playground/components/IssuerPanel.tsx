@@ -162,7 +162,11 @@ function IssuerPanelBody({
 
 export function IssuerPanel(props: IIssuerPanelProps) {
   return (
-    <div className="flex w-full flex-1 flex-col md:mx-auto md:max-w-2xl md:p-6">
+    <div
+      id="playground-issue"
+      data-playground-panel="issue"
+      className="flex w-full flex-1 flex-col md:mx-auto md:max-w-2xl md:p-6"
+    >
       <div className="bg-background flex min-h-0 flex-1 flex-col md:hidden">
         <IssuerPanelHeader className="border-border border-b px-4 py-4" />
         <div className="min-h-0 flex-1 px-4 py-4">
