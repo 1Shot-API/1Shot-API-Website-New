@@ -12,6 +12,7 @@ import { OnrampBridgePanel } from "./panels/OnrampBridgePanel";
 import { OnrampPanel } from "./panels/OnrampPanel";
 import { SigningPanel } from "./panels/SigningPanel";
 import { TransfersPanel } from "./panels/TransfersPanel";
+import { testActionSectionDescription } from "../constants/testActionSections";
 import { ActionSectionHeading } from "./playgroundUi";
 
 const SwapsPanel = lazy(async () => {
@@ -374,8 +375,7 @@ export function WalletActions({
         <PlaygroundPanelAnchor section="swaps">
         <div className="flex flex-col gap-4 [overflow-anchor:none]">
           <ActionSectionHeading
-            title="Swaps"
-            description="Cross-chain swaps powered by LI.FI using the embedded wallet provider."
+            description={testActionSectionDescription("swaps")}
           />
           <Suspense
             fallback={
@@ -397,8 +397,7 @@ export function WalletActions({
         <PlaygroundPanelAnchor section="x402">
         <div className="flex flex-col gap-4 [overflow-anchor:none]">
           <ActionSectionHeading
-            title="x402"
-            description="Fetch paid resources and sign x402 payments with the connected wallet."
+            description={testActionSectionDescription("x402")}
           />
           <Suspense
             fallback={

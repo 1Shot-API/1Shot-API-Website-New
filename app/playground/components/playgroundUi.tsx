@@ -69,12 +69,17 @@ export function ActionSectionHeading({
   title,
   description,
 }: {
-  title: string;
+  title?: string;
   description?: string;
 }) {
+  if (!title && !description) {
+    return null;
+  }
   return (
     <div className="flex flex-col gap-1">
-      <h3 className="font-heading text-base font-semibold">{title}</h3>
+      {title ? (
+        <h3 className="font-heading text-base font-semibold">{title}</h3>
+      ) : null}
       {description ? (
         <p className="text-muted-foreground text-sm">{description}</p>
       ) : null}

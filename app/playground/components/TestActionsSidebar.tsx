@@ -1,23 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ArrowLeftRightIcon,
-  BanknoteIcon,
-  ChevronRightIcon,
-  CoinsIcon,
-  LandmarkIcon,
-  PenLineIcon,
-  PlusCircleIcon,
-  RepeatIcon,
-  ScanEyeIcon,
-  ShieldIcon,
-} from "lucide-react";
+import { ChevronRightIcon } from "lucide-react";
 import type { SignMode } from "../constants/signDemo";
-import { Separator } from "./ui/separator";
+import {
+  TEST_ACTION_SECTION_ICONS,
+  testActionSectionLabel,
+} from "../constants/testActionSections";
 import { hrefForTestSection } from "../lib/playgroundAnchors";
 import { cn } from "../lib/utils";
 import type { TestActionSection, UsdcMode } from "./WalletActions";
+import { Separator } from "./ui/separator";
 
 const NAV_ROW_CLASS = cn(
   "flex w-full items-center gap-3 rounded-md border-l-4 border-transparent px-3 py-2.5 text-left text-sm transition-colors",
@@ -42,10 +35,15 @@ function usdcModeLabel(mode: UsdcMode, tokenSymbol: string): string {
 
 type SidebarItem = {
   section: TestActionSection;
-  label: string;
-  icon: typeof PenLineIcon;
   subtitle: string;
 };
+
+function sidebarItem(
+  section: TestActionSection,
+  subtitle: string,
+): SidebarItem {
+  return { section, subtitle };
+}
 
 export interface ITestActionsSidebarProps {
   activeSection: TestActionSection;
@@ -65,71 +63,29 @@ export function TestActionsSidebar({
   sessionGrantCount,
 }: ITestActionsSidebarProps) {
   const hostControls: SidebarItem[] = [
-    {
-      section: "focus",
-      label: "Focus mode",
-      icon: ScanEyeIcon,
-      subtitle: "General",
-    },
-    {
-      section: "addAsset",
-      label: "Add Asset",
-      icon: PlusCircleIcon,
-      subtitle: "Presets",
-    },
-    {
-      section: "onrampBridge",
-      label: "Bridge",
-      icon: LandmarkIcon,
-      subtitle: "CCTP",
-    },
-    {
-      section: "onramp",
-      label: "Onramp",
-      icon: BanknoteIcon,
-      subtitle: "USDC",
-    },
+    sidebarItem("focus", "General"),
+    sidebarItem("addAsset", "Presets"),
+    sidebarItem("onrampBridge", "CCTP"),
+    sidebarItem("onramp", "USDC"),
   ];
 
   const actionItems: SidebarItem[] = [
-    {
-      section: "signing",
-      label: "Signing",
-      icon: PenLineIcon,
-      subtitle: signModeLabel(signMode),
-    },
-    {
-      section: "transfers",
-      label: "Transfers",
-      icon: ArrowLeftRightIcon,
-      subtitle: usdcModeLabel(usdcMode, tokenSymbol),
-    },
-    {
-      section: "delegations",
-      label: "Delegations",
-      icon: ShieldIcon,
-      subtitle:
-        sessionGrantCount > 0
-          ? `${sessionGrantCount} grant${sessionGrantCount === 1 ? "" : "s"}`
-          : "EIP-7715",
-    },
-    {
-      section: "swaps",
-      label: "Swaps",
-      icon: RepeatIcon,
-      subtitle: "LiFi",
-    },
-    {
-      section: "x402",
-      label: "x402",
-      icon: CoinsIcon,
-      subtitle: "Demo",
-    },
+    sidebarItem("signing", signModeLabel(signMode)),
+    sidebarItem("transfers", usdcModeLabel(usdcMode, tokenSymbol)),
+    sidebarItem(
+      "delegations",
+      sessionGrantCount > 0
+        ? `${sessionGrantCount} grant${sessionGrantCount === 1 ? "" : "s"}`
+        : "EIP-7715",
+    ),
+    sidebarItem("swaps", "LiFi"),
+    sidebarItem("x402", "Demo"),
   ];
 
   function renderRow(item: SidebarItem) {
-    const Icon = item.icon;
+    const Icon = TEST_ACTION_SECTION_ICONS[item.section];
     const isActive = activeSection === item.section;
+    const label = testActionSectionLabel(item.section);
 
     return (
       <li key={item.section}>
@@ -144,7 +100,7 @@ export function TestActionsSidebar({
           }}
         >
           <Icon className="size-[18px] shrink-0 text-slate-500" />
-          <span className="min-w-0 flex-1 font-medium">{item.label}</span>
+          <span className="min-w-0 flex-1 font-medium">{label}</span>
           <span className="text-muted-foreground flex shrink-0 items-center gap-1 text-xs">
             {item.subtitle}
             <ChevronRightIcon className="size-3.5 opacity-60" />
