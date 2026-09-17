@@ -323,7 +323,7 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 </div>
                 <div>
                   <p className="mb-3 text-sm font-semibold text-slate-800">
-                    1Shot: Host → Branding → Signing
+                    {"1Shot Wallet Architecture: Host -> Branding -> Signing"}
                   </p>
                   <PermissionlessWalletDiagram />
                 </div>
@@ -351,6 +351,7 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Fiat-to-USDC funding stays inside the product
               </h2>
+              <ArcOnrampFundingFlowDiagram />
               <p>
                 Funding a wallet is the first (and arguably most difficult) step
                 in successful user onboarding. Arc Onramp Kit gives 1Shot Wallet
@@ -360,7 +361,6 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 user already understands the product and the reason for adding
                 funds.
               </p>
-              <ArcOnrampFundingFlowDiagram />
               <p>
                 Onramp Kit handles the fiat purchase and required identity
                 verification. 1Shot connects the resulting USDC to the wallet

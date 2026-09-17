@@ -79,6 +79,7 @@ export function PermissionlessWalletDiagram() {
             <ul className="mb-3 space-y-1.5">
               <Capability>UI/UX presentation</Capability>
               <Capability>EIP-1193 signing interface</Capability>
+              <Capability>Built-in Circle Onramp</Capability>
             </ul>
 
             <div className="pl-3 sm:pl-8">
@@ -103,7 +104,8 @@ export function PermissionlessWalletDiagram() {
                   />
                   <span className="text-[11px] font-semibold leading-snug text-[#1d7f8d] sm:text-[12px]">
                     Keys are derived from the Webauthn PRF extension here and
-                    never leave the user&apos;s device
+                    never leave the user&apos;s device; i.e. no third-party
+                    signing infrastructure.
                   </span>
                 </div>
               </BrowserFrame>

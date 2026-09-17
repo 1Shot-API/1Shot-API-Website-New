@@ -124,13 +124,18 @@ export function TraditionalEmbeddedWalletDiagram() {
           />
           <text
             x="454"
-            y="297"
+            y="293"
             fill="#b45309"
-            fontSize="10"
+            fontSize="9"
             fontWeight="700"
-            letterSpacing="1.4"
+            letterSpacing="0.8"
           >
-            THIRD-PARTY CUSTODY
+            <tspan x="454" dy="0">
+              Third-party signing
+            </tspan>
+            <tspan x="454" dy="11">
+              infrastructure
+            </tspan>
           </text>
 
           {/* User */}
