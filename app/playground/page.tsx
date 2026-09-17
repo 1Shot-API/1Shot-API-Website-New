@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Nav } from "../components/Nav";
 import {
   SOCIAL_LINK_PREVIEW,
@@ -46,7 +47,9 @@ export default function PlaygroundPage() {
       <Nav />
       <main className="site-main">
         <div className="min-h-[calc(100dvh-var(--site-header-height))]">
-          <WalletPlaygroundApp />
+          <Suspense fallback={null}>
+            <WalletPlaygroundApp />
+          </Suspense>
         </div>
       </main>
     </>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ArrowLeftRightIcon,
   BanknoteIcon,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import type { SignMode } from "../constants/signDemo";
 import { Separator } from "./ui/separator";
+import { hrefForTestSection } from "../lib/playgroundAnchors";
 import { cn } from "../lib/utils";
 import type { TestActionSection, UsdcMode } from "./WalletActions";
 
@@ -131,12 +133,15 @@ export function TestActionsSidebar({
 
     return (
       <li key={item.section}>
-        <button
-          type="button"
+        <Link
+          href={hrefForTestSection(item.section)}
           data-active={isActive ? "" : undefined}
           className={NAV_ROW_CLASS}
           aria-current={isActive ? "page" : undefined}
-          onClick={() => onSectionChange(item.section)}
+          onClick={(event) => {
+            event.preventDefault();
+            onSectionChange(item.section);
+          }}
         >
           <Icon className="size-[18px] shrink-0 text-slate-500" />
           <span className="min-w-0 flex-1 font-medium">{item.label}</span>
@@ -144,7 +149,7 @@ export function TestActionsSidebar({
             {item.subtitle}
             <ChevronRightIcon className="size-3.5 opacity-60" />
           </span>
-        </button>
+        </Link>
       </li>
     );
   }
