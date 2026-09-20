@@ -1,20 +1,17 @@
 "use client";
 
-import {
-  ArrowLeftRightIcon,
-  ChevronRightIcon,
-  CoinsIcon,
-  LandmarkIcon,
-  PenLineIcon,
-  PlusCircleIcon,
-  RepeatIcon,
-  ScanEyeIcon,
-  ShieldIcon,
-} from "lucide-react";
+import Link from "next/link";
+import { ChevronRightIcon, FlaskConicalIcon } from "lucide-react";
 import type { SignMode } from "../constants/signDemo";
-import { Separator } from "./ui/separator";
+import {
+  TEST_ACTION_SECTION_ICONS,
+  testActionSectionLabel,
+} from "../constants/testActionSections";
+import { hrefForTestSection } from "../lib/playgroundAnchors";
 import { cn } from "../lib/utils";
-import type { TestActionSection, UsdcMode } from "./WalletActions";
+import type { TestActionSection } from "./WalletActions";
+import { PlaygroundAsideSectionHeader } from "./PlaygroundAsideSectionHeader";
+import { Separator } from "./ui/separator";
 
 const NAV_ROW_CLASS = cn(
   "flex w-full items-center gap-3 rounded-md border-l-4 border-transparent px-3 py-2.5 text-left text-sm transition-colors",
@@ -33,23 +30,23 @@ function signModeLabel(mode: SignMode): string {
   }
 }
 
-function usdcModeLabel(mode: UsdcMode, tokenSymbol: string): string {
-  return mode === "send" ? `Send ${tokenSymbol}` : "Balance";
-}
-
 type SidebarItem = {
   section: TestActionSection;
-  label: string;
-  icon: typeof PenLineIcon;
   subtitle: string;
 };
+
+function sidebarItem(
+  section: TestActionSection,
+  subtitle: string,
+): SidebarItem {
+  return { section, subtitle };
+}
 
 export interface ITestActionsSidebarProps {
   activeSection: TestActionSection;
   onSectionChange: (section: TestActionSection) => void;
   signMode: SignMode;
-  usdcMode: UsdcMode;
-  tokenSymbol: string;
+  transferTokenSymbol: string;
   sessionGrantCount: number;
 }
 
@@ -57,98 +54,73 @@ export function TestActionsSidebar({
   activeSection,
   onSectionChange,
   signMode,
-  usdcMode,
-  tokenSymbol,
+  transferTokenSymbol,
   sessionGrantCount,
 }: ITestActionsSidebarProps) {
   const hostControls: SidebarItem[] = [
-    {
-      section: "focus",
-      label: "Focus mode",
-      icon: ScanEyeIcon,
-      subtitle: "General",
-    },
-    {
-      section: "addAsset",
-      label: "Add Asset",
-      icon: PlusCircleIcon,
-      subtitle: "Presets",
-    },
-    {
-      section: "onrampBridge",
-      label: "Bridge",
-      icon: LandmarkIcon,
-      subtitle: "CCTP",
-    },
+    sidebarItem("focus", "General"),
+    sidebarItem("addAsset", "Presets"),
+    sidebarItem("onrampBridge", "CCTP"),
+    sidebarItem("onramp", "USDC"),
   ];
 
   const actionItems: SidebarItem[] = [
-    {
-      section: "signing",
-      label: "Signing",
-      icon: PenLineIcon,
-      subtitle: signModeLabel(signMode),
-    },
-    {
-      section: "transfers",
-      label: "Transfers",
-      icon: ArrowLeftRightIcon,
-      subtitle: usdcModeLabel(usdcMode, tokenSymbol),
-    },
-    {
-      section: "delegations",
-      label: "Delegations",
-      icon: ShieldIcon,
-      subtitle:
-        sessionGrantCount > 0
-          ? `${sessionGrantCount} grant${sessionGrantCount === 1 ? "" : "s"}`
-          : "EIP-7715",
-    },
-    {
-      section: "swaps",
-      label: "Swaps",
-      icon: RepeatIcon,
-      subtitle: "LiFi",
-    },
-    {
-      section: "x402",
-      label: "x402",
-      icon: CoinsIcon,
-      subtitle: "Demo",
-    },
+    sidebarItem("signing", signModeLabel(signMode)),
+    sidebarItem(
+      "transfers",
+      transferTokenSymbol ? `Send ${transferTokenSymbol}` : "Send stablecoin",
+    ),
+    sidebarItem(
+      "delegations",
+      sessionGrantCount > 0
+        ? `${sessionGrantCount} grant${sessionGrantCount === 1 ? "" : "s"}`
+        : "EIP-7715",
+    ),
+    sidebarItem("swaps", "LiFi"),
+    sidebarItem("x402", "Demo"),
   ];
 
   function renderRow(item: SidebarItem) {
-    const Icon = item.icon;
+    const Icon = TEST_ACTION_SECTION_ICONS[item.section];
     const isActive = activeSection === item.section;
+    const label = testActionSectionLabel(item.section);
 
     return (
       <li key={item.section}>
-        <button
-          type="button"
+        <Link
+          href={hrefForTestSection(item.section)}
           data-active={isActive ? "" : undefined}
           className={NAV_ROW_CLASS}
           aria-current={isActive ? "page" : undefined}
-          onClick={() => onSectionChange(item.section)}
+          onClick={(event) => {
+            event.preventDefault();
+            onSectionChange(item.section);
+          }}
         >
           <Icon className="size-[18px] shrink-0 text-slate-500" />
-          <span className="min-w-0 flex-1 font-medium">{item.label}</span>
+          <span className="min-w-0 flex-1 font-medium">{label}</span>
           <span className="text-muted-foreground flex shrink-0 items-center gap-1 text-xs">
             {item.subtitle}
             <ChevronRightIcon className="size-3.5 opacity-60" />
           </span>
-        </button>
+        </Link>
       </li>
     );
   }
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="border-border shrink-0 border-b px-4 py-4">
-        <p className="text-muted-foreground text-[11px] font-semibold tracking-[0.14em] uppercase">
-          Wallet Actions
-        </p>
-      </div>
+      <PlaygroundAsideSectionHeader icon={FlaskConicalIcon} title="Test">
+        Wallet stays hidden until needed. Use the actions below to exercise
+        EIP-1193. See{" "}
+        <Link
+          href="/docs/quickstarts/1shot-wallet"
+          className="text-primary underline underline-offset-2"
+        >
+          Quickstart: 1Shot Wallet
+        </Link>{" "}
+        to integrate.
+      </PlaygroundAsideSectionHeader>
       <nav
         aria-label="Wallet actions"
         className="min-h-0 flex-1 overflow-y-auto py-3"

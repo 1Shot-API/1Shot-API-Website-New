@@ -2,6 +2,7 @@ import { Button } from "../ui/button";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 import { Textarea } from "../ui/textarea";
 import type { SignMode } from "../../constants/signDemo";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import {
   ActionSectionHeading,
   ResponsePanel,
@@ -40,8 +41,7 @@ export function SigningPanel({
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
-        title="Signing"
-        description="Exercise personal_sign, EIP-712 typed data, and SIWE message signing."
+        description={testActionSectionDescription("signing")}
       />
 
       <div className="flex w-full flex-col gap-1.5">

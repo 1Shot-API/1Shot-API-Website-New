@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { IOWSAnalyticsEvent } from "@1shotapi/ows-types";
+import { BarChart3Icon } from "lucide-react";
 import { Button } from "./ui/button";
 import {
   Card,
@@ -63,7 +64,10 @@ export function AnalyticsPanel({ events, onClear }: IAnalyticsPanelProps) {
     <Card className="shadow-lg shadow-slate-200/50">
       <CardHeader className="gap-3 border-b sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1.5">
-          <CardTitle className="font-heading text-xl">Wallet Analytics</CardTitle>
+          <div className="flex items-center gap-2.5">
+            <BarChart3Icon className="text-primary size-6 shrink-0" />
+            <CardTitle className="font-heading text-xl">Wallet Analytics</CardTitle>
+          </div>
           <CardDescription>
             Product telemetry from the embedded wallet to your host app when
             users create accounts, sign messages or typed data, send

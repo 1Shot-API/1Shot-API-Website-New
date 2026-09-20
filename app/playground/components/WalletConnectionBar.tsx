@@ -1,6 +1,10 @@
 import { WalletIcon } from "lucide-react";
+import { cn } from "../lib/utils";
 import { Button } from "./ui/button";
-import { PlaygroundChainSelect } from "./PlaygroundChainSelect";
+import {
+  PlaygroundChainSelect,
+  playgroundConnectionBarChainSelectTriggerClassName,
+} from "./PlaygroundChainSelect";
 
 function truncateAddress(value: string) {
   if (value.length <= 13) return value;
@@ -38,27 +42,34 @@ export function WalletConnectionBar({
 
   return (
     <div className="border-border bg-muted/50 flex flex-col gap-3 rounded-lg border border-dashed p-3">
-      <div className="flex min-w-0 items-center gap-3">
-        <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
-          <WalletIcon className="size-[1.15rem]" />
-        </span>
-        <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-muted-foreground text-xs font-medium whitespace-nowrap">
-            Wallet Address
-          </p>
-          <p className="text-foreground truncate font-mono text-sm">
-            {connectionLabel}
-          </p>
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
+            <WalletIcon className="size-[1.15rem]" />
+          </span>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="text-muted-foreground text-xs font-medium whitespace-nowrap">
+              Wallet Address
+            </p>
+            <p className="text-foreground truncate font-mono text-sm">
+              {connectionLabel}
+            </p>
+          </div>
         </div>
-        <PlaygroundChainSelect
-          id="chain-select"
-          ariaLabel="Select chain"
-          value={chainId}
-          disabled={!ready || busy}
-          groupedCatalog
-          triggerClassName="w-fit"
-          onValueChange={onChainChange}
-        />
+        <div className="w-full sm:w-auto sm:shrink-0">
+          <PlaygroundChainSelect
+            id="chain-select"
+            ariaLabel="Select chain"
+            value={chainId}
+            disabled={!ready || busy}
+            groupedCatalog
+            triggerClassName={cn(
+              playgroundConnectionBarChainSelectTriggerClassName,
+              "w-full min-w-0 max-w-none sm:w-44 sm:max-w-44 sm:min-w-44",
+            )}
+            onValueChange={onChainChange}
+          />
+        </div>
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Button

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
@@ -198,64 +199,26 @@ function HeroSection() {
   );
 }
 
-type TerminalLine = {
-  text: string;
-  tone?: "comment" | "keyword" | "string" | "dim";
-};
+const USE_CASE_MOCKUP_HEIGHT = "h-[304px]";
 
-function terminalToneClass(tone?: TerminalLine["tone"]) {
-  switch (tone) {
-    case "comment":
-      return "text-slate-500";
-    case "keyword":
-      return "text-cyan-100";
-    case "string":
-      return "text-emerald-300/90";
-    case "dim":
-      return "text-slate-300";
-    default:
-      return "text-slate-200";
-  }
-}
-
-function MiniTerminalMockup({
-  filename,
-  lines,
+function UseCaseMockupFrame({
+  variant,
+  children,
 }: {
-  filename: string;
-  lines: TerminalLine[];
+  variant: "light" | "dark";
+  children: ReactNode;
 }) {
+  const shell =
+    variant === "light"
+      ? "bg-white shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5"
+      : "bg-[#0b1526] shadow-[0_12px_40px_-16px_rgba(15,23,42,0.35)] ring-1 ring-white/10";
+
   return (
-    <div className="relative mx-auto w-full max-w-[280px]">
-      <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-lg shadow-cyan-950/15">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-cyan-400/10"
-        />
-        <div className="relative border-b border-white/10 bg-white/[0.03] px-3 py-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-red-400/80" />
-              <span className="h-2 w-2 rounded-full bg-amber-300/80" />
-              <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-            </div>
-            <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500 truncate">
-              {filename}
-            </div>
-          </div>
-        </div>
-        <pre className="relative overflow-x-auto px-3 py-2.5 font-mono text-[10px] leading-[1.45]">
-          <code>
-            {lines.map((line, i) => (
-              <div
-                key={i}
-                className={`whitespace-pre ${terminalToneClass(line.tone)}`}
-              >
-                {line.text || "\u00A0"}
-              </div>
-            ))}
-          </code>
-        </pre>
+    <div className="relative mx-auto w-full max-w-[280px]" aria-hidden>
+      <div
+        className={`flex ${USE_CASE_MOCKUP_HEIGHT} flex-col overflow-hidden rounded-2xl px-4 pt-4 pb-5 ${shell}`}
+      >
+        {children}
       </div>
     </div>
   );
@@ -269,115 +232,208 @@ function UseCaseVisual({
   switch (id) {
     case "global-payments":
       return (
-        <div className="relative mx-auto w-full max-w-[280px]">
-          <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-medium text-slate-500">
-                Checkout
-              </span>
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
-                3% off
-              </span>
-            </div>
-            <div className="flex items-end justify-between gap-3 mb-4">
+        <UseCaseMockupFrame variant="light">
+            <h4 className="font-headline text-lg font-semibold text-slate-900">
+              Confirm transfer
+            </h4>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+              yourapp.com is requesting to send tokens from your wallet. Review
+              the amount and recipient before confirming.
+            </p>
+            <div className="mt-4 flex items-center gap-3">
+              <div className="relative shrink-0">
+                <img
+                  alt=""
+                  src="/images/logos/tokens/CircleUSDC.svg"
+                  className="h-11 w-11"
+                />
+                <img
+                  alt=""
+                  src="/images/logos/networks/Arc_network.png"
+                  className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full ring-2 ring-white"
+                />
+              </div>
               <div>
-                <div className="text-[11px] text-slate-500 mb-0.5">Total</div>
-                <div className="font-headline text-2xl font-semibold text-slate-900">
-                  $42.00
+                <div className="font-headline text-xl font-semibold text-slate-900">
+                  10 USDC
                 </div>
-              </div>
-              <div className="text-right text-[11px] text-slate-400 line-through">
-                $43.30
-              </div>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5">
-                <div className="flex items-center gap-2">
-                  <img
-                    alt="USDC logo"
-                    src="/images/logos/tokens/CircleUSDC.svg"
-                    className="h-6 w-6 shrink-0"
-                  />
-                  <span className="text-sm font-semibold text-slate-800">
-                    Pay with USDC
-                  </span>
-                </div>
-                <span className="text-[11px] font-semibold text-[#239aaa]">
-                  Selected
+                <span className="mt-1 inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold tracking-wide text-slate-600">
+                  ARC
                 </span>
               </div>
-              <div className="flex items-center justify-between px-1 text-[11px] text-slate-500">
-                <span>Network fee</span>
-                <span className="font-semibold text-emerald-600">Covered</span>
+            </div>
+            <div className="mt-auto pt-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                TO
+              </div>
+              <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+                <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-slate-700">
+                  0xE936e8FAf4A565…a505055B71C17604
+                </span>
+                <Icon
+                  name="content_copy"
+                  className="shrink-0 text-base text-slate-400"
+                />
               </div>
             </div>
-          </div>
-        </div>
+        </UseCaseMockupFrame>
       );
 
     case "automate":
       return (
-        <MiniTerminalMockup
-          filename="delegate.ts"
-          lines={[
-            { text: "await ows.delegate({", tone: "keyword" },
-            { text: "  to: agent,", tone: "dim" },
-            { text: '  limit: "100 USDC",', tone: "string" },
-            { text: '  until: "outcome",', tone: "string" },
-            { text: "})", tone: "dim" },
-          ]}
-        />
-      );
-
-    case "identity":
-      return (
-        <div className="relative mx-auto w-full max-w-[280px]">
-          <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/5">
-            <div className="mb-3 flex items-center justify-between">
-              <span className="text-[11px] font-medium text-slate-500">
-                Share with verifier
-              </span>
-              <span className="text-[10px] font-bold uppercase tracking-wide text-[#239aaa]">
-                1 of 3
-              </span>
+        <UseCaseMockupFrame variant="light">
+          <h4 className="font-headline text-base font-semibold leading-snug text-slate-900">
+            Grant spending permission
+          </h4>
+          <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed text-slate-500">
+            yourapp.com wants a periodic ERC-20 spending permission for
+            0x247fbE45D9Cd37dE7730ddac9fCA973DAb082 on Ethereum.
+          </p>
+          <div className="mt-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+              App
             </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2.5 rounded-xl bg-[#e8f6f8] px-3 py-2.5 ring-1 ring-[#239aaa]/25">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#239aaa] text-white">
-                  <svg
-                    viewBox="0 0 16 16"
-                    className="h-3 w-3"
-                    fill="none"
-                    aria-hidden
-                  >
-                    <path
-                      d="M3.5 8.5 6.5 11.5 12.5 4.5"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span className="text-sm font-semibold text-slate-900">
-                  Age over 18
-                </span>
+            <div className="mt-0.5 text-sm font-semibold text-slate-900">
+              yourapp.com
+            </div>
+          </div>
+          <div className="mt-3">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+              Delegate
+            </div>
+            <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+              <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-slate-700">
+                0x247fbE45D9Cd37…973DAb082103
+              </span>
+              <Icon
+                name="content_copy"
+                className="shrink-0 text-base text-slate-400"
+              />
+            </div>
+          </div>
+          <div className="mt-auto grid grid-cols-2 gap-x-3 gap-y-3 pt-3">
+            <div>
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                Network
               </div>
-              <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5">
-                <span className="h-5 w-5 rounded-full ring-1 ring-slate-300" />
-                <span className="text-sm font-medium text-slate-500">
-                  Full legal name
-                </span>
+              <div className="mt-0.5 text-sm font-semibold text-slate-900">
+                Ethereum
               </div>
-              <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5">
-                <span className="h-5 w-5 rounded-full ring-1 ring-slate-300" />
-                <span className="text-sm font-medium text-slate-500">
-                  Home address
-                </span>
+            </div>
+            <div className="min-w-0">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                Permission
+              </div>
+              <div className="mt-0.5 truncate font-mono text-[10px] text-slate-800">
+                erc20-token-periodic
               </div>
             </div>
           </div>
-        </div>
+        </UseCaseMockupFrame>
+      );
+
+    case "onramp":
+      return (
+        <UseCaseMockupFrame variant="dark">
+            <div className="mb-3 flex shrink-0 items-center justify-between">
+              <span className="text-[11px] font-medium text-slate-400">
+                Add funds
+              </span>
+              <span
+                aria-hidden
+                className="flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-slate-200"
+              >
+                <span className="text-xs leading-none">🇺🇸</span>
+                US
+              </span>
+            </div>
+            <div className="mb-3 shrink-0 text-center">
+              <div className="inline-flex items-baseline justify-center gap-px">
+                <span className="font-headline text-[1.625rem] font-normal leading-none text-slate-400/90 translate-y-[-0.06em]">
+                  $
+                </span>
+                <span className="font-headline text-[2.625rem] font-semibold leading-none tracking-tight text-white tabular-nums">
+                  50
+                </span>
+              </div>
+              <div className="mt-3 flex justify-center gap-2">
+                {(["30", "50", "100"] as const).map((amount) => (
+                  <span
+                    key={amount}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                      amount === "50"
+                        ? "ring-2 ring-sky-400 text-white"
+                        : "ring-1 ring-white/15 text-slate-400"
+                    }`}
+                  >
+                    ${amount}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="mt-auto shrink-0 overflow-hidden rounded-xl bg-[#111d33] ring-1 ring-white/10">
+              <div className="flex items-center gap-3 border-b border-white/10 px-3 py-2.5">
+                <div className="relative shrink-0">
+                  <img
+                    alt=""
+                    src="/images/logos/tokens/CircleUSDC.svg"
+                    className="h-9 w-9"
+                    aria-hidden
+                  />
+                  <img
+                    alt=""
+                    src="/images/logos/networks/Arc_network.png"
+                    className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full ring-2 ring-[#111d33]"
+                    aria-hidden
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[10px] text-slate-500">Fund</div>
+                  <div className="truncate text-sm font-semibold text-white">
+                    USDC on Arc
+                  </div>
+                </div>
+                <Icon
+                  name="chevron_right"
+                  className="shrink-0 text-lg text-slate-500"
+                />
+              </div>
+              <div className="flex items-center gap-3 px-3 py-2.5">
+                <span
+                  aria-hidden
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-slate-300"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+                    <path
+                      d="M4 20V10M10 20V4M16 20v-6M22 20V8"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                    />
+                    <rect
+                      x="2"
+                      y="8"
+                      width="20"
+                      height="12"
+                      rx="2"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    />
+                  </svg>
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[10px] text-slate-500">Pay with</div>
+                  <div className="text-sm font-semibold text-white">
+                    Bank transfer
+                  </div>
+                </div>
+                <Icon
+                  name="chevron_right"
+                  className="shrink-0 text-lg text-slate-500"
+                />
+              </div>
+            </div>
+        </UseCaseMockupFrame>
       );
   }
 }
@@ -388,7 +444,7 @@ const USE_CASE_GRADIENT_CLASS: Record<
 > = {
   "global-payments": "use-case-hero-gradient",
   automate: "use-case-automate-gradient",
-  identity: "use-case-identity-gradient",
+  onramp: "use-case-identity-gradient",
 };
 
 function EnterpriseUseCasesSection() {
@@ -423,9 +479,7 @@ function EnterpriseUseCasesSection() {
           {WALLET_USE_CASES.map((item) => (
             <article
               key={item.id}
-              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8 ${USE_CASE_GRADIENT_CLASS[item.id]}${
-                item.id === "automate" ? " pb-6 sm:pb-8" : " pb-0"
-              }`}
+              className={`flex min-h-[340px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] px-6 pt-7 sm:min-h-[360px] sm:px-8 sm:pt-8 pb-0 ${USE_CASE_GRADIENT_CLASS[item.id]}`}
             >
               <h3 className="font-headline text-xl font-semibold text-slate-900 mb-2">
                 {item.title}
@@ -434,20 +488,12 @@ function EnterpriseUseCasesSection() {
                 {item.body}
               </p>
               <div
-                className={
-                  item.id === "automate"
-                    ? "relative mt-auto flex min-h-0 flex-1 items-center justify-center"
-                    : "relative mt-auto flex flex-1 items-end justify-center pt-8 pb-0"
-                }
+                className="relative mt-auto flex flex-1 items-end justify-center pt-8 pb-0"
                 aria-hidden
               >
-                {item.id === "automate" ? (
+                <div className="w-full translate-y-3 sm:translate-y-4">
                   <UseCaseVisual id={item.id} />
-                ) : (
-                  <div className="w-full translate-y-3 sm:translate-y-4">
-                    <UseCaseVisual id={item.id} />
-                  </div>
-                )}
+                </div>
               </div>
             </article>
           ))}

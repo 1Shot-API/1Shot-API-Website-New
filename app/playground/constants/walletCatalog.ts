@@ -89,8 +89,8 @@ const ALL_CHAINS: readonly IChainSeed[] = [
       decimals: 6,
     },
     nativeSymbol: "ETH",
-    isCctpSource: false,
-    isCctpDestination: false,
+    isCctpSource: true,
+    isCctpDestination: true,
     weight: 100,
   },
   {
@@ -415,10 +415,28 @@ function toHostChainMeta(chain: IPlaygroundChain): IHostChainMeta {
 export const HOST_CHAINS: readonly IHostChainMeta[] =
   PLAYGROUND_CHAINS.map(toHostChainMeta);
 
+/** Default session chain (Arc mainnet when enabled, else Arc Testnet). */
 export const DEFAULT_HOST_CHAIN_ID =
+  (EnableArcMainnet
+    ? HOST_CHAINS.find((chain) => chain.label === "Arc")?.value
+    : undefined) ??
   HOST_CHAINS.find((chain) => chain.label === "Arc Testnet")?.value ??
+  HOST_CHAINS.find((chain) => chain.isTestnet)?.value ??
   HOST_CHAINS[0]?.value ??
   "0x4cef52";
+
+/** Focus demo: Arc USDC (mainnet when enabled, else testnet). */
+export const FOCUS_USDC_ARC = EnableArcMainnet
+  ? ({
+      chainId: "0x13b2",
+      assetAddress: "0x3600000000000000000000000000000000000000",
+      label: "USDC (Arc)",
+    } as const)
+  : ({
+      chainId: "0x4cef52",
+      assetAddress: "0x3600000000000000000000000000000000000000",
+      label: "USDC (Arc)",
+    } as const);
 
 export const CATALOG_CHAIN_OPTIONS: ReadonlyArray<{
   chainId: string;

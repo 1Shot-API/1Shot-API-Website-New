@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import { ActionSectionHeading } from "../playgroundUi";
 import { PlaygroundChainSelect } from "../PlaygroundChainSelect";
 import { usdcAddressForChain } from "../../constants/walletCatalog";
@@ -45,8 +46,7 @@ export function AddAssetPanel({
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
-        title="Add asset"
-        description="Propose a tracked asset via addAsset (user must confirm in the wallet). Optional HTTPS iconUrl is shown after approval."
+        description={testActionSectionDescription("addAsset")}
       />
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1.5">

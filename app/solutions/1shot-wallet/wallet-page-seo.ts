@@ -92,9 +92,9 @@ export const WALLET_USE_CASES = [
     body: "Delegate account actions to users, teams, and AI agents with precise permissions, limits, and enterprise policies.",
   },
   {
-    id: "identity",
-    title: "Reduce identity friction and compliance costs",
-    body: "Verify customers once and reuse portable credentials across products, markets, and providers.",
+    id: "onramp",
+    title: "Built-in fiat-to-crypto onramp, powered by Circle",
+    body: "Users can buy USDC on any supported chain with card or bank transfer. USD converts to USDC 1:1 on arrival—with no fees on Arc.",
   },
 ] as const;
 

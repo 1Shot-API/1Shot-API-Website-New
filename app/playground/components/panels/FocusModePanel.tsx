@@ -1,4 +1,6 @@
+import { FOCUS_USDC_ARC } from "../../constants/walletCatalog";
 import { Button } from "../ui/button";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import { ActionSectionHeading } from "../playgroundUi";
 
 export interface IFocusModePanelProps {
@@ -27,8 +29,7 @@ export function FocusModePanel({
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
-        title="Focus mode"
-        description="Host-controlled shell: lock the wallet to one chain + asset, or restore general mode."
+        description={testActionSectionDescription("focus")}
       />
       <div className="grid max-[360px]:grid-cols-1 grid-cols-2 gap-2">
         <Button
@@ -38,7 +39,7 @@ export function FocusModePanel({
           disabled={!ready || busy}
           onClick={onFocusUsdcArc}
         >
-          Arc Testnet USDC
+          {FOCUS_USDC_ARC.label}
         </Button>
         <Button
           type="button"

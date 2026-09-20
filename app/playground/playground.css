@@ -136,4 +136,14 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
+
+  /* Design preview: inline OWSProxy iframe must fill the scaled 360×600 frame. */
+  .playground-root [aria-label="Wallet inline mount"] iframe {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    border: 0;
+  }
 }

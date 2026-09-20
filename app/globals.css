@@ -558,19 +558,6 @@
     }
   }
 
-  .coming-soon-badge {
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 0;
-    color: var(--color-link);
-    font-family: var(--font-label);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    line-height: 1.25;
-    text-transform: uppercase;
-  }
-
   .site-main a:visited {
     color: var(--color-link-visited);
   }

@@ -1,10 +1,12 @@
+import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
 import {
   BarChart3Icon,
   FlaskConicalIcon,
-  PenLineIcon,
   ShieldCheckIcon,
   ShieldPlusIcon,
 } from "lucide-react";
+import { ICON_MAP } from "../../lib/icon-map";
 import { Button } from "./ui/button";
 import {
   Sidebar,
@@ -20,6 +22,7 @@ import {
   SidebarRail,
   useSidebar,
 } from "./ui/sidebar";
+import { hrefForHostMode } from "../lib/playgroundAnchors";
 import { cn } from "../lib/utils";
 
 const TELEGRAM_CHANNEL_URL = "https://t.me/oneshotapi";
@@ -49,8 +52,10 @@ type NavItem = {
   mode: HostMode;
   label: string;
   description: string;
-  icon: typeof FlaskConicalIcon;
+  icon: LucideIcon;
 };
+
+const DesignNavIcon = ICON_MAP.draw;
 
 const MAIN_OPERATION_ITEMS: NavItem[] = [
   {
@@ -63,7 +68,7 @@ const MAIN_OPERATION_ITEMS: NavItem[] = [
     mode: "design",
     label: "Design",
     description: "Live configure playground",
-    icon: PenLineIcon,
+    icon: DesignNavIcon,
   },
   {
     mode: "analytics",
@@ -140,13 +145,21 @@ function NavGroup({
           {items.map((item) => (
             <SidebarMenuItem key={item.mode}>
               <SidebarMenuButton
+                asChild
                 isActive={mode === item.mode}
                 tooltip={item.description}
-                onClick={() => handleSelect(item.mode)}
                 className={NAV_BUTTON_CLASS}
               >
-                <item.icon />
-                <span>{item.label}</span>
+                <Link
+                  href={hrefForHostMode(item.mode)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleSelect(item.mode);
+                  }}
+                >
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

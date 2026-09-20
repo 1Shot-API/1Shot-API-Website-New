@@ -10,7 +10,6 @@ import {
   type BridgeSpeedOption,
 } from "../../constants/bridgeDemo";
 import { findPlaygroundChain } from "../../constants/walletCatalog";
-import { EnableArcMainnet } from "../../features";
 import {
   PlaygroundChainSelect,
   type IPlaygroundChainSelectOption,
@@ -25,6 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import { ActionSectionHeading } from "../playgroundUi";
 
 export interface IOnrampBridgePanelProps {
@@ -41,7 +41,6 @@ export interface IOnrampBridgePanelProps {
   onBridgeAmountChange: (value: string) => void;
   onBridgeSpeedChange: (value: BridgeSpeedOption | "") => void;
   onConnect: () => void;
-  onOnramp: () => void;
   onBridge: () => void;
 }
 
@@ -59,7 +58,6 @@ export function OnrampBridgePanel({
   onBridgeAmountChange,
   onBridgeSpeedChange,
   onConnect,
-  onOnramp,
   onBridge,
 }: IOnrampBridgePanelProps) {
   const destinations = useMemo(
@@ -68,7 +66,8 @@ export function OnrampBridgePanel({
   );
 
   const sourceOptions = useMemo((): readonly IPlaygroundChainSelectOption[] => {
-    return BRIDGE_SOURCE_CHAINS.map((chain) => {
+    const sessionChain = findPlaygroundChain(sessionChainId);
+    const fromCatalog = BRIDGE_SOURCE_CHAINS.map((chain) => {
       const isSessionChain =
         chain.value.toLowerCase() === sessionChainId.toLowerCase();
       return {
@@ -80,7 +79,28 @@ export function OnrampBridgePanel({
         ...(isSessionChain ? { badge: "Session" } : {}),
       };
     });
-  }, [sessionChainId]);
+    const hasSessionEntry = fromCatalog.some(
+      (option) => option.value === BRIDGE_SESSION_SOURCE,
+    );
+    if (
+      !hasSessionEntry &&
+      sessionChain?.isCctpSource &&
+      bridgeSourceChainId === BRIDGE_SESSION_SOURCE
+    ) {
+      return [
+        {
+          value: BRIDGE_SESSION_SOURCE,
+          label: sessionChain.label,
+          logo: sessionChain.logo,
+          networkType: sessionChain.networkType,
+          weight: sessionChain.weight,
+          badge: "Session",
+        },
+        ...fromCatalog,
+      ];
+    }
+    return fromCatalog;
+  }, [bridgeSourceChainId, sessionChainId]);
 
   const destinationOptions = useMemo(
     (): readonly IPlaygroundChainSelectOption[] => [
@@ -104,7 +124,7 @@ export function OnrampBridgePanel({
   const isConnected = Boolean(account);
   const bridgeDisabled = !ready || busy || !amountValid;
   const connectDisabled = !ready || busy;
-  const actionButtonWidthClass = EnableArcMainnet ? "w-full" : "col-span-2 w-full";
+  const actionButtonWidthClass = "col-span-2 w-full";
 
   function handleSourceChange(value: string): void {
     onBridgeSourceChange(value);
@@ -122,12 +142,7 @@ export function OnrampBridgePanel({
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
-        title={EnableArcMainnet ? "Onramp / Bridge" : "Bridge"}
-        description={
-          EnableArcMainnet
-            ? "Open Circle fiat onramp via onramp, or gasless CCTP USDC bridge via bridge."
-            : "Open gasless CCTP USDC bridge via bridge."
-        }
+        description={testActionSectionDescription("onrampBridge")}
       />
 
       <p className="text-muted-foreground text-xs">
@@ -220,17 +235,6 @@ export function OnrampBridgePanel({
       </div>
 
       <div className="grid max-[360px]:grid-cols-1 grid-cols-2 gap-2">
-        {EnableArcMainnet ? (
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
-            disabled={!ready || busy}
-            onClick={onOnramp}
-          >
-            Onramp
-          </Button>
-        ) : null}
         <Button
           type="button"
           variant={isConnected ? "outline" : "default"}

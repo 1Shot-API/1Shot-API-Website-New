@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { FileTextIcon, LifeBuoyIcon, SquareTerminalIcon } from "lucide-react";
+import { FileTextIcon, LifeBuoyIcon } from "lucide-react";
+import {
+  testActionSectionIcon,
+  testActionSectionLabel,
+} from "../constants/testActionSections";
 import { Button } from "./ui/button";
 import {
   Card,
@@ -12,7 +16,6 @@ import {
 } from "./ui/card";
 import {
   WalletActions,
-  hostChainMeta,
   type IWalletActionsProps,
   type TestActionSection,
 } from "./WalletActions";
@@ -21,26 +24,24 @@ import { cn } from "../lib/utils";
 
 type MobilePane = "actions" | "panel";
 
-function TestPanelHeader({ className }: { className?: string }) {
+function TestPanelHeader({
+  activeSection,
+  className,
+}: {
+  activeSection: TestActionSection;
+  className?: string;
+}) {
+  const Icon = testActionSectionIcon(activeSection);
+  const title = testActionSectionLabel(activeSection);
+
   return (
     <div className={cn(className)}>
       <div className="flex items-center gap-2.5">
-        <SquareTerminalIcon className="text-primary size-6 shrink-0" />
+        <Icon className="text-primary size-6 shrink-0" />
         <h2 className="font-heading text-xl font-semibold sm:text-2xl">
-          Wallet Playground
+          {title}
         </h2>
       </div>
-      <p className="text-muted-foreground mt-1.5 text-sm">
-        Try out the 1Shot Embedded Wallet functionality. The wallet stays hidden
-        until its needed. See{" "}
-        <Link
-          href="/docs/quickstarts/1shot-wallet"
-          className="text-primary underline underline-offset-2"
-        >
-          Quickstart: 1Shot Wallet
-        </Link>{" "}
-        to get started on integration.
-      </p>
     </div>
   );
 }
@@ -77,18 +78,30 @@ function TestPanelFooter({ className }: { className?: string }) {
   );
 }
 
+export interface ITestPanelProps extends Omit<IWalletActionsProps, "activeSection"> {
+  activeSection: TestActionSection;
+  onSectionChange: (section: TestActionSection) => void;
+}
+
 /** Test mode: EIP-1193 actions with the branding wallet hidden. */
-export function TestPanel(props: Omit<IWalletActionsProps, "activeSection">) {
-  const [activeSection, setActiveSection] =
-    useState<TestActionSection>("signing");
+export function TestPanel({
+  activeSection,
+  onSectionChange,
+  ...props
+}: ITestPanelProps) {
   const [mobilePane, setMobilePane] = useState<MobilePane>("panel");
 
   const handleSectionChange = (section: TestActionSection) => {
-    setActiveSection(section);
+    onSectionChange(section);
     setMobilePane("panel");
   };
 
-  const tokenSymbol = hostChainMeta(props.chainId)?.tokenSymbol ?? "USDC";
+  const selectedTransferToken = props.transferTokens.find(
+    (token) =>
+      props.transferTokenAddress &&
+      token.address.toLowerCase() === props.transferTokenAddress.toLowerCase(),
+  );
+  const transferTokenSymbol = selectedTransferToken?.symbol ?? "";
 
   const walletActionsProps: IWalletActionsProps = {
     ...props,
@@ -128,8 +141,7 @@ export function TestPanel(props: Omit<IWalletActionsProps, "activeSection">) {
             activeSection={activeSection}
             onSectionChange={handleSectionChange}
             signMode={props.signMode}
-            usdcMode={props.usdcMode}
-            tokenSymbol={tokenSymbol}
+            transferTokenSymbol={transferTokenSymbol}
             sessionGrantCount={props.sessionGrants.length}
           />
         </aside>
@@ -144,7 +156,7 @@ export function TestPanel(props: Omit<IWalletActionsProps, "activeSection">) {
           <div className="flex flex-col p-4 lg:p-6">
             <Card className="w-full max-w-2xl overflow-visible shadow-lg shadow-slate-200/50">
               <CardHeader className="border-b">
-                <TestPanelHeader />
+                <TestPanelHeader activeSection={activeSection} />
               </CardHeader>
               <CardContent>
                 <WalletActions {...walletActionsProps} />

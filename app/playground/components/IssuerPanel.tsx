@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {
-  BadgeCheckIcon,
   FileTextIcon,
   LifeBuoyIcon,
+  ShieldPlusIcon,
   WalletIcon,
 } from "lucide-react";
 import { Button } from "./ui/button";
@@ -32,7 +32,7 @@ function IssuerPanelHeader({ className }: { className?: string }) {
   return (
     <div className={cn(className)}>
       <div className="flex items-center gap-2.5">
-        <BadgeCheckIcon className="text-primary size-6 shrink-0" />
+        <ShieldPlusIcon className="text-primary size-6 shrink-0" />
         <h2 className="font-heading text-2xl font-semibold">Credential Issuer</h2>
       </div>
       <p className="text-muted-foreground mt-1.5 text-sm">
@@ -162,7 +162,11 @@ function IssuerPanelBody({
 
 export function IssuerPanel(props: IIssuerPanelProps) {
   return (
-    <div className="flex w-full flex-1 flex-col md:mx-auto md:max-w-2xl md:p-6">
+    <div
+      id="playground-issue"
+      data-playground-panel="issue"
+      className="flex w-full flex-1 flex-col md:mx-auto md:max-w-2xl md:p-6"
+    >
       <div className="bg-background flex min-h-0 flex-1 flex-col md:hidden">
         <IssuerPanelHeader className="border-border border-b px-4 py-4" />
         <div className="min-h-0 flex-1 px-4 py-4">

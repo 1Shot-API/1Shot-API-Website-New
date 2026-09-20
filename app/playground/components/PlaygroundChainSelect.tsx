@@ -177,6 +177,10 @@ export interface IPlaygroundChainSelectProps {
 export const playgroundChainSelectTriggerClassName =
   "h-9 min-w-0 shrink-0 rounded-lg border-border bg-white px-2 shadow-sm hover:bg-white data-[size=default]:h-9";
 
+/** Fixed width for connection bar — fits longest catalog label (e.g. Bitcoin Testnet) + chain icon. */
+export const playgroundConnectionBarChainSelectTriggerClassName =
+  "w-44 max-w-44 min-w-44 *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate";
+
 export function PlaygroundChainSelect({
   id,
   ariaLabel,
@@ -199,6 +203,11 @@ export function PlaygroundChainSelect({
     : options;
 
   const knownValues = new Set(flatOptions.map((option) => option.value));
+  const selectedOption = flatOptions.find(
+    (option) =>
+      option.value === value ||
+      option.value.toLowerCase() === value.toLowerCase(),
+  );
   const showFallback =
     Boolean(value) &&
     !knownValues.has(value) &&
@@ -219,7 +228,16 @@ export function PlaygroundChainSelect({
         aria-label={ariaLabel}
         className={cn(playgroundChainSelectTriggerClassName, triggerClassName)}
       >
-        <SelectValue placeholder="Select chain" />
+        {selectedOption ? (
+          <ChainMark
+            label={selectedOption.label}
+            logo={selectedOption.logo}
+            icon={selectedOption.icon}
+            badge={selectedOption.badge}
+          />
+        ) : (
+          <SelectValue placeholder="Select chain" />
+        )}
       </SelectTrigger>
       <SelectContent
         position="popper"

@@ -31,6 +31,12 @@ Primary themes:
   - Wire `@x402/core` and `@x402/evm` with an EIP-1193 signer adapter; Permit2 uses the same typed-data signing path.
   - Live demo: wallet playground x402 tab (CoinGecko test endpoint).
 
+- https://www.1shotapi.com/docs/embedded-wallet/usdc-onramp
+  - Fiat to USDC on-ramp ships with the embedded wallet; no 1Shot on-ramp fees on Arc mainnet.
+  - Host RPC: `proxy.rpc("onramp", { chainId?, amount? })`; in-wallet Asset Details **Buy** (same Circle flow).
+  - Relayer `POST /wallet/onramp` mints sessions — Circle kit key stays off the Host.
+  - Arc mainnet (5042) and other Circle networks; live demo: wallet playground Onramp action.
+
 - https://www.1shotapi.com/docs/embedded-wallet/usdc-bridging
   - Cross-chain native USDC via Circle CCTP V2 from the embedded wallet.
   - Gasless source burns through the Public Relayer; destination mint via Circle Forwarding Service.
@@ -332,6 +338,12 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Demo: https://www.1shotapi.com/playground (x402 tab)
   - Wallet quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
   - Protocol reference: https://docs.x402.org/getting-started/quickstart-for-buyers
+
+- Query intent: "USDC onramp", "fiat to USDC embedded wallet", "Circle onramp wallet", "buy USDC in app", "onramp RPC", "Arc mainnet onramp", "fund embedded wallet USDC"
+  - Start at: https://www.1shotapi.com/docs/embedded-wallet/usdc-onramp
+  - Demo: https://www.1shotapi.com/playground (Test → Onramp)
+  - Wallet quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
+  - Then (cross-chain): https://www.1shotapi.com/docs/embedded-wallet/usdc-bridging
 
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation", "gas abstraction stablecoin", "USDC gas fees", "gas abstraction evaluation"
   - Start at: https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710

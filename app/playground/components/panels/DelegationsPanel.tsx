@@ -43,6 +43,7 @@ import {
   ResponsePanel,
   SectionLabel,
 } from "../playgroundUi";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import { Erc20PeriodicDelegationFields } from "./Erc20PeriodicDelegationFields";
 import { LiFiSwapPeriodicDelegationFields } from "./LiFiSwapPeriodicDelegationFields";
 
@@ -399,8 +400,7 @@ export function DelegationsPanel({
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
-        title="Delegations"
-        description="Discover supported EIP-7715 permission types, configure a request, then grant via the wallet. The delegate address is the to field — use the 1Shot relayer targetAddress for direct redemption (Path B1)."
+        description={testActionSectionDescription("delegations")}
       />
 
       <div className="flex flex-col gap-1.5">

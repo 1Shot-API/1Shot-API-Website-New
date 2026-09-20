@@ -6,7 +6,6 @@ import {
   HOME_JOURNEY_HEADING_BEFORE,
   HOME_JOURNEY_INTRO,
   HOME_JOURNEY_STEPS,
-  HOME_ONRAMP_BADGE,
   HOME_ONRAMP_BODY,
   HOME_ONRAMP_TITLE,
 } from "../lib/markdown/home-page-content";
@@ -66,7 +65,6 @@ export function HomeProductJourney() {
           </ol>
 
           <div className="mt-8">
-            <p className="coming-soon-badge mb-2">{HOME_ONRAMP_BADGE}</p>
             <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-text-body)]">
               <span className="font-headline font-semibold text-[var(--color-text-primary)]">
                 {HOME_ONRAMP_TITLE}:
