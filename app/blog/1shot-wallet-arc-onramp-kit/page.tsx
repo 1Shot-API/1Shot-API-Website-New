@@ -361,20 +361,11 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 identity verification for each one.
               </p>
               <p>
-                The in-wallet purchase UI uses Circle AppKit through Arc
-                Onramp Kit. See{" "}
+                See the{" "}
                 <Link href={USDC_ONRAMP} className={linkClass}>
-                  Embedded Wallet: Built-in USDC Onramp
+                  1Shot docs
                 </Link>{" "}
-                for supported networks, Host{" "}
-                <code className="rounded bg-slate-100 px-1 py-0.5 text-[13px]">
-                  onramp
-                </code>{" "}
-                RPC parameters, and playground testing. On{" "}
-                <strong>Arc mainnet (chain id 5042)</strong>, 1Shot offers the
-                on-ramp with <strong>no on-ramp fees from 1Shot</strong> for
-                that network; card, bank, or other payment-provider charges from
-                Circle or the user&apos;s financial institution may still apply.
+                for integration details and supported networks.
               </p>
               <div className="rounded-xl border border-[#239aaa]/30 bg-[#eef8f9]/50 px-4 py-3 sm:px-5">
                 <p className="font-headline text-sm font-semibold text-slate-900">

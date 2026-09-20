@@ -105,7 +105,7 @@ Onramp Kit handles the fiat purchase and required identity verification. 1Shot c
 
 Flow: Application → 1Shot on-ramp request → Arc Onramp Kit → payment processor and required verification → USDC transfer to user's 1Shot Wallet address → CCTP bridging (optional).
 
-The in-wallet purchase UI uses Circle AppKit through Arc Onramp Kit. See [Embedded Wallet: Built-in USDC Onramp](${usdcOnramp}) for supported networks, Host \`onramp\` RPC parameters, and playground testing. On **Arc mainnet (chain id 5042)**, 1Shot offers the on-ramp with **no on-ramp fees from 1Shot** for that network; card, bank, or other payment-provider charges from Circle or the user's financial institution may still apply.
+See the [1Shot docs](${usdcOnramp}) for integration details and supported networks.
 
 ### Integration at a glance
 
