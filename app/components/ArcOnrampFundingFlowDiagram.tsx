@@ -1,90 +1,156 @@
+import { Fragment } from "react";
 import { Icon } from "./Icon";
 
-const FLOW_STEPS = [
+type FlowItem = {
+  label: string;
+  detail: string;
+  icon?: string;
+  logo?: string;
+  logoClassName?: string;
+  optional?: boolean;
+};
+
+type FlowPhase = {
+  eyebrow: string;
+  items: readonly FlowItem[];
+};
+
+const FLOW_PHASES: readonly FlowPhase[] = [
   {
-    label: "Your application",
-    detail: "Add funds in context",
-    icon: "web" as const,
+    eyebrow: "Your product",
+    items: [
+      {
+        label: "Add funds",
+        detail: "Request from your app",
+        icon: "web",
+      },
+      {
+        label: "1Shot onramp",
+        detail: "Session + wallet address",
+        logo: "/images/1shot-api-icon.svg",
+        logoClassName: "size-7",
+      },
+    ],
   },
   {
-    label: "1Shot onramp",
-    detail: "Session + wallet address",
-    icon: "account_balance_wallet" as const,
+    eyebrow: "Fiat rails",
+    items: [
+      {
+        label: "Arc Onramp Kit",
+        detail: "Hosted purchase UI",
+        logo: "/images/logos/platforms/Arc_Logo_Black.svg",
+        logoClassName: "h-5 w-8",
+      },
+      {
+        label: "Verify & pay",
+        detail: "Processor KYC",
+        icon: "verified_user",
+      },
+    ],
   },
   {
-    label: "Arc Onramp Kit",
-    detail: "Fiat purchase UI",
-    icon: "payments" as const,
+    eyebrow: "User's wallet",
+    items: [
+      {
+        label: "USDC delivered",
+        detail: "Into the wallet address",
+        logo: "/images/logos/tokens/CircleUSDC.svg",
+        logoClassName: "size-7",
+      },
+      {
+        label: "CCTP bridge",
+        detail: "Optional cross-chain hop",
+        icon: "swap_horiz",
+        optional: true,
+      },
+    ],
   },
-  {
-    label: "Verify & pay",
-    detail: "Processor KYC",
-    icon: "verified_user" as const,
-  },
-  {
-    label: "USDC delivered",
-    detail: "User wallet address",
-    icon: "currency_exchange" as const,
-  },
-  {
-    label: "CCTP bridge",
-    detail: "Optional cross-chain",
-    icon: "swap_horiz" as const,
-    optional: true,
-  },
-] as const;
+];
+
+function PhaseCard({ phase }: { phase: FlowPhase }) {
+  return (
+    <div className="flex-1 rounded-xl border border-slate-200/70 bg-white/90 p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <p className="text-[10px] font-label font-bold uppercase tracking-[0.16em] text-[#239aaa]">
+        {phase.eyebrow}
+      </p>
+      <ul className="mt-3 space-y-3">
+        {phase.items.map((item) => (
+          <li
+            key={item.label}
+            className={`flex items-start gap-2.5 ${
+              item.optional
+                ? "border-t border-dashed border-slate-200 pt-3"
+                : ""
+            }`}
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center">
+              {item.logo ? (
+                <img
+                  src={item.logo}
+                  alt=""
+                  aria-hidden
+                  className={`object-contain ${item.logoClassName ?? "size-7"} ${
+                    item.optional ? "opacity-60" : ""
+                  }`}
+                />
+              ) : (
+                <Icon
+                  name={item.icon ?? "circle"}
+                  className={`text-2xl ${
+                    item.optional ? "text-slate-400" : "text-[#239aaa]"
+                  }`}
+                />
+              )}
+            </span>
+            <span className="min-w-0 pt-0.5">
+              <span
+                className={`block font-headline text-sm font-semibold leading-tight ${
+                  item.optional ? "text-slate-500" : "text-slate-900"
+                }`}
+              >
+                {item.label}
+              </span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-slate-500">
+                {item.detail}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function ArcOnrampFundingFlowDiagram() {
   return (
     <figure className="my-2">
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-[#eef8f9] via-white to-white shadow-sm">
-        <div className="border-b border-slate-200/80 bg-[#eef8f9]/80 px-5 py-3.5 sm:px-8">
-          <p className="text-[10px] font-label font-bold uppercase tracking-[0.25em] text-[#239aaa]">
+        <div className="border-b border-slate-200/70 bg-[#eef8f9]/70 px-5 py-3 sm:px-6">
+          <p className="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-[#239aaa]">
             Funding stays in the product
           </p>
         </div>
 
         <div
-          className="grid grid-cols-1 gap-3 px-5 py-6 sm:grid-cols-2 lg:grid-cols-3 sm:px-8 sm:py-7"
+          className="flex flex-col items-stretch gap-1.5 p-4 sm:p-5 md:flex-row md:gap-2"
           aria-label="Fiat to USDC funding flow through Arc Onramp Kit with optional CCTP bridging"
         >
-          {FLOW_STEPS.map((step, index) => (
-            <div
-              key={step.label}
-              className={`relative flex items-start gap-3 rounded-xl border bg-white px-4 py-3 shadow-sm ${
-                step.optional
-                  ? "border-dashed border-slate-300"
-                  : "border-slate-200/80"
-              }`}
-            >
-              <div
-                className={`flex size-10 shrink-0 items-center justify-center rounded-full ${
-                  step.optional
-                    ? "bg-slate-100 text-slate-500"
-                    : "bg-[#239aaa] text-white"
-                }`}
-              >
-                <Icon name={step.icon} className="text-[18px]" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="font-headline text-sm font-semibold text-slate-900 sm:text-base">
-                  {step.label}
-                  {step.optional ? (
-                    <span className="ml-1.5 text-[10px] font-label font-bold uppercase tracking-wider text-slate-400">
-                      Optional
-                    </span>
-                  ) : null}
-                </p>
-                <p className="text-xs text-slate-500 sm:text-sm">{step.detail}</p>
-              </div>
-              {index < FLOW_STEPS.length - 1 ? (
-                <Icon
-                  name="arrow_forward"
+          {FLOW_PHASES.map((phase, index) => (
+            <Fragment key={phase.eyebrow}>
+              <PhaseCard phase={phase} />
+              {index < FLOW_PHASES.length - 1 ? (
+                <div
                   aria-hidden
-                  className="absolute -bottom-5 left-1/2 hidden -translate-x-1/2 text-[#239aaa] lg:hidden"
-                />
+                  className="flex shrink-0 items-center justify-center px-1 text-[#239aaa]/70"
+                >
+                  <Icon name="arrow_downward" className="text-lg md:hidden" />
+                  <Icon
+                    name="arrow_forward"
+                    className="hidden text-lg md:block"
+                  />
+                </div>
               ) : null}
-            </div>
+            </Fragment>
           ))}
         </div>
       </div>

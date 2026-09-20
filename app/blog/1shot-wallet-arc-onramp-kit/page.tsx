@@ -28,7 +28,7 @@ import { getPostBySlug } from "../../lib/blog";
 
 const SLUG = ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG;
 const PATH = `/blog/${SLUG}`;
-const HERO_VIDEO = "/images/blog/1Shot-Wallet-Demo.mp4";
+const HERO_VIDEO = "/images/blog/onramp-short.mp4";
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 
 const WALLET_PAGE = "/solutions/1shot-wallet";
@@ -196,7 +196,7 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
               muted
               playsInline
               preload="metadata"
-              aria-label="Demo of embedded 1Shot Wallet: add funds, receive USDC, and complete a gas-abstracted transaction"
+              aria-label="Demo of fiat-to-USDC onramp in the embedded 1Shot Wallet via Arc Onramp Kit"
             />
           </div>
 
