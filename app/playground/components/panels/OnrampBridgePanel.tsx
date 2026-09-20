@@ -66,7 +66,8 @@ export function OnrampBridgePanel({
   );
 
   const sourceOptions = useMemo((): readonly IPlaygroundChainSelectOption[] => {
-    return BRIDGE_SOURCE_CHAINS.map((chain) => {
+    const sessionChain = findPlaygroundChain(sessionChainId);
+    const fromCatalog = BRIDGE_SOURCE_CHAINS.map((chain) => {
       const isSessionChain =
         chain.value.toLowerCase() === sessionChainId.toLowerCase();
       return {
@@ -78,7 +79,28 @@ export function OnrampBridgePanel({
         ...(isSessionChain ? { badge: "Session" } : {}),
       };
     });
-  }, [sessionChainId]);
+    const hasSessionEntry = fromCatalog.some(
+      (option) => option.value === BRIDGE_SESSION_SOURCE,
+    );
+    if (
+      !hasSessionEntry &&
+      sessionChain?.isCctpSource &&
+      bridgeSourceChainId === BRIDGE_SESSION_SOURCE
+    ) {
+      return [
+        {
+          value: BRIDGE_SESSION_SOURCE,
+          label: sessionChain.label,
+          logo: sessionChain.logo,
+          networkType: sessionChain.networkType,
+          weight: sessionChain.weight,
+          badge: "Session",
+        },
+        ...fromCatalog,
+      ];
+    }
+    return fromCatalog;
+  }, [bridgeSourceChainId, sessionChainId]);
 
   const destinationOptions = useMemo(
     (): readonly IPlaygroundChainSelectOption[] => [

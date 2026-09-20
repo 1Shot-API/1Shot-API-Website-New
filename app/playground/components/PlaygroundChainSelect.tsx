@@ -203,6 +203,11 @@ export function PlaygroundChainSelect({
     : options;
 
   const knownValues = new Set(flatOptions.map((option) => option.value));
+  const selectedOption = flatOptions.find(
+    (option) =>
+      option.value === value ||
+      option.value.toLowerCase() === value.toLowerCase(),
+  );
   const showFallback =
     Boolean(value) &&
     !knownValues.has(value) &&
@@ -223,7 +228,16 @@ export function PlaygroundChainSelect({
         aria-label={ariaLabel}
         className={cn(playgroundChainSelectTriggerClassName, triggerClassName)}
       >
-        <SelectValue placeholder="Select chain" />
+        {selectedOption ? (
+          <ChainMark
+            label={selectedOption.label}
+            logo={selectedOption.logo}
+            icon={selectedOption.icon}
+            badge={selectedOption.badge}
+          />
+        ) : (
+          <SelectValue placeholder="Select chain" />
+        )}
       </SelectTrigger>
       <SelectContent
         position="popper"

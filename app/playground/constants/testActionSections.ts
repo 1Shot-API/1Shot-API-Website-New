@@ -46,7 +46,8 @@ export const TEST_ACTION_SECTIONS: Record<
   },
   transfers: {
     label: "Transfers",
-    description: "Read token balance or send stablecoins on the selected chain.",
+    description:
+      "Send relayer payment stablecoins on the selected chain. Balance updates automatically for the token you pick.",
   },
   delegations: {
     label: "Delegations",

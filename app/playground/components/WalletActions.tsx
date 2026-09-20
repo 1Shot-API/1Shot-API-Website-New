@@ -2,6 +2,7 @@
 
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { lazy, Suspense, type ReactNode } from "react";
+import type { CapabilityToken } from "../../docs/components/relayerBundleUtils";
 import type { SignMode } from "../constants/signDemo";
 import { WalletConnectionBar } from "./WalletConnectionBar";
 import { AddAssetPanel } from "./panels/AddAssetPanel";
@@ -71,7 +72,6 @@ export const ADD_ASSET_USDT_ETHEREUM = {
   label: "USDT (Ethereum)",
 } as const;
 
-export type UsdcMode = "balance" | "send";
 export type TestTaskTab =
   | "signing"
   | "transfers"
@@ -109,9 +109,15 @@ export interface IWalletActionsProps {
   message: string;
   signMode: SignMode;
   typedDataJson: string;
-  usdcMode: UsdcMode;
   usdcDestination: string;
   usdcAmount: string;
+  transferTokens: CapabilityToken[];
+  transferTokenAddress: string;
+  transferTokensLoading: boolean;
+  transferTokensError: string | null;
+  transferBalance: string | null;
+  transferBalanceLoading: boolean;
+  transferBalanceError: string | null;
   status: string;
   statusIsError: boolean;
   signature: string | null;
@@ -123,13 +129,13 @@ export interface IWalletActionsProps {
   onMessageChange: (message: string) => void;
   onSignModeChange: (mode: SignMode) => void;
   onTypedDataJsonChange: (json: string) => void;
-  onUsdcModeChange: (mode: UsdcMode) => void;
   onUsdcDestinationChange: (address: string) => void;
   onUsdcAmountChange: (amount: string) => void;
+  onTransferTokenChange: (address: string) => void;
+  onSendTransfer: () => void;
   onSign: () => void;
   walletVisible: boolean;
   onToggleWallet: () => void;
-  onUsdcAction: () => void;
   onFocusUsdcArc: () => void;
   onFocusUsdtBase: () => void;
   onFocusUsdcEthereum: () => void;
@@ -182,9 +188,15 @@ export function WalletActions({
   message,
   signMode,
   typedDataJson,
-  usdcMode,
   usdcDestination,
   usdcAmount,
+  transferTokens,
+  transferTokenAddress,
+  transferTokensLoading,
+  transferTokensError,
+  transferBalance,
+  transferBalanceLoading,
+  transferBalanceError,
   status,
   statusIsError,
   signature,
@@ -196,13 +208,13 @@ export function WalletActions({
   onMessageChange,
   onSignModeChange,
   onTypedDataJsonChange,
-  onUsdcModeChange,
   onUsdcDestinationChange,
   onUsdcAmountChange,
+  onTransferTokenChange,
+  onSendTransfer,
   onSign,
   walletVisible,
   onToggleWallet,
-  onUsdcAction,
   onFocusUsdcArc,
   onFocusUsdtBase,
   onFocusUsdcEthereum,
@@ -331,8 +343,15 @@ export function WalletActions({
           <TransfersPanel
             ready={ready}
             busy={busy}
+            account={account}
             chainId={chainId}
-            usdcMode={usdcMode}
+            transferTokens={transferTokens}
+            transferTokenAddress={transferTokenAddress}
+            transferTokensLoading={transferTokensLoading}
+            transferTokensError={transferTokensError}
+            transferBalance={transferBalance}
+            transferBalanceLoading={transferBalanceLoading}
+            transferBalanceError={transferBalanceError}
             usdcDestination={usdcDestination}
             usdcAmount={usdcAmount}
             status={status}
@@ -340,10 +359,10 @@ export function WalletActions({
             usdcOutput={usdcOutput}
             txHash={txHash}
             txExplorerUrl={txExplorerUrl}
-            onUsdcModeChange={onUsdcModeChange}
+            onTransferTokenChange={onTransferTokenChange}
             onUsdcDestinationChange={onUsdcDestinationChange}
             onUsdcAmountChange={onUsdcAmountChange}
-            onUsdcAction={onUsdcAction}
+            onSendTransfer={onSendTransfer}
           />
         </PlaygroundPanelAnchor>
       ) : null}

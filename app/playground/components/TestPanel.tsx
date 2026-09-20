@@ -16,7 +16,6 @@ import {
 } from "./ui/card";
 import {
   WalletActions,
-  hostChainMeta,
   type IWalletActionsProps,
   type TestActionSection,
 } from "./WalletActions";
@@ -97,7 +96,12 @@ export function TestPanel({
     setMobilePane("panel");
   };
 
-  const tokenSymbol = hostChainMeta(props.chainId)?.tokenSymbol ?? "USDC";
+  const selectedTransferToken = props.transferTokens.find(
+    (token) =>
+      props.transferTokenAddress &&
+      token.address.toLowerCase() === props.transferTokenAddress.toLowerCase(),
+  );
+  const transferTokenSymbol = selectedTransferToken?.symbol ?? "";
 
   const walletActionsProps: IWalletActionsProps = {
     ...props,
@@ -137,8 +141,7 @@ export function TestPanel({
             activeSection={activeSection}
             onSectionChange={handleSectionChange}
             signMode={props.signMode}
-            usdcMode={props.usdcMode}
-            tokenSymbol={tokenSymbol}
+            transferTokenSymbol={transferTokenSymbol}
             sessionGrantCount={props.sessionGrants.length}
           />
         </aside>

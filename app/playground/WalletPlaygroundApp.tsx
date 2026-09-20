@@ -31,7 +31,13 @@ import { AnalyticsPanel } from "./components/AnalyticsPanel";
 import { AppSidebar } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
 import { trackWalletAnalyticsEvent } from "../lib/wallet-analytics";
-import { fetchRelayerTargetAddress } from "./lib/relayerCapabilities";
+import type { CapabilityToken } from "../docs/components/relayerBundleUtils";
+import { tokenDecimals } from "../docs/components/relayerBundleUtils";
+import {
+  fetchRelayerChainCapabilities,
+  fetchRelayerTargetAddress,
+} from "./lib/relayerCapabilities";
+import { pickPreferredPaymentToken } from "./lib/paymentTokens";
 import { IssuerPanel } from "./components/IssuerPanel";
 import { TestPanel } from "./components/TestPanel";
 import { VerifierPanel } from "./components/VerifierPanel";
@@ -47,7 +53,6 @@ import {
   FOCUS_USDT_BASE,
   HOST_CHAINS,
   hostChainMeta,
-  type UsdcMode,
 } from "./components/WalletActions";
 import {
   buildSiwePersonalMessage,
@@ -170,9 +175,19 @@ export function WalletPlaygroundApp() {
   const [message, setMessage] = useState("Hello from 1Shot Wallet");
   const [signMode, setSignMode] = useState<SignMode>("message");
   const [typedDataJson, setTypedDataJson] = useState(DEFAULT_TYPED_DATA_JSON);
-  const [usdcMode, setUsdcMode] = useState<UsdcMode>("balance");
   const [usdcDestination, setUsdcDestination] = useState("");
   const [usdcAmount, setUsdcAmount] = useState("");
+  const [transferTokens, setTransferTokens] = useState<CapabilityToken[]>([]);
+  const [transferTokenAddress, setTransferTokenAddress] = useState("");
+  const [transferTokensLoading, setTransferTokensLoading] = useState(false);
+  const [transferTokensError, setTransferTokensError] = useState<string | null>(
+    null,
+  );
+  const [transferBalance, setTransferBalance] = useState<string | null>(null);
+  const [transferBalanceLoading, setTransferBalanceLoading] = useState(false);
+  const [transferBalanceError, setTransferBalanceError] = useState<
+    string | null
+  >(null);
   const [bridgeSourceChainId, setBridgeSourceChainId] = useState(
     BRIDGE_SESSION_SOURCE,
   );
@@ -253,6 +268,106 @@ export function WalletPlaygroundApp() {
       cancelled = true;
     };
   }, [chainId]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setTransferTokensLoading(true);
+    setTransferTokensError(null);
+    setTransferTokens([]);
+    setTransferTokenAddress("");
+    void (async () => {
+      try {
+        if (!chainId.startsWith("0x")) {
+          if (!cancelled) {
+            setTransferTokensError("Transfers require an EVM chain.");
+          }
+          return;
+        }
+        const caps = await fetchRelayerChainCapabilities(chainId);
+        if (cancelled) return;
+        const tokens = caps?.tokens ?? [];
+        setTransferTokens(tokens);
+        const preferred = pickPreferredPaymentToken(tokens);
+        setTransferTokenAddress(preferred?.address ?? "");
+        if (tokens.length === 0) {
+          setTransferTokensError("No relayer payment tokens on this chain.");
+        }
+      } catch (error) {
+        if (cancelled) return;
+        setTransferTokens([]);
+        setTransferTokenAddress("");
+        setTransferTokensError(
+          error instanceof Error
+            ? error.message
+            : "Could not load relayer payment tokens.",
+        );
+      } finally {
+        if (!cancelled) {
+          setTransferTokensLoading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [chainId]);
+
+  const refreshTransferBalance = useCallback(async () => {
+    const proxy = proxyRef.current;
+    if (!ready || !proxy || !account || !transferTokenAddress) {
+      setTransferBalance(null);
+      setTransferBalanceError(null);
+      setTransferBalanceLoading(false);
+      return;
+    }
+
+    setTransferBalanceLoading(true);
+    setTransferBalanceError(null);
+    try {
+      const token = getAddress(transferTokenAddress) as Address;
+      const owner = getAddress(account) as Address;
+      const client = createPublicClient({
+        transport: custom(proxy.ethereum),
+      });
+      const listed = transferTokens.find(
+        (entry) => getAddress(entry.address) === token,
+      );
+      const [balance, onChainSymbol, onChainDecimals] = await Promise.all([
+        client.readContract({
+          address: token,
+          abi: erc20Abi,
+          functionName: "balanceOf",
+          args: [owner],
+        }),
+        client.readContract({
+          address: token,
+          abi: erc20Abi,
+          functionName: "symbol",
+        }),
+        client.readContract({
+          address: token,
+          abi: erc20Abi,
+          functionName: "decimals",
+        }),
+      ]);
+      const decimals = listed
+        ? tokenDecimals(listed.decimals)
+        : onChainDecimals;
+      const symbol = listed?.symbol ?? onChainSymbol;
+      setTransferBalance(`${formatUnits(balance, decimals)} ${symbol}`);
+    } catch (error) {
+      setTransferBalance(null);
+      setTransferBalanceError(
+        error instanceof Error ? error.message : "Could not read token balance.",
+      );
+    } finally {
+      setTransferBalanceLoading(false);
+    }
+  }, [account, ready, transferTokenAddress, transferTokens]);
+
+  useEffect(() => {
+    void refreshTransferBalance();
+  }, [refreshTransferBalance]);
 
   const refreshChainFromWallet = useCallback(
     async (proxy: OWSProxy): Promise<OWSChainId> => {
@@ -585,11 +700,6 @@ export function WalletPlaygroundApp() {
     })();
   };
 
-  const handleUsdcModeChange = (next: UsdcMode) => {
-    setUsdcMode(next);
-    clearUsdcOutputs();
-  };
-
   const handleRequestDelegation = (
     request:
       | IPlaygroundDelegationRequest
@@ -792,85 +902,17 @@ export function WalletPlaygroundApp() {
     })();
   };
 
-  const handleCheckUsdcBalance = () => {
+  const handleSendTransfer = () => {
     const proxy = proxyRef.current;
     if (!proxy) return;
     const meta = hostChainMeta(chainId);
-    if (!meta?.usdc) {
-      reportStatus("USDC is not configured for this chain.", true);
-      clearUsdcOutputs();
-      return;
-    }
-
-    setBusy(true);
-    clearUsdcOutputs();
-    reportStatus("Reading USDC balance…");
-
-    void (async () => {
-      try {
-        const token = getAddress(meta.usdc) as Address;
-        const account = await resolveAccount(proxy);
-        const owner = getAddress(account) as Address;
-        const client = createPublicClient({
-          transport: custom(proxy.ethereum),
-        });
-
-        const [name, symbol, balance, decimals] = await Promise.all([
-          client.readContract({
-            address: token,
-            abi: erc20Abi,
-            functionName: "name",
-          }),
-          client.readContract({
-            address: token,
-            abi: erc20Abi,
-            functionName: "symbol",
-          }),
-          client.readContract({
-            address: token,
-            abi: erc20Abi,
-            functionName: "balanceOf",
-            args: [owner],
-          }),
-          client.readContract({
-            address: token,
-            abi: erc20Abi,
-            functionName: "decimals",
-          }),
-        ]);
-
-        setUsdcOutput(
-          [
-            `Contract: ${token}`,
-            `Account:  ${owner}`,
-            `Name:     ${name}`,
-            `Symbol:   ${symbol}`,
-            `Balance:  ${formatUnits(balance, decimals)} ${symbol}`,
-            `Raw:      ${balance.toString()}`,
-          ].join("\n"),
-        );
-        reportStatus(
-          `Balance for ${symbol}: ${formatUnits(balance, decimals)}`,
-        );
-      } catch (error) {
-        reportStatus(
-          error instanceof Error
-            ? error.message
-            : "Failed to read USDC balance",
-          true,
-        );
-      } finally {
-        setBusy(false);
-      }
-    })();
-  };
-
-  const handleSendUsdc = () => {
-    const proxy = proxyRef.current;
-    if (!proxy) return;
-    const meta = hostChainMeta(chainId);
-    if (!meta?.usdc) {
-      reportStatus("USDC is not configured for this chain.", true);
+    const listed = transferTokens.find(
+      (entry) =>
+        transferTokenAddress &&
+        getAddress(entry.address) === getAddress(transferTokenAddress),
+    );
+    if (!transferTokenAddress || !listed) {
+      reportStatus("Select a relayer payment token.", true);
       clearUsdcOutputs();
       return;
     }
@@ -882,11 +924,12 @@ export function WalletPlaygroundApp() {
       return;
     }
 
+    const decimals = tokenDecimals(listed.decimals);
     let amount: bigint;
     try {
-      amount = parseUnits(usdcAmount.trim(), meta.stablecoinDecimals);
+      amount = parseUnits(usdcAmount.trim(), decimals);
     } catch {
-      reportStatus("Enter a valid USDC amount.", true);
+      reportStatus("Enter a valid token amount.", true);
       clearUsdcOutputs();
       return;
     }
@@ -898,11 +941,13 @@ export function WalletPlaygroundApp() {
 
     setBusy(true);
     clearUsdcOutputs();
-    reportStatus("Preparing USDC transfer…");
+    const symbol = listed.symbol ?? "token";
+    reportStatus(`Preparing ${symbol} transfer…`);
 
     void (async () => {
       try {
         const account = await resolveAccount(proxy);
+        const token = getAddress(transferTokenAddress) as Address;
         const to = getAddress(destinationRaw) as Address;
         const data = encodeFunctionData({
           abi: erc20Abi,
@@ -917,7 +962,7 @@ export function WalletPlaygroundApp() {
           params: [
             {
               from: account,
-              to: EVMAccountAddress(meta.usdc as `0x${string}`),
+              to: EVMAccountAddress(token),
               data: HexString(data),
               value: HexString("0x0"),
               chainId: activeChainId,
@@ -927,25 +972,20 @@ export function WalletPlaygroundApp() {
 
         setUsdcOutput(`Transaction hash:\n${hash}`);
         setTxHash(hash);
-        setTxExplorerUrl(`${meta.blockExplorerUrl}/tx/${hash}`);
-        reportStatus(`USDC sent. Hash ${hash}`);
+        if (meta?.blockExplorerUrl) {
+          setTxExplorerUrl(`${meta.blockExplorerUrl}/tx/${hash}`);
+        }
+        reportStatus(`${symbol} sent. Hash ${hash}`);
+        await refreshTransferBalance();
       } catch (error) {
         reportStatus(
-          error instanceof Error ? error.message : "Failed to send USDC",
+          error instanceof Error ? error.message : "Failed to send token",
           true,
         );
       } finally {
         setBusy(false);
       }
     })();
-  };
-
-  const handleUsdcAction = () => {
-    if (usdcMode === "send") {
-      handleSendUsdc();
-    } else {
-      handleCheckUsdcBalance();
-    }
   };
 
   const handleToggleWallet = () => {
@@ -1343,9 +1383,15 @@ export function WalletPlaygroundApp() {
     message,
     signMode,
     typedDataJson,
-    usdcMode,
     usdcDestination,
     usdcAmount,
+    transferTokens,
+    transferTokenAddress,
+    transferTokensLoading,
+    transferTokensError,
+    transferBalance,
+    transferBalanceLoading,
+    transferBalanceError,
     status,
     statusIsError,
     signature,
@@ -1356,14 +1402,14 @@ export function WalletPlaygroundApp() {
     onMessageChange: setMessage,
     onSignModeChange: handleSignModeChange,
     onTypedDataJsonChange: setTypedDataJson,
-    onUsdcModeChange: handleUsdcModeChange,
     onUsdcDestinationChange: setUsdcDestination,
     onUsdcAmountChange: setUsdcAmount,
+    onTransferTokenChange: setTransferTokenAddress,
+    onSendTransfer: handleSendTransfer,
     onConnect: handleConnect,
     onSign: handleSign,
     walletVisible,
     onToggleWallet: handleToggleWallet,
-    onUsdcAction: handleUsdcAction,
     onFocusUsdcArc: handleFocusUsdcArc,
     onFocusUsdtBase: handleFocusUsdtBase,
     onFocusUsdcEthereum: handleFocusUsdcEthereum,

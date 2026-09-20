@@ -89,8 +89,8 @@ const ALL_CHAINS: readonly IChainSeed[] = [
       decimals: 6,
     },
     nativeSymbol: "ETH",
-    isCctpSource: false,
-    isCctpDestination: false,
+    isCctpSource: true,
+    isCctpDestination: true,
     weight: 100,
   },
   {

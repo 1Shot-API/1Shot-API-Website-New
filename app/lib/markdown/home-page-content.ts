@@ -52,7 +52,7 @@ export const HOME_BENEFITS_HEADING = "Built for stablecoin payments";
 export const HOME_BENEFITS = [
   {
     title: "Built for stablecoin payments",
-    body: "Let users hold, send, and spend stablecoins without leaving your product.",
+    body: "Let users onramp, hold and spend stablecoins without leaving your product.",
   },
   {
     title: "No seed phrases",

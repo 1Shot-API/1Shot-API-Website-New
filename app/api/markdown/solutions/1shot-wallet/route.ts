@@ -4,6 +4,7 @@ import {
   WALLET_DESCRIPTION,
   WALLET_FAQ,
   WALLET_TITLE,
+  WALLET_USE_CASES,
 } from "../../../../solutions/1shot-wallet/wallet-page-seo";
 import { markdownHead, markdownResponse } from "../../../../lib/markdown-response";
 import { absoluteUrl } from "../../../../lib/site";
@@ -23,6 +24,10 @@ function buildMarkdown(): string {
   const faqBlock = WALLET_FAQ.map(
     (item) => `### ${item.question}\n\n${item.answer}`,
   ).join("\n\n");
+
+  const useCasesBlock = WALLET_USE_CASES.map(
+    (item) => `- **${item.title}** — ${item.body}`,
+  ).join("\n");
 
   return `---
 title: ${WALLET_TITLE}
@@ -49,9 +54,7 @@ npx skills add 1Shot-API/skills/1shot-wallet
 
 ## Enterprise use cases
 
-- **Move money globally with fewer barriers** — embedded stablecoins for faster, always-on payments and transfers across markets.
-- **Automate transactions without losing control** — delegate account actions with precise permissions, limits, and enterprise policies.
-- **Reduce identity friction and compliance costs** — verify once and reuse portable credentials across products, markets, and providers.
+${useCasesBlock}
 
 ## Features
 

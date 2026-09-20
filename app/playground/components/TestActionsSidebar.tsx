@@ -9,7 +9,7 @@ import {
 } from "../constants/testActionSections";
 import { hrefForTestSection } from "../lib/playgroundAnchors";
 import { cn } from "../lib/utils";
-import type { TestActionSection, UsdcMode } from "./WalletActions";
+import type { TestActionSection } from "./WalletActions";
 import { PlaygroundAsideSectionHeader } from "./PlaygroundAsideSectionHeader";
 import { Separator } from "./ui/separator";
 
@@ -30,10 +30,6 @@ function signModeLabel(mode: SignMode): string {
   }
 }
 
-function usdcModeLabel(mode: UsdcMode, tokenSymbol: string): string {
-  return mode === "send" ? `Send ${tokenSymbol}` : "Balance";
-}
-
 type SidebarItem = {
   section: TestActionSection;
   subtitle: string;
@@ -50,8 +46,7 @@ export interface ITestActionsSidebarProps {
   activeSection: TestActionSection;
   onSectionChange: (section: TestActionSection) => void;
   signMode: SignMode;
-  usdcMode: UsdcMode;
-  tokenSymbol: string;
+  transferTokenSymbol: string;
   sessionGrantCount: number;
 }
 
@@ -59,8 +54,7 @@ export function TestActionsSidebar({
   activeSection,
   onSectionChange,
   signMode,
-  usdcMode,
-  tokenSymbol,
+  transferTokenSymbol,
   sessionGrantCount,
 }: ITestActionsSidebarProps) {
   const hostControls: SidebarItem[] = [
@@ -72,7 +66,10 @@ export function TestActionsSidebar({
 
   const actionItems: SidebarItem[] = [
     sidebarItem("signing", signModeLabel(signMode)),
-    sidebarItem("transfers", usdcModeLabel(usdcMode, tokenSymbol)),
+    sidebarItem(
+      "transfers",
+      transferTokenSymbol ? `Send ${transferTokenSymbol}` : "Send stablecoin",
+    ),
     sidebarItem(
       "delegations",
       sessionGrantCount > 0

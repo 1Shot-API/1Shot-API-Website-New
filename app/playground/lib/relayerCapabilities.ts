@@ -22,21 +22,36 @@ async function relayerRpc<T>(
   return json.result;
 }
 
-/** Fetch the 1Shot relayer redemption (delegate) address for a hex chain id. */
-export async function fetchRelayerTargetAddress(
+function decimalChainIdFromHex(chainIdHex: string): string {
+  return BigInt(chainIdHex).toString();
+}
+
+/** Full relayer capabilities for one chain (payment tokens, feeCollector, targetAddress). */
+export async function fetchRelayerChainCapabilities(
   chainIdHex: string,
-): Promise<string> {
-  const decimalChainId = BigInt(chainIdHex).toString();
+): Promise<ChainCapabilities | null> {
+  if (!chainIdHex.startsWith("0x")) {
+    return null;
+  }
+  const decimalChainId = decimalChainIdFromHex(chainIdHex);
   const url = relayerUrlForChain(decimalChainId);
   const caps = await relayerRpc<Record<string, ChainCapabilities>>(
     url,
     "relayer_getCapabilities",
     [decimalChainId],
   );
-  const targetAddress = caps[decimalChainId]?.targetAddress;
+  return caps[decimalChainId] ?? null;
+}
+
+/** Fetch the 1Shot relayer redemption (delegate) address for a hex chain id. */
+export async function fetchRelayerTargetAddress(
+  chainIdHex: string,
+): Promise<string> {
+  const chainCaps = await fetchRelayerChainCapabilities(chainIdHex);
+  const targetAddress = chainCaps?.targetAddress;
   if (!targetAddress) {
     throw new Error(
-      `No relayer targetAddress for chain ${decimalChainId}. This chain may not support delegated execution.`,
+      `No relayer targetAddress for chain ${decimalChainIdFromHex(chainIdHex)}. This chain may not support delegated execution.`,
     );
   }
   return getAddress(targetAddress);
