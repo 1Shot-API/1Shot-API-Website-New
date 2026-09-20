@@ -59,7 +59,7 @@ export const BLOG_POSTS: BlogListItem[] = [
     title: ARC_ONRAMP_SEO_HEADLINE,
     description: ARC_ONRAMP_SEO_DESCRIPTION,
     date: "2026-09-16",
-    modifiedDate: "2026-09-16",
+    modifiedDate: "2026-09-20",
     seoCategory: ARC_ONRAMP_SEO_CATEGORY,
     category: "Announcement",
     author: DEFAULT_AUTHOR,

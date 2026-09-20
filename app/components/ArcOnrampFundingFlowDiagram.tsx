@@ -25,9 +25,9 @@ const FLOW_PHASES: readonly FlowPhase[] = [
         icon: "web",
       },
       {
-        label: "1Shot onramp",
-        detail: "Session + wallet address",
-        logo: "/images/1shot-api-icon.svg",
+        label: "1Shot Wallet",
+        detail: "Session + self-custody",
+        logo: "/favicon.svg",
         logoClassName: "size-7",
       },
     ],
@@ -38,13 +38,14 @@ const FLOW_PHASES: readonly FlowPhase[] = [
       {
         label: "Arc Onramp Kit",
         detail: "Hosted purchase UI",
-        logo: "/images/logos/platforms/Arc_Logo_Black.svg",
-        logoClassName: "h-5 w-8",
+        logo: "/images/logos/networks/Arc_network.png",
+        logoClassName: "size-7",
       },
       {
         label: "Verify & pay",
-        detail: "Processor KYC",
-        icon: "verified_user",
+        detail: "KYC by Transak",
+        logo: "/images/logos/platforms/Transack-logo.jpeg",
+        logoClassName: "size-7 rounded-sm",
       },
     ],
   },
@@ -60,7 +61,8 @@ const FLOW_PHASES: readonly FlowPhase[] = [
       {
         label: "CCTP bridge",
         detail: "Optional cross-chain hop",
-        icon: "swap_horiz",
+        logo: "/images/logos/platforms/circle-logo-stacked.svg",
+        logoClassName: "size-7",
         optional: true,
       },
     ],
@@ -127,7 +129,7 @@ export function ArcOnrampFundingFlowDiagram() {
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-[#eef8f9] via-white to-white shadow-sm">
         <div className="border-b border-slate-200/70 bg-[#eef8f9]/70 px-5 py-3 sm:px-6">
           <p className="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-[#239aaa]">
-            Funding stays in the product
+            Funding path stays in your product
           </p>
         </div>
 

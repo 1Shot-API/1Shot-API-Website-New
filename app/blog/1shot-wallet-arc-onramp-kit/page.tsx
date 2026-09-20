@@ -35,6 +35,8 @@ const WALLET_QUICKSTART = "/docs/quickstarts/1shot-wallet";
 const GAS_RELAYER_PAGE = "/solutions/gas-relayer";
 const GAS_QUICKSTART = "/docs/quickstarts/gas-sponsorship-eip7710";
 const USDC_BRIDGING = "/docs/embedded-wallet/usdc-bridging";
+const USDC_ONRAMP = "/docs/embedded-wallet/usdc-onramp";
+const WALLET_ARCHITECTURE_DOC = "/docs/embedded-wallet/architecture";
 const STABLECOIN_ONBOARDING_POST = "/blog/stablecoin-onboarding-conversion";
 const WHO_CONTROLS_POST = "/blog/who-actually-controls-an-embedded-wallet";
 const EMBEDDED_WALLETS_POST = "/blog/what-are-embedded-wallets";
@@ -74,7 +76,7 @@ export const metadata: Metadata = postMeta
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
-        modifiedTime: postMeta.date,
+        modifiedTime: postMeta.modifiedDate ?? postMeta.date,
         authors: postMeta.author ? [postMeta.author.name] : [SITE_NAME],
         section: postMeta.category,
         tags: [...SEO_KEYWORDS],
@@ -100,13 +102,15 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
   const post = getPostBySlug(SLUG);
   if (!post) notFound();
 
+  const dateModified = post.modifiedDate ?? post.date;
+
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: SEO_HEADLINE,
     description: SEO_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
       ? { "@type": "Organization", name: post.author.name, url: post.author.url }
@@ -122,8 +126,10 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
     articleSection: post.category,
     about: [
       { "@type": "Thing", name: "Arc Onramp Kit" },
+      { "@type": "Thing", name: "Arc network" },
       { "@type": "Thing", name: "Embedded wallet" },
       { "@type": "Thing", name: "USDC" },
+      { "@type": "Thing", name: "Circle CCTP" },
       { "@type": "Thing", name: "Gas abstraction" },
     ],
     inLanguage: "en-US",
@@ -232,7 +238,7 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 <Link href={WALLET_PAGE} className={linkClass}>
                   1Shot Wallet
                 </Link>{" "}
-                has integrated with{" "}
+                integrates{" "}
                 <a
                   href={ARC_APP_KIT_URL}
                   target="_blank"
@@ -241,7 +247,7 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 >
                   Arc Onramp Kit
                 </a>{" "}
-                and{" "}
+                with a Circle-powered fiat-to-USDC on-ramp and{" "}
                 <a
                   href={CCTP_URL}
                   target="_blank"
@@ -250,8 +256,8 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 >
                   CCTP
                 </a>{" "}
-                to solve this complexity by combining self-custody, fiat-to-USDC
-                funding, and gas-abstracted execution in a single package.
+                to combine self-custody, funded USDC, and gas-abstracted
+                execution in a single package.
                 Enterprise teams can move users from signup to a useful onchain
                 transaction without managing another API key or business
                 subscription.
@@ -354,6 +360,51 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 account across supported applications instead of repeating
                 identity verification for each one.
               </p>
+              <p>
+                The in-wallet purchase UI uses Circle AppKit through Arc
+                Onramp Kit. See{" "}
+                <Link href={USDC_ONRAMP} className={linkClass}>
+                  Embedded Wallet: Built-in USDC Onramp
+                </Link>{" "}
+                for supported networks, Host{" "}
+                <code className="rounded bg-slate-100 px-1 py-0.5 text-[13px]">
+                  onramp
+                </code>{" "}
+                RPC parameters, and playground testing. On{" "}
+                <strong>Arc mainnet (chain id 5042)</strong>, 1Shot offers the
+                on-ramp with <strong>no on-ramp fees from 1Shot</strong> for
+                that network; card, bank, or other payment-provider charges from
+                Circle or the user&apos;s financial institution may still apply.
+              </p>
+              <div className="rounded-xl border border-[#239aaa]/30 bg-[#eef8f9]/50 px-4 py-3 sm:px-5">
+                <p className="font-headline text-sm font-semibold text-slate-900">
+                  Integration at a glance
+                </p>
+                <ul className="mt-2 space-y-2 text-sm text-slate-700">
+                  <li>
+                    <span className="font-semibold text-slate-800">
+                      Arc Onramp Kit / Circle AppKit:
+                    </span>{" "}
+                    fiat purchase UI, payment processor, and required identity
+                    verification.
+                  </li>
+                  <li>
+                    <span className="font-semibold text-slate-800">
+                      1Shot Wallet:
+                    </span>{" "}
+                    passkey-backed wallet, on-ramp session and destination
+                    address, Host{" "}
+                    <code className="rounded bg-white/80 px-1 py-0.5 text-[12px]">
+                      onramp
+                    </code>{" "}
+                    RPC, USDC delivery to the user&apos;s wallet; optional{" "}
+                    <Link href={USDC_BRIDGING} className={linkClass}>
+                      CCTP bridging
+                    </Link>{" "}
+                    when cross-chain USDC is needed.
+                  </li>
+                </ul>
+              </div>
             </section>
 
             <section className="space-y-4">
@@ -536,13 +587,18 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href={GAS_RELAYER_PAGE} className={linkClass}>
-                    1Shot gas abstraction and delegated execution
+                  <Link href={USDC_ONRAMP} className={linkClass}>
+                    Embedded Wallet: Built-in USDC Onramp
                   </Link>
                 </li>
                 <li>
-                  <Link href={EMBEDDED_WALLETS_POST} className={linkClass}>
-                    1Shot embedded-wallet architecture guide
+                  <Link href={WALLET_ARCHITECTURE_DOC} className={linkClass}>
+                    Embedded Wallet: Architecture
+                  </Link>
+                </li>
+                <li>
+                  <Link href={GAS_RELAYER_PAGE} className={linkClass}>
+                    1Shot gas abstraction and delegated execution
                   </Link>
                 </li>
               </ul>

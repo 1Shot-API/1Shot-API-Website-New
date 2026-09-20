@@ -12,7 +12,7 @@ export const SEO_TITLE_TAG =
   "Arc Onramp Kit + 1Shot Wallet: Signup to USDC";
 
 export const SEO_DESCRIPTION =
-  "1Shot Wallet integrates Arc Onramp Kit and CCTP so enterprise teams can move users from signup to funded USDC and a gas-abstracted first transaction—without another wallet-platform API key.";
+  "1Shot Wallet integrates Arc Onramp Kit with Circle-powered USDC on-ramp on Arc and other networks—signup to funded USDC and gas-abstracted transactions without another wallet API key.";
 
 export const SEO_CATEGORY = "Embedded wallet";
 
@@ -34,7 +34,7 @@ export const SEO_KEYWORDS = [
   "enterprise wallet",
   "EIP-7710 delegations",
   "1Shot Wallet",
-  "Circle App Kit",
+  "Circle AppKit",
   "stablecoin onboarding",
   "passkey wallet",
 ] as const;
@@ -51,6 +51,8 @@ export function build1ShotWalletArcOnrampKitMarkdown(): string {
   const walletQuickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
   const gasQuickstart = absoluteUrl("/docs/quickstarts/gas-sponsorship-eip7710");
+  const usdcOnramp = absoluteUrl("/docs/embedded-wallet/usdc-onramp");
+  const walletArchitecture = absoluteUrl("/docs/embedded-wallet/architecture");
   const usdcBridging = absoluteUrl("/docs/embedded-wallet/usdc-bridging");
   const stablecoinOnboarding = absoluteUrl("/blog/stablecoin-onboarding-conversion");
   const whoControls = absoluteUrl("/blog/who-actually-controls-an-embedded-wallet");
@@ -71,7 +73,7 @@ Creating a wallet is not the finish line. A wallet only becomes useful when it's
 
 [Onramper](${ONRAMPER_FAILURE_URL}) reported that up to 50% of fiat-to-crypto sessions fail even after identity verification. Each additional technical integration that requires a user decision creates friction that may cause the user to abandon the flow. See also [stablecoin onboarding conversion](${stablecoinOnboarding}) for where journeys break in practice.
 
-[1Shot Wallet](${wallet}) has integrated with [Arc Onramp Kit](${ARC_APP_KIT_URL}) and [CCTP](${CCTP_URL}) to solve this complexity by combining self-custody, fiat-to-USDC funding, and gas-abstracted execution in a single package. Enterprise teams can move users from signup to a useful onchain transaction without managing another API key or business subscription.
+[1Shot Wallet](${wallet}) integrates [Arc Onramp Kit](${ARC_APP_KIT_URL}) with a Circle-powered fiat-to-USDC on-ramp and [CCTP](${CCTP_URL}) to combine self-custody, funded USDC, and gas-abstracted execution in a single package. Enterprise teams can move users from signup to a useful onchain transaction without managing another API key or business subscription.
 
 ## Enterprise wallets require coordinated infrastructure
 
@@ -102,6 +104,13 @@ Funding a wallet is the first (and arguably most difficult) step in successful u
 Onramp Kit handles the fiat purchase and required identity verification. 1Shot connects the resulting USDC to the wallet experience. Existing 1Shot Wallet users can use the same account across supported applications instead of repeating identity verification for each one.
 
 Flow: Application → 1Shot on-ramp request → Arc Onramp Kit → payment processor and required verification → USDC transfer to user's 1Shot Wallet address → CCTP bridging (optional).
+
+The in-wallet purchase UI uses Circle AppKit through Arc Onramp Kit. See [Embedded Wallet: Built-in USDC Onramp](${usdcOnramp}) for supported networks, Host \`onramp\` RPC parameters, and playground testing. On **Arc mainnet (chain id 5042)**, 1Shot offers the on-ramp with **no on-ramp fees from 1Shot** for that network; card, bank, or other payment-provider charges from Circle or the user's financial institution may still apply.
+
+### Integration at a glance
+
+- **Arc Onramp Kit / Circle AppKit:** fiat purchase UI, payment processor, and required identity verification.
+- **1Shot Wallet:** passkey-backed wallet, on-ramp session and destination address, Host \`onramp\` RPC, USDC delivery to the user's wallet; optional [CCTP bridging](${usdcBridging}) when cross-chain USDC is needed.
 
 ## Gas and chain complexity stay behind the interface
 
@@ -146,8 +155,9 @@ Together, [1Shot Wallet](${wallet}), Arc Onramp Kit, and Circle's USDC infrastru
 - [Arc ramp integration guide](${ARC_RAMP_URL})
 - [1Shot Wallet product overview](${wallet})
 - [1Shot Wallet implementation quickstart](${walletQuickstart})
+- [Embedded Wallet: Built-in USDC Onramp](${usdcOnramp})
+- [Embedded Wallet: Architecture](${walletArchitecture})
 - [1Shot gas abstraction and delegated execution](${gasRelayer})
-- [1Shot embedded-wallet architecture guide](${embeddedWallets})
 
 Canonical: ${page}
 `;
