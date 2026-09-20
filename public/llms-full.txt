@@ -65,6 +65,9 @@ Primary themes:
 - https://www.1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://www.1shotapi.com/blog/1shot-wallet-arc-onramp-kit
+  - Announcement: 1Shot Wallet integrates Arc Onramp Kit with Circle-powered USDC on-ramp on Arc and other networks—signup to funded USDC, gas-abstracted execution, and scoped delegations without per-user wallet fees.
+
 - https://www.1shotapi.com/blog/circle-alliance-partner
   - Announcement: 1Shot API joins the Circle Alliance Partner network, building on Circle Developer Grant Program Cohort 2 selection.
 

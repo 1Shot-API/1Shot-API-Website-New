@@ -262,7 +262,7 @@ function UseCaseVisual({
                 </span>
               </div>
             </div>
-            <div className="mt-auto pt-3">
+            <div className="mt-auto pt-3 mb-1.5">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
                 TO
               </div>

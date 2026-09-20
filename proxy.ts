@@ -22,6 +22,8 @@ const MARKDOWN_REWRITES: Record<string, string> = {
     "/api/markdown/blog/gas-abstraction-stablecoin-products",
   "/blog/what-is-a-self-custodial-wallet":
     "/api/markdown/blog/what-is-a-self-custodial-wallet",
+  "/blog/1shot-wallet-arc-onramp-kit":
+    "/api/markdown/blog/1shot-wallet-arc-onramp-kit",
 };
 
 // RFC 8288 Link headers for agent discovery on the homepage.
