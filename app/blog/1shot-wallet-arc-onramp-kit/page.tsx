@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import { TraditionalEmbeddedWalletDiagram } from "../../components/TraditionalEmbeddedWalletDiagram";
 import { PermissionlessWalletDiagram } from "../../components/PermissionlessWalletDiagram";
 import { ArcOnrampFundingFlowDiagram } from "../../components/ArcOnrampFundingFlowDiagram";
 import {
@@ -312,30 +311,17 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
               <p>
                 This non-custodial approach delivers an embedded, branded
                 experience while users retain control of their accounts and
-                onchain identity.
-              </p>
-              <div className="space-y-6">
-                <div>
-                  <p className="mb-3 text-sm font-semibold text-slate-800">
-                    Provider-controlled signing stack
-                  </p>
-                  <TraditionalEmbeddedWalletDiagram />
-                </div>
-                <div>
-                  <p className="mb-3 text-sm font-semibold text-slate-800">
-                    {"1Shot Wallet Architecture: Host -> Branding -> Signing"}
-                  </p>
-                  <PermissionlessWalletDiagram />
-                </div>
-              </div>
-              <p className="text-sm text-slate-600">
-                Client-side signing keeps key material in the Signing layer; the
-                host receives addresses and signatures only.{" "}
+                onchain identity. For evaluation criteria, see{" "}
                 <Link href={WHO_CONTROLS_POST} className={linkClass}>
-                  Who controls an embedded wallet
+                  who actually controls an embedded wallet
                 </Link>{" "}
-                walks through how to evaluate access and custody in production.
+                and{" "}
+                <Link href={EMBEDDED_WALLETS_POST} className={linkClass}>
+                  what are embedded wallets
+                </Link>
+                .
               </p>
+              <PermissionlessWalletDiagram />
               <p>
                 1Shot&apos;s architecture gives enterprises the convenience of
                 an{" "}

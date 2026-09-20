@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Icon } from "./Icon";
+
+const architectureDocLinkClass =
+  "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
 
 type BrowserFrameProps = {
   url: string;
@@ -74,7 +78,7 @@ export function PermissionlessWalletDiagram() {
         <div className="pl-3 sm:pl-8">
           <BrowserFrame url="https://wallet.1shotapi.com" layer="Branding">
             <p className="mb-2 font-headline text-sm font-semibold text-slate-900 sm:text-[15px]">
-              Wallet interface
+              Wallet interface iframe
             </p>
             <ul className="mb-3 space-y-1.5">
               <Capability>UI/UX presentation</Capability>
@@ -89,7 +93,7 @@ export function PermissionlessWalletDiagram() {
                 accent
               >
                 <p className="mb-2 font-headline text-sm font-semibold text-slate-900 sm:text-[15px]">
-                  Signing core
+                  Signing core iframe
                 </p>
                 <ul className="space-y-1.5">
                   <Capability>
@@ -116,8 +120,15 @@ export function PermissionlessWalletDiagram() {
 
       <figcaption className="mt-3 text-center text-xs leading-relaxed text-slate-600">
         Permissionless embedded wallets are enabled by the Webauthn PRF extension
-        now supported by all major desktop and mobile browsers. Iframe and content
-        security policy settings protect the keys from XSS when invoked.
+        now supported by all major desktop and mobile browsers. Iframe and
+        content security policy settings protect the keys from XSS when invoked.{" "}
+        <Link
+          href="/docs/embedded-wallet/architecture"
+          className={architectureDocLinkClass}
+        >
+          Embedded Wallet: Architecture
+        </Link>{" "}
+        documents the Host → Branding → Signing model in depth.
       </figcaption>
     </figure>
   );
