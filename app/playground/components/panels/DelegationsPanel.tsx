@@ -198,8 +198,9 @@ export function DelegationsPanel({
   );
 
   useEffect(() => {
-    loadSupported();
-  }, [loadSupported]);
+    hasLoadedSupportedRef.current = false;
+    loadSupported(true);
+  }, [chainId, loadSupported]);
 
   useEffect(() => {
     if (availableTypes.length === 0) {
@@ -333,6 +334,17 @@ export function DelegationsPanel({
     supportedState.kind !== "ready" ||
     !chainSupportedForType ||
     !isAddress(delegateTrimmed) ||
+    !typeFormValid;
+
+  const showLiFiFormHint =
+    supportedState.kind === "ready" &&
+    (selectedPermissionType === LIFI_SWAP_PERIODIC ||
+      selectedPermissionType === LIFI_SWAP_APPROVE) &&
+    ready &&
+    !busy &&
+    !delegationDelegateLoading &&
+    chainSupportedForType &&
+    isAddress(delegateTrimmed) &&
     !typeFormValid;
 
   function handleRequestPermission(): void {
@@ -607,6 +619,12 @@ export function DelegationsPanel({
                   <p className="text-muted-foreground m-0 text-xs">
                     Supported by wallet; playground UI not implemented yet for
                     this permission type.
+                  </p>
+                ) : null}
+
+                {showLiFiFormHint ? (
+                  <p className="text-muted-foreground m-0 text-xs">
+                    Complete or fix the LiFi fields above to enable request.
                   </p>
                 ) : null}
 

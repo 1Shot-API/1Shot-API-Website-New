@@ -78,21 +78,32 @@ export interface IStyleFormState {
   signLabel: string;
   signReject: string;
 
-  // Text — Typed data
+  // Text — Typed data (EIP-712)
   typedTitle: string;
+  typedBody: string;
+  typedNetworkLabel: string;
+  typedRequestFromLabel: string;
+  typedAccountLabel: string;
+  typedInteractingWithLabel: string;
+  typedPrimaryTypeLabel: string;
+  typedMessageSectionLabel: string;
   typedSignLabel: string;
   typedReject: string;
+  typedSigningHint: string;
 
   // Text — SIWE (EIP-4361)
   siweTitle: string;
   siweBody: string;
-  siweEstimatedChangesLabel: string;
-  siweNoChangesLabel: string;
   siweNetworkLabel: string;
-  siweRequestFromLabel: string;
   siweSigningInWithLabel: string;
   siweMessageLabel: string;
   siweUriLabel: string;
+  siweVersionLabel: string;
+  siweNonceLabel: string;
+  siweIssuedAtLabel: string;
+  siweExpirationTimeLabel: string;
+  siweNotBeforeLabel: string;
+  siweResourcesLabel: string;
   siweRejectLabel: string;
   siweSignLabel: string;
   siweSigningHint: string;
@@ -164,6 +175,18 @@ export interface IStyleFormState {
   confirmTransferConfirm: string;
   confirmTransferReject: string;
 
+  // Text — Circle onramp (Buy)
+  onrampTitle: string;
+  onrampBody: string;
+  onrampDestinationLabel: string;
+  onrampCloseLabel: string;
+  onrampOpenLabel: string;
+  onrampReopenLabel: string;
+  onrampLoadingLabel: string;
+  onrampPreparingLabel: string;
+  onrampPopupReadyBody: string;
+  onrampPopupOpenedBody: string;
+
   // Text — Transfer tokens (in-wallet send)
   transferTokensTitle: string;
   transferTokensSend: string;
@@ -181,6 +204,12 @@ export interface IStyleFormState {
 
   // Text — EIP-7715 grant / cancel
   grantPermissionTitle: string;
+  grantPermissionKindLabel: string;
+  grantPermissionAmountLabel: string;
+  grantPermissionTransferWindowLabel: string;
+  grantPermissionJustificationLabel: string;
+  grantPermissionViewOnExplorerLabel: string;
+  grantPermissionAdvancedLabel: string;
   grantPermissionGrant: string;
   grantPermissionReject: string;
   cancelDelegationTitle: string;
@@ -258,21 +287,32 @@ export const ACME_PRESET: IStyleFormState = {
   signTitle: "Approve signature",
   signLabel: "Sign",
   signReject: "Reject",
-  typedTitle: "Approve typed data",
+  typedTitle: "Signature request",
+  typedBody: "Review request details before you confirm.",
+  typedNetworkLabel: "Network",
+  typedRequestFromLabel: "Request from",
+  typedAccountLabel: "Account",
+  typedInteractingWithLabel: "Interacting with",
+  typedPrimaryTypeLabel: "Primary type",
+  typedMessageSectionLabel: "Message",
   typedSignLabel: "Sign",
   typedReject: "Reject",
+  typedSigningHint: "Confirm in the signing panel…",
   siweTitle: "Sign-in request",
   siweBody:
-    "A site wants you to sign in by proving you own this account. This will not spend tokens or change on-chain balances.",
-  siweEstimatedChangesLabel: "Estimated changes",
-  siweNoChangesLabel: "No changes",
+    "{domain} is requesting to sign in with your Ethereum account. This will not spend tokens or change on-chain balances.",
   siweNetworkLabel: "Network",
-  siweRequestFromLabel: "Request from",
   siweSigningInWithLabel: "Signing in with",
   siweMessageLabel: "Message",
   siweUriLabel: "URI",
+  siweVersionLabel: "Version",
+  siweNonceLabel: "Nonce",
+  siweIssuedAtLabel: "Issued at",
+  siweExpirationTimeLabel: "Expiration time",
+  siweNotBeforeLabel: "Not before",
+  siweResourcesLabel: "Resources",
   siweRejectLabel: "Cancel",
-  siweSignLabel: "Confirm",
+  siweSignLabel: "Sign in",
   siweSigningHint: "Confirm in the signing panel…",
   txTitle: "Approve transaction",
   txSignLabel: "Sign",
@@ -332,6 +372,19 @@ export const ACME_PRESET: IStyleFormState = {
     "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
   confirmTransferConfirm: "Confirm",
   confirmTransferReject: "Reject",
+  onrampTitle: "Onramp with Circle",
+  onrampBody:
+    "Purchase {token} on {network} with Circle Onramp. Pay with card or bank transfer—you receive {token} 1-to-1.",
+  onrampDestinationLabel: "To",
+  onrampCloseLabel: "Close",
+  onrampOpenLabel: "Start now",
+  onrampReopenLabel: "Reopen onramp",
+  onrampLoadingLabel: "Loading onramp…",
+  onrampPreparingLabel: "Preparing onramp…",
+  onrampPopupReadyBody:
+    "Tap Start now to continue in a new window. Your browser may block the window if you wait too long after this screen appears.",
+  onrampPopupOpenedBody:
+    "Complete your purchase in the Circle window, then close this screen.",
   transferTokensTitle: "Send",
   transferTokensSend: "Send",
   transferTokensCancel: "Cancel",
@@ -343,7 +396,13 @@ export const ACME_PRESET: IStyleFormState = {
   sendNativeTokenCancel: "Cancel",
   sendNativeTokenMax: "Max",
   sendNativeTokenFee: "Estimated network fee",
-  grantPermissionTitle: "Grant spending permission",
+  grantPermissionTitle: "Permission Request",
+  grantPermissionKindLabel: "Periodic Spending Permission",
+  grantPermissionAmountLabel: "Periodic Budget",
+  grantPermissionTransferWindowLabel: "Budget Refresh Period",
+  grantPermissionJustificationLabel: "Justification",
+  grantPermissionViewOnExplorerLabel: "View on explorer",
+  grantPermissionAdvancedLabel: "Advanced",
   grantPermissionGrant: "Grant",
   grantPermissionReject: "Reject",
   cancelDelegationTitle: "Cancel permission",
@@ -425,20 +484,23 @@ export const DEFAULTS_PRESET: IStyleFormState = {
     "Accept the Terms of Service and Privacy Policy to continue.",
   signTitle: "Sign message",
   signLabel: "Sign",
-  typedTitle: "Sign typed data",
+  typedTitle: "Signature request",
   typedSignLabel: "Sign",
   siweTitle: "Sign-in request",
   siweBody:
-    "A site wants you to sign in by proving you own this account. This will not spend tokens or change on-chain balances.",
-  siweEstimatedChangesLabel: "Estimated changes",
-  siweNoChangesLabel: "No changes",
+    "{domain} is requesting to sign in with your Ethereum account. This will not spend tokens or change on-chain balances.",
   siweNetworkLabel: "Network",
-  siweRequestFromLabel: "Request from",
   siweSigningInWithLabel: "Signing in with",
   siweMessageLabel: "Message",
   siweUriLabel: "URI",
+  siweVersionLabel: "Version",
+  siweNonceLabel: "Nonce",
+  siweIssuedAtLabel: "Issued at",
+  siweExpirationTimeLabel: "Expiration time",
+  siweNotBeforeLabel: "Not before",
+  siweResourcesLabel: "Resources",
   siweRejectLabel: "Cancel",
-  siweSignLabel: "Confirm",
+  siweSignLabel: "Sign in",
   siweSigningHint: "Confirm in the signing panel…",
   txTitle: "Send transaction",
   txSignLabel: "Sign",
@@ -493,6 +555,19 @@ export const DEFAULTS_PRESET: IStyleFormState = {
     "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
   confirmTransferConfirm: "Confirm",
   confirmTransferReject: "Reject",
+  onrampTitle: "Onramp with Circle",
+  onrampBody:
+    "Purchase {token} on {network} with Circle Onramp. Pay with card or bank transfer—you receive {token} 1-to-1.",
+  onrampDestinationLabel: "To",
+  onrampCloseLabel: "Close",
+  onrampOpenLabel: "Start now",
+  onrampReopenLabel: "Reopen onramp",
+  onrampLoadingLabel: "Loading onramp…",
+  onrampPreparingLabel: "Preparing onramp…",
+  onrampPopupReadyBody:
+    "Tap Start now to continue in a new window. Your browser may block the window if you wait too long after this screen appears.",
+  onrampPopupOpenedBody:
+    "Complete your purchase in the Circle window, then close this screen.",
   transferTokensTitle: "Send",
   transferTokensSend: "Send",
   transferTokensCancel: "Cancel",
@@ -504,7 +579,13 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   sendNativeTokenCancel: "Cancel",
   sendNativeTokenMax: "Max",
   sendNativeTokenFee: "Estimated network fee",
-  grantPermissionTitle: "Grant spending permission",
+  grantPermissionTitle: "Permission Request",
+  grantPermissionKindLabel: "Periodic Spending Permission",
+  grantPermissionAmountLabel: "Periodic Budget",
+  grantPermissionTransferWindowLabel: "Budget Refresh Period",
+  grantPermissionJustificationLabel: "Justification",
+  grantPermissionViewOnExplorerLabel: "View on explorer",
+  grantPermissionAdvancedLabel: "Advanced",
   grantPermissionGrant: "Grant",
   grantPermissionReject: "Reject",
   cancelDelegationTitle: "Cancel permission",
@@ -602,20 +683,31 @@ export function buildConfigurePayload(
 
   const typedData: Record<string, string> = {};
   put(typedData, "title", form.typedTitle);
+  put(typedData, "body", form.typedBody);
+  put(typedData, "networkLabel", form.typedNetworkLabel);
+  put(typedData, "requestFromLabel", form.typedRequestFromLabel);
+  put(typedData, "accountLabel", form.typedAccountLabel);
+  put(typedData, "interactingWithLabel", form.typedInteractingWithLabel);
+  put(typedData, "primaryTypeLabel", form.typedPrimaryTypeLabel);
+  put(typedData, "messageSectionLabel", form.typedMessageSectionLabel);
   put(typedData, "signLabel", form.typedSignLabel);
   put(typedData, "rejectLabel", form.typedReject);
+  put(typedData, "signingHint", form.typedSigningHint);
   if (Object.keys(typedData).length > 0) copy.typedData = typedData;
 
   const siwe: Record<string, string> = {};
   put(siwe, "title", form.siweTitle);
   put(siwe, "body", form.siweBody);
-  put(siwe, "estimatedChangesLabel", form.siweEstimatedChangesLabel);
-  put(siwe, "noChangesLabel", form.siweNoChangesLabel);
   put(siwe, "networkLabel", form.siweNetworkLabel);
-  put(siwe, "requestFromLabel", form.siweRequestFromLabel);
   put(siwe, "signingInWithLabel", form.siweSigningInWithLabel);
   put(siwe, "messageLabel", form.siweMessageLabel);
   put(siwe, "uriLabel", form.siweUriLabel);
+  put(siwe, "versionLabel", form.siweVersionLabel);
+  put(siwe, "nonceLabel", form.siweNonceLabel);
+  put(siwe, "issuedAtLabel", form.siweIssuedAtLabel);
+  put(siwe, "expirationTimeLabel", form.siweExpirationTimeLabel);
+  put(siwe, "notBeforeLabel", form.siweNotBeforeLabel);
+  put(siwe, "resourcesLabel", form.siweResourcesLabel);
   put(siwe, "rejectLabel", form.siweRejectLabel);
   put(siwe, "signLabel", form.siweSignLabel);
   put(siwe, "signingHint", form.siweSigningHint);
@@ -636,6 +728,21 @@ export function buildConfigurePayload(
   put(confirmTransfer, "rejectLabel", form.confirmTransferReject);
   if (Object.keys(confirmTransfer).length > 0) {
     copy.confirmTransfer = confirmTransfer;
+  }
+
+  const onramp: Record<string, string> = {};
+  put(onramp, "title", form.onrampTitle);
+  put(onramp, "body", form.onrampBody);
+  put(onramp, "destinationLabel", form.onrampDestinationLabel);
+  put(onramp, "closeLabel", form.onrampCloseLabel);
+  put(onramp, "openLabel", form.onrampOpenLabel);
+  put(onramp, "reopenLabel", form.onrampReopenLabel);
+  put(onramp, "loadingLabel", form.onrampLoadingLabel);
+  put(onramp, "preparingLabel", form.onrampPreparingLabel);
+  put(onramp, "popupReadyBody", form.onrampPopupReadyBody);
+  put(onramp, "popupOpenedBody", form.onrampPopupOpenedBody);
+  if (Object.keys(onramp).length > 0) {
+    copy.onramp = onramp;
   }
 
   const transferTokens: Record<string, string> = {};
@@ -661,6 +768,32 @@ export function buildConfigurePayload(
 
   const grantExecutionPermission: Record<string, string> = {};
   put(grantExecutionPermission, "title", form.grantPermissionTitle);
+  put(
+    grantExecutionPermission,
+    "permissionKindLabel",
+    form.grantPermissionKindLabel,
+  );
+  put(grantExecutionPermission, "amountLabel", form.grantPermissionAmountLabel);
+  put(
+    grantExecutionPermission,
+    "transferWindowLabel",
+    form.grantPermissionTransferWindowLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "justificationLabel",
+    form.grantPermissionJustificationLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "viewOnExplorerLabel",
+    form.grantPermissionViewOnExplorerLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "advancedLabel",
+    form.grantPermissionAdvancedLabel,
+  );
   put(grantExecutionPermission, "grantLabel", form.grantPermissionGrant);
   put(grantExecutionPermission, "rejectLabel", form.grantPermissionReject);
   if (Object.keys(grantExecutionPermission).length > 0) {
@@ -1012,10 +1145,34 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
     if (typedData) {
       const title = pickString(typedData, "title");
       if (title !== undefined) next.typedTitle = title;
+      const body = pickString(typedData, "body");
+      if (body !== undefined) next.typedBody = body;
+      const networkLabel = pickString(typedData, "networkLabel");
+      if (networkLabel !== undefined) next.typedNetworkLabel = networkLabel;
+      const requestFromLabel = pickString(typedData, "requestFromLabel");
+      if (requestFromLabel !== undefined) {
+        next.typedRequestFromLabel = requestFromLabel;
+      }
+      const accountLabel = pickString(typedData, "accountLabel");
+      if (accountLabel !== undefined) next.typedAccountLabel = accountLabel;
+      const interactingWithLabel = pickString(typedData, "interactingWithLabel");
+      if (interactingWithLabel !== undefined) {
+        next.typedInteractingWithLabel = interactingWithLabel;
+      }
+      const primaryTypeLabel = pickString(typedData, "primaryTypeLabel");
+      if (primaryTypeLabel !== undefined) {
+        next.typedPrimaryTypeLabel = primaryTypeLabel;
+      }
+      const messageSectionLabel = pickString(typedData, "messageSectionLabel");
+      if (messageSectionLabel !== undefined) {
+        next.typedMessageSectionLabel = messageSectionLabel;
+      }
       const signLabel = pickString(typedData, "signLabel");
       if (signLabel !== undefined) next.typedSignLabel = signLabel;
       const rejectLabel = pickString(typedData, "rejectLabel");
       if (rejectLabel !== undefined) next.typedReject = rejectLabel;
+      const signingHint = pickString(typedData, "signingHint");
+      if (signingHint !== undefined) next.typedSigningHint = signingHint;
     }
 
     const siwe = asRecord(copy.siwe);
@@ -1024,18 +1181,8 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (title !== undefined) next.siweTitle = title;
       const body = pickString(siwe, "body");
       if (body !== undefined) next.siweBody = body;
-      const estimatedChangesLabel = pickString(siwe, "estimatedChangesLabel");
-      if (estimatedChangesLabel !== undefined) {
-        next.siweEstimatedChangesLabel = estimatedChangesLabel;
-      }
-      const noChangesLabel = pickString(siwe, "noChangesLabel");
-      if (noChangesLabel !== undefined) next.siweNoChangesLabel = noChangesLabel;
       const networkLabel = pickString(siwe, "networkLabel");
       if (networkLabel !== undefined) next.siweNetworkLabel = networkLabel;
-      const requestFromLabel = pickString(siwe, "requestFromLabel");
-      if (requestFromLabel !== undefined) {
-        next.siweRequestFromLabel = requestFromLabel;
-      }
       const signingInWithLabel = pickString(siwe, "signingInWithLabel");
       if (signingInWithLabel !== undefined) {
         next.siweSigningInWithLabel = signingInWithLabel;
@@ -1044,6 +1191,20 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (messageLabel !== undefined) next.siweMessageLabel = messageLabel;
       const uriLabel = pickString(siwe, "uriLabel");
       if (uriLabel !== undefined) next.siweUriLabel = uriLabel;
+      const versionLabel = pickString(siwe, "versionLabel");
+      if (versionLabel !== undefined) next.siweVersionLabel = versionLabel;
+      const nonceLabel = pickString(siwe, "nonceLabel");
+      if (nonceLabel !== undefined) next.siweNonceLabel = nonceLabel;
+      const issuedAtLabel = pickString(siwe, "issuedAtLabel");
+      if (issuedAtLabel !== undefined) next.siweIssuedAtLabel = issuedAtLabel;
+      const expirationTimeLabel = pickString(siwe, "expirationTimeLabel");
+      if (expirationTimeLabel !== undefined) {
+        next.siweExpirationTimeLabel = expirationTimeLabel;
+      }
+      const notBeforeLabel = pickString(siwe, "notBeforeLabel");
+      if (notBeforeLabel !== undefined) next.siweNotBeforeLabel = notBeforeLabel;
+      const resourcesLabel = pickString(siwe, "resourcesLabel");
+      if (resourcesLabel !== undefined) next.siweResourcesLabel = resourcesLabel;
       const rejectLabel = pickString(siwe, "rejectLabel");
       if (rejectLabel !== undefined) next.siweRejectLabel = rejectLabel;
       const signLabel = pickString(siwe, "signLabel");
@@ -1072,6 +1233,36 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (confirmLabel !== undefined) next.confirmTransferConfirm = confirmLabel;
       const rejectLabel = pickString(confirmTransfer, "rejectLabel");
       if (rejectLabel !== undefined) next.confirmTransferReject = rejectLabel;
+    }
+
+    const onramp = asRecord(copy.onramp);
+    if (onramp) {
+      const title = pickString(onramp, "title");
+      if (title !== undefined) next.onrampTitle = title;
+      const body = pickString(onramp, "body");
+      if (body !== undefined) next.onrampBody = body;
+      const destinationLabel = pickString(onramp, "destinationLabel");
+      if (destinationLabel !== undefined) {
+        next.onrampDestinationLabel = destinationLabel;
+      }
+      const closeLabel = pickString(onramp, "closeLabel");
+      if (closeLabel !== undefined) next.onrampCloseLabel = closeLabel;
+      const openLabel = pickString(onramp, "openLabel");
+      if (openLabel !== undefined) next.onrampOpenLabel = openLabel;
+      const reopenLabel = pickString(onramp, "reopenLabel");
+      if (reopenLabel !== undefined) next.onrampReopenLabel = reopenLabel;
+      const loadingLabel = pickString(onramp, "loadingLabel");
+      if (loadingLabel !== undefined) next.onrampLoadingLabel = loadingLabel;
+      const preparingLabel = pickString(onramp, "preparingLabel");
+      if (preparingLabel !== undefined) {
+        next.onrampPreparingLabel = preparingLabel;
+      }
+      const popupReadyBody = pickString(onramp, "popupReadyBody");
+      if (popupReadyBody !== undefined) next.onrampPopupReadyBody = popupReadyBody;
+      const popupOpenedBody = pickString(onramp, "popupOpenedBody");
+      if (popupOpenedBody !== undefined) {
+        next.onrampPopupOpenedBody = popupOpenedBody;
+      }
     }
 
     const transferTokens = asRecord(copy.transferTokens);
@@ -1110,6 +1301,45 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
     if (grantExecutionPermission) {
       const title = pickString(grantExecutionPermission, "title");
       if (title !== undefined) next.grantPermissionTitle = title;
+      const permissionKindLabel = pickString(
+        grantExecutionPermission,
+        "permissionKindLabel",
+      );
+      if (permissionKindLabel !== undefined) {
+        next.grantPermissionKindLabel = permissionKindLabel;
+      }
+      const amountLabel = pickString(grantExecutionPermission, "amountLabel");
+      if (amountLabel !== undefined) {
+        next.grantPermissionAmountLabel = amountLabel;
+      }
+      const transferWindowLabel = pickString(
+        grantExecutionPermission,
+        "transferWindowLabel",
+      );
+      if (transferWindowLabel !== undefined) {
+        next.grantPermissionTransferWindowLabel = transferWindowLabel;
+      }
+      const justificationLabel = pickString(
+        grantExecutionPermission,
+        "justificationLabel",
+      );
+      if (justificationLabel !== undefined) {
+        next.grantPermissionJustificationLabel = justificationLabel;
+      }
+      const viewOnExplorerLabel = pickString(
+        grantExecutionPermission,
+        "viewOnExplorerLabel",
+      );
+      if (viewOnExplorerLabel !== undefined) {
+        next.grantPermissionViewOnExplorerLabel = viewOnExplorerLabel;
+      }
+      const advancedLabel = pickString(
+        grantExecutionPermission,
+        "advancedLabel",
+      );
+      if (advancedLabel !== undefined) {
+        next.grantPermissionAdvancedLabel = advancedLabel;
+      }
       const grantLabel = pickString(grantExecutionPermission, "grantLabel");
       if (grantLabel !== undefined) next.grantPermissionGrant = grantLabel;
       const rejectLabel = pickString(grantExecutionPermission, "rejectLabel");

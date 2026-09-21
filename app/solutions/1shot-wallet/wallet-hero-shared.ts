@@ -1,6 +1,7 @@
+import { WALLET_IFRAME_URL } from "../../lib/embedded-wallet-url";
 import type { WalletAnalyticsSurface } from "../../lib/wallet-analytics";
 
-export const WALLET_URL = "https://wallet.1shotapi.com/";
+export const WALLET_URL = WALLET_IFRAME_URL;
 export const WALLET_SIZE_X = 360;
 export const WALLET_SIZE_Y = 600;
 export const LOAD_TIMEOUT_MS = 7000;
