@@ -18,6 +18,8 @@ export interface IPlaygroundChain {
   primaryStablecoin: IPlaygroundStablecoin;
   /** USDT on this chain when listed in relayer known assets (swaps). */
   usdt?: IPlaygroundStablecoin;
+  /** Same-chain LiFi swap output for delegation playground defaults. */
+  lifiDemoOutput?: IPlaygroundStablecoin;
   /** Native gas token symbol for LI.FI same-chain swaps. */
   nativeSymbol: string;
   isCctpSource: boolean;
@@ -161,6 +163,11 @@ const ALL_CHAINS: readonly IChainSeed[] = [
       symbol: "USDT",
       decimals: 6,
     },
+    lifiDemoOutput: {
+      address: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      symbol: "WETH",
+      decimals: 18,
+    },
     nativeSymbol: "ETH",
     isCctpSource: true,
     isCctpDestination: true,
@@ -266,6 +273,11 @@ const ALL_CHAINS: readonly IChainSeed[] = [
       address: "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
       symbol: "USDT",
       decimals: 6,
+    },
+    lifiDemoOutput: {
+      address: "0x4200000000000000000000000000000000000006",
+      symbol: "WETH",
+      decimals: 18,
     },
     nativeSymbol: "ETH",
     isCctpSource: true,

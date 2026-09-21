@@ -759,6 +759,12 @@ export function WalletConfigurator({
                   value={form.typedTitle}
                   onChange={(value) => patch("typedTitle", value)}
                 />
+                <BodyField
+                  id="typed-body"
+                  label="Body"
+                  value={form.typedBody}
+                  onChange={(value) => patch("typedBody", value)}
+                />
                 <TextField
                   id="typed-sign"
                   label="Sign"
@@ -770,6 +776,12 @@ export function WalletConfigurator({
                   label="Reject"
                   value={form.typedReject}
                   onChange={(value) => patch("typedReject", value)}
+                />
+                <TextField
+                  id="typed-signing-hint"
+                  label="Signing hint"
+                  value={form.typedSigningHint}
+                  onChange={(value) => patch("typedSigningHint", value)}
                 />
               </AccordionContent>
             </AccordionItem>
@@ -783,35 +795,17 @@ export function WalletConfigurator({
                   value={form.siweTitle}
                   onChange={(value) => patch("siweTitle", value)}
                 />
-                <TextField
+                <BodyField
                   id="siwe-body"
-                  label="Body"
+                  label="Body ({domain})"
                   value={form.siweBody}
                   onChange={(value) => patch("siweBody", value)}
-                />
-                <TextField
-                  id="siwe-estimated-changes"
-                  label="Estimated changes label"
-                  value={form.siweEstimatedChangesLabel}
-                  onChange={(value) => patch("siweEstimatedChangesLabel", value)}
-                />
-                <TextField
-                  id="siwe-no-changes"
-                  label="No changes label"
-                  value={form.siweNoChangesLabel}
-                  onChange={(value) => patch("siweNoChangesLabel", value)}
                 />
                 <TextField
                   id="siwe-network"
                   label="Network label"
                   value={form.siweNetworkLabel}
                   onChange={(value) => patch("siweNetworkLabel", value)}
-                />
-                <TextField
-                  id="siwe-request-from"
-                  label="Request from label"
-                  value={form.siweRequestFromLabel}
-                  onChange={(value) => patch("siweRequestFromLabel", value)}
                 />
                 <TextField
                   id="siwe-signing-in-with"
@@ -832,6 +826,42 @@ export function WalletConfigurator({
                   onChange={(value) => patch("siweUriLabel", value)}
                 />
                 <TextField
+                  id="siwe-version"
+                  label="Version label"
+                  value={form.siweVersionLabel}
+                  onChange={(value) => patch("siweVersionLabel", value)}
+                />
+                <TextField
+                  id="siwe-nonce"
+                  label="Nonce label"
+                  value={form.siweNonceLabel}
+                  onChange={(value) => patch("siweNonceLabel", value)}
+                />
+                <TextField
+                  id="siwe-issued-at"
+                  label="Issued at label"
+                  value={form.siweIssuedAtLabel}
+                  onChange={(value) => patch("siweIssuedAtLabel", value)}
+                />
+                <TextField
+                  id="siwe-expiration"
+                  label="Expiration time label"
+                  value={form.siweExpirationTimeLabel}
+                  onChange={(value) => patch("siweExpirationTimeLabel", value)}
+                />
+                <TextField
+                  id="siwe-not-before"
+                  label="Not before label"
+                  value={form.siweNotBeforeLabel}
+                  onChange={(value) => patch("siweNotBeforeLabel", value)}
+                />
+                <TextField
+                  id="siwe-resources"
+                  label="Resources label"
+                  value={form.siweResourcesLabel}
+                  onChange={(value) => patch("siweResourcesLabel", value)}
+                />
+                <TextField
                   id="siwe-reject"
                   label="Reject"
                   value={form.siweRejectLabel}
@@ -839,7 +869,7 @@ export function WalletConfigurator({
                 />
                 <TextField
                   id="siwe-sign"
-                  label="Confirm"
+                  label="Sign in"
                   value={form.siweSignLabel}
                   onChange={(value) => patch("siweSignLabel", value)}
                 />
@@ -1204,6 +1234,54 @@ export function WalletConfigurator({
                   onChange={(value) => patch("confirmTransferReject", value)}
                 />
                 <TextField
+                  id="onramp-title"
+                  label="Onramp title"
+                  value={form.onrampTitle}
+                  onChange={(value) => patch("onrampTitle", value)}
+                />
+                <BodyField
+                  id="onramp-body"
+                  label="Onramp body ({token}, {network})"
+                  value={form.onrampBody}
+                  onChange={(value) => patch("onrampBody", value)}
+                />
+                <TextField
+                  id="onramp-destination-label"
+                  label="Onramp destination label"
+                  value={form.onrampDestinationLabel}
+                  onChange={(value) => patch("onrampDestinationLabel", value)}
+                />
+                <TextField
+                  id="onramp-close"
+                  label="Onramp close"
+                  value={form.onrampCloseLabel}
+                  onChange={(value) => patch("onrampCloseLabel", value)}
+                />
+                <TextField
+                  id="onramp-open"
+                  label="Onramp open"
+                  value={form.onrampOpenLabel}
+                  onChange={(value) => patch("onrampOpenLabel", value)}
+                />
+                <TextField
+                  id="onramp-reopen"
+                  label="Onramp reopen"
+                  value={form.onrampReopenLabel}
+                  onChange={(value) => patch("onrampReopenLabel", value)}
+                />
+                <BodyField
+                  id="onramp-popup-ready"
+                  label="Onramp popup ready hint"
+                  value={form.onrampPopupReadyBody}
+                  onChange={(value) => patch("onrampPopupReadyBody", value)}
+                />
+                <BodyField
+                  id="onramp-popup-opened"
+                  label="Onramp popup opened hint"
+                  value={form.onrampPopupOpenedBody}
+                  onChange={(value) => patch("onrampPopupOpenedBody", value)}
+                />
+                <TextField
                   id="transfer-tokens-title"
                   label="Transfer modal title"
                   value={form.transferTokensTitle}
@@ -1256,6 +1334,18 @@ export function WalletConfigurator({
                   label="Grant permission title"
                   value={form.grantPermissionTitle}
                   onChange={(value) => patch("grantPermissionTitle", value)}
+                />
+                <TextField
+                  id="grant-permission-kind"
+                  label="Grant permission kind (eyebrow)"
+                  value={form.grantPermissionKindLabel}
+                  onChange={(value) => patch("grantPermissionKindLabel", value)}
+                />
+                <TextField
+                  id="grant-permission-amount-label"
+                  label="Grant amount row label"
+                  value={form.grantPermissionAmountLabel}
+                  onChange={(value) => patch("grantPermissionAmountLabel", value)}
                 />
                 <TextField
                   id="grant-permission-grant"

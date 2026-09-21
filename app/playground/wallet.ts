@@ -1,1 +1,1 @@
-export const WALLET_IFRAME_URL = "https://wallet.1shotapi.com/";
+export { WALLET_IFRAME_URL } from "../lib/embedded-wallet-url";

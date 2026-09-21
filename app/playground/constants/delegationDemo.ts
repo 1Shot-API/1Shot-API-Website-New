@@ -9,7 +9,9 @@ import { getAddress, isAddress, isHex, parseUnits } from "viem";
 import {
   chainIdToNumber,
   DEMO_LIFI_DIAMOND_BASE,
+  DEMO_LIFI_QUOTE_SIGNER,
   findPlaygroundChain,
+  type IPlaygroundChain,
 } from "./walletCatalog";
 
 export const ERC20_TOKEN_PERIODIC = "erc20-token-periodic";
@@ -110,6 +112,17 @@ export interface ILiFiSwapPeriodicFormValues {
   slippageBps: string;
 }
 
+export function demoLiFiOutputTokenAddress(
+  chain: IPlaygroundChain | undefined,
+): string | null {
+  if (!chain) return null;
+  const address =
+    chain.lifiDemoOutput?.address ??
+    chain.usdt?.address ??
+    chain.primaryStablecoin.address;
+  return address;
+}
+
 export function defaultLiFiSwapPeriodicValues(
   chainId: string,
   account: string | null,
@@ -117,11 +130,11 @@ export function defaultLiFiSwapPeriodicValues(
   const chain = findPlaygroundChain(chainId);
   const tokens = delegationTokensForChain(chainId);
   const inputToken = tokens[0]?.address ?? "";
-  const usdtAddress = chain?.usdt?.address;
+  const outputTokenAddress = demoLiFiOutputTokenAddress(chain);
   const outputAssetId =
-    usdtAddress != null
+    outputTokenAddress != null && isAddress(outputTokenAddress)
       ? ConversionUtils.addressToBytes32Hex(
-          getAddress(usdtAddress as `0x${string}`),
+          getAddress(outputTokenAddress as `0x${string}`),
         )
       : "";
   const accountAddress =
@@ -132,13 +145,18 @@ export function defaultLiFiSwapPeriodicValues(
     accountAddress != null
       ? ConversionUtils.addressToBytes32Hex(accountAddress)
       : "";
+  const quoteSigner =
+    accountAddress ??
+    (isAddress(DEMO_LIFI_QUOTE_SIGNER)
+      ? getAddress(DEMO_LIFI_QUOTE_SIGNER as `0x${string}`)
+      : "");
   return {
     lifiDiamond: DEMO_LIFI_DIAMOND_BASE,
     inputToken,
     outputAssetId,
     outputRecipient,
     destinationChainId: String(chainIdToNumber(chainId)),
-    quoteSigner: accountAddress ?? "",
+    quoteSigner,
     periodAmount: DEFAULT_LIFI_PERIOD_AMOUNT,
     periodDuration: DEFAULT_PERIOD_INTERVAL_SECONDS,
     startDateSeconds: defaultStartDateSeconds(),
