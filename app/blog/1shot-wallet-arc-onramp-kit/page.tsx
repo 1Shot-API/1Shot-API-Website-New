@@ -44,7 +44,7 @@ const SESSION_KEYS_POST = "/blog/embedded-wallets-session-keys";
 
 const ONRAMPER_FAILURE_URL =
   "https://onramper.com/blog/sushi-and-onramper-empower-millions-to-buy-crypto-via-cards-bank-accounts-and-more";
-const ARC_APP_KIT_URL = "https://docs.arc.io/app-kit";
+const ARC_APP_KIT_URL = "https://docs.arc.io/app-kit/onramp";
 const ARC_RAMP_URL = "https://docs.arc.io/integrate/on-off-ramps";
 const CCTP_URL = "https://www.circle.com/cross-chain-transfer-protocol";
 
@@ -417,8 +417,8 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 When a crosschain transfer is required, the infrastructure can
                 manage that complexity behind the interface rather than turning
                 it into a separate customer workflow. 1Shot lets products prompt
-                the user to bridge funds when necessary via Circle&apos;s CCTP
-                v2 bridge without the user having to understand confusing
+                the user to bridge funds when necessary via the CCTP bridge
+                without the user having to understand confusing
                 details about source and destination networks or speed settings.{" "}
                 <Link href={USDC_BRIDGING} className={linkClass}>
                   USDC bridging in the embedded wallet

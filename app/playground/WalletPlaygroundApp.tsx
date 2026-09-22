@@ -56,9 +56,10 @@ import {
 } from "./components/WalletActions";
 import {
   buildSiwePersonalMessage,
-  DEFAULT_TYPED_DATA_JSON,
+  defaultTypedDataJsonForChain,
   parseTypedDataJson,
   randomSiweNonce,
+  syncDemoTypedDataChainId,
   type SignMode,
 } from "./constants/signDemo";
 import { BRIDGE_SESSION_SOURCE } from "./constants/bridgeDemo";
@@ -174,7 +175,9 @@ export function WalletPlaygroundApp() {
   const [chainId, setChainId] = useState<string>(DEFAULT_HOST_CHAIN_ID);
   const [message, setMessage] = useState("Hello from 1Shot Wallet");
   const [signMode, setSignMode] = useState<SignMode>("message");
-  const [typedDataJson, setTypedDataJson] = useState(DEFAULT_TYPED_DATA_JSON);
+  const [typedDataJson, setTypedDataJson] = useState(() =>
+    defaultTypedDataJsonForChain(DEFAULT_HOST_CHAIN_ID),
+  );
   const [usdcDestination, setUsdcDestination] = useState("");
   const [usdcAmount, setUsdcAmount] = useState("");
   const [transferTokens, setTransferTokens] = useState<CapabilityToken[]>([]);
@@ -632,7 +635,10 @@ export function WalletPlaygroundApp() {
   const handleSignModeChange = useCallback(
     (mode: SignMode) => {
       setSignMode(mode);
-      if (mode === "siwe") {
+      if (mode === "typedData") {
+        setTypedDataJson(defaultTypedDataJsonForChain(chainId));
+        reportStatus("EIP-712 demo typed data loaded — click Sign to approve.");
+      } else if (mode === "siwe") {
         const address =
           account ??
           EVMAccountAddress("0x0000000000000000000000000000000000000001");
@@ -643,6 +649,10 @@ export function WalletPlaygroundApp() {
     },
     [account, chainId, reportStatus],
   );
+
+  useEffect(() => {
+    setTypedDataJson((prev) => syncDemoTypedDataChainId(prev, chainId));
+  }, [chainId]);
 
   const handleConnect = () => {
     const proxy = proxyRef.current;
