@@ -41,7 +41,7 @@ export const SEO_KEYWORDS = [
 
 const ONRAMPER_FAILURE_URL =
   "https://onramper.com/blog/sushi-and-onramper-empower-millions-to-buy-crypto-via-cards-bank-accounts-and-more";
-const ARC_APP_KIT_URL = "https://docs.arc.io/app-kit";
+const ARC_APP_KIT_URL = "https://docs.arc.io/app-kit/onramp";
 const ARC_RAMP_URL = "https://docs.arc.io/integrate/on-off-ramps";
 const CCTP_URL = "https://www.circle.com/cross-chain-transfer-protocol";
 
@@ -116,7 +116,7 @@ See the [1Shot docs](${usdcOnramp}) for integration details and supported networ
 
 Funding a wallet is only useful if the customer can easily use it for its intended purpose. 1Shot's built-in [gas abstraction layer](${gasRelayer}) lets users pay transaction fees in supported stablecoins without having to acquire a native gas token. The application can present the transaction and its cost in terms the user already understands.
 
-When a crosschain transfer is required, the infrastructure can manage that complexity behind the interface rather than turning it into a separate customer workflow. 1Shot lets products prompt the user to bridge funds when necessary via Circle's CCTP v2 bridge without the user having to understand confusing details about source and destination networks or speed settings. See [USDC bridging](${usdcBridging}).
+When a crosschain transfer is required, the infrastructure can manage that complexity behind the interface rather than turning it into a separate customer workflow. 1Shot lets products prompt the user to bridge funds when necessary via the CCTP bridge without the user having to understand confusing details about source and destination networks or speed settings. See [USDC bridging](${usdcBridging}).
 
 ## Built for applications and AI agents
 
