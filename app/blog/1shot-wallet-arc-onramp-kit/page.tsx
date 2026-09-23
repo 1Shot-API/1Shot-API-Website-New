@@ -47,6 +47,7 @@ const ONRAMPER_FAILURE_URL =
 const ARC_APP_KIT_URL = "https://docs.arc.io/app-kit/onramp";
 const ARC_RAMP_URL = "https://docs.arc.io/integrate/on-off-ramps";
 const CCTP_URL = "https://www.circle.com/cross-chain-transfer-protocol";
+const COINOPERATED_URL = "https://coinoperated.finance";
 
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
@@ -494,6 +495,51 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                   pricing at the wallet layer
                 </li>
               </ul>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                Coin Operated shows the stack in action
+              </h2>
+              <p>
+                <a
+                  href={COINOPERATED_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  CoinOperated
+                </a>{" "}
+                is a consumer app that automates recurring Bitcoin and Ethereum
+                purchases. A user chooses how much to buy, selects Bitcoin,
+                Ethereum, or both, and sets a schedule. The plan is funded with
+                USDC, purchases are delivered to the user&apos;s personal
+                wallet, and the user can change or pause the schedule at any
+                time.
+              </p>
+              <p>
+                That simple experience depends on several pieces working
+                together. Arc Onramp Kit gives the user a path from fiat to
+                USDC on Arc. 1Shot provides the passkey-backed wallet,
+                programmable permissions, gas abstraction, and execution that
+                carry out the plan behind the interface.
+              </p>
+              <p>
+                CoinOperated shows what the 1Shot stack is designed to enable.
+                Product teams can build around the financial action their
+                customers want to complete, while the wallet, funding,
+                permissions, and transaction mechanics stay out of the way.
+                Explore CoinOperated at{" "}
+                <a
+                  href={COINOPERATED_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  coinoperated.finance
+                </a>
+                .
+              </p>
             </section>
 
             <section className="space-y-4">
