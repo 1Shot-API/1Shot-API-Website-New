@@ -8,24 +8,43 @@ import type {
 import { isAddress } from "viem";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  buildErc20PeriodicRequest,
-  buildLiFiSwapApproveRequest,
-  buildLiFiSwapPeriodicRequest,
+  buildPlaygroundPermissionRequest,
+  PLAYGROUND_IMPLEMENTED_PERMISSION_TYPES,
+  validatePlaygroundPermissionForm,
+  type IPlaygroundDelegationFormState,
+} from "../../constants/delegationFormHandlers";
+import {
   DEFAULT_AMOUNT_PER_PERIOD,
-  DEFAULT_ERC20_PERIODIC_MEMO,
+  defaultUserMemoForPermissionType,
   DEFAULT_LIFETIME_SECONDS,
   DEFAULT_PERIOD_INTERVAL_SECONDS,
+  defaultErc20StreamingValues,
+  defaultErc20TransferAmountValues,
+  defaultErc721TransferValues,
+  defaultFunctionCallValues,
   defaultLiFiSwapPeriodicValues,
+  defaultNativePeriodTransferValues,
+  defaultNativeStreamingValues,
+  defaultNativeTransferAmountValues,
+  defaultOwnershipTransferValues,
   delegationTokensForChain,
+  ERC20_STREAMING,
   ERC20_TOKEN_PERIODIC,
-  isErc20PeriodicFormValid,
-  isLiFiSwapApproveFormValid,
-  isLiFiSwapPeriodicFormValid,
+  ERC20_TRANSFER_AMOUNT,
+  ERC721_TRANSFER,
+  FUNCTION_CALL,
   LIFI_SWAP_APPROVE,
   LIFI_SWAP_PERIODIC,
+  NATIVE_PERIOD_TRANSFER,
+  NATIVE_STREAMING,
+  NATIVE_TRANSFER_AMOUNT,
+  nativeSymbolForChain,
+  OWNERSHIP_TRANSFER,
   permissionTypeLabel,
   supportedTypesForChain,
   defaultStartDateSeconds,
+  type IAllowedCalldataEntry,
+  type IFunctionCallCalldataMode,
 } from "../../constants/delegationDemo";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -45,7 +64,15 @@ import {
 } from "../playgroundUi";
 import { testActionSectionDescription } from "../../constants/testActionSections";
 import { Erc20PeriodicDelegationFields } from "./Erc20PeriodicDelegationFields";
+import { Erc20StreamingDelegationFields } from "./Erc20StreamingDelegationFields";
+import { Erc20TransferAmountDelegationFields } from "./Erc20TransferAmountDelegationFields";
+import { Erc721TransferDelegationFields } from "./Erc721TransferDelegationFields";
+import { FunctionCallDelegationFields } from "./FunctionCallDelegationFields";
 import { LiFiSwapPeriodicDelegationFields } from "./LiFiSwapPeriodicDelegationFields";
+import { NativePeriodTransferDelegationFields } from "./NativePeriodTransferDelegationFields";
+import { NativeStreamingDelegationFields } from "./NativeStreamingDelegationFields";
+import { NativeTransferAmountDelegationFields } from "./NativeTransferAmountDelegationFields";
+import { OwnershipTransferDelegationFields } from "./OwnershipTransferDelegationFields";
 
 export type IPlaygroundDelegationRequest = Omit<
   IExecutionPermissionRequest,
@@ -117,7 +144,7 @@ export function DelegationsPanel({
   const [lifetimeSeconds, setLifetimeSeconds] = useState(
     DEFAULT_LIFETIME_SECONDS,
   );
-  const [userMemo, setUserMemo] = useState(DEFAULT_ERC20_PERIODIC_MEMO);
+  const [userMemo, setUserMemo] = useState("");
   const [lifiDiamond, setLifiDiamond] = useState("");
   const [lifiInputToken, setLifiInputToken] = useState("");
   const [lifiOutputAssetId, setLifiOutputAssetId] = useState("");
@@ -135,8 +162,93 @@ export function DelegationsPanel({
   const [approveSpender, setApproveSpender] = useState("");
   const [approveTokenAddress, setApproveTokenAddress] = useState("");
 
+  const [erc20TransferTokenAddress, setErc20TransferTokenAddress] =
+    useState("");
+  const [erc20TransferMaxAmount, setErc20TransferMaxAmount] = useState("");
+  const [erc20TransferStartDateSeconds, setErc20TransferStartDateSeconds] =
+    useState(defaultStartDateSeconds);
+  const [erc20TransferLifetimeSeconds, setErc20TransferLifetimeSeconds] =
+    useState(DEFAULT_LIFETIME_SECONDS);
+
+  const [erc20StreamingTokenAddress, setErc20StreamingTokenAddress] =
+    useState("");
+  const [erc20StreamingInitialAmount, setErc20StreamingInitialAmount] =
+    useState("");
+  const [erc20StreamingMaxAmount, setErc20StreamingMaxAmount] = useState("");
+  const [erc20StreamingAmountPerSecond, setErc20StreamingAmountPerSecond] =
+    useState("");
+  const [erc20StreamingStartDateSeconds, setErc20StreamingStartDateSeconds] =
+    useState(defaultStartDateSeconds);
+  const [erc20StreamingLifetimeSeconds, setErc20StreamingLifetimeSeconds] =
+    useState(DEFAULT_LIFETIME_SECONDS);
+
+  const [nativeTransferMaxAmount, setNativeTransferMaxAmount] = useState("");
+  const [nativeTransferStartDateSeconds, setNativeTransferStartDateSeconds] =
+    useState(defaultStartDateSeconds);
+  const [nativeTransferLifetimeSeconds, setNativeTransferLifetimeSeconds] =
+    useState(DEFAULT_LIFETIME_SECONDS);
+
+  const [nativeStreamingInitialAmount, setNativeStreamingInitialAmount] =
+    useState("");
+  const [nativeStreamingMaxAmount, setNativeStreamingMaxAmount] = useState("");
+  const [nativeStreamingAmountPerSecond, setNativeStreamingAmountPerSecond] =
+    useState("");
+  const [nativeStreamingStartDateSeconds, setNativeStreamingStartDateSeconds] =
+    useState(defaultStartDateSeconds);
+  const [nativeStreamingLifetimeSeconds, setNativeStreamingLifetimeSeconds] =
+    useState(DEFAULT_LIFETIME_SECONDS);
+
+  const [nativePeriodAmount, setNativePeriodAmount] = useState("");
+  const [nativePeriodDuration, setNativePeriodDuration] = useState(
+    DEFAULT_PERIOD_INTERVAL_SECONDS,
+  );
+  const [nativePeriodStartDateSeconds, setNativePeriodStartDateSeconds] =
+    useState(defaultStartDateSeconds);
+  const [nativePeriodLifetimeSeconds, setNativePeriodLifetimeSeconds] =
+    useState(DEFAULT_LIFETIME_SECONDS);
+
+  const [erc721TokenAddress, setErc721TokenAddress] = useState("");
+  const [erc721TokenId, setErc721TokenId] = useState("");
+  const [erc721StartDateSeconds, setErc721StartDateSeconds] = useState(
+    defaultStartDateSeconds,
+  );
+  const [erc721LifetimeSeconds, setErc721LifetimeSeconds] = useState(
+    DEFAULT_LIFETIME_SECONDS,
+  );
+
+  const [ownershipContractAddress, setOwnershipContractAddress] = useState("");
+  const [ownershipNewOwner, setOwnershipNewOwner] = useState("");
+  const [ownershipStartDateSeconds, setOwnershipStartDateSeconds] = useState(
+    defaultStartDateSeconds,
+  );
+  const [ownershipLifetimeSeconds, setOwnershipLifetimeSeconds] = useState(
+    DEFAULT_LIFETIME_SECONDS,
+  );
+
+  const [functionCallTargets, setFunctionCallTargets] = useState<string[]>([
+    "",
+  ]);
+  const [functionCallSelectors, setFunctionCallSelectors] = useState<string[]>([
+    "",
+  ]);
+  const [functionCallMaxValue, setFunctionCallMaxValue] = useState("");
+  const [functionCallCalldataMode, setFunctionCallCalldataMode] =
+    useState<IFunctionCallCalldataMode>("none");
+  const [functionCallAllowedCalldata, setFunctionCallAllowedCalldata] =
+    useState<IAllowedCalldataEntry[]>([{ startIndex: 4, value: "" }]);
+  const [functionCallExactCalldata, setFunctionCallExactCalldata] = useState("");
+  const [functionCallStartDateSeconds, setFunctionCallStartDateSeconds] =
+    useState(defaultStartDateSeconds);
+  const [functionCallLifetimeSeconds, setFunctionCallLifetimeSeconds] =
+    useState(DEFAULT_LIFETIME_SECONDS);
+
   const tokens = useMemo(
     () => delegationTokensForChain(chainId),
+    [chainId],
+  );
+
+  const nativeSymbol = useMemo(
+    () => nativeSymbolForChain(chainId),
     [chainId],
   );
 
@@ -215,9 +327,8 @@ export function DelegationsPanel({
   }, [availableTypes]);
 
   useEffect(() => {
-    if (selectedPermissionType === ERC20_TOKEN_PERIODIC) {
-      setUserMemo(DEFAULT_ERC20_PERIODIC_MEMO);
-    }
+    if (!selectedPermissionType) return;
+    setUserMemo(defaultUserMemoForPermissionType(selectedPermissionType));
   }, [selectedPermissionType]);
 
   useEffect(() => {
@@ -267,6 +378,78 @@ export function DelegationsPanel({
     setApproveSpender(defaults.lifiDiamond);
   }, [account, chainId, selectedPermissionType]);
 
+  useEffect(() => {
+    if (selectedPermissionType === ERC20_TRANSFER_AMOUNT) {
+      const defaults = defaultErc20TransferAmountValues(chainId);
+      setErc20TransferTokenAddress(defaults.tokenAddress);
+      setErc20TransferMaxAmount(defaults.maxAmount);
+      setErc20TransferStartDateSeconds(defaults.startDateSeconds);
+      setErc20TransferLifetimeSeconds(defaults.lifetimeSeconds);
+      return;
+    }
+    if (selectedPermissionType === ERC20_STREAMING) {
+      const defaults = defaultErc20StreamingValues(chainId);
+      setErc20StreamingTokenAddress(defaults.tokenAddress);
+      setErc20StreamingInitialAmount(defaults.initialAmount);
+      setErc20StreamingMaxAmount(defaults.maxAmount);
+      setErc20StreamingAmountPerSecond(defaults.amountPerSecond);
+      setErc20StreamingStartDateSeconds(defaults.startDateSeconds);
+      setErc20StreamingLifetimeSeconds(defaults.lifetimeSeconds);
+      return;
+    }
+    if (selectedPermissionType === NATIVE_TRANSFER_AMOUNT) {
+      const defaults = defaultNativeTransferAmountValues();
+      setNativeTransferMaxAmount(defaults.maxAmount);
+      setNativeTransferStartDateSeconds(defaults.startDateSeconds);
+      setNativeTransferLifetimeSeconds(defaults.lifetimeSeconds);
+      return;
+    }
+    if (selectedPermissionType === NATIVE_STREAMING) {
+      const defaults = defaultNativeStreamingValues();
+      setNativeStreamingInitialAmount(defaults.initialAmount);
+      setNativeStreamingMaxAmount(defaults.maxAmount);
+      setNativeStreamingAmountPerSecond(defaults.amountPerSecond);
+      setNativeStreamingStartDateSeconds(defaults.startDateSeconds);
+      setNativeStreamingLifetimeSeconds(defaults.lifetimeSeconds);
+      return;
+    }
+    if (selectedPermissionType === NATIVE_PERIOD_TRANSFER) {
+      const defaults = defaultNativePeriodTransferValues();
+      setNativePeriodAmount(defaults.periodAmount);
+      setNativePeriodDuration(defaults.periodDuration);
+      setNativePeriodStartDateSeconds(defaults.startDateSeconds);
+      setNativePeriodLifetimeSeconds(defaults.lifetimeSeconds);
+      return;
+    }
+    if (selectedPermissionType === ERC721_TRANSFER) {
+      const defaults = defaultErc721TransferValues();
+      setErc721TokenAddress(defaults.tokenAddress);
+      setErc721TokenId(defaults.tokenId);
+      setErc721StartDateSeconds(defaults.startDateSeconds);
+      setErc721LifetimeSeconds(defaults.lifetimeSeconds);
+      return;
+    }
+    if (selectedPermissionType === OWNERSHIP_TRANSFER) {
+      const defaults = defaultOwnershipTransferValues(account);
+      setOwnershipContractAddress(defaults.contractAddress);
+      setOwnershipNewOwner(defaults.newOwner);
+      setOwnershipStartDateSeconds(defaults.startDateSeconds);
+      setOwnershipLifetimeSeconds(defaults.lifetimeSeconds);
+      return;
+    }
+    if (selectedPermissionType === FUNCTION_CALL) {
+      const defaults = defaultFunctionCallValues();
+      setFunctionCallTargets(defaults.targets);
+      setFunctionCallSelectors(defaults.selectors);
+      setFunctionCallMaxValue(defaults.maxValue);
+      setFunctionCallCalldataMode(defaults.calldataMode);
+      setFunctionCallAllowedCalldata(defaults.allowedCalldata);
+      setFunctionCallExactCalldata(defaults.exactCalldata);
+      setFunctionCallStartDateSeconds(defaults.startDateSeconds);
+      setFunctionCallLifetimeSeconds(defaults.lifetimeSeconds);
+    }
+  }, [account, chainId, selectedPermissionType]);
+
   const delegateTrimmed = delegationDelegateAddress.trim();
   const delegateAddressError =
     delegateTrimmed && !isAddress(delegateTrimmed)
@@ -289,43 +472,145 @@ export function DelegationsPanel({
         token.address.toLowerCase() === approveTokenAddress.toLowerCase(),
     ) ?? tokens[0];
 
-  const erc20FormValid = isErc20PeriodicFormValid({
-    tokens,
-    tokenAddress,
-    amountPerPeriod,
-    periodIntervalSeconds,
-    startDateSeconds,
-    lifetimeSeconds,
-  });
+  const playgroundFormState = useMemo<IPlaygroundDelegationFormState>(
+    () => ({
+      tokenAddress,
+      amountPerPeriod,
+      periodIntervalSeconds,
+      startDateSeconds,
+      lifetimeSeconds,
+      userMemo,
+      lifiDiamond,
+      lifiInputToken,
+      lifiOutputAssetId,
+      lifiOutputRecipient,
+      lifiDestinationChainId,
+      lifiQuoteSigner,
+      lifiPeriodAmount,
+      lifiPeriodDuration,
+      lifiStartDateSeconds,
+      lifiSlippageBps,
+      approveSpender,
+      approveTokenAddress,
+      erc20TransferTokenAddress,
+      erc20TransferMaxAmount,
+      erc20TransferStartDateSeconds,
+      erc20TransferLifetimeSeconds,
+      erc20StreamingTokenAddress,
+      erc20StreamingInitialAmount,
+      erc20StreamingMaxAmount,
+      erc20StreamingAmountPerSecond,
+      erc20StreamingStartDateSeconds,
+      erc20StreamingLifetimeSeconds,
+      nativeTransferMaxAmount,
+      nativeTransferStartDateSeconds,
+      nativeTransferLifetimeSeconds,
+      nativeStreamingInitialAmount,
+      nativeStreamingMaxAmount,
+      nativeStreamingAmountPerSecond,
+      nativeStreamingStartDateSeconds,
+      nativeStreamingLifetimeSeconds,
+      nativePeriodAmount,
+      nativePeriodDuration,
+      nativePeriodStartDateSeconds,
+      nativePeriodLifetimeSeconds,
+      erc721TokenAddress,
+      erc721TokenId,
+      erc721StartDateSeconds,
+      erc721LifetimeSeconds,
+      ownershipContractAddress,
+      ownershipNewOwner,
+      ownershipStartDateSeconds,
+      ownershipLifetimeSeconds,
+      functionCallTargets,
+      functionCallSelectors,
+      functionCallMaxValue,
+      functionCallCalldataMode,
+      functionCallAllowedCalldata,
+      functionCallExactCalldata,
+      functionCallStartDateSeconds,
+      functionCallLifetimeSeconds,
+    }),
+    [
+      tokenAddress,
+      amountPerPeriod,
+      periodIntervalSeconds,
+      startDateSeconds,
+      lifetimeSeconds,
+      userMemo,
+      lifiDiamond,
+      lifiInputToken,
+      lifiOutputAssetId,
+      lifiOutputRecipient,
+      lifiDestinationChainId,
+      lifiQuoteSigner,
+      lifiPeriodAmount,
+      lifiPeriodDuration,
+      lifiStartDateSeconds,
+      lifiSlippageBps,
+      approveSpender,
+      approveTokenAddress,
+      erc20TransferTokenAddress,
+      erc20TransferMaxAmount,
+      erc20TransferStartDateSeconds,
+      erc20TransferLifetimeSeconds,
+      erc20StreamingTokenAddress,
+      erc20StreamingInitialAmount,
+      erc20StreamingMaxAmount,
+      erc20StreamingAmountPerSecond,
+      erc20StreamingStartDateSeconds,
+      erc20StreamingLifetimeSeconds,
+      nativeTransferMaxAmount,
+      nativeTransferStartDateSeconds,
+      nativeTransferLifetimeSeconds,
+      nativeStreamingInitialAmount,
+      nativeStreamingMaxAmount,
+      nativeStreamingAmountPerSecond,
+      nativeStreamingStartDateSeconds,
+      nativeStreamingLifetimeSeconds,
+      nativePeriodAmount,
+      nativePeriodDuration,
+      nativePeriodStartDateSeconds,
+      nativePeriodLifetimeSeconds,
+      erc721TokenAddress,
+      erc721TokenId,
+      erc721StartDateSeconds,
+      erc721LifetimeSeconds,
+      ownershipContractAddress,
+      ownershipNewOwner,
+      ownershipStartDateSeconds,
+      ownershipLifetimeSeconds,
+      functionCallTargets,
+      functionCallSelectors,
+      functionCallMaxValue,
+      functionCallCalldataMode,
+      functionCallAllowedCalldata,
+      functionCallExactCalldata,
+      functionCallStartDateSeconds,
+      functionCallLifetimeSeconds,
+    ],
+  );
 
-  const lifiPeriodicFormValid = isLiFiSwapPeriodicFormValid({
-    tokens,
-    lifiDiamond,
-    inputToken: lifiInputToken,
-    outputAssetId: lifiOutputAssetId,
-    outputRecipient: lifiOutputRecipient,
-    destinationChainId: lifiDestinationChainId,
-    quoteSigner: lifiQuoteSigner,
-    periodAmount: lifiPeriodAmount,
-    periodDuration: lifiPeriodDuration,
-    startDateSeconds: lifiStartDateSeconds,
-    slippageBps: lifiSlippageBps,
-  });
+  const playgroundFormCtx = useMemo(
+    () => ({
+      chainId,
+      delegateAddress: delegateTrimmed,
+      tokens,
+    }),
+    [chainId, delegateTrimmed, tokens],
+  );
 
-  const lifiApproveFormValid = isLiFiSwapApproveFormValid({
-    tokens,
-    tokenAddress: approveTokenAddress,
-    spender: approveSpender,
-  });
+  const playgroundFormUiImplemented =
+    PLAYGROUND_IMPLEMENTED_PERMISSION_TYPES.has(selectedPermissionType);
 
   const typeFormValid =
-    selectedPermissionType === ERC20_TOKEN_PERIODIC
-      ? erc20FormValid
-      : selectedPermissionType === LIFI_SWAP_PERIODIC
-        ? lifiPeriodicFormValid
-        : selectedPermissionType === LIFI_SWAP_APPROVE
-          ? lifiApproveFormValid
-          : false;
+    chainSupportedForType && playgroundFormUiImplemented
+      ? validatePlaygroundPermissionForm(
+          selectedPermissionType,
+          playgroundFormState,
+          playgroundFormCtx,
+        )
+      : false;
 
   const requestDisabled =
     !ready ||
@@ -336,10 +621,8 @@ export function DelegationsPanel({
     !isAddress(delegateTrimmed) ||
     !typeFormValid;
 
-  const showLiFiFormHint =
+  const showFormHint =
     supportedState.kind === "ready" &&
-    (selectedPermissionType === LIFI_SWAP_PERIODIC ||
-      selectedPermissionType === LIFI_SWAP_APPROVE) &&
     ready &&
     !busy &&
     !delegationDelegateLoading &&
@@ -348,65 +631,16 @@ export function DelegationsPanel({
     !typeFormValid;
 
   function handleRequestPermission(): void {
-    if (!isAddress(delegateTrimmed) || !chainSupportedForType) return;
-
-    if (selectedPermissionType === ERC20_TOKEN_PERIODIC) {
-      if (!selectedToken || !erc20FormValid) return;
-      onRequestDelegation(
-        buildErc20PeriodicRequest({
-          chainId,
-          delegateAddress: delegateTrimmed,
-          tokenAddress: selectedToken.address,
-          tokenDecimals: selectedToken.decimals,
-          amountPerPeriod,
-          periodIntervalSeconds,
-          startDateSeconds,
-          lifetimeSeconds,
-          userMemo,
-        }),
-      );
+    if (!isAddress(delegateTrimmed) || !chainSupportedForType || !typeFormValid) {
       return;
     }
-
-    if (selectedPermissionType === LIFI_SWAP_APPROVE) {
-      if (!selectedApproveToken || !lifiApproveFormValid) return;
-      onRequestDelegation(
-        buildLiFiSwapApproveRequest({
-          chainId,
-          delegateAddress: delegateTrimmed,
-          tokenAddress: selectedApproveToken.address,
-          spender: approveSpender.trim(),
-        }),
-      );
-      return;
-    }
-
-    if (selectedPermissionType === LIFI_SWAP_PERIODIC) {
-      if (!selectedLiFiInputToken || !lifiPeriodicFormValid) return;
-      onRequestDelegation([
-        buildLiFiSwapApproveRequest({
-          chainId,
-          delegateAddress: delegateTrimmed,
-          tokenAddress: selectedLiFiInputToken.address,
-          spender: lifiDiamond.trim(),
-        }),
-        buildLiFiSwapPeriodicRequest({
-          chainId,
-          delegateAddress: delegateTrimmed,
-          lifiDiamond: lifiDiamond.trim(),
-          inputToken: selectedLiFiInputToken.address,
-          tokenDecimals: selectedLiFiInputToken.decimals,
-          outputAssetId: lifiOutputAssetId.trim(),
-          outputRecipient: lifiOutputRecipient.trim(),
-          destinationChainId: lifiDestinationChainId.trim(),
-          quoteSigner: lifiQuoteSigner.trim(),
-          periodAmount: lifiPeriodAmount,
-          periodDuration: lifiPeriodDuration,
-          startDateSeconds: lifiStartDateSeconds,
-          slippageBps: lifiSlippageBps,
-        }),
-      ]);
-    }
+    const built = buildPlaygroundPermissionRequest(
+      selectedPermissionType,
+      playgroundFormState,
+      playgroundFormCtx,
+    );
+    if (!built) return;
+    onRequestDelegation(built);
   }
 
   return (
@@ -513,19 +747,21 @@ export function DelegationsPanel({
                   ) : null}
                 </div>
 
-                {selectedPermissionType === ERC20_TOKEN_PERIODIC ? (
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor="delegation-user-memo">User memo</Label>
-                    <Textarea
-                      id="delegation-user-memo"
-                      rows={2}
-                      spellCheck={false}
-                      value={userMemo}
-                      disabled={!ready || busy}
-                      onChange={(event) => setUserMemo(event.target.value)}
-                    />
-                  </div>
-                ) : null}
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="delegation-user-memo">User memo</Label>
+                  <Textarea
+                    id="delegation-user-memo"
+                    rows={2}
+                    spellCheck={false}
+                    value={userMemo}
+                    disabled={!ready || busy}
+                    onChange={(event) => setUserMemo(event.target.value)}
+                  />
+                  <p className="text-muted-foreground m-0 text-xs">
+                    Optional note shown in the wallet when the permission type
+                    supports it (e.g. ERC-20 periodic).
+                  </p>
+                </div>
 
                 {selectedPermissionType === ERC20_TOKEN_PERIODIC ? (
                   <Erc20PeriodicDelegationFields
@@ -613,18 +849,140 @@ export function DelegationsPanel({
                   </div>
                 ) : null}
 
-                {selectedPermissionType !== ERC20_TOKEN_PERIODIC &&
-                selectedPermissionType !== LIFI_SWAP_PERIODIC &&
-                selectedPermissionType !== LIFI_SWAP_APPROVE ? (
-                  <p className="text-muted-foreground m-0 text-xs">
+                {selectedPermissionType === ERC20_TRANSFER_AMOUNT ? (
+                  <Erc20TransferAmountDelegationFields
+                    disabled={!ready || busy}
+                    tokens={tokens}
+                    tokenAddress={erc20TransferTokenAddress}
+                    maxAmount={erc20TransferMaxAmount}
+                    startDateSeconds={erc20TransferStartDateSeconds}
+                    lifetimeSeconds={erc20TransferLifetimeSeconds}
+                    onTokenAddressChange={setErc20TransferTokenAddress}
+                    onMaxAmountChange={setErc20TransferMaxAmount}
+                    onStartDateSecondsChange={setErc20TransferStartDateSeconds}
+                    onLifetimeSecondsChange={setErc20TransferLifetimeSeconds}
+                  />
+                ) : null}
+
+                {selectedPermissionType === ERC20_STREAMING ? (
+                  <Erc20StreamingDelegationFields
+                    disabled={!ready || busy}
+                    tokens={tokens}
+                    tokenAddress={erc20StreamingTokenAddress}
+                    initialAmount={erc20StreamingInitialAmount}
+                    maxAmount={erc20StreamingMaxAmount}
+                    amountPerSecond={erc20StreamingAmountPerSecond}
+                    startDateSeconds={erc20StreamingStartDateSeconds}
+                    lifetimeSeconds={erc20StreamingLifetimeSeconds}
+                    onTokenAddressChange={setErc20StreamingTokenAddress}
+                    onInitialAmountChange={setErc20StreamingInitialAmount}
+                    onMaxAmountChange={setErc20StreamingMaxAmount}
+                    onAmountPerSecondChange={setErc20StreamingAmountPerSecond}
+                    onStartDateSecondsChange={setErc20StreamingStartDateSeconds}
+                    onLifetimeSecondsChange={setErc20StreamingLifetimeSeconds}
+                  />
+                ) : null}
+
+                {selectedPermissionType === NATIVE_TRANSFER_AMOUNT ? (
+                  <NativeTransferAmountDelegationFields
+                    disabled={!ready || busy}
+                    nativeSymbol={nativeSymbol}
+                    maxAmount={nativeTransferMaxAmount}
+                    lifetimeSeconds={nativeTransferLifetimeSeconds}
+                    onMaxAmountChange={setNativeTransferMaxAmount}
+                    onLifetimeSecondsChange={setNativeTransferLifetimeSeconds}
+                  />
+                ) : null}
+
+                {selectedPermissionType === NATIVE_STREAMING ? (
+                  <NativeStreamingDelegationFields
+                    disabled={!ready || busy}
+                    nativeSymbol={nativeSymbol}
+                    initialAmount={nativeStreamingInitialAmount}
+                    maxAmount={nativeStreamingMaxAmount}
+                    amountPerSecond={nativeStreamingAmountPerSecond}
+                    startDateSeconds={nativeStreamingStartDateSeconds}
+                    lifetimeSeconds={nativeStreamingLifetimeSeconds}
+                    onInitialAmountChange={setNativeStreamingInitialAmount}
+                    onMaxAmountChange={setNativeStreamingMaxAmount}
+                    onAmountPerSecondChange={setNativeStreamingAmountPerSecond}
+                    onStartDateSecondsChange={setNativeStreamingStartDateSeconds}
+                    onLifetimeSecondsChange={setNativeStreamingLifetimeSeconds}
+                  />
+                ) : null}
+
+                {selectedPermissionType === NATIVE_PERIOD_TRANSFER ? (
+                  <NativePeriodTransferDelegationFields
+                    disabled={!ready || busy}
+                    nativeSymbol={nativeSymbol}
+                    periodAmount={nativePeriodAmount}
+                    periodDuration={nativePeriodDuration}
+                    startDateSeconds={nativePeriodStartDateSeconds}
+                    lifetimeSeconds={nativePeriodLifetimeSeconds}
+                    onPeriodAmountChange={setNativePeriodAmount}
+                    onPeriodDurationChange={setNativePeriodDuration}
+                    onStartDateSecondsChange={setNativePeriodStartDateSeconds}
+                    onLifetimeSecondsChange={setNativePeriodLifetimeSeconds}
+                  />
+                ) : null}
+
+                {selectedPermissionType === ERC721_TRANSFER ? (
+                  <Erc721TransferDelegationFields
+                    disabled={!ready || busy}
+                    tokenAddress={erc721TokenAddress}
+                    tokenId={erc721TokenId}
+                    startDateSeconds={erc721StartDateSeconds}
+                    lifetimeSeconds={erc721LifetimeSeconds}
+                    onTokenAddressChange={setErc721TokenAddress}
+                    onTokenIdChange={setErc721TokenId}
+                    onStartDateSecondsChange={setErc721StartDateSeconds}
+                    onLifetimeSecondsChange={setErc721LifetimeSeconds}
+                  />
+                ) : null}
+
+                {selectedPermissionType === OWNERSHIP_TRANSFER ? (
+                  <OwnershipTransferDelegationFields
+                    disabled={!ready || busy}
+                    contractAddress={ownershipContractAddress}
+                    newOwner={ownershipNewOwner}
+                    lifetimeSeconds={ownershipLifetimeSeconds}
+                    onContractAddressChange={setOwnershipContractAddress}
+                    onNewOwnerChange={setOwnershipNewOwner}
+                    onLifetimeSecondsChange={setOwnershipLifetimeSeconds}
+                  />
+                ) : null}
+
+                {selectedPermissionType === FUNCTION_CALL ? (
+                  <FunctionCallDelegationFields
+                    disabled={!ready || busy}
+                    nativeSymbol={nativeSymbol}
+                    targets={functionCallTargets}
+                    selectors={functionCallSelectors}
+                    maxValue={functionCallMaxValue}
+                    calldataMode={functionCallCalldataMode}
+                    allowedCalldata={functionCallAllowedCalldata}
+                    exactCalldata={functionCallExactCalldata}
+                    lifetimeSeconds={functionCallLifetimeSeconds}
+                    onTargetsChange={setFunctionCallTargets}
+                    onSelectorsChange={setFunctionCallSelectors}
+                    onMaxValueChange={setFunctionCallMaxValue}
+                    onCalldataModeChange={setFunctionCallCalldataMode}
+                    onAllowedCalldataChange={setFunctionCallAllowedCalldata}
+                    onExactCalldataChange={setFunctionCallExactCalldata}
+                    onLifetimeSecondsChange={setFunctionCallLifetimeSeconds}
+                  />
+                ) : null}
+
+                {chainSupportedForType && !playgroundFormUiImplemented ? (
+                  <p className="text-muted-foreground m-0 text-sm">
                     Supported by wallet; playground UI not implemented yet for
                     this permission type.
                   </p>
                 ) : null}
 
-                {showLiFiFormHint ? (
+                {showFormHint ? (
                   <p className="text-muted-foreground m-0 text-xs">
-                    Complete or fix the LiFi fields above to enable request.
+                    Complete or fix the fields above to enable request.
                   </p>
                 ) : null}
 
