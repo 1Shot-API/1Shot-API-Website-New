@@ -1394,6 +1394,14 @@ export function WalletConfigurator({
                   }
                 />
                 <TextField
+                  id="cancel-delegation-insufficient-balance"
+                  label="Cancel permission insufficient balance"
+                  value={form.cancelDelegationInsufficientBalanceError}
+                  onChange={(value) =>
+                    patch("cancelDelegationInsufficientBalanceError", value)
+                  }
+                />
+                <TextField
                   id="activate-offline-permissions-title"
                   label="Activate offline permissions title"
                   value={form.activateOfflinePermissionsTitle}
