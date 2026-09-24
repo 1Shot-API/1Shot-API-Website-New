@@ -791,9 +791,8 @@ export function WalletPlaygroundApp() {
       try {
         proxy.showWallet();
         setWalletVisible(true);
-        await proxy.ethereum.request({
-          method: "wallet_revokeExecutionPermission",
-          params: [{ permissionContext: grant.response.context }],
+        await proxy.rpc("requestCancelDelegations", {
+          permissionContexts: [grant.response.context],
         });
         setSessionGrants((prev) => prev.filter((entry) => entry.id !== id));
         reportStatus("Permission canceled on-chain and removed from memory.");
@@ -801,7 +800,7 @@ export function WalletPlaygroundApp() {
         reportStatus(
           error instanceof Error
             ? error.message
-            : "revokeExecutionPermission failed",
+            : "requestCancelDelegations failed",
           true,
         );
       } finally {

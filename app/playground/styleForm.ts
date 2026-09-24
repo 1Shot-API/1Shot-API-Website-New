@@ -215,6 +215,17 @@ export interface IStyleFormState {
   cancelDelegationTitle: string;
   cancelDelegationConfirm: string;
   cancelDelegationReject: string;
+  cancelDelegationSkipOnchainLabel: string;
+  cancelDelegationSkipOnchainAcknowledgement: string;
+  activateOfflinePermissionsTitle: string;
+  activateOfflinePermissionsBody: string;
+  activateOfflinePermissionsChainsLabel: string;
+  activateOfflinePermissionsPayFromLabel: string;
+  activateOfflinePermissionsFeeLabel: string;
+  activateOfflinePermissionsInsufficientBalanceError: string;
+  activateOfflinePermissionsNoUsdcError: string;
+  activateOfflinePermissionsConfirm: string;
+  activateOfflinePermissionsReject: string;
 
   // Text — Passkey ceremony overlays
   passkeyPromptUnlockTitle: string;
@@ -408,6 +419,21 @@ export const ACME_PRESET: IStyleFormState = {
   cancelDelegationTitle: "Cancel permission",
   cancelDelegationConfirm: "Cancel permission",
   cancelDelegationReject: "Keep",
+  cancelDelegationSkipOnchainLabel: "Skip onchain cancellation",
+  cancelDelegationSkipOnchainAcknowledgement:
+    "I acknowledge that this delegation may still be used onchain by anybody that holds it, and that canceling it without submitting an onchain cancellation will only remove it from my wallet",
+  activateOfflinePermissionsTitle: "Activate offline permissions",
+  activateOfflinePermissionsBody:
+    "This is your first time using offline permissions. You must activate the feature on your account with a one-time transaction.",
+  activateOfflinePermissionsChainsLabel: "Networks to activate",
+  activateOfflinePermissionsPayFromLabel: "Pay fee from",
+  activateOfflinePermissionsFeeLabel: "Activation fee",
+  activateOfflinePermissionsInsufficientBalanceError:
+    "Insufficient USDC to pay the activation fee on {chainName}.",
+  activateOfflinePermissionsNoUsdcError:
+    "Hold USDC on Arc or a requested network to activate offline permissions.",
+  activateOfflinePermissionsConfirm: "Activate",
+  activateOfflinePermissionsReject: "Cancel",
   passkeyPromptUnlockTitle: "Unlock with passkey",
   passkeyPromptCreateTitle: "Create passkey",
   passkeyPromptSignTitle: "Confirm with passkey",
@@ -591,6 +617,21 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   cancelDelegationTitle: "Cancel permission",
   cancelDelegationConfirm: "Cancel permission",
   cancelDelegationReject: "Keep",
+  cancelDelegationSkipOnchainLabel: "Skip onchain cancellation",
+  cancelDelegationSkipOnchainAcknowledgement:
+    "I acknowledge that this delegation may still be used onchain by anybody that holds it, and that canceling it without submitting an onchain cancellation will only remove it from my wallet",
+  activateOfflinePermissionsTitle: "Activate offline permissions",
+  activateOfflinePermissionsBody:
+    "This is your first time using offline permissions. You must activate the feature on your account with a one-time transaction.",
+  activateOfflinePermissionsChainsLabel: "Networks to activate",
+  activateOfflinePermissionsPayFromLabel: "Pay fee from",
+  activateOfflinePermissionsFeeLabel: "Activation fee",
+  activateOfflinePermissionsInsufficientBalanceError:
+    "Insufficient USDC to pay the activation fee on {chainName}.",
+  activateOfflinePermissionsNoUsdcError:
+    "Hold USDC on Arc or a requested network to activate offline permissions.",
+  activateOfflinePermissionsConfirm: "Activate",
+  activateOfflinePermissionsReject: "Cancel",
   passkeyPromptUnlockTitle: "Unlock with passkey",
   passkeyPromptCreateTitle: "Create passkey",
   passkeyPromptSignTitle: "Confirm with passkey",
@@ -804,8 +845,56 @@ export function buildConfigurePayload(
   put(cancelDelegation, "title", form.cancelDelegationTitle);
   put(cancelDelegation, "confirmLabel", form.cancelDelegationConfirm);
   put(cancelDelegation, "rejectLabel", form.cancelDelegationReject);
+  put(cancelDelegation, "skipOnchainLabel", form.cancelDelegationSkipOnchainLabel);
+  put(
+    cancelDelegation,
+    "skipOnchainAcknowledgement",
+    form.cancelDelegationSkipOnchainAcknowledgement,
+  );
   if (Object.keys(cancelDelegation).length > 0) {
     copy.cancelDelegation = cancelDelegation;
+  }
+
+  const activateOfflinePermissions: Record<string, string> = {};
+  put(activateOfflinePermissions, "title", form.activateOfflinePermissionsTitle);
+  put(activateOfflinePermissions, "body", form.activateOfflinePermissionsBody);
+  put(
+    activateOfflinePermissions,
+    "chainsLabel",
+    form.activateOfflinePermissionsChainsLabel,
+  );
+  put(
+    activateOfflinePermissions,
+    "payFromLabel",
+    form.activateOfflinePermissionsPayFromLabel,
+  );
+  put(
+    activateOfflinePermissions,
+    "feeLabel",
+    form.activateOfflinePermissionsFeeLabel,
+  );
+  put(
+    activateOfflinePermissions,
+    "insufficientBalanceError",
+    form.activateOfflinePermissionsInsufficientBalanceError,
+  );
+  put(
+    activateOfflinePermissions,
+    "noUsdcError",
+    form.activateOfflinePermissionsNoUsdcError,
+  );
+  put(
+    activateOfflinePermissions,
+    "confirmLabel",
+    form.activateOfflinePermissionsConfirm,
+  );
+  put(
+    activateOfflinePermissions,
+    "rejectLabel",
+    form.activateOfflinePermissionsReject,
+  );
+  if (Object.keys(activateOfflinePermissions).length > 0) {
+    copy.activateOfflinePermissions = activateOfflinePermissions;
   }
 
   const passkeyPrompt: Record<string, Record<string, string>> = {};
@@ -1354,6 +1443,69 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (confirmLabel !== undefined) next.cancelDelegationConfirm = confirmLabel;
       const rejectLabel = pickString(cancelDelegation, "rejectLabel");
       if (rejectLabel !== undefined) next.cancelDelegationReject = rejectLabel;
+      const skipOnchainLabel = pickString(cancelDelegation, "skipOnchainLabel");
+      if (skipOnchainLabel !== undefined) {
+        next.cancelDelegationSkipOnchainLabel = skipOnchainLabel;
+      }
+      const skipOnchainAcknowledgement = pickString(
+        cancelDelegation,
+        "skipOnchainAcknowledgement",
+      );
+      if (skipOnchainAcknowledgement !== undefined) {
+        next.cancelDelegationSkipOnchainAcknowledgement =
+          skipOnchainAcknowledgement;
+      }
+    }
+
+    const activateOfflinePermissions = asRecord(
+      copy.activateOfflinePermissions,
+    );
+    if (activateOfflinePermissions) {
+      const title = pickString(activateOfflinePermissions, "title");
+      if (title !== undefined) next.activateOfflinePermissionsTitle = title;
+      const body = pickString(activateOfflinePermissions, "body");
+      if (body !== undefined) next.activateOfflinePermissionsBody = body;
+      const chainsLabel = pickString(activateOfflinePermissions, "chainsLabel");
+      if (chainsLabel !== undefined) {
+        next.activateOfflinePermissionsChainsLabel = chainsLabel;
+      }
+      const payFromLabel = pickString(
+        activateOfflinePermissions,
+        "payFromLabel",
+      );
+      if (payFromLabel !== undefined) {
+        next.activateOfflinePermissionsPayFromLabel = payFromLabel;
+      }
+      const feeLabel = pickString(activateOfflinePermissions, "feeLabel");
+      if (feeLabel !== undefined) {
+        next.activateOfflinePermissionsFeeLabel = feeLabel;
+      }
+      const insufficientBalanceError = pickString(
+        activateOfflinePermissions,
+        "insufficientBalanceError",
+      );
+      if (insufficientBalanceError !== undefined) {
+        next.activateOfflinePermissionsInsufficientBalanceError =
+          insufficientBalanceError;
+      }
+      const noUsdcError = pickString(
+        activateOfflinePermissions,
+        "noUsdcError",
+      );
+      if (noUsdcError !== undefined) {
+        next.activateOfflinePermissionsNoUsdcError = noUsdcError;
+      }
+      const confirmLabel = pickString(
+        activateOfflinePermissions,
+        "confirmLabel",
+      );
+      if (confirmLabel !== undefined) {
+        next.activateOfflinePermissionsConfirm = confirmLabel;
+      }
+      const rejectLabel = pickString(activateOfflinePermissions, "rejectLabel");
+      if (rejectLabel !== undefined) {
+        next.activateOfflinePermissionsReject = rejectLabel;
+      }
     }
 
     const passkeyPrompt = asRecord(copy.passkeyPrompt);
