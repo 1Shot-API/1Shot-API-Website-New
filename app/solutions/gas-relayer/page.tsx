@@ -37,17 +37,19 @@ import {
   GAS_RELAYER_TITLE,
   RELAYER_PILLARS,
 } from "./gas-relayer-page-content";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const PATH = "/solutions/gas-relayer";
 const TITLE = GAS_RELAYER_TITLE;
 const DESCRIPTION = GAS_RELAYER_DESCRIPTION;
+const META_DESCRIPTION = pageMetaDescription(DESCRIPTION);
 const RELAYER_OG_IMAGE = "/images/preview/1Shot Relayer Link Preview.png";
 const RELAYER_OG_IMAGE_WIDTH = 1280;
 const RELAYER_OG_IMAGE_HEIGHT = 720;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   keywords: [
     "permissionless gas abstraction",
     "gas abstraction relayer",
@@ -61,7 +63,7 @@ export const metadata: Metadata = {
   alternates: { canonical: PATH },
   openGraph: {
     title: TITLE,
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     type: "website",
     images: [
@@ -76,7 +78,7 @@ export const metadata: Metadata = {
   twitter: {
     ...TWITTER_CARD_BASE,
     title: TITLE,
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     images: [
       {
         url: absoluteUrl(encodeURI(RELAYER_OG_IMAGE)),
@@ -90,7 +92,7 @@ const SERVICE_JSONLD = {
   "@type": "Service",
   name: "1Shot Permissionless Gas Abstraction Relayer",
   serviceType: "Permissionless gas abstraction transaction relayer",
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   url: absoluteUrl(PATH),
   provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   areaServed: "Global",

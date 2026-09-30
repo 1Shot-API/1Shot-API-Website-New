@@ -24,6 +24,7 @@ import {
   WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG,
 } from "../../lib/blog/what-is-a-self-custodial-wallet-markdown";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG;
 const PATH = `/blog/${SLUG}`;
@@ -35,12 +36,14 @@ const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
 
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
+
 const postMeta = getPostBySlug(SLUG);
 const modifiedTime = postMeta?.modifiedDate ?? postMeta?.date;
 export const metadata: Metadata = postMeta
   ? {
       title: { absolute: SEO_TITLE },
-      description: SEO_DESCRIPTION,
+      description: META_DESCRIPTION,
       keywords: [...SEO_KEYWORDS],
       category: SEO_CATEGORY,
       alternates: { canonical: PATH },
@@ -57,7 +60,7 @@ export const metadata: Metadata = postMeta
       },
       openGraph: {
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -77,7 +80,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         images: [{ url: absoluteUrl(OG_IMAGE), alt: OG_IMAGE_ALT }],
       },
     }
@@ -90,7 +93,7 @@ export default function WhatIsASelfCustodialWalletBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: SEO_HEADLINE,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.modifiedDate ?? post.date,

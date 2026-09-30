@@ -45,6 +45,8 @@ jobs:
         run: npm ci
 
       - name: Build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://1shotapi.com
         run: npm run build
 
       - name: Deploy (production)

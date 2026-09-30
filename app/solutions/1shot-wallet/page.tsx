@@ -29,15 +29,18 @@ import {
   WALLET_USE_CASES,
   type WalletFaqItem,
 } from "./wallet-page-seo";
+import { pageMetaDescription } from "../../lib/meta-description";
+
+const META_DESCRIPTION = pageMetaDescription(WALLET_DESCRIPTION);
 
 export const metadata: Metadata = {
   title: { absolute: WALLET_TITLE },
-  description: WALLET_DESCRIPTION,
+  description: META_DESCRIPTION,
   keywords: WALLET_KEYWORDS,
   alternates: { canonical: WALLET_PATH },
   openGraph: {
     title: WALLET_TITLE,
-    description: WALLET_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(WALLET_PATH),
     type: "website",
     images: [
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
   twitter: {
     ...TWITTER_CARD_BASE,
     title: WALLET_TITLE,
-    description: WALLET_DESCRIPTION,
+    description: META_DESCRIPTION,
     images: [
       {
         url: absoluteUrl(encodeURI(WALLET_OG_IMAGE)),
@@ -66,7 +69,7 @@ const SERVICE_JSONLD = {
   "@type": "Service",
   name: "1Shot Wallet",
   serviceType: "Enterprise embedded wallet infrastructure",
-  description: WALLET_DESCRIPTION,
+  description: META_DESCRIPTION,
   url: absoluteUrl(WALLET_PATH),
   provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   areaServed: "Global",
