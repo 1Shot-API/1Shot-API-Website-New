@@ -309,6 +309,12 @@ function PublicRelayerSupportedNetworksTable() {
 
   const mainnetRows: NetworkRow[] = [
     {
+      network: "Arc",
+      chainId: 5042,
+      logo: "/images/logos/networks/Arc_network.png",
+      support: { usdc: true, usdt: false, usdg: false, musd: false },
+    },
+    {
       network: "Ethereum",
       chainId: 1,
       logo: "/images/logos/networks/ethereum-eth-logo.png",
