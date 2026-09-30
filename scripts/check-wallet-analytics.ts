@@ -18,7 +18,7 @@ function makeEvent(
   return {
     eventId: "00000000-0000-4000-8000-000000000001" as IOWSAnalyticsEvent["eventId"],
     timestamp: 1_700_000_000 as IOWSAnalyticsEvent["timestamp"],
-    hostDomain: "www.1shotapi.com" as IOWSAnalyticsEvent["hostDomain"],
+    hostDomain: "1shotapi.com" as IOWSAnalyticsEvent["hostDomain"],
     ...overrides,
   };
 }

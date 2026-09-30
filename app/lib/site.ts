@@ -4,7 +4,7 @@
 
 const RAW_SITE_URL =
   (typeof process !== "undefined" && process.env?.NEXT_PUBLIC_SITE_URL) ||
-  "https://www.1shotapi.com";
+  "https://1shotapi.com";
 
 // Strip trailing slash so `${SITE_URL}${path}` always yields a clean URL.
 export const SITE_URL = RAW_SITE_URL.replace(/\/$/, "");

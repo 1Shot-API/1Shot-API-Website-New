@@ -140,7 +140,7 @@ Set these on your Cloudflare Worker (or in a local `.env` for testing):
 
 | Variable                                  | Purpose                                                                                    |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL`                    | Canonical site origin (e.g. `https://www.1shotapi.com`). Drives `metadataBase`, sitemap, JSON-LD. |
+| `NEXT_PUBLIC_SITE_URL`                    | Canonical site origin (production: `https://1shotapi.com`). Drives `metadataBase`, sitemap, JSON-LD. Set on every production build (CI does this). |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`    | Google Search Console meta-tag verification value (the HTML tag content).                 |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`            | Enables Plausible. Set to the domain registered in Plausible (e.g. `1shotapi.com`).       |
 | `NEXT_PUBLIC_PLAUSIBLE_SRC`               | (optional) Override the Plausible script URL for self-hosted instances.                    |
@@ -156,6 +156,7 @@ If none of the analytics variables are set, no tracking script is emitted.
 4. Run a fresh Lighthouse audit on `/`, a solution page, and the blog post; the SEO score should be 100.
 5. Validate rich results with the [Rich Results Test](https://search.google.com/test/rich-results) (expect `Organization`, `WebSite`, and `Article` on the blog post).
 6. Re-check social cards with the [Twitter Card Validator](https://cards-dev.twitter.com/validator) and the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
+7. After canonical URL changes: confirm `www` still 301s to apex (`curl -I https://www.1shotapi.com/`), view-source canonical/`og:url` on `/`, a doc, and a blog post use `https://1shotapi.com`, and resubmit sitemaps in Google Search Console.
 
 ## Notes on vinext
 

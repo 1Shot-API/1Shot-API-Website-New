@@ -1,31 +1,19 @@
+import {
+  META_DESCRIPTION_MAX,
+  sanitizeForMeta,
+  truncateAtWordBoundary,
+} from "../../lib/meta-description.ts";
+
+export { sanitizeForMeta };
 import type { DocPage } from "../docs-content";
 
 export const META_DESCRIPTION_MIN = 120;
-export const META_DESCRIPTION_MAX = 160;
-
-export function sanitizeForMeta(text: string): string {
-  return text
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/`([^`]+)`/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+export { META_DESCRIPTION_MAX };
 
 function flattenSectionsForMeta(doc: DocPage): string {
   return doc.sections
     .flatMap((s) => [...(s.paragraphs ?? []), ...(s.bullets ?? [])])
     .join(" ");
-}
-
-export function truncateAtWordBoundary(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const slice = text.slice(0, max - 1);
-  const lastSpace = slice.lastIndexOf(" ");
-  if (lastSpace > max * 0.6) {
-    return `${slice.slice(0, lastSpace)}…`;
-  }
-  return `${slice}…`;
 }
 
 export function docMetaDescription(doc: DocPage): string {

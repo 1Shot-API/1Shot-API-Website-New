@@ -19,6 +19,7 @@ import {
   STABLECOIN_ONBOARDING_CONVERSION_SLUG,
 } from "../../lib/blog/stablecoin-onboarding-conversion-markdown";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = STABLECOIN_ONBOARDING_CONVERSION_SLUG;
 const PATH = `/blog/${SLUG}`;
@@ -48,11 +49,13 @@ const ONRAMPER_CHECKOUT_URL =
   "https://onramper.com/blog/why-use-a-fiat-to-crypto-onramp-aggregator";
 const SUMSUB_CASE_URL = "https://sumsub.com/customers/noah/";
 
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
+
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
       title: { absolute: SEO_TITLE },
-      description: SEO_DESCRIPTION,
+      description: META_DESCRIPTION,
       keywords: SEO_KEYWORDS,
       category: "Stablecoin onboarding",
       alternates: { canonical: PATH },
@@ -69,7 +72,7 @@ export const metadata: Metadata = postMeta
       },
       openGraph: {
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -89,7 +92,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         images: [{ url: absoluteUrl(OG_IMAGE), alt: SEO_HEADLINE }],
       },
     }
@@ -102,7 +105,7 @@ export default function StablecoinOnboardingConversionBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: SEO_HEADLINE,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,

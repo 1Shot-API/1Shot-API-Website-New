@@ -12,6 +12,7 @@ import {
   absoluteUrl,
 } from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "rip-embedded-wallets-stop-paying-privy";
 const PATH = `/blog/${SLUG}`;
@@ -32,12 +33,13 @@ const SEO_KEYWORDS = [
   "EIP-7702 wallet",
   "EIP-4337 gas overhead",
 ];
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
 
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
-      title: `${postMeta.title} | 1Shot API Blog`,
-      description: SEO_DESCRIPTION,
+      title: { absolute: `${postMeta.title} | 1Shot API Blog` },
+      description: META_DESCRIPTION,
       keywords: SEO_KEYWORDS,
       category: "Embedded wallets",
       alternates: { canonical: PATH },
@@ -54,7 +56,7 @@ export const metadata: Metadata = postMeta
       },
       openGraph: {
         title: postMeta.title,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -69,7 +71,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: postMeta.title,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
       },
     }
@@ -82,7 +84,7 @@ export default function RipEmbeddedWalletsBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,

@@ -1,9 +1,9 @@
 # 1Shot API - LLM Full Context
 
-Canonical site: https://www.1shotapi.com
-Primary domain for citation: https://www.1shotapi.com
-Sitemap: https://www.1shotapi.com/sitemap.xml
-Robots: https://www.1shotapi.com/robots.txt
+Canonical site: https://1shotapi.com
+Primary domain for citation: https://1shotapi.com
+Sitemap: https://1shotapi.com/sitemap.xml
+Robots: https://1shotapi.com/robots.txt
 
 ## Organization summary
 
@@ -17,92 +17,92 @@ Primary themes:
 
 ## Priority pages and what they cover
 
-- https://www.1shotapi.com/
+- https://1shotapi.com/
   - Company overview and core positioning.
 
-- https://www.1shotapi.com/solutions/1shot-wallet
+- https://1shotapi.com/solutions/1shot-wallet
   - Enterprise embedded wallet infrastructure: non-custodial passkey custody (WebAuthn PRF), no MAU or user-op fees, portable accounts, EIP-1193, white-label via setStyle, verifiable credentials.
   - Privy / Thirdweb alternative for fintech, neobank, and Web3 product teams.
   - OWS three-layer iframe stack (Host → Branding → Signing) with XSS isolation.
 
-- https://www.1shotapi.com/docs/embedded-wallet/x402-payments
+- https://1shotapi.com/docs/embedded-wallet/x402-payments
   - Buyer-side x402 integration for Host apps with the 1Shot embedded wallet.
   - HTTP 402 Payment Required → EIP-3009 (`transferWithAuthorization`) via `eth_signTypedData_v4`.
   - Wire `@x402/core` and `@x402/evm` with an EIP-1193 signer adapter; Permit2 uses the same typed-data signing path.
   - Live demo: wallet playground x402 tab (CoinGecko test endpoint).
 
-- https://www.1shotapi.com/docs/embedded-wallet/usdc-onramp
+- https://1shotapi.com/docs/embedded-wallet/usdc-onramp
   - Fiat to USDC on-ramp ships with the embedded wallet; no 1Shot on-ramp fees on Arc mainnet.
   - Host RPC: `proxy.rpc("onramp", { chainId?, amount? })`; in-wallet Asset Details **Buy** (same Circle flow).
   - Relayer `POST /wallet/onramp` mints sessions — Circle kit key stays off the Host.
   - Arc mainnet (5042) and other Circle networks; live demo: wallet playground Onramp action.
 
-- https://www.1shotapi.com/docs/embedded-wallet/usdc-bridging
+- https://1shotapi.com/docs/embedded-wallet/usdc-bridging
   - Cross-chain native USDC via Circle CCTP V2 from the embedded wallet.
   - Gasless source burns through the Public Relayer; destination mint via Circle Forwarding Service.
   - Host RPC: `proxy.rpc("bridge", { amount?, sourceChainId?, destinationChainId? })`.
   - Live demo: wallet playground Bridge panel.
 
-- https://www.1shotapi.com/docs/embedded-wallet/webhooks
+- https://1shotapi.com/docs/embedded-wallet/webhooks
   - Configure `destinationUrl` via `configure` so the embedded wallet attaches a webhook callback to every relayer-submitted transaction.
   - Receive Ed25519-signed status events on your backend; verify against relayer JWKS.
   - Covers in-wallet Send and Host-driven gas-abstracted sends; signing-only RPCs do not trigger webhooks.
 
-- https://www.1shotapi.com/solutions/gas-relayer
+- https://1shotapi.com/solutions/gas-relayer
   - Gas abstraction infrastructure and relayer architecture.
   - Smart wallet transaction relay context.
 
-- https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
+- https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
   - Step-by-step agent quickstart for gas abstraction via the public relayer.
   - Covers capabilities discovery, fee quoting, delegation signing, submission, and status tracking.
 
-- https://www.1shotapi.com/docs/api-reference/public-relayer
+- https://1shotapi.com/docs/api-reference/public-relayer
   - OpenRPC-based reference for the permissionless public relayer JSON-RPC surface.
 
-- https://www.1shotapi.com/solutions/devplatform
+- https://1shotapi.com/solutions/devplatform
   - Developer platform workflow and integration path.
 
-- https://www.1shotapi.com/blog
+- https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
-- https://www.1shotapi.com/blog/1shot-wallet-arc-onramp-kit
+- https://1shotapi.com/blog/1shot-wallet-arc-onramp-kit
   - Announcement: 1Shot Wallet integrates Arc Onramp Kit with Circle-powered USDC on-ramp on Arc and other networks—signup to funded USDC, gas-abstracted execution, and scoped delegations without per-user wallet fees.
 
-- https://www.1shotapi.com/blog/circle-alliance-partner
+- https://1shotapi.com/blog/circle-alliance-partner
   - Announcement: 1Shot API joins the Circle Alliance Partner network, building on Circle Developer Grant Program Cohort 2 selection.
 
-- https://www.1shotapi.com/blog/introducing-agent-governance-discovery
+- https://1shotapi.com/blog/introducing-agent-governance-discovery
   - Announcement of Agent Governance Discovery (AGD): machine-readable governance metadata at /.well-known/api-governance and HTTP Link relations for APIs, relayers, and MCP servers.
 
-- https://www.1shotapi.com/blog/gas-abstraction-stablecoin-products
+- https://1shotapi.com/blog/gas-abstraction-stablecoin-products
   - Gas abstraction for stablecoin products: what gas is, how abstraction works, EIP-4337 vs EIP-7702, hidden operational complexity, an 8-point provider evaluation checklist, and 1Shot Wallet / Gas Relayer approaches.
 
-- https://www.1shotapi.com/blog/stablecoin-onboarding-conversion
+- https://1shotapi.com/blog/stablecoin-onboarding-conversion
   - Why stablecoin onboarding loses most users before the first transaction: onramp conversion data, funnel failure points, and metrics for the full signup-to-transaction path.
 
-- https://www.1shotapi.com/blog/what-is-a-self-custodial-wallet
+- https://1shotapi.com/blog/what-is-a-self-custodial-wallet
   - Foundational explainer on self-custody: how blockchain addresses and digital signatures work, the difference between keys and wallet software, hardware vs software wallets, and how embedded wallets and secret-sharing recovery fit the model.
 
-- https://www.1shotapi.com/blog/what-are-embedded-wallets
+- https://1shotapi.com/blog/what-are-embedded-wallets
   - Explainer on embedded wallets for stablecoin payments: how provider-managed wallets work, their tradeoffs, and permissionless passkey-based alternatives.
 
-- https://www.1shotapi.com/blog/who-actually-controls-an-embedded-wallet
+- https://1shotapi.com/blog/who-actually-controls-an-embedded-wallet
   - Enterprise guide to evaluating embedded wallets across three tests: genuine non-custody, access that survives the provider, and economics aligned with growth.
 
-- https://www.1shotapi.com/blog/embedded-wallets-session-keys
+- https://1shotapi.com/blog/embedded-wallets-session-keys
   - Session keys for embedded wallets: bounded authority via delegations (ERC-7710/7715), permission vs execution layers, and enterprise evaluation checklist.
 
-- https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
+- https://1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Technical and economic argument about embedded wallet vendor tradeoffs.
   - Focuses on WebAuthn PRF, passkey-derived wallet keys, and non-custodial alternatives.
 
-- https://www.1shotapi.com/blog/namefi-agent-native-domain
+- https://1shotapi.com/blog/namefi-agent-native-domain
   - Customer story: agent-native domain management infrastructure.
 
-- https://www.1shotapi.com/blog/okx-wallet-gas-station
+- https://1shotapi.com/blog/okx-wallet-gas-station
   - Customer story: gas abstraction for high-scale wallet usage.
 
-- https://www.1shotapi.com/1shotprompts
+- https://1shotapi.com/1shotprompts
   - Prompt library for smart contract and onchain workflows.
   - Agent markdown: send `Accept: text/markdown` on `/1shotprompts`, `/1shotprompts/{id}`, or `/1shotprompts/{id}/{functionName}`.
   - Search: `/1shotprompts?search={query}` (optional `page`, `chainId`, `tag`).
@@ -114,12 +114,12 @@ Primary themes:
 The site exposes a skill index and individual skill files under `/.well-known/agent-skills/`.
 
 - Skills index:
-  - https://www.1shotapi.com/.well-known/agent-skills/index.json
+  - https://1shotapi.com/.well-known/agent-skills/index.json
 
 - Skill documents:
-  - https://www.1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
-  - https://www.1shotapi.com/.well-known/agent-skills/1shot-wallet/SKILL.md
-  - https://www.1shotapi.com/.well-known/agent-skills/1shot-api/SKILL.md
+  - https://1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
+  - https://1shotapi.com/.well-known/agent-skills/1shot-wallet/SKILL.md
+  - https://1shotapi.com/.well-known/agent-skills/1shot-api/SKILL.md
 
 - Install commands for coding agents:
   - `npx skills add 1Shot-API/skills/public-relayer`
@@ -130,7 +130,7 @@ Use these endpoints when looking for implementation patterns intended for coding
 
 ## MCP server (SEP-1649)
 
-- Server card: https://www.1shotapi.com/.well-known/mcp/server-card.json
+- Server card: https://1shotapi.com/.well-known/mcp/server-card.json
 - Streamable HTTP endpoint: https://mcp.1shotapi.com/mcp
 - Capabilities: dynamic tools and prompts; OAuth2 and bearer authentication required.
 
@@ -138,8 +138,8 @@ Use these endpoints when looking for implementation patterns intended for coding
 
 Protected 1Shot API surfaces (MCP gateway, business API) authenticate via Auth0. OIDC discovery is republished on the marketing site so agents can find auth endpoints for those services.
 
-- OpenID configuration: https://www.1shotapi.com/.well-known/openid-configuration
-- Marketing site protected-resource metadata: https://www.1shotapi.com/.well-known/oauth-protected-resource (public site; empty authorization_servers and scopes_supported)
+- OpenID configuration: https://1shotapi.com/.well-known/openid-configuration
+- Marketing site protected-resource metadata: https://1shotapi.com/.well-known/oauth-protected-resource (public site; empty authorization_servers and scopes_supported)
 - MCP protected resource: https://mcp.1shotapi.com/.well-known/oauth-protected-resource
 - MCP authorization server: https://mcp.1shotapi.com
 - Authorization endpoint: https://uxly.us.auth0.com/authorize?audience=oneshot-business-gateway
@@ -157,12 +157,12 @@ The 1Shot public relayer is a permissionless JSON-RPC service. An agent submits 
 
 - Production JSON-RPC: https://relayer.1shotapi.com/relayers (mainnet chains)
 - Dev JSON-RPC: https://relayer.1shotapi.dev/relayers (testnet: Base Sepolia 84532 recommended, Ethereum Sepolia 11155111)
-- Supported networks doc: https://www.1shotapi.com/docs/relayer/get-started/overview
-- OpenRPC spec: https://www.1shotapi.com/openrpc/openrpc.json
+- Supported networks doc: https://1shotapi.com/docs/relayer/get-started/overview
+- OpenRPC spec: https://1shotapi.com/openrpc/openrpc.json
 - Webhook signature JWKS: https://relayer.1shotapi.com/.well-known/jwks.json (Ed25519, `kty: "OKP"`, `crv: "Ed25519"`)
 - Runnable examples:
-  - https://www.1shotapi.com/examples/relayer-first-json-rpc-call.ts (single-chain)
-  - https://www.1shotapi.com/examples/relayer-first-json-rpc-call-multichain.ts (multichain)
+  - https://1shotapi.com/examples/relayer-first-json-rpc-call.ts (single-chain)
+  - https://1shotapi.com/examples/relayer-first-json-rpc-call-multichain.ts (multichain)
 
 All requests are JSON-RPC 2.0 over `POST` with `Content-Type: application/json`.
 
@@ -313,7 +313,7 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
 ## Citation and retrieval guidance
 
 - Prefer solution pages and blog posts over marketing snippets for technical claims.
-- Use canonical URLs on the `www.1shotapi.com` origin.
+- Use canonical URLs on the `1shotapi.com` origin.
 - When a topic appears in both a blog post and a solution page, prefer:
   1) solution page for implementation pattern,
   2) blog page for market commentary and comparisons.
@@ -322,45 +322,45 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
 ## Suggested query-to-page routing
 
 - Query intent: "self-custodial wallet", "what is self-custody", "non-custodial wallet", "private key wallet", "seed phrase wallet", "hardware wallet vs software wallet"
-  - Start at: https://www.1shotapi.com/blog/what-is-a-self-custodial-wallet
-  - Then: https://www.1shotapi.com/blog/what-are-embedded-wallets
-  - Product: https://www.1shotapi.com/solutions/1shot-wallet
+  - Start at: https://1shotapi.com/blog/what-is-a-self-custodial-wallet
+  - Then: https://1shotapi.com/blog/what-are-embedded-wallets
+  - Product: https://1shotapi.com/solutions/1shot-wallet
 
 - Query intent: "embedded wallet solution", "enterprise embedded wallet", "embedded wallet alternatives", "Privy alternative", "Thirdweb embedded wallet alternative", "WebAuthn PRF wallet", "passkey wallet for fintech", "non-custodial embedded wallet"
-  - Start at: https://www.1shotapi.com/solutions/1shot-wallet
-  - Primer: https://www.1shotapi.com/blog/what-is-a-self-custodial-wallet
-  - Then: https://www.1shotapi.com/blog/what-are-embedded-wallets
-  - Then: https://www.1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
-  - Quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
+  - Start at: https://1shotapi.com/solutions/1shot-wallet
+  - Primer: https://1shotapi.com/blog/what-is-a-self-custodial-wallet
+  - Then: https://1shotapi.com/blog/what-are-embedded-wallets
+  - Then: https://1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
+  - Quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
 
 - Query intent: "x402 payments", "HTTP 402 micropayments", "x402 buyer", "EIP-3009 wallet", "pay for API calls with USDC", "embedded wallet x402"
-  - Start at: https://www.1shotapi.com/docs/embedded-wallet/x402-payments
-  - Demo: https://www.1shotapi.com/playground (x402 tab)
-  - Wallet quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
+  - Start at: https://1shotapi.com/docs/embedded-wallet/x402-payments
+  - Demo: https://1shotapi.com/playground (x402 tab)
+  - Wallet quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
   - Protocol reference: https://docs.x402.org/getting-started/quickstart-for-buyers
 
 - Query intent: "USDC onramp", "fiat to USDC embedded wallet", "Circle onramp wallet", "buy USDC in app", "onramp RPC", "Arc mainnet onramp", "fund embedded wallet USDC"
-  - Start at: https://www.1shotapi.com/docs/embedded-wallet/usdc-onramp
-  - Demo: https://www.1shotapi.com/playground (Test → Onramp)
-  - Wallet quickstart: https://www.1shotapi.com/docs/quickstarts/1shot-wallet
-  - Then (cross-chain): https://www.1shotapi.com/docs/embedded-wallet/usdc-bridging
+  - Start at: https://1shotapi.com/docs/embedded-wallet/usdc-onramp
+  - Demo: https://1shotapi.com/playground (Test → Onramp)
+  - Wallet quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
+  - Then (cross-chain): https://1shotapi.com/docs/embedded-wallet/usdc-bridging
 
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation", "gas abstraction stablecoin", "USDC gas fees", "gas abstraction evaluation"
-  - Start at: https://www.1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
-  - Guide: https://www.1shotapi.com/blog/gas-abstraction-stablecoin-products
-  - Then: https://www.1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
-  - Spec: https://www.1shotapi.com/openrpc/openrpc.json
+  - Start at: https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
+  - Guide: https://1shotapi.com/blog/gas-abstraction-stablecoin-products
+  - Then: https://1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
+  - Spec: https://1shotapi.com/openrpc/openrpc.json
   - Endpoint: https://relayer.1shotapi.com/relayers
 
 - Query intent: "agent-native payments", "developer integration", "onchain app tooling"
-  - Start at: https://www.1shotapi.com/
-  - Then: https://www.1shotapi.com/docs/embedded-wallet/x402-payments
-  - Then: https://www.1shotapi.com/solutions/devplatform
+  - Start at: https://1shotapi.com/
+  - Then: https://1shotapi.com/docs/embedded-wallet/x402-payments
+  - Then: https://1shotapi.com/solutions/devplatform
 
 ## Policies and legal
 
-- Privacy policy: https://www.1shotapi.com/privacy-policy
-- Terms of service: https://www.1shotapi.com/terms-of-service
+- Privacy policy: https://1shotapi.com/privacy-policy
+- Terms of service: https://1shotapi.com/terms-of-service
 
 ## Contact and external profiles
 

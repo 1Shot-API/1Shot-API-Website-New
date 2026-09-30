@@ -41,7 +41,7 @@ proxy.ts                  Request proxy: markdown rewrites + homepage Link heade
 public/                   Static assets, llms.txt, OpenAPI/OpenRPC specs
 ```
 
-Production domain: `https://www.1shotapi.com` (override with `NEXT_PUBLIC_SITE_URL`).
+Production domain: `https://1shotapi.com` (override with `NEXT_PUBLIC_SITE_URL`; www redirects here).
 
 ## Conventions
 

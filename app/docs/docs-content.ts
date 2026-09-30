@@ -1459,7 +1459,7 @@ proxy.showWallet();`,
         heading: "Overview",
         paragraphs: [
           "The 1Shot Wallet Branding Layer (`wallet.1shotapi.com`) publishes **product analytics events** to your Host app over Postmate (`ows:analytics`). Your Host receives the full payload through `proxy.analytics.on()` after you create an `OWSProxy` — the same integration surface any customer uses.",
-          "At the wire layer this is vendor-agnostic: you choose whether to forward events to Google Analytics 4, Segment, PostHog, a first-party API, or all of the above. The sections below document a complete **GA4** integration you can copy, including the reference forwarder used on [www.1shotapi.com](https://www.1shotapi.com) that maps all wallet event fields to snake_case GA parameters.",
+          "At the wire layer this is vendor-agnostic: you choose whether to forward events to Google Analytics 4, Segment, PostHog, a first-party API, or all of the above. The sections below document a complete **GA4** integration you can copy, including the reference forwarder used on [1shotapi.com](https://1shotapi.com) that maps all wallet event fields to snake_case GA parameters.",
         ],
       },
       {
@@ -2253,7 +2253,7 @@ const result = await proxy.rpc("onramp", {
       {
         heading: "Security and sessions",
         paragraphs: [
-          "On-ramp sessions are minted by the [1Shot Public Relayer](https://www.1shotapi.com/docs/relayer/get-started/overview) (`POST /wallet/onramp`). The Circle kit key stays on the Relayer — never embed it in your Host app or fork the Branding Layer.",
+          "On-ramp sessions are minted by the [1Shot Public Relayer](https://1shotapi.com/docs/relayer/get-started/overview) (`POST /wallet/onramp`). The Circle kit key stays on the Relayer — never embed it in your Host app or fork the Branding Layer.",
         ],
         bullets: [
           "**Single-use sessions** — the browser receives a short-lived session from the Relayer, not long-lived Circle credentials.",
@@ -2299,7 +2299,7 @@ const result = await proxy.rpc("onramp", {
       {
         heading: "Overview",
         paragraphs: [
-          "The 1Shot embedded wallet ships a built-in [Circle CCTP V2](https://www.circle.com/cross-chain-transfer-protocol) bridge for native USDC. Source burns use `TokenMessengerV2.depositForBurnWithHook` and are submitted **gaslessly** through the [1Shot Public Relayer](https://www.1shotapi.com/docs/relayer/get-started/overview) — the same USDC fee path as Send. Destination mints are handled by Circle's **Forwarding Service**, so users never sign on the destination chain and never need native gas there.",
+          "The 1Shot embedded wallet ships a built-in [Circle CCTP V2](https://www.circle.com/cross-chain-transfer-protocol) bridge for native USDC. Source burns use `TokenMessengerV2.depositForBurnWithHook` and are submitted **gaslessly** through the [1Shot Public Relayer](https://1shotapi.com/docs/relayer/get-started/overview) — the same USDC fee path as Send. Destination mints are handled by Circle's **Forwarding Service**, so users never sign on the destination chain and never need native gas there.",
           "This is native CCTP integration — not Circle BridgeKit. Mainnet and testnet destinations must match the source network type (mainnet → mainnet, testnet → testnet). Users who need fiat first can fund via [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) before bridging.",
         ],
       },

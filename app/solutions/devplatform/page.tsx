@@ -36,18 +36,20 @@ import {
   DEVPLATFORM_WALLETS_BULLETS,
   DEVPLATFORM_WALLETS_HEADING,
 } from "./devplatform-page-content";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const PATH = "/solutions/devplatform";
 const TITLE = DEVPLATFORM_TITLE;
 const DESCRIPTION = DEVPLATFORM_DESCRIPTION;
+const META_DESCRIPTION = pageMetaDescription(DESCRIPTION);
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: { absolute: TITLE },
+  description: META_DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
     title: TITLE,
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     type: "website",
     images: [
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
   twitter: {
     ...TWITTER_CARD_BASE,
     title: TITLE,
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     images: [{ url: absoluteUrl(SOCIAL_LINK_PREVIEW), alt: TITLE }],
   },
 };
@@ -71,7 +73,7 @@ const SERVICE_JSONLD = {
   "@type": "Service",
   name: "1Shot Developer Platform",
   serviceType: "Web3 developer platform",
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   url: absoluteUrl(PATH),
   provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   areaServed: "Global",
