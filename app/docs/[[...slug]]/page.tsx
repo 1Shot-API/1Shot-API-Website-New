@@ -556,13 +556,14 @@ export async function generateMetadata({
 
   const title = `${doc.title} | 1Shot Docs`;
   const metaDescription = docMetaDescription(doc);
+  const documentTitle = { absolute: title } as const;
   const preview = doc.socialPreview;
   const previewImageUrl = preview
     ? absoluteUrl(encodeURI(preview.src))
     : undefined;
 
   return {
-    title,
+    title: documentTitle,
     description: metaDescription,
     ...(doc.draft ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: path },

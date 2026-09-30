@@ -45,10 +45,11 @@ import {
   ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG,
   SEO_CATEGORY as ARC_ONRAMP_SEO_CATEGORY,
 } from "./blog/1shot-wallet-arc-onramp-kit-markdown";
+import { SITE_URL } from "./site";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
   name: "The 1Shot API Team",
-  url: "https://www.1shotapi.com",
+  url: SITE_URL,
   title: "1Shot API",
 };
 

@@ -24,6 +24,7 @@ import {
   SEO_TITLE_TAG,
 } from "../../lib/blog/1shot-wallet-arc-onramp-kit-markdown";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG;
 const PATH = `/blog/${SLUG}`;
@@ -52,11 +53,13 @@ const COINOPERATED_URL = "https://coinoperated.finance";
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
 
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
+
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
       title: { absolute: SEO_TITLE },
-      description: SEO_DESCRIPTION,
+      description: META_DESCRIPTION,
       keywords: [...SEO_KEYWORDS],
       category: postMeta.category,
       alternates: { canonical: PATH },
@@ -73,7 +76,7 @@ export const metadata: Metadata = postMeta
       },
       openGraph: {
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -93,7 +96,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         images: [{ url: OG_IMAGE, alt: OG_IMAGE_ALT }],
       },
     }
@@ -108,7 +111,7 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: SEO_HEADLINE,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified,

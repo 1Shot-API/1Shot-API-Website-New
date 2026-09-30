@@ -11,6 +11,7 @@ import {
   absoluteUrl,
 } from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "metamask-1shot-api-dev-cook-off";
 const PATH = `/blog/${SLUG}`;
@@ -42,6 +43,7 @@ const SEO_KEYWORDS = [
   "autonomous agents",
   "delegated execution",
 ] as const;
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
 
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
@@ -49,7 +51,7 @@ export const metadata: Metadata = postMeta
       title: {
         absolute: "MetaMask x 1Shot Dev Cook Off Hackathon | 1Shot API Blog",
       },
-      description: SEO_DESCRIPTION,
+      description: META_DESCRIPTION,
       keywords: [...SEO_KEYWORDS],
       category: "Announcement",
       alternates: { canonical: PATH },
@@ -66,7 +68,7 @@ export const metadata: Metadata = postMeta
       },
       openGraph: {
         title: postMeta.title,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -81,7 +83,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: postMeta.title,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
       },
     }
@@ -100,7 +102,7 @@ export default function Metamask1shotApiDevCookOffPostPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,
@@ -155,7 +157,7 @@ export default function Metamask1shotApiDevCookOffPostPage() {
   const eventJsonLd = {
     "@type": "Event",
     name: "MetaMask Smart Accounts Kit x 1Shot API Dev Cook Off",
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     startDate: "2026-05-19",
     endDate: "2026-06-15",
     eventStatus: "https://schema.org/EventScheduled",

@@ -11,6 +11,7 @@ import {
   absoluteUrl,
 } from "../lib/site";
 import { BLOG_POSTS } from "../lib/blog";
+import { pageMetaDescription } from "../lib/meta-description";
 
 const PATH = "/blog";
 const TITLE = "Blog";
@@ -39,7 +40,7 @@ const BLOG_JSONLD = {
   blogPost: BLOG_POSTS.map((post) => ({
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.description,
+    description: pageMetaDescription(post.description),
     url: absoluteUrl(`/blog/${post.slug}`),
     datePublished: post.date,
     dateModified: post.date,

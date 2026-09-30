@@ -10,6 +10,7 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "the-future-of-embedded-wallets";
 const POST = {
@@ -21,7 +22,7 @@ const POST = {
   category: "Technical",
   author: {
     name: "The 1Shot API Team",
-    url: "https://www.1shotapi.com",
+    url: SITE_URL,
     title: "1Shot API",
   },
 } as const;
@@ -43,10 +44,11 @@ const SEO_KEYWORDS = [
   "EIP-7702 wallet",
   "EIP-4337 gas overhead",
 ];
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
 
 export const metadata: Metadata = {
-  title: `${POST.title} | 1Shot API Blog`,
-  description: SEO_DESCRIPTION,
+  title: { absolute: `${POST.title} | 1Shot API Blog` },
+  description: META_DESCRIPTION,
   keywords: SEO_KEYWORDS,
   category: "Embedded wallets",
   alternates: { canonical: PATH },
@@ -63,7 +65,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: POST.title,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     type: "article",
     publishedTime: POST.date,
@@ -76,7 +78,7 @@ export const metadata: Metadata = {
   twitter: {
     ...TWITTER_CARD_BASE,
     title: POST.title,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     images: [{ url: PREVIEW_IMAGE, alt: POST.title }],
   },
 };
@@ -87,7 +89,7 @@ export default function FutureEmbeddedWalletsBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,

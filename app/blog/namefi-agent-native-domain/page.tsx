@@ -11,6 +11,7 @@ import {
   absoluteUrl,
 } from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "namefi-agent-native-domain";
 const PATH = `/blog/${SLUG}`;
@@ -18,14 +19,18 @@ const PREVIEW_IMAGE = "/images/blog/namefi.png";
 const NAMEFI_SITE = "https://namefi.io";
 
 const postMeta = getPostBySlug(SLUG);
+const metaDescription = postMeta
+  ? pageMetaDescription(postMeta.description)
+  : "";
+
 export const metadata: Metadata = postMeta
   ? {
-      title: `${postMeta.title} | 1Shot API Blog`,
-      description: postMeta.description,
+      title: { absolute: `${postMeta.title} | 1Shot API Blog` },
+      description: metaDescription,
       alternates: { canonical: PATH },
       openGraph: {
         title: postMeta.title,
-        description: postMeta.description,
+        description: metaDescription,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -39,7 +44,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: postMeta.title,
-        description: postMeta.description,
+        description: metaDescription,
         images: [{ url: PREVIEW_IMAGE, alt: postMeta.title }],
       },
     }
@@ -52,7 +57,7 @@ export default function NamefiAgentNativeDomainPostPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.description,
+    description: metaDescription,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,

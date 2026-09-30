@@ -15,6 +15,7 @@ import {
   absoluteUrl,
 } from "../../lib/site";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "introducing-agent-governance-discovery";
 const PATH = `/blog/${SLUG}`;
@@ -51,6 +52,7 @@ const SEO_KEYWORDS = [
   "OpenID Connect",
   "security.txt",
 ] as const;
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
 
 const AGD_JSON_EXAMPLE = `{
   "version": "1.0",
@@ -81,7 +83,7 @@ export const metadata: Metadata = postMeta
         absolute:
           "Introducing Agent Governance Discovery (AGD) | 1Shot API Blog",
       },
-      description: SEO_DESCRIPTION,
+      description: META_DESCRIPTION,
       keywords: [...SEO_KEYWORDS],
       category: postMeta.category,
       alternates: { canonical: PATH },
@@ -99,7 +101,7 @@ export const metadata: Metadata = postMeta
       openGraph: {
         title:
           "Introducing Agent Governance Discovery (AGD): Machine-Readable Policy Discovery",
-        description: postMeta.description,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -120,7 +122,7 @@ export const metadata: Metadata = postMeta
         ...TWITTER_CARD_BASE,
         title:
           "Introducing Agent Governance Discovery (AGD): Machine-Readable Policy Discovery",
-        description: postMeta.description,
+        description: META_DESCRIPTION,
         images: [{ url: absoluteUrl(PREVIEW_IMAGE), alt: postMeta.title }],
       },
     }
@@ -174,7 +176,7 @@ export default function IntroducingAgdBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.description,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,
