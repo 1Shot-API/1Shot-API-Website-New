@@ -13,7 +13,37 @@ export const SEO_TITLE_TAG =
 export const SEO_DESCRIPTION =
   "CoinOperated is live: self-custodial recurring Bitcoin and Ethereum buys funded by USDC on Arc, powered by 1Shot Wallet and LI.FI.";
 
+/** Agent index summaries (llms.txt / llms-full.txt). */
+export const LLMS_SUMMARY = SEO_DESCRIPTION;
+
+/** On-page intro under H1 — distinct from meta description. */
+export const POST_LEDE =
+  "Set how much to buy and how often—Bitcoin and Ethereum land in your own wallet while the plan runs in the background. Fund with USDC on Arc and start from coinoperated.finance.";
+
 export const SEO_CATEGORY = "Automated crypto savings";
+
+export const BLOG_FAQ = [
+  {
+    question: "Is CoinOperated a crypto exchange?",
+    answer:
+      "No. CoinOperated is a crypto savings platform for recurring purchases. Completed buys deliver native Bitcoin and Ethereum to wallet addresses you control rather than leaving balances on a custodial exchange.",
+  },
+  {
+    question: "Do I need KYC to use CoinOperated?",
+    answer:
+      "If you use Circle Onramp to buy USDC with a card or bank transfer, availability and identity verification are subject to Circle eligibility. If you already have USDC, you can self-deposit on Arc and set up a plan without using the fiat onramp.",
+  },
+  {
+    question: "Where do my Bitcoin and Ethereum go after each purchase?",
+    answer:
+      "Purchases deliver native BTC on the Bitcoin network and native ETH on the Ethereum network—typically to wallets in your CoinOperated account, or to a custom receive address you specify when creating the plan.",
+  },
+  {
+    question: "How can purchases run without me approving every swap?",
+    answer:
+      "You sign onchain permissions once when you create a plan. CoinOperated can then relay purchases within those signed limits while you are offline. For a consumer walkthrough see coinoperated.finance/how-it-works; for delegation and session-key patterns see 1Shot’s embedded wallet documentation.",
+  },
+] as const;
 
 /** Center-cropped from CoinOperated-Preview.png for Open Graph (1.91:1). */
 export const OG_IMAGE = "/images/blog/CoinOperated-Preview-og.png";
@@ -83,7 +113,9 @@ canonical: ${page}
 
 # ${SEO_HEADLINE}
 
-## Launch announcement
+${POST_LEDE}
+
+## CoinOperated is live
 
 [1Shot Wallet](${wallet}) now powers self-custody in [CoinOperated](${COINOPERATED_URL}). CoinOperated is a fully self-custodial crypto savings platform that is **live today** — not a closed beta. Users can set up recurring automated buys of Bitcoin and Ethereum on schedules from hourly to monthly. Purchased assets are delivered to the user's own wallet addresses. Plans are funded with **USDC on Arc Mainnet**.
 
@@ -114,7 +146,7 @@ You can automate USD bank transfers into USDC over time. Circle Onramp supports 
 
 ## Automatically buy Bitcoin and Ethereum
 
-<!-- IMAGE: CoinOperated plan form screenshot -->
+![CoinOperated recurring buy plan setup: amount, asset, and schedule](${absoluteUrl("/images/blog/CoinOperated-plan-creation.png")})
 
 When you create a purchase plan, you define:
 
@@ -207,6 +239,12 @@ The goal: make accumulating crypto as easy and automatic as saving money — whi
 - [1Shot Wallet](${wallet}) — infrastructure behind the embedded wallet
 
 **Automatically save. Own the assets yourself. Let the software handle execution.**
+
+## Frequently asked questions
+
+${BLOG_FAQ.map(
+  (item) => `### ${item.question}\n\n${item.answer}`,
+).join("\n\n")}
 
 ---
 

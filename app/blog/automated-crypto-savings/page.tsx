@@ -12,10 +12,12 @@ import {
 } from "../../lib/site";
 import {
   AUTOMATED_CRYPTO_SAVINGS_SLUG,
+  BLOG_FAQ,
   OG_IMAGE,
   OG_IMAGE_ALT,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
+  POST_LEDE,
   SEO_CATEGORY,
   SEO_DESCRIPTION,
   SEO_HEADLINE,
@@ -28,6 +30,7 @@ import { pageMetaDescription } from "../../lib/meta-description";
 const SLUG = AUTOMATED_CRYPTO_SAVINGS_SLUG;
 const PATH = `/blog/${SLUG}`;
 const HERO_VIDEO = "/images/blog/CoinOperated-Hero.mp4";
+const PLAN_CREATION_IMAGE = "/images/blog/CoinOperated-plan-creation.png";
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 
 const COINOPERATED_URL = "https://coinoperated.finance";
@@ -178,9 +181,21 @@ export default function AutomatedCryptoSavingsBlogPage() {
     ],
   };
 
+  const faqJsonLd = {
+    "@type": "FAQPage",
+    mainEntity: BLOG_FAQ.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <>
-      <JsonLd data={[articleJsonLd, breadcrumbJsonLd]} />
+      <JsonLd data={[articleJsonLd, breadcrumbJsonLd, faqJsonLd]} />
       <Nav />
       <main className="pt-20">
         <article className="max-w-3xl mx-auto px-5 sm:px-8 py-12 md:py-20">
@@ -192,7 +207,7 @@ export default function AutomatedCryptoSavingsBlogPage() {
               {SEO_HEADLINE}
             </h1>
             <p className="text-lg text-slate-600 leading-relaxed mb-4">
-              {post.description}
+              {POST_LEDE}
             </p>
             <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
               {post.author ? (
@@ -219,6 +234,7 @@ export default function AutomatedCryptoSavingsBlogPage() {
           <div className="mb-10 md:mb-12 w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
             <video
               src={HERO_VIDEO}
+              poster={OG_IMAGE}
               className="w-full h-auto"
               autoPlay
               loop
@@ -232,7 +248,7 @@ export default function AutomatedCryptoSavingsBlogPage() {
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <section className="space-y-4">
               <h2 className="font-headline text-xl font-semibold text-slate-900">
-                Launch announcement
+                CoinOperated is live
               </h2>
               <p>
                 <Link href={WALLET_PAGE} className={linkClass}>
@@ -347,10 +363,13 @@ export default function AutomatedCryptoSavingsBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Automatically buy Bitcoin and Ethereum
               </h2>
-              <MediaPlaceholder
-                label="Screenshot — placeholder"
-                detail="CoinOperated plan creation form screenshot will replace this block."
-              />
+              <div className="my-6 w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                <img
+                  src={PLAN_CREATION_IMAGE}
+                  alt="CoinOperated recurring buy plan setup: amount, Bitcoin or Ethereum, and schedule"
+                  className="w-full h-auto"
+                />
+              </div>
               <p>When you create a purchase plan, you define:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
@@ -670,6 +689,27 @@ export default function AutomatedCryptoSavingsBlogPage() {
                 Automatically save. Own the assets yourself. Let the software
                 handle execution.
               </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                Frequently asked questions
+              </h2>
+              <dl className="space-y-6">
+                {BLOG_FAQ.map((item) => (
+                  <div
+                    key={item.question}
+                    className="rounded-2xl border border-slate-100 bg-slate-50/60 p-5 md:p-6"
+                  >
+                    <dt className="font-headline text-base md:text-lg font-semibold text-slate-900 mb-2">
+                      {item.question}
+                    </dt>
+                    <dd className="text-slate-600 text-[15px] sm:text-base leading-relaxed">
+                      {item.answer}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </section>
 
             <section className="space-y-4 border-t border-slate-200 pt-8 text-sm text-slate-600">
