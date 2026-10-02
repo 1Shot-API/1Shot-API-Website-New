@@ -49,6 +49,7 @@ const ARC_APP_KIT_URL = "https://docs.arc.io/app-kit/onramp";
 const ARC_RAMP_URL = "https://docs.arc.io/integrate/on-off-ramps";
 const CCTP_URL = "https://www.circle.com/cross-chain-transfer-protocol";
 const COINOPERATED_URL = "https://coinoperated.finance";
+const COINOPERATED_ANNOUNCEMENT_POST = "/blog/automated-crypto-savings";
 
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
@@ -531,8 +532,12 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 CoinOperated shows what the 1Shot stack is designed to enable.
                 Product teams can build around the financial action their
                 customers want to complete, while the wallet, funding,
-                permissions, and transaction mechanics stay out of the way.
-                Explore CoinOperated at{" "}
+                permissions, and transaction mechanics stay out of the way. Read
+                the{" "}
+                <Link href={COINOPERATED_ANNOUNCEMENT_POST} className={linkClass}>
+                  CoinOperated launch announcement
+                </Link>{" "}
+                or explore the app at{" "}
                 <a
                   href={COINOPERATED_URL}
                   target="_blank"

@@ -71,6 +71,9 @@ Primary themes:
 - https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://1shotapi.com/blog/automated-crypto-savings
+  - Announcement: CoinOperated is live — self-custodial automated crypto savings (recurring BTC/ETH DCA) funded by USDC on Arc, powered by 1Shot Wallet, MetaMask Delegation Framework, LI.FI routing, and the 1Shot relayer.
+
 - https://1shotapi.com/blog/1shot-wallet-arc-onramp-kit
   - Announcement: 1Shot Wallet integrates Arc Onramp Kit with Circle-powered USDC on-ramp on Arc and other networks—signup to funded USDC, gas-abstracted execution, and scoped delegations without per-user wallet fees.
 
