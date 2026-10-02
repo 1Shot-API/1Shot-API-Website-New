@@ -21,9 +21,19 @@ function buildMarkdown(): string {
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
   const agentSkills = absoluteUrl("/.well-known/agent-skills/index.json");
 
-  const faqBlock = WALLET_FAQ.map(
-    (item) => `### ${item.question}\n\n${item.answer}`,
-  ).join("\n\n");
+  const faqBlock = WALLET_FAQ.map((item) => {
+    const answer = item.answerLink
+      ? item.answer.replace(
+          item.answerLink.phrase,
+          `[${item.answerLink.phrase}](${
+            item.answerLink.href.startsWith("/")
+              ? absoluteUrl(item.answerLink.href)
+              : item.answerLink.href
+          })`,
+        )
+      : item.answer;
+    return `### ${item.question}\n\n${answer}`;
+  }).join("\n\n");
 
   const useCasesBlock = WALLET_USE_CASES.map(
     (item) => `- **${item.title}** — ${item.body}`,

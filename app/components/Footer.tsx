@@ -24,6 +24,7 @@ const socials: SocialLink[] = [
 ];
 
 const generalLinks = [
+  { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
   { label: "Email: info@1shotapi.com", href: "mailto:info@1shotapi.com" },
 ];

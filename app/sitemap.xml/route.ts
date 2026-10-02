@@ -34,6 +34,7 @@ const STATIC_ROUTES: Array<{
   priority: number;
 }> = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/pricing", changeFrequency: "weekly", priority: 0.9 },
   { path: "/solutions/gas-relayer", changeFrequency: "weekly", priority: 0.9 },
   { path: "/solutions/devplatform", changeFrequency: "weekly", priority: 0.9 },
   {

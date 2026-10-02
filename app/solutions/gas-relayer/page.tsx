@@ -609,6 +609,15 @@ function PricingSection() {
 
         <div className="mt-6">
           <PlansPurchaseLegalNotice />
+          <p className="mt-3 text-sm text-slate-600">
+            <Link
+              href="/pricing"
+              className="text-[#239aaa] hover:underline decoration-cyan-500/30"
+            >
+              See pricing
+            </Link>{" "}
+            for the wallet, relayer, and developer platform.
+          </p>
         </div>
       </div>
     </section>

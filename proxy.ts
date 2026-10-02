@@ -10,6 +10,7 @@ const MARKDOWN_REWRITES: Record<string, string> = {
   "/solutions/devplatform": "/api/markdown/solutions/devplatform",
   "/solutions/gas-relayer": "/api/markdown/solutions/gas-relayer",
   "/solutions/1shot-wallet": "/api/markdown/solutions/1shot-wallet",
+  "/pricing": "/api/markdown/pricing",
   "/blog/what-are-embedded-wallets":
     "/api/markdown/blog/what-are-embedded-wallets",
   "/blog/stablecoin-onboarding-conversion":
@@ -95,6 +96,7 @@ export const config = {
     "/solutions/devplatform",
     "/solutions/gas-relayer",
     "/solutions/1shot-wallet",
+    "/pricing",
     "/solutions/webauthn-prf-wallet",
     "/blog/what-are-embedded-wallets",
     "/blog/stablecoin-onboarding-conversion",

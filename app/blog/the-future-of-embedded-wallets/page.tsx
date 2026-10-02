@@ -310,6 +310,16 @@ export default function FutureEmbeddedWalletsBlogPage() {
                 </li>
               </ul>
               <p>
+                1Shot prices are on the{" "}
+                <Link
+                  href="/pricing"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  pricing page
+                </Link>
+                .
+              </p>
+              <p>
                 The fees add up fast. But the money isn&apos;t even the most
                 insidious part. Every one of these vendors requires a business
                 account which means another vendor relationship, another set of

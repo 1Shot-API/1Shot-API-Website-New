@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../lib/site";
@@ -571,8 +572,11 @@ export default function TermsOfServicePage() {
             <Section title="10. Fees, Billing & Taxes" />
             <Subsection title="10.1 Fees" />
             <p>
-              Fees for the Service and plan details are described on our pricing
-              page or in your order form.
+              Fees for the Service and plan details are described on our{" "}
+              <Link href="/pricing" className="text-[#239aaa] hover:underline">
+                pricing page
+              </Link>{" "}
+              or in your order form.
             </p>
 
             <Subsection title="10.2 Billing" />

@@ -47,6 +47,7 @@ type NavLink = {
 
 const links: NavLink[] = [
   { label: "Solutions", children: solutions },
+  { label: "Pricing", href: "/pricing" },
   { label: "Playground", href: "/playground" },
   { label: "Insights", href: "/blog" },
   { label: "Documentation", href: "/docs" },

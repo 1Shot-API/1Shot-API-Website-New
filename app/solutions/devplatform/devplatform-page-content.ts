@@ -201,6 +201,8 @@ ${DEVPLATFORM_TX_BULLETS.map((b) => `- ${b}`).join("\n")}
 
 ${DEVPLATFORM_PRICING_SUBCOPY}
 
+[See pricing](${absoluteUrl("/pricing")}) for the wallet, relayer, and developer platform.
+
 ${pricing}
 
 [Sign up](https://app.1shotapi.com) · [Contact sales](mailto:sales@1shotapi.com)
