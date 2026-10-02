@@ -20,6 +20,12 @@ Primary themes:
 - https://1shotapi.com/
   - Company overview and core positioning.
 
+- https://1shotapi.com/pricing
+  - Canonical prices for the wallet, relayer, and developer platform.
+  - Wallet is $0: no MAU fees, no signing fees, no API key. The relayer is built into the wallet.
+  - Relayer: flat $0.01 per confirmed transaction when gas is under $0.01; 20% premium on network gas when gas is over $0.01. Example: $0.004 of gas costs $0.01; $0.10 of gas costs $0.12.
+  - Developer platform: Free $0/mo (100 reads and writes), Basic $25/mo (10,000), Pro $50/mo (50,000), Enterprise custom.
+
 - https://1shotapi.com/solutions/1shot-wallet
   - Enterprise embedded wallet infrastructure: non-custodial passkey custody (WebAuthn PRF), no MAU or user-op fees, portable accounts, EIP-1193, white-label via setStyle, verifiable credentials.
   - Privy / Thirdweb alternative for fintech, neobank, and Web3 product teams.
@@ -320,6 +326,12 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
 - Use the sitemap for breadth-first discovery of recently added pages.
 
 ## Suggested query-to-page routing
+
+- Query intent: "1shot pricing", "embedded wallet pricing", "relayer pricing", "1shot wallet cost", "gas relayer fee"
+  - Start at: https://1shotapi.com/pricing
+  - Wallet product: https://1shotapi.com/solutions/1shot-wallet
+  - Relayer product: https://1shotapi.com/solutions/gas-relayer
+  - Developer platform: https://1shotapi.com/solutions/devplatform
 
 - Query intent: "self-custodial wallet", "what is self-custody", "non-custodial wallet", "private key wallet", "seed phrase wallet", "hardware wallet vs software wallet"
   - Start at: https://1shotapi.com/blog/what-is-a-self-custodial-wallet

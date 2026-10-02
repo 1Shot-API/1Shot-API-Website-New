@@ -10,6 +10,8 @@
 ## High-priority pages
 
 - [Home](https://1shotapi.com/)
+- [Pricing](https://1shotapi.com/pricing)
+  - Wallet is free: no MAU fees, no signing fees, no API key. Relayer is a flat $0.01 when gas is under $0.01, or a 20% premium when gas is over $0.01. Developer platform plans start at $0/mo.
 - [Blog index](https://1shotapi.com/blog)
 - [1Shot Wallet + Arc Onramp Kit announcement](https://1shotapi.com/blog/1shot-wallet-arc-onramp-kit)
   - Signup to funded USDC on Arc and other networks: Circle-powered on-ramp via Arc Onramp Kit, embedded passkey wallet, CCTP, and delegations without per-user wallet fees.

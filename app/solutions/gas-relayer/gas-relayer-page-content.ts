@@ -146,6 +146,8 @@ ${GAS_RELAYER_PRICING_BODY}
 - **Under $0.01 gas** — Flat $0.01 fee per transaction. Great for batching.
 - **Over $0.01 gas** — 20% premium applied to the network gas cost.
 
+[See pricing](${absoluteUrl("/pricing")}) for the wallet, relayer, and developer platform.
+
 ## ${GAS_RELAYER_COMPAT_HEADING}
 
 ${GAS_RELAYER_COMPAT_BODY}

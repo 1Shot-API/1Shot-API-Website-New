@@ -51,7 +51,11 @@ export const WALLET_FAQ: WalletFaqItem[] = [
     question:
       "Do we need a vendor contract, API keys, or MAU pricing to integrate?",
     answer:
-      "No. Embed wallet.1shotapi.com with @1shotapi/ows-provider and start in the playground. There is no developer account gate, no per-MAU billing, and no per-signature metering on the wallet layer. You can contact the 1Shot team at info@1shotapi.com for support or SLA inquiries.",
+      "No. Embed wallet.1shotapi.com with @1shotapi/ows-provider and start in the playground. There is no developer account gate, no per-MAU billing, and no per-signature metering on the wallet layer. Wallet, relayer, and platform prices are on the pricing page. You can contact the 1Shot team at info@1shotapi.com for support or SLA inquiries.",
+    answerLink: {
+      phrase: "pricing page",
+      href: "/pricing",
+    },
   },
   {
     question: "Can we white-label the wallet UX in our product?",

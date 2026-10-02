@@ -517,17 +517,27 @@ function FaqAnswer({ item }: { item: WalletFaqItem }) {
     return item.answer;
   }
 
+  const className =
+    "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
+  const link = href.startsWith("/") ? (
+    <Link href={href} className={className}>
+      {phrase}
+    </Link>
+  ) : (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {phrase}
+    </a>
+  );
+
   return (
     <>
       {before}
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
-      >
-        {phrase}
-      </a>
+      {link}
       {after}
     </>
   );
