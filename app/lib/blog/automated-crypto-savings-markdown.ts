@@ -52,6 +52,11 @@ export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_ALT =
   "CoinOperated automated crypto savings powered by 1Shot Wallet";
 
+/** YouTube Short — recurring ACH deposits into USDC on Arc (CoinOperated). */
+export const YOUTUBE_ACH_RECURRING_SHORT_ID = "3jm7CuLa8Mg";
+export const YOUTUBE_ACH_RECURRING_SHORT_URL = `https://www.youtube.com/shorts/${YOUTUBE_ACH_RECURRING_SHORT_ID}`;
+export const YOUTUBE_ACH_RECURRING_SHORT_EMBED = `https://www.youtube.com/embed/${YOUTUBE_ACH_RECURRING_SHORT_ID}`;
+
 export const SEO_KEYWORDS = [
   "CoinOperated",
   "automated crypto savings",
@@ -140,9 +145,9 @@ Using **USDC as the funding currency** keeps the plan simple: one stable balance
 
 ### Video: recurring 0-fee bank deposits
 
-<!-- VIDEO: YouTube Short URL TBD -->
+[Watch on YouTube: recurring ACH deposits into USDC on Arc](${YOUTUBE_ACH_RECURRING_SHORT_URL})
 
-You can automate USD bank transfers into USDC over time. Circle Onramp supports free ACH deposits: when you choose bank transfer in Circle Onramp, you receive a virtual bank account. After microdeposit verification, you can set up recurring payments from your personal bank; funds arrive in your wallet as USDC on Arc. Step-by-step instructions are in the [CoinOperated FAQ on recurring ACH deposits](${COINOPERATED_FAQ_RECURRING_ACH}). A short **YouTube Short** walkthrough will be linked here soon.
+You can automate USD bank transfers into USDC over time. Circle Onramp supports free ACH deposits: when you choose bank transfer in Circle Onramp, you receive a virtual bank account. After microdeposit verification, you can set up recurring payments from your personal bank; funds arrive in your wallet as USDC on Arc. Step-by-step instructions are in the [CoinOperated FAQ on recurring ACH deposits](${COINOPERATED_FAQ_RECURRING_ACH}). For a visual walkthrough, see the [YouTube Short](${YOUTUBE_ACH_RECURRING_SHORT_URL}) above.
 
 ## Automatically buy Bitcoin and Ethereum
 

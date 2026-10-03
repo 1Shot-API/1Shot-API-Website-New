@@ -23,6 +23,8 @@ import {
   SEO_HEADLINE,
   SEO_KEYWORDS,
   SEO_TITLE_TAG,
+  YOUTUBE_ACH_RECURRING_SHORT_EMBED,
+  YOUTUBE_ACH_RECURRING_SHORT_URL,
 } from "../../lib/blog/automated-crypto-savings-markdown";
 import { getPostBySlug } from "../../lib/blog";
 import { pageMetaDescription } from "../../lib/meta-description";
@@ -103,25 +105,6 @@ export const metadata: Metadata = postMeta
       },
     }
   : { title: "Not found", robots: { index: false, follow: false } };
-
-function MediaPlaceholder({
-  label,
-  detail,
-}: {
-  label: string;
-  detail: string;
-}) {
-  return (
-    <div
-      className="my-6 w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-12 text-center"
-      role="img"
-      aria-label={label}
-    >
-      <p className="text-sm font-semibold text-slate-700">{label}</p>
-      <p className="mt-2 text-sm text-slate-500">{detail}</p>
-    </div>
-  );
-}
 
 export default function AutomatedCryptoSavingsBlogPage() {
   const post = getPostBySlug(SLUG);
@@ -341,10 +324,29 @@ export default function AutomatedCryptoSavingsBlogPage() {
               <h3 className="font-headline text-lg font-semibold text-slate-900 pt-2">
                 Video: recurring 0-fee bank deposits
               </h3>
-              <MediaPlaceholder
-                label="YouTube Short — coming soon"
-                detail="A short walkthrough of recurring ACH deposits into USDC on Arc will be embedded here."
-              />
+              <div className="my-6 mx-auto w-full max-w-[280px] min-w-0">
+                <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900/5 shadow-sm">
+                  <iframe
+                    title="CoinOperated recurring ACH deposits into USDC on Arc (YouTube Short)"
+                    className="absolute inset-0 h-full w-full"
+                    src={YOUTUBE_ACH_RECURRING_SHORT_EMBED}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                </div>
+                <p className="mt-3 text-center text-sm text-slate-500">
+                  <a
+                    href={YOUTUBE_ACH_RECURRING_SHORT_URL}
+                    className={linkClass}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open on YouTube
+                  </a>
+                </p>
+              </div>
               <p>
                 You can automate USD bank transfers into USDC over time. Circle
                 Onramp supports free ACH deposits: when you choose bank
@@ -355,7 +357,16 @@ export default function AutomatedCryptoSavingsBlogPage() {
                 <a href={COINOPERATED_FAQ_RECURRING_ACH} className={linkClass}>
                   CoinOperated FAQ on recurring ACH deposits
                 </a>
-                .
+                . For a visual walkthrough, see the{" "}
+                <a
+                  href={YOUTUBE_ACH_RECURRING_SHORT_URL}
+                  className={linkClass}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  YouTube Short
+                </a>{" "}
+                above.
               </p>
             </section>
 
