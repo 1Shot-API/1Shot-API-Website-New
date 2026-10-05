@@ -41,9 +41,11 @@ export const BLOG_FAQ = [
   {
     question: "How can purchases run without me approving every swap?",
     answer:
-      "You sign onchain permissions once when you create a plan. CoinOperated can then relay purchases within those signed limits while you are offline. For a consumer walkthrough see coinoperated.finance/how-it-works; for delegation and session-key patterns see 1Shot’s embedded wallet documentation.",
+      "You sign onchain permissions once when you create a plan. CoinOperated can then relay purchases within those signed limits while you are offline. For a consumer walkthrough see https://coinoperated.finance/how-it-works. For delegation and session-key patterns see https://1shotapi.com/blog/embedded-wallets-session-keys.",
   },
 ] as const;
+
+export const BLOG_FAQ_DELEGATION_QUESTION = BLOG_FAQ[3].question;
 
 /** Center-cropped from CoinOperated-Preview.png for Open Graph (1.91:1). */
 export const OG_IMAGE = "/images/blog/CoinOperated-Preview-og.png";
@@ -247,9 +249,14 @@ The goal: make accumulating crypto as easy and automatic as saving money — whi
 
 ## Frequently asked questions
 
-${BLOG_FAQ.map(
-  (item) => `### ${item.question}\n\n${item.answer}`,
-).join("\n\n")}
+${BLOG_FAQ.map((item) => {
+  if (item.question === BLOG_FAQ_DELEGATION_QUESTION) {
+    return `### ${item.question}
+
+You sign onchain permissions once when you create a plan. CoinOperated can then relay purchases within those signed limits while you are offline. For a consumer walkthrough, see [how recurring BTC and ETH buys work](${COINOPERATED_HOW_IT_WORKS}) on CoinOperated. For delegation and session-key patterns, read [session keys and delegations for embedded wallets](${sessionKeysPost}).`;
+  }
+  return `### ${item.question}\n\n${item.answer}`;
+}).join("\n\n")}
 
 ---
 

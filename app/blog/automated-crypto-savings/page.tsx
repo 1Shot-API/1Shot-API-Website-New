@@ -13,6 +13,7 @@ import {
 import {
   AUTOMATED_CRYPTO_SAVINGS_SLUG,
   BLOG_FAQ,
+  BLOG_FAQ_DELEGATION_QUESTION,
   OG_IMAGE,
   OG_IMAGE_ALT,
   OG_IMAGE_HEIGHT,
@@ -55,6 +56,33 @@ const PAXG_URL = "https://www.paxg.com/";
 
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
+
+function FaqAnswerBody({
+  question,
+  answer,
+}: {
+  question: string;
+  answer: string;
+}) {
+  if (question === BLOG_FAQ_DELEGATION_QUESTION) {
+    return (
+      <>
+        You sign onchain permissions once when you create a plan. CoinOperated
+        can then relay purchases within those signed limits while you are
+        offline. For a consumer walkthrough, see{" "}
+        <a href={COINOPERATED_HOW_IT_WORKS} className={linkClass}>
+          how recurring BTC and ETH buys work
+        </a>{" "}
+        on CoinOperated. For delegation and session-key patterns, read{" "}
+        <Link href={SESSION_KEYS_POST} className={linkClass}>
+          session keys and delegations for embedded wallets
+        </Link>
+        .
+      </>
+    );
+  }
+  return answer;
+}
 
 const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
 
@@ -716,7 +744,10 @@ export default function AutomatedCryptoSavingsBlogPage() {
                       {item.question}
                     </dt>
                     <dd className="text-slate-600 text-[15px] sm:text-base leading-relaxed">
-                      {item.answer}
+                      <FaqAnswerBody
+                        question={item.question}
+                        answer={item.answer}
+                      />
                     </dd>
                   </div>
                 ))}
