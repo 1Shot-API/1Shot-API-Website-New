@@ -45,6 +45,12 @@ import {
   ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG,
   SEO_CATEGORY as ARC_ONRAMP_SEO_CATEGORY,
 } from "./blog/1shot-wallet-arc-onramp-kit-markdown";
+import {
+  SEO_DESCRIPTION as AUTOMATED_CRYPTO_SAVINGS_SEO_DESCRIPTION,
+  SEO_HEADLINE as AUTOMATED_CRYPTO_SAVINGS_SEO_HEADLINE,
+  AUTOMATED_CRYPTO_SAVINGS_SLUG,
+  SEO_CATEGORY as AUTOMATED_CRYPTO_SAVINGS_SEO_CATEGORY,
+} from "./blog/automated-crypto-savings-markdown";
 import { SITE_URL } from "./site";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
@@ -55,6 +61,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: AUTOMATED_CRYPTO_SAVINGS_SLUG,
+    title: AUTOMATED_CRYPTO_SAVINGS_SEO_HEADLINE,
+    description: AUTOMATED_CRYPTO_SAVINGS_SEO_DESCRIPTION,
+    date: "2026-10-05",
+    modifiedDate: "2026-10-05",
+    seoCategory: AUTOMATED_CRYPTO_SAVINGS_SEO_CATEGORY,
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG,
     title: ARC_ONRAMP_SEO_HEADLINE,
