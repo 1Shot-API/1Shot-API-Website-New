@@ -32,6 +32,12 @@ const FALLBACK_SKILLS: FallbackSkill[] = [
     description:
       "Guides coding agents in building TypeScript projects with the 1Shot API SDK for wallets, contracts, delegations, execution, and payments.",
   },
+  {
+    slug: "ows-branding-layer",
+    name: "ows-branding-layer",
+    description:
+      "Build an Open Wallet Standard (OWS) Branding Layer with @1shotapi/ows-wallet-utils, ows-signer-utils, ows-types, and optional ows-oid4.",
+  },
 ];
 
 export type PublishedSkill = {
