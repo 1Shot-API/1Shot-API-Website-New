@@ -18,7 +18,8 @@
     "check:doc-meta": "node --experimental-strip-types scripts/check-doc-meta.ts",
     "check:home-markdown": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types scripts/check-home-markdown.ts",
     "check:wallet-analytics": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types scripts/check-wallet-analytics.ts",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "skills:install": "npx skills add 1Shot-API/skills --skill 1shot-wallet --skill public-relayer --skill 1shot-api --skill ows-branding-layer -g -a cursor -y"
   },
   "dependencies": {
     "@1shotapi/ows-provider": "^0.5.1",
