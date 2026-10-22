@@ -4,15 +4,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 import {
   ChainUtils,
+  ConversionUtils,
   CredentialIssuer,
   CredentialOfferUri,
+  DomainString,
   EVMAccountAddress,
   EVMChainId,
   HexString,
   PresentationRequestUri,
+  UriString,
   type EVMTransactionHash,
   type IOWSAnalyticsEvent,
   type OWSChainId,
+  type SolanaChainId,
 } from "@1shotapi/ows-types";
 import {
   createPublicClient,
@@ -54,6 +58,13 @@ import {
   HOST_CHAINS,
   hostChainMeta,
 } from "./components/WalletActions";
+import {
+  buildDemoSolTransferWire,
+  DEMO_SOL_TRANSFER_LAMPORTS,
+  ensureOwsSolanaConnected,
+  standardSignAndSendDemo,
+  standardSignTransactionDemo,
+} from "./constants/solanaTxDemo";
 import {
   buildSiwePersonalMessage,
   defaultTypedDataJsonForChain,
@@ -491,6 +502,7 @@ export function WalletPlaygroundApp() {
         }
         proxyRef.current = proxy;
         detachProviderListenersRef.current = attachProviderListeners(proxy);
+        proxy.solana.registerSolanaWallet();
 
         proxy.analytics.on((event) => {
           console.info("[wallet-playground] analytics", event.name, event);
@@ -634,11 +646,18 @@ export function WalletPlaygroundApp() {
 
   const handleSignModeChange = useCallback(
     (mode: SignMode) => {
+      if (ChainUtils.isSolanaChainId(chainId) && mode === "typedData") {
+        return;
+      }
       setSignMode(mode);
       if (mode === "typedData") {
         setTypedDataJson(defaultTypedDataJsonForChain(chainId));
         reportStatus("EIP-712 demo typed data loaded — click Sign to approve.");
       } else if (mode === "siwe") {
+        if (ChainUtils.isSolanaChainId(chainId)) {
+          reportStatus("SIWS ready — click Sign in to approve.");
+          return;
+        }
         const address =
           account ??
           EVMAccountAddress("0x0000000000000000000000000000000000000001");
@@ -653,6 +672,12 @@ export function WalletPlaygroundApp() {
   useEffect(() => {
     setTypedDataJson((prev) => syncDemoTypedDataChainId(prev, chainId));
   }, [chainId]);
+
+  useEffect(() => {
+    if (ChainUtils.isSolanaChainId(chainId) && signMode === "typedData") {
+      setSignMode("message");
+    }
+  }, [chainId, signMode]);
 
   const handleConnect = () => {
     const proxy = proxyRef.current;
@@ -838,9 +863,111 @@ export function WalletPlaygroundApp() {
     })();
   };
 
+  const handleSolanaSignAndSend = () => {
+    if (!proxyRef.current || !ChainUtils.isSolanaChainId(chainId)) return;
+    setBusy(true);
+    setSignature(null);
+    setTxHash(null);
+    reportStatus("Building Solana transfer via Wallet Standard…");
+    void (async () => {
+      try {
+        const accountInfo = await ensureOwsSolanaConnected();
+        setAccount(accountInfo.address);
+        const wire = await buildDemoSolTransferWire({
+          chainId: chainId as SolanaChainId,
+          from: accountInfo.address,
+        });
+        reportStatus(
+          `Approve sign & send (${DEMO_SOL_TRANSFER_LAMPORTS} lamports to self)…`,
+        );
+        const nextSignature = await standardSignAndSendDemo({
+          chainId: chainId as SolanaChainId,
+          accountAddress: accountInfo.address,
+          wireTransaction: wire,
+        });
+        setSignature(nextSignature);
+        setTxHash(nextSignature);
+        reportStatus(`Solana transaction submitted: ${nextSignature}`);
+      } catch (error) {
+        reportStatus(
+          error instanceof Error
+            ? error.message
+            : "Solana signAndSendTransaction failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  const handleSolanaSignTransaction = () => {
+    if (!proxyRef.current || !ChainUtils.isSolanaChainId(chainId)) return;
+    setBusy(true);
+    setSignature(null);
+    reportStatus("Building Solana transfer for signTransaction…");
+    void (async () => {
+      try {
+        const accountInfo = await ensureOwsSolanaConnected();
+        setAccount(accountInfo.address);
+        const wire = await buildDemoSolTransferWire({
+          chainId: chainId as SolanaChainId,
+          from: accountInfo.address,
+        });
+        reportStatus("Approve sign transaction (no submit)…");
+        const signedWireBase64 = await standardSignTransactionDemo({
+          accountAddress: accountInfo.address,
+          wireTransaction: wire,
+        });
+        setSignature(signedWireBase64);
+        reportStatus(
+          "Solana transaction signed (Host holds wire; not submitted)",
+        );
+      } catch (error) {
+        reportStatus(
+          error instanceof Error
+            ? error.message
+            : "Solana signTransaction failed",
+          true,
+        );
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
   const handleSign = () => {
     const proxy = proxyRef.current;
     if (!proxy) return;
+
+    if (ChainUtils.isSolanaChainId(chainId) && signMode === "siwe") {
+      setBusy(true);
+      setSignature(null);
+      reportStatus("Requesting Solana sign-in (SIWS)…");
+      void (async () => {
+        try {
+          const result = await proxy.solana.signIn({
+            domain: DomainString(window.location.host),
+            uri: UriString(window.location.origin),
+            chainId: chainId as SolanaChainId,
+            nonce: randomSiweNonce(),
+            statement: "Sign in with Solana to the host playground.",
+          });
+          setSignature(
+            `${result.account}\n${String(result.signature)}`,
+          );
+          reportStatus(`SIWS signed as ${result.account}`);
+        } catch (error) {
+          reportStatus(
+            error instanceof Error ? error.message : "SIWS failed",
+            true,
+          );
+        } finally {
+          setBusy(false);
+        }
+      })();
+      return;
+    }
 
     if (signMode === "message" || signMode === "siwe") {
       const trimmed = message.trim();
@@ -851,6 +978,31 @@ export function WalletPlaygroundApp() {
 
       setBusy(true);
       setSignature(null);
+
+      if (ChainUtils.isSolanaChainId(chainId)) {
+        reportStatus("Calling proxy.solana.signMessage…");
+        void (async () => {
+          try {
+            const bytes = new TextEncoder().encode(trimmed);
+            const result = await proxy.solana.signMessage({
+              messages: [ConversionUtils.bytesToBase64(bytes)],
+            });
+            setSignature(result.signatures.join("\n"));
+            reportStatus("Solana message signed");
+          } catch (error) {
+            reportStatus(
+              error instanceof Error
+                ? error.message
+                : "Solana signMessage failed",
+              true,
+            );
+          } finally {
+            setBusy(false);
+          }
+        })();
+        return;
+      }
+
       reportStatus("Requesting accounts…");
 
       void (async () => {
@@ -1417,6 +1569,8 @@ export function WalletPlaygroundApp() {
     onSendTransfer: handleSendTransfer,
     onConnect: handleConnect,
     onSign: handleSign,
+    onSolanaSignAndSend: handleSolanaSignAndSend,
+    onSolanaSignTransaction: handleSolanaSignTransaction,
     walletVisible,
     onToggleWallet: handleToggleWallet,
     onFocusUsdcArc: handleFocusUsdcArc,

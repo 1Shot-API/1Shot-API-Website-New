@@ -38,7 +38,10 @@ export function AddAssetPanel({
     setAssetAddress(usdcAddressForChain(chainId));
   }, [chainId]);
 
-  const addressValid = /^0x[0-9a-fA-F]{40}$/.test(assetAddress.trim());
+  const isSolana = chainId.startsWith("solana:");
+  const addressValid = isSolana
+    ? /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(assetAddress.trim())
+    : /^0x[0-9a-fA-F]{40}$/.test(assetAddress.trim());
   const iconTrimmed = iconUrl.trim();
   const iconValid =
     iconTrimmed.length === 0 || /^https:\/\/.+/i.test(iconTrimmed);
@@ -62,16 +65,24 @@ export function AddAssetPanel({
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="add-asset-address">Token address</Label>
+          <Label htmlFor="add-asset-address">
+            {isSolana ? "Mint address" : "Token address"}
+          </Label>
           <Input
             id="add-asset-address"
             value={assetAddress}
             onChange={(event) => setAssetAddress(event.target.value)}
-            placeholder="0x…"
+            placeholder={isSolana ? "Base58 mint…" : "0x…"}
             className="font-mono text-xs"
             spellCheck={false}
           />
         </div>
+        {isSolana ? (
+          <p className="text-muted-foreground text-xs">
+            Solana catalog USDC only — creates an ATA (user pays rent), then
+            tracks. Not default-tracked.
+          </p>
+        ) : null}
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="add-asset-icon">Icon URL (optional, https)</Label>
           <Input

@@ -1,3 +1,4 @@
+import { ChainUtils } from "@1shotapi/ows-types";
 import { Button } from "../ui/button";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 import { Textarea } from "../ui/textarea";
@@ -12,6 +13,7 @@ import {
 export interface ISigningPanelProps {
   ready: boolean;
   busy: boolean;
+  chainId: string;
   message: string;
   signMode: SignMode;
   typedDataJson: string;
@@ -22,11 +24,14 @@ export interface ISigningPanelProps {
   onSignModeChange: (mode: SignMode) => void;
   onTypedDataJsonChange: (json: string) => void;
   onSign: () => void;
+  onSolanaSignAndSend: () => void;
+  onSolanaSignTransaction: () => void;
 }
 
 export function SigningPanel({
   ready,
   busy,
+  chainId,
   message,
   signMode,
   typedDataJson,
@@ -37,7 +42,12 @@ export function SigningPanel({
   onSignModeChange,
   onTypedDataJsonChange,
   onSign,
+  onSolanaSignAndSend,
+  onSolanaSignTransaction,
 }: ISigningPanelProps) {
+  const isSolana = ChainUtils.isSolanaChainId(chainId);
+  const effectiveMode = isSolana && signMode === "typedData" ? "message" : signMode;
+
   return (
     <div className="flex flex-col gap-4">
       <ActionSectionHeading
@@ -46,7 +56,7 @@ export function SigningPanel({
 
       <div className="flex w-full flex-col gap-1.5">
         <Tabs
-          value={signMode}
+          value={effectiveMode}
           onValueChange={(value) => {
             if (
               value === "message" ||
@@ -61,16 +71,31 @@ export function SigningPanel({
             <TabsTrigger value="message" className="flex-1">
               Message
             </TabsTrigger>
-            <TabsTrigger value="typedData" className="flex-1">
+            <TabsTrigger
+              value="typedData"
+              className="flex-1"
+              disabled={isSolana}
+              title={
+                isSolana
+                  ? "EIP-712 is EVM-only; Solana uses message signing"
+                  : undefined
+              }
+            >
               <span className="sm:hidden">EIP-712</span>
               <span className="hidden sm:inline">Typed Data (EIP-712)</span>
             </TabsTrigger>
-            <TabsTrigger value="siwe" className="flex-1">
-              SIWE
+            <TabsTrigger
+              value="siwe"
+              className="flex-1"
+              title={
+                isSolana ? "proxy.solana.signIn — Sign-In With Solana" : undefined
+              }
+            >
+              {isSolana ? "SIWS" : "SIWE"}
             </TabsTrigger>
           </TabsList>
         </Tabs>
-        {signMode === "typedData" ? (
+        {!isSolana && signMode === "typedData" ? (
           <>
             <SectionLabel htmlFor="typed-data-input">
               Typed Data JSON
@@ -85,6 +110,11 @@ export function SigningPanel({
               onChange={(event) => onTypedDataJsonChange(event.target.value)}
             />
           </>
+        ) : isSolana && effectiveMode === "siwe" ? (
+          <p className="text-muted-foreground m-0 text-sm">
+            SIWS calls <code className="text-xs">proxy.solana.signIn</code> —
+            the wallet builds the message and shows a consent modal.
+          </p>
         ) : (
           <>
             <SectionLabel htmlFor="message-input">
@@ -102,15 +132,37 @@ export function SigningPanel({
         )}
       </div>
 
-      <div className="flex w-full justify-center">
+      <div className="flex w-full flex-wrap justify-center gap-2">
         <Button
           type="button"
           className="min-w-32 border-[#239aaa] bg-[#239aaa] px-8 text-white hover:bg-[#1d7f8d]"
           disabled={!ready || busy}
           onClick={onSign}
         >
-          Sign
+          {isSolana && effectiveMode === "siwe" ? "Sign in" : "Sign"}
         </Button>
+        {isSolana ? (
+          <>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={!ready || busy}
+              onClick={onSolanaSignAndSend}
+              title="Wallet Standard solana:signAndSendTransaction"
+            >
+              Sign & send SOL
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={!ready || busy}
+              onClick={onSolanaSignTransaction}
+              title="Wallet Standard solana:signTransaction"
+            >
+              Sign transaction
+            </Button>
+          </>
+        ) : null}
       </div>
 
       <ResponsePanel

@@ -1,9 +1,10 @@
 "use client";
 
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
-import type {
-  IExecutionPermissionRequest,
-  SupportedExecutionPermissions,
+import {
+  ChainUtils,
+  type IExecutionPermissionRequest,
+  type SupportedExecutionPermissions,
 } from "@1shotapi/ows-types";
 import { isAddress } from "viem";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -102,6 +103,8 @@ export function DelegationsPanel({
   onCancelDelegation,
   onGetGrantedPermissions,
 }: IDelegationsPanelProps) {
+  const isSolana = ChainUtils.isSolanaChainId(chainId);
+  const actionsDisabled = !ready || busy || isSolana;
   const [supportedState, setSupportedState] = useState<SupportedLoadState>({
     kind: "loading",
   });
@@ -330,6 +333,7 @@ export function DelegationsPanel({
   const requestDisabled =
     !ready ||
     busy ||
+    isSolana ||
     delegationDelegateLoading ||
     supportedState.kind !== "ready" ||
     !chainSupportedForType ||
@@ -417,6 +421,12 @@ export function DelegationsPanel({
 
       <div className="flex flex-col gap-1.5">
         <SectionLabel>Delegations (EIP-7715)</SectionLabel>
+        {isSolana ? (
+          <p className="text-muted-foreground m-0 text-sm">
+            EIP-7715 delegations are EVM-only. Switch to an EVM chain to request
+            permissions.
+          </p>
+        ) : null}
 
         {supportedState.kind === "loading" ? (
           <p className="text-muted-foreground m-0 text-sm">
@@ -433,7 +443,7 @@ export function DelegationsPanel({
               type="button"
               variant="outline"
               className="w-fit"
-              disabled={!ready || busy}
+              disabled={actionsDisabled}
               onClick={() => loadSupported(true)}
             >
               Retry
@@ -456,7 +466,7 @@ export function DelegationsPanel({
                   </Label>
                   <Select
                     value={selectedPermissionType}
-                    disabled={!ready || busy}
+                    disabled={actionsDisabled}
                     onValueChange={setSelectedPermissionType}
                   >
                     <SelectTrigger
@@ -521,7 +531,7 @@ export function DelegationsPanel({
                       rows={2}
                       spellCheck={false}
                       value={userMemo}
-                      disabled={!ready || busy}
+                      disabled={actionsDisabled}
                       onChange={(event) => setUserMemo(event.target.value)}
                     />
                   </div>
@@ -529,7 +539,7 @@ export function DelegationsPanel({
 
                 {selectedPermissionType === ERC20_TOKEN_PERIODIC ? (
                   <Erc20PeriodicDelegationFields
-                    disabled={!ready || busy}
+                    disabled={actionsDisabled}
                     tokens={tokens}
                     tokenAddress={tokenAddress}
                     amountPerPeriod={amountPerPeriod}
@@ -546,7 +556,7 @@ export function DelegationsPanel({
 
                 {selectedPermissionType === LIFI_SWAP_PERIODIC ? (
                   <LiFiSwapPeriodicDelegationFields
-                    disabled={!ready || busy}
+                    disabled={actionsDisabled}
                     tokens={tokens}
                     lifiDiamond={lifiDiamond}
                     inputToken={lifiInputToken}
@@ -577,7 +587,7 @@ export function DelegationsPanel({
                       <Label htmlFor="lifi-approve-token">Input token</Label>
                       <Select
                         value={approveTokenAddress || selectedApproveToken?.address}
-                        disabled={!ready || busy}
+                        disabled={actionsDisabled}
                         onValueChange={setApproveTokenAddress}
                       >
                         <SelectTrigger id="lifi-approve-token" className="w-full">
@@ -601,7 +611,7 @@ export function DelegationsPanel({
                         autoComplete="off"
                         placeholder="0x…"
                         value={approveSpender}
-                        disabled={!ready || busy}
+                        disabled={actionsDisabled}
                         onChange={(event) =>
                           setApproveSpender(event.target.value)
                         }
@@ -642,7 +652,7 @@ export function DelegationsPanel({
                     type="button"
                     variant="outline"
                     className="w-full"
-                    disabled={!ready || busy}
+                    disabled={actionsDisabled}
                     onClick={onGetGrantedPermissions}
                   >
                     Get granted
@@ -669,7 +679,7 @@ export function DelegationsPanel({
                     size="sm"
                     variant="outline"
                     className="self-start sm:shrink-0"
-                    disabled={!ready || busy}
+                    disabled={actionsDisabled}
                     onClick={() => onCancelDelegation(grant.id)}
                   >
                     Cancel
