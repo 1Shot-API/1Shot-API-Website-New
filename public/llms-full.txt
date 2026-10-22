@@ -60,7 +60,7 @@ Primary themes:
 
 - https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
   - Step-by-step agent quickstart for gas abstraction via the public relayer.
-  - Covers capabilities discovery, fee quoting, delegation signing, submission, and status tracking.
+  - Covers capabilities discovery, fee quoting, delegation signing, submission, and status tracking. A zero-signature `relayer_estimate7710Transaction` quotes the fee before the user signs.
 
 - https://1shotapi.com/docs/api-reference/public-relayer
   - OpenRPC-based reference for the permissionless public relayer JSON-RPC surface.
@@ -70,6 +70,9 @@ Primary themes:
 
 - https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
+
+- https://1shotapi.com/blog/eth-estimategas-state-overrides
+  - Technical guide to eth_estimateGas state overrides: what the third parameter changes, why a signature check hides gas, and how a 65-byte zero signature on relayer_estimate7710Transaction quotes an ERC-7710 fee before the user signs.
 
 - https://1shotapi.com/blog/automated-crypto-savings
   - Announcement: CoinOperated is live: self-custodial recurring Bitcoin and Ethereum buys funded by USDC on Arc, powered by 1Shot Wallet and LI.FI.
@@ -359,6 +362,12 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Demo: https://1shotapi.com/playground (Test → Onramp)
   - Wallet quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
   - Then (cross-chain): https://1shotapi.com/docs/embedded-wallet/usdc-bridging
+
+- Query intent: "eth_estimateGas state override", "stateOverride eth_call", "estimate gas before signing", "dummy signature gas estimation", "EIP-7702 gas estimation", "ERC-7710 gas estimate", "gasless transaction fee quote"
+  - Start at: https://1shotapi.com/blog/eth-estimategas-state-overrides
+  - Guide: https://1shotapi.com/blog/gas-abstraction-stablecoin-products
+  - Quickstart: https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
+  - Then: https://1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
 
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation", "gas abstraction stablecoin", "USDC gas fees", "gas abstraction evaluation"
   - Start at: https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
