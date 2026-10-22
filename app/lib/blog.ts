@@ -51,6 +51,12 @@ import {
   AUTOMATED_CRYPTO_SAVINGS_SLUG,
   SEO_CATEGORY as AUTOMATED_CRYPTO_SAVINGS_SEO_CATEGORY,
 } from "./blog/automated-crypto-savings-markdown";
+import {
+  SEO_DESCRIPTION as STATE_OVERRIDES_SEO_DESCRIPTION,
+  SEO_HEADLINE as STATE_OVERRIDES_SEO_HEADLINE,
+  ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
+  SEO_CATEGORY as STATE_OVERRIDES_SEO_CATEGORY,
+} from "./blog/eth-estimategas-state-overrides-markdown";
 import { SITE_URL } from "./site";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
@@ -61,6 +67,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
+    title: STATE_OVERRIDES_SEO_HEADLINE,
+    description: STATE_OVERRIDES_SEO_DESCRIPTION,
+    date: "2026-10-21",
+    modifiedDate: "2026-10-21",
+    seoCategory: STATE_OVERRIDES_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: AUTOMATED_CRYPTO_SAVINGS_SLUG,
     title: AUTOMATED_CRYPTO_SAVINGS_SEO_HEADLINE,
