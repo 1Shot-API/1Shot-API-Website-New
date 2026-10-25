@@ -15,6 +15,7 @@ import { FinalCtaShell } from "../../components/FinalCtaShell";
 import { AccentHeading } from "../../components/home/HomePrimitives";
 import { InstallCommand } from "./InstallCommand";
 import { EmbeddedWalletHero } from "./EmbeddedWalletHero";
+import { WalletTryNote } from "./WalletTryNote";
 import { WalletPageTabs } from "./WalletPageTabs";
 import {
   WALLET_CTA_SUBCOPY,
@@ -194,7 +195,8 @@ function HeroSection() {
           </div>
         </div>
 
-        <div className="relative w-full min-w-0 max-w-full">
+        <div className="wallet-hero-note relative w-full min-w-0 max-w-full">
+          <WalletTryNote />
           <EmbeddedWalletHero analyticsSurface="wallet_page" />
         </div>
       </div>

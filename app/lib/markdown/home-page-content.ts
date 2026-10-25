@@ -326,7 +326,7 @@ description: ${HOME_DESCRIPTION}
 
 ${HOME_HERO_SUBCOPY}
 
-- [See the Wallet](${playground})
+- [Wallet Playground](${playground})
 - [Email us](${HOME_ROUTES.contact})
 - [Talk on Telegram](${HOME_ROUTES.telegram})
 - [Developers: Read the quickstart](${quickstart})

@@ -51,7 +51,7 @@ export function Hero() {
                 className="btn-primary w-full sm:w-auto"
                 onClick={() => trackHomeCta("see_wallet_click", "hero")}
               >
-                See the Wallet
+                Wallet Playground
               </Link>
               <div className="flex w-full gap-3 sm:contents">
                 <a
