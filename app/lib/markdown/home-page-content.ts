@@ -326,6 +326,8 @@ description: ${HOME_DESCRIPTION}
 
 ${HOME_HERO_SUBCOPY}
 
+[Circle Alliance Partner](https://partners.circle.com/partner/1shot-api)
+
 - [Wallet Playground](${playground})
 - [Email us](${HOME_ROUTES.contact})
 - [Talk on Telegram](${HOME_ROUTES.telegram})

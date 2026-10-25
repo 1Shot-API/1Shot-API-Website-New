@@ -42,9 +42,23 @@ export function Hero() {
               lineBreakBeforeAccent
               className="mb-6 max-w-xl text-[2.5rem] leading-[1.05] sm:text-[3rem] lg:text-[3.25rem] xl:text-[3.5rem]"
             />
-            <p className="mb-7 max-w-lg text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg sm:leading-[1.6]">
+            <p className="mb-3 max-w-lg text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg sm:leading-[1.6]">
               {HOME_HERO_SUBCOPY}
             </p>
+            <a
+              href="https://partners.circle.com/partner/1shot-api"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Circle Alliance Partner"
+              className="mb-6 inline-flex w-fit items-center gap-1.5 self-start font-[family-name:var(--font-headline)] text-base font-semibold tracking-[-0.01em] text-[#3d3652]"
+            >
+              <img
+                src="/images/logos/platforms/circle-logo-2021.svg"
+                alt=""
+                className="h-[22px] w-auto"
+              />
+              Alliance Partner
+            </a>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 href={HOME_ROUTES.playground}
