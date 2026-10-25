@@ -12,7 +12,7 @@ export const HOME_HERO_HEADLINE_LINES = [
 ] as const;
 export const HOME_HERO_HEADLINE = HOME_HERO_HEADLINE_LINES.join(" ");
 export const HOME_HERO_SUBCOPY =
-  "Give every user a self-custodial stablecoin account. Passkey onboarding, gas abstraction and zero-fee USDC onramping with card or bank transfer built in. No KYB, API keys or MAU fees.";
+  "Give every user a self-custodial stablecoin account. Passkey onboarding, gas abstraction and zero-fee USDC onramping with card or bank transfer built in. No KYB, no API keys and no MAU fees.";
 
 export const HOME_JOURNEY_EYEBROW = "How it works";
 export const HOME_JOURNEY_HEADING_BEFORE = "From signup to ";
@@ -328,7 +328,7 @@ ${HOME_HERO_SUBCOPY}
 
 [Circle Alliance Partner](https://partners.circle.com/partner/1shot-api)
 
-- [Wallet Playground](${playground})
+- [Start Building](${playground})
 
 *Contact*
 
