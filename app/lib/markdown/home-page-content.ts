@@ -12,7 +12,7 @@ export const HOME_HERO_HEADLINE_LINES = [
 ] as const;
 export const HOME_HERO_HEADLINE = HOME_HERO_HEADLINE_LINES.join(" ");
 export const HOME_HERO_SUBCOPY =
-  "Give every user a self-custodial stablecoin account with passkey onboarding, gas abstraction and 0 fee USDC onramping built in. No API keys or MAU fees.";
+  "Give every user a self-custodial stablecoin account. Passkey onboarding, gas abstraction and 0 fee USDC onramping with card or bank transfer built in. No API keys or MAU fees.";
 
 export const HOME_JOURNEY_EYEBROW = "How it works";
 export const HOME_JOURNEY_HEADING_BEFORE = "From signup to ";
