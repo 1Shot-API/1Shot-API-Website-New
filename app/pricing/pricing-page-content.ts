@@ -138,7 +138,7 @@ Plans and purchases are subject to the [Developer Terms](${developerTerms}).
 
 - [Developer platform](${platform})
 - [Start free](https://app.1shotapi.com)
-- [Contact sales](mailto:sales@1shotapi.com)
+- [Contact sales](mailto:info@1shotapi.com)
 
 ## FAQ
 

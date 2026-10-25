@@ -42,36 +42,55 @@ export function Hero() {
               lineBreakBeforeAccent
               className="mb-6 max-w-xl text-[2.5rem] leading-[1.05] sm:text-[3rem] lg:text-[3.25rem] xl:text-[3.5rem]"
             />
-            <p className="mb-7 max-w-lg text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg sm:leading-[1.6]">
+            <p className="mb-3 max-w-lg text-base leading-relaxed text-[var(--color-text-body)] sm:text-lg sm:leading-[1.6]">
               {HOME_HERO_SUBCOPY}
             </p>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <a
+              href="https://partners.circle.com/partner/1shot-api"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Circle Alliance Partner"
+              className="mb-6 inline-flex w-fit items-center gap-1.5 self-start font-[family-name:var(--font-headline)] text-base font-semibold tracking-[-0.01em] text-[#3d3652]"
+            >
+              <img
+                src="/images/logos/platforms/circle-logo-2021.svg"
+                alt=""
+                className="h-[22px] w-auto"
+              />
+              Alliance Partner
+            </a>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-end sm:gap-4">
               <Link
                 href={HOME_ROUTES.playground}
                 className="btn-primary w-full sm:w-auto"
                 onClick={() => trackHomeCta("see_wallet_click", "hero")}
               >
-                See the Wallet
+                Wallet Playground
               </Link>
-              <div className="flex w-full gap-3 sm:contents">
-                <a
-                  href={HOME_ROUTES.contact}
-                  className="btn-secondary h-11 flex-1 min-w-[6.25rem] px-7 sm:w-auto sm:flex-none"
-                  aria-label="Email us"
-                  onClick={() => trackHomeCta("talk_to_us_click", "hero")}
-                >
-                  <Icon name="mail" className="text-[1.35rem]" />
-                </a>
-                <a
-                  href={HOME_ROUTES.telegram}
-                  className="btn-secondary h-11 flex-1 min-w-[6.25rem] px-7 sm:w-auto sm:flex-none"
-                  aria-label="Talk on Telegram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackHomeCta("telegram_click", "hero")}
-                >
-                  <TelegramLogo className="size-[1.35rem]" />
-                </a>
+              <div className="flex w-full flex-col items-center gap-1.5 sm:w-auto">
+                <SectionEyebrow className="mb-0 text-center">
+                  Contact
+                </SectionEyebrow>
+                <div className="flex w-full gap-3">
+                  <a
+                    href={HOME_ROUTES.contact}
+                    className="btn-secondary h-11 flex-1 min-w-[6.25rem] px-7 sm:w-auto sm:flex-none"
+                    aria-label="Email us"
+                    onClick={() => trackHomeCta("talk_to_us_click", "hero")}
+                  >
+                    <Icon name="mail" className="text-[1.35rem]" />
+                  </a>
+                  <a
+                    href={HOME_ROUTES.telegram}
+                    className="btn-secondary h-11 flex-1 min-w-[6.25rem] px-7 sm:w-auto sm:flex-none"
+                    aria-label="Talk on Telegram"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackHomeCta("telegram_click", "hero")}
+                  >
+                    <TelegramLogo className="size-[1.35rem]" />
+                  </a>
+                </div>
               </div>
             </div>
             <p className="mt-4">

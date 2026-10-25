@@ -599,6 +599,7 @@
   .product-scene__composition {
     position: relative;
     z-index: 1;
+    container-type: inline-size;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -635,6 +636,73 @@
        by the shell, rather than collapsing to scale(0). */
     transform: scale(1);
     transform: scale(calc(100cqw / 360px));
+  }
+
+  .wallet-try-note {
+    display: none;
+  }
+
+  .wallet-try-note,
+  .wallet-try-note * {
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    .product-scene__composition > .wallet-try-note,
+    .wallet-hero-note > .wallet-try-note {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: block;
+      color: #3a3834;
+      font-family: "Patrick Hand", cursive;
+    }
+
+    .product-scene__composition > .wallet-try-note {
+      color: #fff;
+    }
+
+    .wallet-try-note__label {
+      position: absolute;
+      width: max-content;
+      font-size: 3.15rem;
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      transform: translateX(-50%) rotate(-6deg);
+      transform-origin: center center;
+    }
+
+    .wallet-try-note__arrow {
+      position: absolute;
+      width: 5.5rem;
+      height: 3.67rem;
+      overflow: visible;
+    }
+
+    .product-scene__composition > .wallet-try-note .wallet-try-note__label {
+      left: calc(3rem + 100cqw / 2);
+      top: calc(50% - min(22.5rem, 100cqw) * 5 / 6 - 4.8rem);
+    }
+
+    /* Tip sits on the wallet's left edge; the tail meets the left of the words. */
+    .product-scene__composition > .wallet-try-note .wallet-try-note__arrow {
+      left: calc(3rem + 100cqw / 2 - min(22.5rem, 100cqw) / 2 - 0.8rem);
+      top: calc(50% - min(22.5rem, 100cqw) * 5 / 6 - 3.1rem);
+    }
+
+    .wallet-hero-note {
+      container-type: inline-size;
+    }
+
+    .wallet-hero-note > .wallet-try-note .wallet-try-note__label {
+      left: 50%;
+      top: -4.8rem;
+    }
+
+    .wallet-hero-note > .wallet-try-note .wallet-try-note__arrow {
+      left: calc(max(0px, (100cqw - 22.5rem) / 2) - 0.8rem);
+      top: -3.1rem;
+    }
   }
 
   .hero-product-bleed {

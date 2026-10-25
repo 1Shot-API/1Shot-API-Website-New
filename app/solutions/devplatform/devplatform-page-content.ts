@@ -112,7 +112,7 @@ export const DEVPLATFORM_PRICING_TIERS = [
     tagline: "Dedicated infra, SLAs, and white-glove support",
     quota: "Unlimited volume & custom integrations",
     cta: "Contact sales",
-    href: "mailto:sales@1shotapi.com",
+    href: "mailto:info@1shotapi.com",
   },
 ] as const;
 
@@ -205,7 +205,7 @@ ${DEVPLATFORM_PRICING_SUBCOPY}
 
 ${pricing}
 
-[Sign up](https://app.1shotapi.com) · [Contact sales](mailto:sales@1shotapi.com)
+[Sign up](https://app.1shotapi.com) · [Contact sales](mailto:info@1shotapi.com)
 
 ## ${DEVPLATFORM_CTA_HEADING}
 

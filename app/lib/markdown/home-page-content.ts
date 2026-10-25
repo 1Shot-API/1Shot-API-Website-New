@@ -12,7 +12,7 @@ export const HOME_HERO_HEADLINE_LINES = [
 ] as const;
 export const HOME_HERO_HEADLINE = HOME_HERO_HEADLINE_LINES.join(" ");
 export const HOME_HERO_SUBCOPY =
-  "Give every user a self-custodial stablecoin account with passkey onboarding and gas abstraction built in. No seed phrases, gas tokens, MAU fees, or wallet vendor lock-in.";
+  "Give every user a self-custodial stablecoin account. Passkey onboarding, gas abstraction and 0 fee USDC onramping with card or bank transfer built in. No API keys or MAU fees.";
 
 export const HOME_JOURNEY_EYEBROW = "How it works";
 export const HOME_JOURNEY_HEADING_BEFORE = "From signup to ";
@@ -326,7 +326,12 @@ description: ${HOME_DESCRIPTION}
 
 ${HOME_HERO_SUBCOPY}
 
-- [See the Wallet](${playground})
+[Circle Alliance Partner](https://partners.circle.com/partner/1shot-api)
+
+- [Wallet Playground](${playground})
+
+*Contact*
+
 - [Email us](${HOME_ROUTES.contact})
 - [Talk on Telegram](${HOME_ROUTES.telegram})
 - [Developers: Read the quickstart](${quickstart})
