@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import { WalletTryNote } from "../../solutions/1shot-wallet/WalletTryNote";
 import { Style2Field } from "./HomePrimitives";
 
 export type ProductShotId =
@@ -95,7 +94,6 @@ export function ProductScene({ wallet }: { wallet: ReactNode }) {
         className="product-scene__field hero-texture-bleed pointer-events-none"
       />
       <div className="product-scene__composition">
-        <WalletTryNote />
         <div className="product-scene__wallet">{wallet}</div>
       </div>
     </div>

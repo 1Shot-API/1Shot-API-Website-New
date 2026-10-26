@@ -7,6 +7,7 @@ import { WalletShell } from "./WalletShell";
 import {
   EMBEDDED_WALLET_FRAME_CLASS,
   LOAD_TIMEOUT_MS,
+  DEFAULT_TAGLINE,
   PRODUCT_NAME,
   WALLET_SIZE_X,
   WALLET_SIZE_Y,
@@ -18,7 +19,7 @@ type LoadState = "loading" | "ready" | "error";
 
 export function EmbeddedWalletHeroLive({
   analyticsSurface,
-  tagline = "Permissionless Embedded Wallet",
+  tagline = DEFAULT_TAGLINE,
   radius,
 }: EmbeddedWalletHeroProps) {
   const mountRef = useRef<HTMLDivElement>(null);
