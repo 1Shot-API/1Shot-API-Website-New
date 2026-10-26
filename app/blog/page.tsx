@@ -44,6 +44,14 @@ const BLOG_JSONLD = {
     url: absoluteUrl(`/blog/${post.slug}`),
     datePublished: post.date,
     dateModified: post.date,
+    author: post.author
+      ? {
+          "@type": "Person",
+          name: post.author.name,
+          url: post.author.url,
+          jobTitle: post.author.title,
+        }
+      : undefined,
   })),
 };
 
