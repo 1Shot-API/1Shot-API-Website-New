@@ -58,6 +58,15 @@ export const WALLET_FAQ: WalletFaqItem[] = [
     },
   },
   {
+    question: "Do I need KYB to offer an onramp?",
+    answer:
+      "No. The Circle fiat-to-USDC onramp is built into the wallet, and the integrator does not complete Circle KYB or hold the Circle kit key. Users buy USDC with a card or bank transfer. On Arc, 1Shot charges no onramp fee. See the USDC onramp docs for networks and the host onramp RPC.",
+    answerLink: {
+      phrase: "USDC onramp docs",
+      href: "/docs/embedded-wallet/usdc-onramp",
+    },
+  },
+  {
     question: "Can we white-label the wallet UX in our product?",
     answer:
       "Yes. Use Host RPC configure to merge your product name, colors, and copy into the Branding Layer before users see consent modals or account screens — so the wallet feels native to your fintech or Web3 app.",

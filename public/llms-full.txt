@@ -39,6 +39,8 @@ Primary themes:
 
 - https://1shotapi.com/docs/embedded-wallet/usdc-onramp
   - Fiat to USDC on-ramp ships with the embedded wallet; no 1Shot on-ramp fees on Arc mainnet.
+  - Circle-powered fiat to USDC. On Arc mainnet (5042), 1Shot charges no onramp fee. Circle or the user's bank may still charge the buyer.
+  - No KYB for the integrator. The Host does not create a Circle business account. The Relayer mints the session (`POST /wallet/onramp`) and keeps the Circle kit key off the Host.
   - Host RPC: `proxy.rpc("onramp", { chainId?, amount? })`; in-wallet Asset Details **Buy** (same Circle flow).
   - Relayer `POST /wallet/onramp` mints sessions — Circle kit key stays off the Host.
   - Arc mainnet (5042) and other Circle networks; live demo: wallet playground Onramp action.
@@ -357,7 +359,7 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Wallet quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
   - Protocol reference: https://docs.x402.org/getting-started/quickstart-for-buyers
 
-- Query intent: "USDC onramp", "fiat to USDC embedded wallet", "Circle onramp wallet", "buy USDC in app", "onramp RPC", "Arc mainnet onramp", "fund embedded wallet USDC"
+- Query intent: "USDC onramp", "fiat to USDC embedded wallet", "Circle onramp wallet", "buy USDC in app", "onramp RPC", "Arc mainnet onramp", "fund embedded wallet USDC", "zero fee USDC onramp", "no KYB onramp", "Circle onramp without KYB"
   - Start at: https://1shotapi.com/docs/embedded-wallet/usdc-onramp
   - Demo: https://1shotapi.com/playground (Test → Onramp)
   - Wallet quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet

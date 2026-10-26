@@ -57,12 +57,10 @@ import {
   ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
   SEO_CATEGORY as STATE_OVERRIDES_SEO_CATEGORY,
 } from "./blog/eth-estimategas-state-overrides-markdown";
-import { SITE_URL } from "./site";
-
 const DEFAULT_AUTHOR: BlogAuthor = {
-  name: "The 1Shot API Team",
-  url: SITE_URL,
-  title: "1Shot API",
+  name: "Todd Chapman",
+  url: "https://www.linkedin.com/in/todd-chapman/",
+  title: "CEO and Co-Founder",
 };
 
 /** Order: newest first */
@@ -173,7 +171,11 @@ export const BLOG_POSTS: BlogListItem[] = [
       "We are publishing Agent Governance Discovery (AGD), an open specification for machine-readable governance metadata, so APIs, relayers, and MCP servers can tell agents where their policies live, without assuming anyone ever opens a browser.",
     date: "2026-05-25",
     category: "Technical",
-    author: DEFAULT_AUTHOR,
+    author: {
+      name: "Charlie Sibbach",
+      url: "https://www.linkedin.com/in/charlie-sibbach/",
+      title: "CTO and Co-Founder",
+    },
   },
   {
     slug: "metamask-1shot-api-dev-cook-off",
