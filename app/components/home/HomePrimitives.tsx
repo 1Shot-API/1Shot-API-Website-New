@@ -64,8 +64,8 @@ export function AccentHeading({
   return (
     <Tag className={joinClasses("home-heading", className)}>
       {before}
+      {before ? " " : null}
       {lineBreakBeforeAccent ? <br /> : null}
-      {!lineBreakBeforeAccent && before ? " " : null}
       <span className="heading-accent">{accent}</span>
       {after}
     </Tag>
