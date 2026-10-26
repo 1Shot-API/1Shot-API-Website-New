@@ -35,7 +35,10 @@ import {
   GAS_RELAYER_STABLECOIN_BULLETS,
   GAS_RELAYER_STABLECOIN_HEADING,
   GAS_RELAYER_TITLE,
+  RELAYER_FAQ,
   RELAYER_PILLARS,
+  RELAYER_READING,
+  type RelayerFaqItem,
 } from "./gas-relayer-page-content";
 import { pageMetaDescription } from "../../lib/meta-description";
 
@@ -99,6 +102,18 @@ const SERVICE_JSONLD = {
   category: "Web3 Infrastructure",
 };
 
+const FAQ_JSONLD = {
+  "@type": "FAQPage",
+  mainEntity: RELAYER_FAQ.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+
 const BREADCRUMB_JSONLD = {
   "@type": "BreadcrumbList",
   itemListElement: [
@@ -121,7 +136,7 @@ const BREADCRUMB_JSONLD = {
 export default function GasRelayerPage() {
   return (
     <>
-      <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD]} />
+      <JsonLd data={[SERVICE_JSONLD, BREADCRUMB_JSONLD, FAQ_JSONLD]} />
       <Nav />
       <main className="pt-20">
         <HeroSection />
@@ -130,6 +145,8 @@ export default function GasRelayerPage() {
         <CrossNetworkStablecoinSection />
         <PricingSection />
         <CompatibilitySection />
+        <ReadingSection />
+        <FaqSection />
         <CtaSection />
       </main>
       <Footer />
@@ -639,7 +656,7 @@ function CompatibilitySection() {
   };
 
   return (
-    <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
+    <section className="pt-16 md:pt-24 pb-10 md:pb-12 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10 md:mb-14">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
@@ -683,38 +700,145 @@ function CompatibilitySection() {
                   </div>
                   <div className="text-sm text-slate-500 truncate">{w.tag}</div>
                 </div>
-                {w.href ? (
-                  <Icon
-                    name="arrow_outward"
-                    className="text-slate-400 text-[18px] shrink-0"
-                  />
-                ) : null}
+                <Icon
+                  name={
+                    w.href.startsWith("/") ? "arrow_forward" : "arrow_outward"
+                  }
+                  className="text-slate-400 text-[18px] shrink-0"
+                />
               </>
             );
 
             const baseClass =
-              "flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-white p-5 transition-colors";
+              "flex items-center gap-4 rounded-2xl border border-[var(--color-border)] bg-white p-5 transition-colors hover:border-[var(--color-border-strong)] hover:shadow-sm";
 
-            return w.href ? (
+            if (w.href.startsWith("/")) {
+              return (
+                <Link key={w.name} href={w.href} className={baseClass}>
+                  {content}
+                </Link>
+              );
+            }
+
+            return (
               <a
                 key={w.name}
                 href={w.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${baseClass} hover:border-[var(--color-border-strong)] hover:shadow-sm`}
+                className={baseClass}
               >
                 {content}
               </a>
-            ) : (
-              <div
-                key={w.name}
-                className={`${baseClass} hover:border-[var(--color-border-strong)]`}
-              >
-                {content}
-              </div>
             );
           })}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------- Related reading ---------------------------- */
+
+function ReadingSection() {
+  return (
+    <section className="px-5 sm:px-8 pb-16 md:pb-24 bg-white">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="font-headline text-2xl sm:text-3xl font-semibold text-slate-900 mb-6">
+          Related reading
+        </h2>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {RELAYER_READING.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="flex h-full items-start justify-between gap-3 rounded-2xl border border-[var(--color-border)] bg-white p-5 transition-colors hover:border-[var(--color-border-strong)] hover:shadow-sm"
+              >
+                <span className="font-headline text-base font-semibold text-slate-900">
+                  {item.label}
+                </span>
+                <Icon
+                  name="arrow_forward"
+                  className="text-slate-400 text-[18px] shrink-0"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------- FAQ --------------------------------- */
+
+function FaqAnswer({ item }: { item: RelayerFaqItem }) {
+  if (!item.answerLink) {
+    return item.answer;
+  }
+
+  const { phrase, href } = item.answerLink;
+  const [before, after] = item.answer.split(phrase);
+  if (after === undefined) {
+    return item.answer;
+  }
+
+  const className =
+    "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
+  const link = href.startsWith("/") ? (
+    <Link href={href} className={className}>
+      {phrase}
+    </Link>
+  ) : (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {phrase}
+    </a>
+  );
+
+  return (
+    <>
+      {before}
+      {link}
+      {after}
+    </>
+  );
+}
+
+function FaqSection() {
+  return (
+    <section
+      id="faq"
+      className="py-16 md:py-24 px-5 sm:px-8 bg-slate-50 border-t border-slate-100"
+    >
+      <div className="max-w-3xl mx-auto">
+        <div className="mb-10 md:mb-12">
+          <div className="text-xs font-label font-bold uppercase tracking-[0.3em] text-[#239aaa] mb-3">
+            FAQ
+          </div>
+          <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900">
+            Questions about the relayer
+          </h2>
+        </div>
+        <dl className="space-y-6">
+          {RELAYER_FAQ.map((item) => (
+            <div
+              key={item.question}
+              className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+            >
+              <dt className="font-headline text-base md:text-lg font-semibold text-slate-900 mb-3">
+                {item.question}
+              </dt>
+              <dd className="text-slate-600 text-sm md:text-base leading-relaxed">
+                <FaqAnswer item={item} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
