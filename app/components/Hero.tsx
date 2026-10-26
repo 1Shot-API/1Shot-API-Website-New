@@ -9,6 +9,7 @@ import {
 } from "../lib/markdown/home-page-content";
 import { trackHomeCta } from "../lib/home-analytics";
 import { EmbeddedWalletHero } from "../solutions/1shot-wallet/EmbeddedWalletHero";
+import { MARKETING_LIVE_WALLET_TAGLINE } from "../solutions/1shot-wallet/wallet-hero-shared";
 import { AccentHeading, SectionEyebrow } from "./home/HomePrimitives";
 import { Icon } from "./Icon";
 import { WalletHeroStage } from "./WalletHeroStage";
@@ -108,7 +109,7 @@ export function Hero() {
             <WalletHeroStage>
               <EmbeddedWalletHero
                 analyticsSurface="homepage"
-                tagline="The ultimate embedded wallet."
+                tagline={MARKETING_LIVE_WALLET_TAGLINE}
                 radius="2rem"
               />
             </WalletHeroStage>
