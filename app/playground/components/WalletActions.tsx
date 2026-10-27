@@ -4,6 +4,7 @@ import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { lazy, Suspense, type ReactNode } from "react";
 import type { CapabilityToken } from "../../docs/components/relayerBundleUtils";
 import type { SignMode } from "../constants/signDemo";
+import { ActionCodeSnippet } from "./ActionCodeSnippet";
 import { WalletConnectionBar } from "./WalletConnectionBar";
 import { AddAssetPanel } from "./panels/AddAssetPanel";
 import { DelegationsPanel } from "./panels/DelegationsPanel";
@@ -256,6 +257,8 @@ export function WalletActions({
         onChainChange={onChainChange}
         onToggleWallet={onToggleWallet}
       />
+
+      <ActionCodeSnippet activeSection={activeSection} signMode={signMode} />
 
       {activeSection === "focus" ? (
         <PlaygroundPanelAnchor section="focus">
