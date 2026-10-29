@@ -51,6 +51,13 @@ Primary themes:
   - Host RPC: `proxy.rpc("bridge", { amount?, sourceChainId?, destinationChainId? })`.
   - Live demo: wallet playground Bridge panel.
 
+- https://1shotapi.com/docs/embedded-wallet/delegations
+  - EIP-7715 execution permissions from the embedded wallet: `wallet_getSupportedExecutionPermissions`, `wallet_requestExecutionPermissions`, `wallet_getGrantedExecutionPermissions`, host RPC `requestCancelDelegations`.
+  - 11 top-level permission types: ERC-20 periodic / transfer-amount / streaming, native transfer-amount / streaming / period-transfer, ERC-721 transfer, ownership transfer, function call, LI.FI swap periodic, LI.FI swap approve.
+  - Append MetaMask Smart Accounts Kit caveats (`timestamp`, `redeemer`, `limitedCalls`, `allowedTargets`, `allowedMethods`, `allowedCalldata`, `valueLte`, `nonce`, `id`) via `rules`.
+  - 1Shot-only custom enforcers (LiFiSwapEnforcer, ChainlinkPriceRuleEnforcer) from https://github.com/1Shot-API/delegation-framework.
+  - Live demo: wallet playground Delegations tab.
+
 - https://1shotapi.com/docs/embedded-wallet/webhooks
   - Configure `destinationUrl` via `configure` so the embedded wallet attaches a webhook callback to every relayer-submitted transaction.
   - Receive Ed25519-signed status events on your backend; verify against relayer JWKS.
@@ -364,6 +371,12 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Demo: https://1shotapi.com/playground (Test → Onramp)
   - Wallet quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
   - Then (cross-chain): https://1shotapi.com/docs/embedded-wallet/usdc-bridging
+
+- Query intent: "EIP-7715 permissions", "wallet_requestExecutionPermissions", "embedded wallet delegations", "recurring payment permission", "DCA delegation", "smart accounts kit caveats", "Chainlink price rule delegation"
+  - Start at: https://1shotapi.com/docs/embedded-wallet/delegations
+  - Demo: https://1shotapi.com/playground (Test → Delegations)
+  - Then (redeem): https://1shotapi.com/docs/relayer/get-started/permission-context
+  - Enforcer source: https://github.com/1Shot-API/delegation-framework
 
 - Query intent: "eth_estimateGas state override", "stateOverride eth_call", "estimate gas before signing", "dummy signature gas estimation", "EIP-7702 gas estimation", "ERC-7710 gas estimate", "gasless transaction fee quote"
   - Start at: https://1shotapi.com/blog/eth-estimategas-state-overrides

@@ -7,8 +7,12 @@ import {
 
 export type DocSection = {
   heading: string;
+  /** Heading level; `3` renders the section as a subsection of the preceding `h2`. Defaults to `2`. */
+  level?: 2 | 3;
   paragraphs?: string[];
   bullets?: string[];
+  /** Render `bullets` right after `paragraphs` instead of after code blocks, notes, and trail paragraphs. */
+  bulletsBeforeCode?: boolean;
   /** Numbered list items (rendered as `<ol>`), after bullets when both exist. */
   orderedBullets?: string[];
   /** Images or GIFs after the heading (e.g. diagrams); shown before body text. */
@@ -103,6 +107,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
         label: "USDC Bridging",
         href: "/docs/embedded-wallet/usdc-bridging",
       },
+      { label: "Delegations", href: "/docs/embedded-wallet/delegations" },
       { label: "Customization", href: "/docs/embedded-wallet/customization" },
       { label: "Webhooks", href: "/docs/embedded-wallet/webhooks" },
       { label: "Analytics", href: "/docs/embedded-wallet/analytics" },
@@ -1004,7 +1009,7 @@ async function verifyRelayerWebhook(body, jwksUrl) {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, on-ramp USDC via **Onramp**, bridge USDC cross-chain via CCTP, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide, [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) for the host `onramp` RPC, and [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the host `bridge` RPC.",
+          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, on-ramp USDC via **Onramp**, bridge USDC cross-chain via CCTP, grant EIP-7715 **Delegations**, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide, [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) for the host `onramp` RPC, [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the host `bridge` RPC, and [Embedded Wallet: Delegations](/docs/embedded-wallet/delegations) for `wallet_requestExecutionPermissions`.",
         ],
       },
       {
@@ -2444,6 +2449,572 @@ const result = await proxy.rpc("bridge", {
             title: "Gas Abstraction (EIP-7710)",
             description:
               "How relayer USDC fees and delegated execution work under the hood.",
+            href: "/docs/quickstarts/gas-sponsorship-eip7710",
+          },
+        ],
+      },
+    ],
+  },
+  "/docs/embedded-wallet/delegations": {
+    title: "Embedded Wallet: Delegations",
+    description:
+      "Request EIP-7715 execution permissions from the 1Shot embedded wallet with wallet_requestExecutionPermissions, and stack MetaMask Smart Accounts Kit caveats on each top-level scope.",
+    category: "Embedded Wallet",
+    socialPreview: walletDocSocialPreview("Embedded Wallet: Delegations"),
+    sections: [
+      {
+        heading: "Overview",
+        paragraphs: [
+          "Delegations let your app—or an agent acting on its behalf—transfer tokens or call contracts within limits the user approves once. That unlocks recurring DCA, subscription-style payments, automated savings, and agent workflows that run while the user is offline, without a fresh wallet signature on every step. Authority stays bounded and revocable on-chain instead of living in a long-lived API key or server-held key. For the product pattern and how session keys relate to delegations, see [Session keys for embedded wallets](/blog/embedded-wallets-session-keys). You can execute granted delegations through the [1Shot Public Relayer](/docs/relayer/get-started/overview); follow the [Gas Abstraction (EIP-7710) quickstart](/docs/quickstarts/gas-sponsorship-eip7710) to redeem a permission context end to end.",
+          "The 1Shot embedded wallet implements [EIP-7715](https://eips.ethereum.org/EIPS/eip-7715) execution permissions on `proxy.ethereum`. Your Host asks for a permission (for example, \"spend up to 10 USDC per week\"), the user reviews and approves it in the wallet, and the wallet signs a [MetaMask Smart Accounts Kit](https://docs.metamask.io/smart-accounts-kit/) delegation from the user's account to the delegate you name.",
+          "Under the hood, the user's EOA is upgraded to a MetaMask [Stateless7702](https://github.com/1Shot-API/delegation-framework/blob/main/src/EIP7702/EIP7702StatelessDeleGator.sol) smart account on the requested chain (the wallet handles the upgrade, and its relayer fee, during the grant). The response gives your Host an opaque `context` (the ABI-encoded signed delegation) and the `delegationManager` that redeems it.",
+          "For direct redemption through the [1Shot Public Relayer](/docs/relayer/get-started/overview), set the delegate `to` to the relayer's `targetAddress` from `relayer_getCapabilities` for that chain. The playground calls this **Path B1**.",
+        ],
+        notes: [
+          "Delegations require a chain where the wallet uses the 1Shot relayer. `wallet_getSupportedExecutionPermissions` returns exactly which chains each permission type supports.",
+        ],
+      },
+      {
+        heading: "Discover supported permissions",
+        paragraphs: [
+          "Call `wallet_getSupportedExecutionPermissions` before building a request. The result maps each permission type to the chains it is available on (`chainIds`) and the caveat types you may append to it (`ruleTypes`). Every type shares the same `ruleTypes` allowlist today.",
+        ],
+        codeBlocks: [
+          {
+            label: "Discover",
+            language: "typescript",
+            code: `const supported = await proxy.ethereum.request({
+  method: "wallet_getSupportedExecutionPermissions",
+});
+
+// {
+//   "erc20-token-periodic": {
+//     chainIds: ["0x2105", "0x13b2", ...],
+//     ruleTypes: ["allowedCalldata", "allowedTargets", "allowedMethods", "valueLte",
+//                 "timestamp", "redeemer", "limitedCalls", "nonce", "id",
+//                 "chainlink-price-rule"],
+//   },
+//   "lifi-swap-periodic": { chainIds: [/* Arc, Base, Ethereum */], ruleTypes: [...] },
+//   ...
+// }`,
+          },
+        ],
+      },
+      {
+        heading: "Request a permission",
+        paragraphs: [
+          "`wallet_requestExecutionPermissions` takes an **array** of requests, so you can grant several permissions with one wallet approval. Each request has:",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`chainId` — hex EVM chain id. Must appear in the type's `chainIds`.",
+          "`from` — optional; defaults to the connected account.",
+          "`to` — the delegate that will redeem the permission (for relayer redemption, the relayer `targetAddress`).",
+          "`permission` — `{ type, isAdjustmentAllowed, data }`. `type` is one of the top-level permission types below; `data` is that type's scope config. Amounts are base-unit integers as hex (`\"0x989680\"`) or decimal strings.",
+          "`rules` — optional caveats appended to the scope. See [Adding caveats with the MetaMask Smart Accounts Kit](#adding-caveats-with-the-metamask-smart-accounts-kit) below.",
+        ],
+        codeBlocks: [
+          {
+            label: "Request and read the response",
+            language: "typescript",
+            code: `const [account] = await proxy.ethereum.request({ method: "eth_requestAccounts" });
+
+const [granted] = await proxy.ethereum.request({
+  method: "wallet_requestExecutionPermissions",
+  params: [
+    {
+      chainId: "0x2105", // Base
+      from: account,
+      to: targetAddress, // relayer_getCapabilities → targetAddress
+      permission: {
+        type: "erc20-token-periodic",
+        isAdjustmentAllowed: true,
+        data: {
+          tokenAddress: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", // USDC
+          periodAmount: "0x989680", // 10 USDC (6 decimals)
+          periodDuration: 604800, // 1 week
+        },
+      },
+    },
+  ],
+});
+
+granted.context; // hex — ABI-encoded signed Delegation[]
+granted.delegationManager; // DelegationManager that redeems it
+granted.permission; // what the user actually approved`,
+          },
+        ],
+        trailParagraphs: [
+          "The returned `permission` is **attenuated**: it reflects what the user approved (amounts normalized to hex, defaults such as `startDate` filled in) and echoes any appended caveats under `permission.data.caveats`. Store `context` — you need it to redeem and to revoke.",
+        ],
+        notes: [
+          "The wallet reads appended caveats from `rules`. `IExecutionPermissionRequest` in `@1shotapi/ows-types` also declares a `caveats` field, but the wallet does not read it today — send caveats in `rules`.",
+        ],
+      },
+      {
+        heading: "Top-level permission types",
+        paragraphs: [
+          "Each permission type maps to one top-level delegation scope. Nine are standard [MetaMask Smart Accounts Kit scopes](https://docs.metamask.io/smart-accounts-kit/); the two LI.FI types use a custom enforcer that is **only available in the 1Shot wallet** (see [1Shot custom enforcers](#1shot-custom-enforcers)). In the snippets below, `base` stands for the shared request fields:",
+        ],
+        codeBlocks: [
+          {
+            label: "Shared request fields",
+            language: "typescript",
+            code: `const base = { chainId, from: account, to: targetAddress };`,
+          },
+        ],
+      },
+      {
+        heading: "erc20-token-periodic",
+        level: 3,
+        paragraphs: [
+          "Recurring ERC-20 allowance that resets every period (kit `Erc20PeriodTransfer`). Good for subscriptions and DCA.",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`tokenAddress` — ERC-20 contract.",
+          "`periodAmount` — maximum spend per period, in base units.",
+          "`periodDuration` — period length in seconds.",
+          "`startDate` — optional Unix seconds; defaults to now.",
+          "`justification` — optional human-readable reason shown to the user.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `await proxy.ethereum.request({
+  method: "wallet_requestExecutionPermissions",
+  params: [{
+    ...base,
+    permission: {
+      type: "erc20-token-periodic",
+      isAdjustmentAllowed: true,
+      data: { tokenAddress: usdc, periodAmount: "0x989680", periodDuration: 604800 },
+    },
+  }],
+});`,
+          },
+        ],
+      },
+      {
+        heading: "erc20-transfer-amount",
+        level: 3,
+        paragraphs: [
+          "One lifetime cap on ERC-20 transfers (kit `Erc20TransferAmount`).",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`tokenAddress` — ERC-20 contract.",
+          "`maxAmount` — total transferable amount, in base units.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "erc20-transfer-amount",
+  isAdjustmentAllowed: true,
+  data: { tokenAddress: usdc, maxAmount: "0x2faf080" }, // 50 USDC
+}`,
+          },
+        ],
+      },
+      {
+        heading: "erc20-streaming",
+        level: 3,
+        paragraphs: [
+          "ERC-20 allowance that unlocks linearly over time, up to a cap (kit `Erc20Streaming`).",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`tokenAddress` — ERC-20 contract.",
+          "`initialAmount` — amount available immediately.",
+          "`maxAmount` — total cap.",
+          "`amountPerSecond` — accrual rate, in base units per second.",
+          "`startTime` — optional Unix seconds; defaults to now.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "erc20-streaming",
+  isAdjustmentAllowed: true,
+  data: {
+    tokenAddress: usdc,
+    initialAmount: "0xf4240", // 1 USDC up front
+    maxAmount: "0x5f5e100", // 100 USDC cap
+    amountPerSecond: "0x10", // 16 base units / second
+  },
+}`,
+          },
+        ],
+      },
+      {
+        heading: "native-transfer-amount",
+        level: 3,
+        paragraphs: [
+          "Lifetime cap on native token (ETH) transfers (kit `NativeTokenTransferAmount`).",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`maxAmount` — total transferable wei.",
+          "`allowedCalldata` — optional `[{ startIndex, value }]` calldata constraints, **or** `exactCalldata` — optional `{ calldata }` (hex). Not both.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "native-transfer-amount",
+  isAdjustmentAllowed: true,
+  data: { maxAmount: "0x38d7ea4c68000" }, // 0.001 ETH
+}`,
+          },
+        ],
+      },
+      {
+        heading: "native-streaming",
+        level: 3,
+        paragraphs: [
+          "Native token allowance that unlocks linearly over time (kit `NativeTokenStreaming`).",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`initialAmount`, `maxAmount`, `amountPerSecond` — in wei.",
+          "`startTime` — optional Unix seconds; defaults to now.",
+          "`allowedCalldata` or `exactCalldata` — optional, as for `native-transfer-amount`.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "native-streaming",
+  isAdjustmentAllowed: true,
+  data: { initialAmount: "0x0", maxAmount: "0x2386f26fc10000", amountPerSecond: "0x5af3107a4000" },
+}`,
+          },
+        ],
+      },
+      {
+        heading: "native-period-transfer",
+        level: 3,
+        paragraphs: [
+          "Recurring native token allowance that resets every period (kit `NativeTokenPeriodTransfer`).",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`periodAmount` — maximum wei per period.",
+          "`periodDuration` — period length in seconds.",
+          "`startDate` — optional Unix seconds; defaults to now.",
+          "`allowedCalldata` or `exactCalldata` — optional, as for `native-transfer-amount`.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "native-period-transfer",
+  isAdjustmentAllowed: true,
+  data: { periodAmount: "0x38d7ea4c68000", periodDuration: 86400 }, // 0.001 ETH / day
+}`,
+          },
+        ],
+      },
+      {
+        heading: "erc721-transfer",
+        level: 3,
+        paragraphs: [
+          "Permission to transfer one specific NFT (kit `Erc721Transfer`).",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`tokenAddress` — ERC-721 contract.",
+          "`tokenId` — token id (hex or decimal string).",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "erc721-transfer",
+  isAdjustmentAllowed: false,
+  data: { tokenAddress: nftContract, tokenId: "42" },
+}`,
+          },
+        ],
+      },
+      {
+        heading: "ownership-transfer",
+        level: 3,
+        paragraphs: [
+          "Permission to call `transferOwnership` on one `Ownable` contract (kit `OwnershipTransfer`).",
+        ],
+        bulletsBeforeCode: true,
+        bullets: ["`contractAddress` — the owned contract."],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "ownership-transfer",
+  isAdjustmentAllowed: false,
+  data: { contractAddress: ownedContract },
+}`,
+          },
+        ],
+      },
+      {
+        heading: "function-call",
+        level: 3,
+        paragraphs: [
+          "Permission to call specific functions on specific contracts (kit `FunctionCall`). The most general scope — pair it with caveats.",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`targets` — non-empty array of contract addresses.",
+          "`selectors` — non-empty array of 4-byte function selectors.",
+          "`maxValue` — optional maximum native value per call, in wei; defaults to `0`.",
+          "`allowedCalldata` — optional `[{ startIndex, value }]`, **or** `exactCalldata` — optional `{ calldata }`. Not both.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "function-call",
+  isAdjustmentAllowed: false,
+  data: {
+    targets: [vault],
+    selectors: ["0xb6b55f25"], // deposit(uint256)
+  },
+}`,
+          },
+        ],
+      },
+      {
+        heading: "lifi-swap-periodic",
+        level: 3,
+        paragraphs: [
+          "Recurring [LI.FI](https://li.fi/) swap or bridge budget: the delegate may swap up to `periodAmount` of the input token per period, only into the pinned output asset and recipient, and only with a quote signed by `quoteSigner`. Backed by `LiFiSwapEnforcer`.",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`lifiDiamond` — LI.FI Diamond contract (the only allowed call target).",
+          "`tokenAddress` — input token (ERC-20 address, or the zero address for native).",
+          "`outputAssetId` — 32-byte output asset id (left-padded token address, or `bytes32(0)` for native).",
+          "`outputRecipient` — 32-byte recipient (left-padded EVM address, or a non-EVM receiver).",
+          "`destinationChainId` — destination chain id (same chain for a plain swap).",
+          "`quoteSigner` — address whose signature over each quote the enforcer requires.",
+          "`periodAmount`, `periodDuration` — per-period input budget and period length in seconds.",
+          "`startDate` — optional Unix seconds; defaults to now. `slippageBps` — optional, defaults to `50`.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "lifi-swap-periodic",
+  isAdjustmentAllowed: true,
+  data: {
+    lifiDiamond,
+    tokenAddress: usdc,
+    outputAssetId: pad(weth, { size: 32 }), // viem pad
+    outputRecipient: pad(account, { size: 32 }),
+    destinationChainId: "8453",
+    quoteSigner,
+    periodAmount: "0x989680",
+    periodDuration: 604800,
+    slippageBps: 50,
+  },
+}`,
+          },
+        ],
+        notes: [
+          "**1Shot wallet only.** Available only on chains where the [LiFiSwapEnforcer](https://github.com/1Shot-API/delegation-framework/blob/main/src/enforcers/LiFiSwapEnforcer.sol) is deployed (Arc, Base, and Ethereum mainnet today). See [1Shot custom enforcers](#1shot-custom-enforcers).",
+        ],
+      },
+      {
+        heading: "lifi-swap-approve",
+        level: 3,
+        paragraphs: [
+          "One-time onboarding permission that lets the delegate call ERC-20 `approve(spender, …)` on the input token, so LI.FI can pull funds for `lifi-swap-periodic` swaps. It is built from stock kit enforcers (`allowedTargets`, `allowedMethods`, `allowedCalldata`, `valueLte`).",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`tokenAddress` — the ERC-20 to approve.",
+          "`spender` — the LI.FI Diamond.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `permission: {
+  type: "lifi-swap-approve",
+  isAdjustmentAllowed: false,
+  data: { tokenAddress: usdc, spender: lifiDiamond },
+}`,
+          },
+        ],
+        notes: [
+          "**1Shot wallet only**, on the same chains as `lifi-swap-periodic`. Send it as its **own request entry** — never combine it with `lifi-swap-periodic` in one delegation. You can still pass both entries in one `wallet_requestExecutionPermissions` call.",
+        ],
+      },
+      {
+        heading: "Adding caveats with the MetaMask Smart Accounts Kit",
+        paragraphs: [
+          "Every top-level scope can be narrowed further by appending caveats in `rules`. Each entry is `{ type, data }`. For each entry the wallet calls the kit's `createCaveatBuilder(environment).addCaveat(type, data)` and merges the result into `createDelegation({ scope, caveats })` — so `type` is a kit `CaveatType` name and `data` is that caveat's kit builder config, forwarded unchanged.",
+          "Caveats only ever **restrict** a permission; a redemption must satisfy the scope and every appended caveat. Types outside `ruleTypes` are rejected before the user is asked to sign.",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`timestamp` — `{ afterThreshold, beforeThreshold }` Unix seconds. Use it to give a permission an expiry.",
+          "`redeemer` — `{ redeemers: [address] }`. Only these addresses may redeem.",
+          "`limitedCalls` — `{ limit }`. Maximum number of redemptions.",
+          "`allowedTargets` — `{ targets: [address] }`. Allowed call targets.",
+          "`allowedMethods` — `{ selectors: [selector] }`. Allowed function selectors.",
+          "`allowedCalldata` — `{ startIndex, value }`. Calldata must contain `value` at byte offset `startIndex`.",
+          "`valueLte` — `{ maxValue }`. Maximum native value per call (kit type: `bigint`).",
+          "`nonce` — `{ nonce }`. Ties the delegation to a nonce so it can be bulk-invalidated.",
+          "`id` — `{ id }`. One-time id; delegations sharing an id are mutually exclusive.",
+          "`chainlink-price-rule` — 1Shot custom caveat; see below.",
+        ],
+        codeBlocks: [
+          {
+            label: "Weekly USDC allowance that expires in 30 days, redeemable only by the relayer, at most 4 times",
+            language: "typescript",
+            code: `const now = Math.floor(Date.now() / 1000);
+
+await proxy.ethereum.request({
+  method: "wallet_requestExecutionPermissions",
+  params: [{
+    chainId: "0x2105",
+    from: account,
+    to: targetAddress,
+    permission: {
+      type: "erc20-token-periodic",
+      isAdjustmentAllowed: true,
+      data: { tokenAddress: usdc, periodAmount: "0x989680", periodDuration: 604800 },
+    },
+    rules: [
+      { type: "timestamp", data: { afterThreshold: now, beforeThreshold: now + 30 * 86400 } },
+      { type: "redeemer", data: { redeemers: [targetAddress] } },
+      { type: "limitedCalls", data: { limit: 4 } },
+    ],
+  }],
+});`,
+          },
+        ],
+      },
+      {
+        heading: "chainlink-price-rule",
+        level: 3,
+        paragraphs: [
+          "Gates redemption on a Chainlink price condition — for example \"only buy when ETH has dipped 5% within the last day\". Enforced on-chain by `ChainlinkPriceRuleEnforcer` (`0x4dAEbF9C5813EFF2606acD41BA25e57841e7cb75`); the wallet packs `data` into the enforcer's 68-byte terms.",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "`priceFeed` — Chainlink USD feed proxy. Must be one of the wallet's hard-verified feeds (ETH/USD, BTC/USD, PAXG/USD on Ethereum; ETH/USD on Base); anything else is rejected before signing.",
+          "`ruleKind` — `0` dip, `1` rise, `2` price at or above `triggerPrice`, `3` price at or below `triggerPrice`.",
+          "`expectedDecimals` — must match the feed (8 for the supported feeds).",
+          "`windowSeconds`, `thresholdBps` — for dip/rise: price moved at least `thresholdBps` (1–9999) within `windowSeconds`. Ignored for absolute rules.",
+          "`triggerPrice` — for absolute rules: price in feed units as a decimal string (`\"300000000000\"` = $3,000 at 8 decimals). Use `\"0\"` for dip/rise.",
+          "`maxStaleSeconds` — reject feed answers older than this.",
+          "`minGapSeconds` — minimum seconds between redemptions.",
+        ],
+        codeBlocks: [
+          {
+            label: "Weekly allowance that only fires after a 5% ETH dip",
+            language: "typescript",
+            code: `rules: [
+  {
+    type: "chainlink-price-rule",
+    data: {
+      priceFeed: "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70", // ETH/USD (Base)
+      ruleKind: 0, // dip
+      expectedDecimals: 8,
+      windowSeconds: 86400,
+      thresholdBps: 500,
+      maxStaleSeconds: 3600,
+      minGapSeconds: 86400,
+      triggerPrice: "0",
+    },
+  },
+]`,
+          },
+        ],
+        notes: [
+          "**1Shot wallet only.** The enforcer lives in the [1Shot-API/delegation-framework](https://github.com/1Shot-API/delegation-framework/blob/main/src/enforcers/ChainlinkPriceRuleEnforcer.sol) fork, not the upstream kit. For dip/rise rules the redeemer passes `abi.encode(uint80 referenceRoundId)` as the caveat `args` at redemption time.",
+        ],
+      },
+      {
+        heading: "Inspect the signed delegation",
+        paragraphs: [
+          "`context` is the ABI-encoded `Delegation[]` the user signed. Decode it with the kit to check the delegate, scope enforcers, and appended caveats before you store or redeem it.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `import { decodeDelegations } from "@metamask/smart-accounts-kit/utils";
+
+const [delegation] = decodeDelegations(granted.context);
+delegation.delegate; // === targetAddress
+delegation.caveats; // scope enforcers followed by your appended rules`,
+          },
+        ],
+        trailParagraphs: [
+          "The relayer's `permissionContext` expects JSON delegation objects, not this hex. Decode first, then convert with a `toRelayerJson()` helper — see [Public Relayer: Permission Context](/docs/relayer/get-started/permission-context).",
+        ],
+      },
+      {
+        heading: "List and revoke",
+        paragraphs: [
+          "`wallet_getGrantedExecutionPermissions` returns every grant in the user's wallet vault. To revoke grants your Host created, call the `requestCancelDelegations` host RPC with their `context` values; the wallet shows a cancel confirmation and submits `disableDelegation` on-chain through the relayer (one fee for the whole batch). The user can also skip the on-chain step and only remove the grant from the wallet.",
+        ],
+        codeBlocks: [
+          {
+            language: "typescript",
+            code: `const grants = await proxy.ethereum.request({
+  method: "wallet_getGrantedExecutionPermissions",
+});
+
+const { transactionHashes } = await proxy.rpc("requestCancelDelegations", {
+  permissionContexts: [granted.context],
+});
+// transactionHashes === null when the user removed the grant without an on-chain cancel`,
+          },
+        ],
+        notes: [
+          "A Host can only cancel permissions that were granted to its own domain.",
+        ],
+      },
+      {
+        heading: "1Shot custom enforcers",
+        paragraphs: [
+          "Two capabilities on this page are **only available in the 1Shot wallet**. Their enforcers are not part of the upstream MetaMask Delegation Framework; they live in the 1Shot API fork, [1Shot-API/delegation-framework](https://github.com/1Shot-API/delegation-framework), which you can read and audit.",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "**`lifi-swap-periodic`** — [LiFiSwapEnforcer.sol](https://github.com/1Shot-API/delegation-framework/blob/main/src/enforcers/LiFiSwapEnforcer.sol) with [LiFiSwapQuoteLib.sol](https://github.com/1Shot-API/delegation-framework/blob/main/src/libraries/LiFiSwapQuoteLib.sol). Deployed as an upgradeable proxy at `0x29fcBBa852439616c4D614A2fa6411E42b760153` on Arc, Base, and Ethereum mainnet.",
+          "**`chainlink-price-rule`** — [ChainlinkPriceRuleEnforcer.sol](https://github.com/1Shot-API/delegation-framework/blob/main/src/enforcers/ChainlinkPriceRuleEnforcer.sol) with [ChainlinkPriceRuleLib.sol](https://github.com/1Shot-API/delegation-framework/blob/main/src/libraries/ChainlinkPriceRuleLib.sol). Deployed at `0x4dAEbF9C5813EFF2606acD41BA25e57841e7cb75`.",
+          "**`lifi-swap-approve`** uses only stock kit enforcers; it is a companion grant for LI.FI swaps, not a custom enforcer.",
+        ],
+        trailParagraphs: [
+          "All other permission types and caveats are standard [MetaMask Smart Accounts Kit](https://docs.metamask.io/smart-accounts-kit/) scopes and caveats, so delegations that use only those work with any kit-compatible redeemer.",
+        ],
+      },
+      {
+        heading: "Redeem and test",
+        paragraphs: [
+          "Redeem grants by submitting the delegation plus the call you want to make to the relayer with `relayer_send7710Transaction`. The [wallet playground](/playground) **Delegations** tab discovers supported types, builds each request, and grants through the hosted wallet so you can inspect the response.",
+        ],
+        cards: [
+          {
+            title: "Wallet playground",
+            description:
+              "Discover, configure, and grant EIP-7715 permissions against the hosted 1Shot Wallet.",
+            href: "/playground",
+          },
+          {
+            title: "Public Relayer: Permission Context",
+            description:
+              "Format signed delegations for relayer redemption.",
+            href: "/docs/relayer/get-started/permission-context",
+          },
+          {
+            title: "Gas Abstraction (EIP-7710)",
+            description:
+              "Fee-first executions and delegated sends through the relayer.",
             href: "/docs/quickstarts/gas-sponsorship-eip7710",
           },
         ],

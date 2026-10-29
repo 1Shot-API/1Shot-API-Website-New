@@ -5,6 +5,7 @@ import type {
   IExecutionPermissionRequest,
   SupportedExecutionPermissions,
 } from "@1shotapi/ows-types";
+import Link from "next/link";
 import { isAddress } from "viem";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -648,6 +649,18 @@ export function DelegationsPanel({
       <ActionSectionHeading
         description={testActionSectionDescription("delegations")}
       />
+
+      <p className="text-muted-foreground text-xs">
+        See{" "}
+        <Link
+          href="/docs/embedded-wallet/delegations"
+          className="text-primary underline underline-offset-2"
+        >
+          Embedded Wallet: Delegations
+        </Link>{" "}
+        for every supported permission type, how to append MetaMask Smart
+        Accounts Kit caveats, and the 1Shot-only LI.FI and Chainlink enforcers.
+      </p>
 
       <div className="flex flex-col gap-1.5">
         <SectionLabel>Delegations (EIP-7715)</SectionLabel>

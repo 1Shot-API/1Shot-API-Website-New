@@ -36,6 +36,7 @@
 - [Embedded Wallet: x402 Payments](https://1shotapi.com/docs/embedded-wallet/x402-payments): pay HTTP 402-gated APIs from your Host app with EIP-3009 via the 1Shot embedded wallet (@x402/core, @x402/evm)
 - [Embedded Wallet: Built-in USDC Onramp](https://1shotapi.com/docs/embedded-wallet/usdc-onramp): Circle fiat-to-USDC onramp built into the wallet. Zero 1Shot onramp fee on Arc. No KYB for the integrator — the Host does not open a Circle account or hold the Circle kit key. Users buy with card or bank transfer from Asset Details Buy or the host `onramp` RPC.
 - [Embedded Wallet: USDC Bridging](https://1shotapi.com/docs/embedded-wallet/usdc-bridging): move native USDC cross-chain with Circle CCTP V2 — gasless source burns via the Public Relayer and host RPC bridge
+- [Embedded Wallet: Delegations](https://1shotapi.com/docs/embedded-wallet/delegations): request EIP-7715 execution permissions with wallet_requestExecutionPermissions and stack MetaMask Smart Accounts Kit caveats on each top-level scope
 - [Embedded Wallet: Webhooks](https://1shotapi.com/docs/embedded-wallet/webhooks): configure destinationUrl via configure to receive signed relayer transaction status webhooks on your backend
 - [Gas abstraction relayer solution](https://1shotapi.com/solutions/gas-relayer)
 - [Gas abstraction quickstart (EIP-7710)](https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710)

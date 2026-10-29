@@ -42,6 +42,13 @@ function getDoc(path: string): DocPage | undefined {
   return DOC_PAGES[path];
 }
 
+function docSectionId(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 function renderParagraphWithLinks(paragraph: string): ReactNode {
   const regex = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
   const nodes: ReactNode[] = [];
@@ -2138,10 +2145,20 @@ await proxy.rpc("bridge", {
                 !isDevPlatformAuthenticationPage &&
                 !isDevPlatformApiKeysEnvironmentsPage &&
                 doc.sections.map((section) => (
-                  <section key={section.heading} className="space-y-3">
-                    <h2 className="font-headline text-xl font-semibold text-slate-900">
-                      {section.heading}
-                    </h2>
+                  <section
+                    key={section.heading}
+                    id={docSectionId(section.heading)}
+                    className="scroll-mt-24 space-y-3"
+                  >
+                    {section.level === 3 ? (
+                      <h3 className="font-headline text-lg font-semibold text-slate-900">
+                        {section.heading}
+                      </h3>
+                    ) : (
+                      <h2 className="font-headline text-xl font-semibold text-slate-900">
+                        {section.heading}
+                      </h2>
+                    )}
                     {section.figures?.length ? (
                       <div className="space-y-3">
                         {section.figures.map((fig, figIdx) => (
@@ -2205,6 +2222,15 @@ await proxy.rpc("bridge", {
                         </p>
                       ),
                     )}
+                    {section.bulletsBeforeCode && section.bullets?.length ? (
+                      <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
+                        {section.bullets.map((bullet) => (
+                          <li key={bullet}>
+                            {renderParagraphWithLinks(bullet)}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                     {renderDocCodeBlocks(
                       section.codeBlocks,
                       `${section.heading}-code`,
@@ -2294,7 +2320,7 @@ await proxy.rpc("bridge", {
                           ),
                         )}
                       </div>
-                    ) : section.bullets?.length ? (
+                    ) : section.bullets?.length && !section.bulletsBeforeCode ? (
                       isDevPlatformSmartContractsPage &&
                       section.heading === "Importing contract methods" ? (
                         <ol className="list-decimal pl-6 space-y-1 marker:text-[#239aaa]">
