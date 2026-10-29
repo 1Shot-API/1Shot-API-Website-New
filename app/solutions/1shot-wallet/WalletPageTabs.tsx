@@ -208,6 +208,8 @@ function FeaturesPanel() {
       ],
       bg: "bg-white",
       accent: "permissions",
+      docHref: "/docs/embedded-wallet/delegations",
+      docLabel: "Embedded Wallet: Delegations →",
     },
     {
       eyebrow: "Built-in Gas Abstraction",

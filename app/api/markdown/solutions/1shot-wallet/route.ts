@@ -103,6 +103,8 @@ Outcome-scoped permissions for agents.
 - EIP-7710 delegations enable outcome-scoped permissions
 - Execute strategies when users are offline, protected by onchain enforcers
 
+See [Embedded Wallet: Delegations](/docs/embedded-wallet/delegations) for the full integration guide.
+
 ### Built-in Gas Abstraction
 
 Pay gas in the stablecoins users already hold.
