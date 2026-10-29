@@ -1459,7 +1459,7 @@ proxy.showWallet();`,
         heading: "Overview",
         paragraphs: [
           "The 1Shot Wallet Branding Layer (`wallet.1shotapi.com`) publishes **product analytics events** to your Host app over Postmate (`ows:analytics`). Your Host receives the full payload through `proxy.analytics.on()` after you create an `OWSProxy` — the same integration surface any customer uses.",
-          "At the wire layer this is vendor-agnostic: you choose whether to forward events to Google Analytics 4, Segment, PostHog, a first-party API, or all of the above. The sections below document a complete **GA4** integration you can copy, including the reference forwarder used on [www.1shotapi.com](https://www.1shotapi.com) that maps all wallet event fields to snake_case GA parameters.",
+          "At the wire layer this is vendor-agnostic: you choose whether to forward events to Google Analytics 4, Segment, PostHog, a first-party API, or all of the above. The sections below document a complete **GA4** integration you can copy, including the reference forwarder used on [1shotapi.com](https://1shotapi.com) that maps all wallet event fields to snake_case GA parameters.",
         ],
       },
       {
@@ -2253,7 +2253,7 @@ const result = await proxy.rpc("onramp", {
       {
         heading: "Security and sessions",
         paragraphs: [
-          "On-ramp sessions are minted by the [1Shot Public Relayer](https://www.1shotapi.com/docs/relayer/get-started/overview) (`POST /wallet/onramp`). The Circle kit key stays on the Relayer — never embed it in your Host app or fork the Branding Layer.",
+          "On-ramp sessions are minted by the [1Shot Public Relayer](https://1shotapi.com/docs/relayer/get-started/overview) (`POST /wallet/onramp`). The Circle kit key stays on the Relayer — never embed it in your Host app or fork the Branding Layer.",
         ],
         bullets: [
           "**Single-use sessions** — the browser receives a short-lived session from the Relayer, not long-lived Circle credentials.",
@@ -2299,7 +2299,7 @@ const result = await proxy.rpc("onramp", {
       {
         heading: "Overview",
         paragraphs: [
-          "The 1Shot embedded wallet ships a built-in [Circle CCTP V2](https://www.circle.com/cross-chain-transfer-protocol) bridge for native USDC. Source burns use `TokenMessengerV2.depositForBurnWithHook` and are submitted **gaslessly** through the [1Shot Public Relayer](https://www.1shotapi.com/docs/relayer/get-started/overview) — the same USDC fee path as Send. Destination mints are handled by Circle's **Forwarding Service**, so users never sign on the destination chain and never need native gas there.",
+          "The 1Shot embedded wallet ships a built-in [Circle CCTP V2](https://www.circle.com/cross-chain-transfer-protocol) bridge for native USDC. Source burns use `TokenMessengerV2.depositForBurnWithHook` and are submitted **gaslessly** through the [1Shot Public Relayer](https://1shotapi.com/docs/relayer/get-started/overview) — the same USDC fee path as Send. Destination mints are handled by Circle's **Forwarding Service**, so users never sign on the destination chain and never need native gas there.",
           "This is native CCTP integration — not Circle BridgeKit. Mainnet and testnet destinations must match the source network type (mainnet → mainnet, testnet → testnet). Users who need fiat first can fund via [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) before bridging.",
         ],
       },
@@ -2488,7 +2488,7 @@ const result = await proxy.rpc("bridge", {
           "**Fee execution must be in `executions`** — include an in-band ERC-20 `transfer` to `feeCollector` as `executions[0]`, then your work call as `executions[1]`, both in one redemption bundle.",
           "**`authorizationList`** — optional top-level param on send; at most **one** entry; required for first-use EIP-7702 upgrade; omit for browser EIP-7715 wallet flows.",
           "**Quote expiry (~45s)** — if signing takes too long, re-fetch fee/estimate `context`, update fee amount if needed, re-sign, and send immediately.",
-          "**Fee slippage buffer** — when using pre-bundle `relayer_getFeeData`, use `feeAmount = max(estimated, minFee) + buffer`, or prefer Step 2 Option B estimate immediately before send. Both estimate and relayer_getFeeData return a `context` value. This serves as a lock for the quoted price, good for about 30 seconds. Return the context value verbatim to relayer_send7710Transaction to assure the fee is locked.",
+          "**Fee slippage buffer** — quote the real call with Step 2 Option B (zero signature) before the user signs, then lock the price with Step 2 Option C immediately before send. `relayer_getFeeData` is only a rough quote before the call exists; if you use it, set `feeAmount = max(estimated, minFee) + buffer`. Both estimate and `relayer_getFeeData` return a `context` value that locks the quoted price for about 30 seconds. Return that `context` verbatim on `relayer_send7710Transaction`.",
           "**`delegationSecret` (recommended)** — pass the same app-level secret (10–1024 chars) on every send to bind delegations to your integration. Omit on estimate. See [Permission Context: delegationSecret](/docs/relayer/get-started/permission-context).",
         ],
       },
@@ -2546,7 +2546,7 @@ const result = await proxy.rpc("bridge", {
           "A target chain supported by the relayer and an accepted ERC-20 payment token for that chain.",
           "The correct relayer endpoint for your environment (mainnet → `.com`, testnet → `.dev`).",
           "A signer that can produce EIP-7702 authorization and delegation signatures (commonly via `@metamask/smart-accounts-kit`).",
-          "A transaction intent to execute (token transfer, app action, or contract call) and a rough gas estimate.",
+          "A transaction intent to execute (token transfer, app action, or contract call). Quote its fee with Step 2 Option B before asking the user to sign.",
           "A webhook endpoint (`destinationUrl`) if you want near real-time status updates without polling.",
         ],
       },
@@ -2565,7 +2565,7 @@ const result = await proxy.rpc("bridge", {
       {
         heading: "Step 2 (Option A): Quote fee and lock context",
         paragraphs: [
-          "Use `relayer_getFeeData` when the delegation bundle is **not built yet** — for example, to show a rough fee in browser permission UX before the user signs.",
+          "Use `relayer_getFeeData` when the call does not exist yet and you only need a rough fee. Once you know the calldata, quote with Step 2 Option B instead of converting a gas guess through `rate`.",
           "Call `relayer_getFeeData` with `(chainId, paymentToken)`.",
           "This returns `gasPrice`, `rate`, `minFee`, `expiry`, and `context`. Pass the exact `context` into your send call to lock the quote during its validity window.",
         ],
@@ -2577,9 +2577,37 @@ const result = await proxy.rpc("bridge", {
         ],
       },
       {
-        heading: "Step 2 (Option B): Estimate fee from a signed bundle",
+        heading: "Step 2 (Option B): Quote before the user signs",
         paragraphs: [
-          "Once the send bundle is assembled (Step 3), call the matching estimate method **immediately before submission**. Use the same `params` shape as send; omit `context`. Optional `taskId`, `destinationUrl`, and `memo` are ignored for pricing.",
+          "Call `relayer_estimate7710Transaction` (or `relayer_estimate7710TransactionMultichain`) with the same payload you will send, and set every delegation `signature` to 65 zero bytes. The relayer applies an estimate-only state override so the signature check passes and the real call is metered. See [eth_estimateGas state overrides](/blog/eth-estimategas-state-overrides) for how that works.",
+          "Build the bundle you will send: caveats, salt, delegate (`targetAddress`), the user's call, and an ERC-20 `transfer` to `feeCollector`. The fee is not known yet, so use a seed amount of at least `minFee` in that transfer.",
+        ],
+        codeBlocks: [
+          {
+            label: "65-byte zero signature (estimate only)",
+            language: "javascript",
+            code: "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          },
+        ],
+        bullets: [
+          "Empty (`\"\"`) and 32-byte zero signatures are accepted and come in low, because they skip `ecrecover`. Use the 65-byte value.",
+          "Every delegation in the request is a placeholder, or every one is real. Mixed requests are rejected.",
+          "Token balances are not overridden. An underfunded account fails the quote.",
+          "`relayer_send7710Transaction` rejects a zero signature. Omit `delegationSecret` on the estimate.",
+          "Read `success`, `requiredPaymentAmount`, and `gasUsed`. Set the fee transfer to `requiredPaymentAmount`, then the user signs that delegation once.",
+          "First EIP-7702 upgrade: `authorizationList` may use the real address, chain id, and nonce with zero `r`/`s` and `yParity` `0`. The relayer does not simulate that tuple and adds 40,100 gas when the account has no delegation code. Send still requires a real authorization. Details are in the [state overrides post](/blog/eth-estimategas-state-overrides).",
+        ],
+        orderedBullets: [
+          "POST the estimate with the seed fee and the 65-byte zero signature.",
+          "If `success === false`, fix the bundle from `error` (missing payment, below minFee, insufficient balance, simulation revert).",
+          "Set the fee transfer to `requiredPaymentAmount` and have the user sign once.",
+          "Run Step 2 Option C with that real signature, then send its `context`.",
+        ],
+      },
+      {
+        heading: "Step 2 (Option C): Estimate fee from a signed bundle",
+        paragraphs: [
+          "Once the user has signed, call the matching estimate method **immediately before submission**. Use the same `params` shape as send; omit `context` on the request. Optional `taskId`, `destinationUrl`, and `memo` are ignored for pricing.",
         ],
         bullets: [
           "Same chain fee + work execution → `relayer_estimate7710Transaction`.",
@@ -2593,11 +2621,11 @@ const result = await proxy.rpc("bridge", {
         orderedBullets: [
           "POST estimate with the current bundle (mock fee execution ≥ `minFee`).",
           "If `success === false`, fix the bundle from `error` (missing payment, below minFee, simulation revert, invalid delegation).",
-          "If `requiredPaymentAmount` differs from your mock fee, update the fee execution amount and delegation scope, then re-sign and re-estimate.",
+          "If `requiredPaymentAmount` differs from the fee in the signed delegation, update the fee execution and delegation scope, then re-sign and re-estimate. After an Option B quote this is a confirmation; re-sign only if this estimate changes the fee again.",
           "Send immediately with the returned `context` / `contextByChainId` to lock the quote (~45 seconds).",
         ],
         trailParagraphs: [
-          "Prefer the estimate `context` over Step 2 (Option A) `relayer_getFeeData` when the signed bundle exists. Reserve Step 2 (Option A) for pre-bundle rough quotes only.",
+          "Send the `context` from this signed estimate. Reserve Step 2 (Option A) `relayer_getFeeData` for rough quotes before the call exists, and Step 2 (Option B) for the fee shown before the user signs.",
         ],
       },
       {
@@ -2611,7 +2639,7 @@ const result = await proxy.rpc("bridge", {
           "Browser EIP-7715 flow: the wallet handles EIP-7702 upgrade and authorization; do not add `authorizationList` to the relayer payload. Local/script signers may include one `authorizationList` entry on first use.",
           "Create and sign a delegation scoped to required actions and amounts (fee transfer plus work call). Set `to: targetAddress` in `createDelegation()`.",
           "Build `executions` with fee transfer to `feeCollector` **first**, then the work call. See [Permission Context](/docs/relayer/get-started/permission-context).",
-          "Submit `transactions` with `permissionContext` (relayer JSON delegations) and encoded `executions`; include the signed `context` from Step 2 (Option B) estimate when available (`result.context` or `result.contextByChainId[chainId]`). Fall back to Step 2 (Option A) `relayer_getFeeData` only for pre-bundle rough quotes.",
+          "Submit `transactions` with `permissionContext` (relayer JSON delegations) and encoded `executions`; include the signed `context` from Step 2 (Option C) (`result.context` or `result.contextByChainId[chainId]`). Use Step 2 (Option B) for the fee shown before signing, and Step 2 (Option A) `relayer_getFeeData` only when the call does not exist yet.",
           "Include `delegationSecret` on send (same value for all submissions from your app; omit on estimate) to prevent third parties from replaying delegations copied from chain data. See [Permission Context](/docs/relayer/get-started/permission-context).",
           "Prefer setting `destinationUrl` so relayer status is pushed to you instead of polled.",
         ],

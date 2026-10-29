@@ -1,10 +1,9 @@
 // vinext does not yet support Next.js' magic `app/sitemap.ts` convention,
 // so we expose the sitemap as a regular route handler at `/sitemap.xml`.
 // The URL list is derived from the same static routes + dynamic blog
-// posts + dynamic prompt pages we surface in the app.
+// posts we surface in the app.
 
 import { BLOG_POSTS } from "../lib/blog";
-import { fetchPromptList } from "../lib/prompts";
 import {
   fetchPublishedSkills,
   WELL_KNOWN_AGENT_SKILLS_PREFIX,
@@ -34,6 +33,7 @@ const STATIC_ROUTES: Array<{
   priority: number;
 }> = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/pricing", changeFrequency: "weekly", priority: 0.9 },
   { path: "/solutions/gas-relayer", changeFrequency: "weekly", priority: 0.9 },
   { path: "/solutions/devplatform", changeFrequency: "weekly", priority: 0.9 },
   {
@@ -41,7 +41,6 @@ const STATIC_ROUTES: Array<{
     changeFrequency: "weekly",
     priority: 0.9,
   },
-  { path: "/1shotprompts", changeFrequency: "daily", priority: 0.8 },
   { path: "/playground", changeFrequency: "weekly", priority: 0.8 },
   {
     path: "/.well-known/agent-skills/index.json",
@@ -79,10 +78,6 @@ const STATIC_ROUTES: Array<{
     priority: 0.3,
   },
 ];
-
-// Keep the prompt list bounded so a slow upstream page doesn't block
-// crawlers or produce an oversized document.
-const PROMPT_SITEMAP_PAGE_SIZE = 100;
 
 function xmlEscape(value: string): string {
   return value
@@ -138,22 +133,6 @@ export async function GET(): Promise<Response> {
     priority: path === "/docs" ? 0.8 : 0.6,
   }));
 
-  let promptEntries: SitemapEntry[] = [];
-  try {
-    const list = await fetchPromptList({
-      page: 1,
-      pageSize: PROMPT_SITEMAP_PAGE_SIZE,
-    });
-    promptEntries = (list.response ?? []).map((p) => ({
-      url: `${SITE_URL}/1shotprompts/${p.id}`,
-      lastModified: new Date(p.updatedAt ?? p.createdAt ?? now),
-      changeFrequency: "weekly",
-      priority: 0.6,
-    }));
-  } catch (err) {
-    console.error("[sitemap] prompt fetch failed", err);
-  }
-
   let skillEntries: SitemapEntry[] = [];
   try {
     const skills = await fetchPublishedSkills();
@@ -171,7 +150,6 @@ export async function GET(): Promise<Response> {
     ...staticEntries,
     ...blogEntries,
     ...docsEntries,
-    ...promptEntries,
     ...skillEntries,
   ]);
 

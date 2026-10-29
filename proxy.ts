@@ -10,6 +10,7 @@ const MARKDOWN_REWRITES: Record<string, string> = {
   "/solutions/devplatform": "/api/markdown/solutions/devplatform",
   "/solutions/gas-relayer": "/api/markdown/solutions/gas-relayer",
   "/solutions/1shot-wallet": "/api/markdown/solutions/1shot-wallet",
+  "/pricing": "/api/markdown/pricing",
   "/blog/what-are-embedded-wallets":
     "/api/markdown/blog/what-are-embedded-wallets",
   "/blog/stablecoin-onboarding-conversion":
@@ -24,6 +25,10 @@ const MARKDOWN_REWRITES: Record<string, string> = {
     "/api/markdown/blog/what-is-a-self-custodial-wallet",
   "/blog/1shot-wallet-arc-onramp-kit":
     "/api/markdown/blog/1shot-wallet-arc-onramp-kit",
+  "/blog/automated-crypto-savings":
+    "/api/markdown/blog/automated-crypto-savings",
+  "/blog/eth-estimategas-state-overrides":
+    "/api/markdown/blog/eth-estimategas-state-overrides",
 };
 
 // RFC 8288 Link headers for agent discovery on the homepage.
@@ -95,6 +100,7 @@ export const config = {
     "/solutions/devplatform",
     "/solutions/gas-relayer",
     "/solutions/1shot-wallet",
+    "/pricing",
     "/solutions/webauthn-prf-wallet",
     "/blog/what-are-embedded-wallets",
     "/blog/stablecoin-onboarding-conversion",
@@ -102,6 +108,9 @@ export const config = {
     "/blog/embedded-wallets-session-keys",
     "/blog/gas-abstraction-stablecoin-products",
     "/blog/what-is-a-self-custodial-wallet",
+    "/blog/1shot-wallet-arc-onramp-kit",
+    "/blog/automated-crypto-savings",
+    "/blog/eth-estimategas-state-overrides",
     "/1shotprompts",
     "/1shotprompts/:path*",
   ],

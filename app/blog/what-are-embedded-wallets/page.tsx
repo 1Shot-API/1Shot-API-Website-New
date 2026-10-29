@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
@@ -19,6 +20,7 @@ import {
   WHAT_ARE_EMBEDDED_WALLETS_SLUG,
 } from "../../lib/blog/what-are-embedded-wallets-markdown";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = WHAT_ARE_EMBEDDED_WALLETS_SLUG;
 const PATH = `/blog/${SLUG}`;
@@ -42,11 +44,13 @@ const SEO_KEYWORDS = [
   "treasury wallet",
 ];
 
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
+
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
       title: { absolute: SEO_TITLE },
-      description: SEO_DESCRIPTION,
+      description: META_DESCRIPTION,
       keywords: SEO_KEYWORDS,
       category: "Embedded wallets",
       alternates: { canonical: PATH },
@@ -63,7 +67,7 @@ export const metadata: Metadata = postMeta
       },
       openGraph: {
         title: SEO_TITLE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -83,7 +87,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: SEO_TITLE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         images: [{ url: absoluteUrl(OG_IMAGE), alt: SEO_HEADLINE }],
       },
     }
@@ -96,13 +100,13 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: SEO_HEADLINE,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
-      ? { "@type": "Person", name: post.author.name, url: post.author.url }
+      ? { "@type": "Person", name: post.author.name, url: post.author.url, jobTitle: post.author.title }
       : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: {
       "@type": "Organization",
@@ -171,17 +175,7 @@ export default function WhatAreEmbeddedWalletsBlogPage() {
               {post.description}
             </p>
             <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-              {post.author ? (
-                <>
-                  <span>
-                    By{" "}
-                    <span className="text-slate-700 font-semibold">
-                      {post.author.name}
-                    </span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                </>
-              ) : null}
+              <BlogByline author={post.author} />
               <time dateTime={post.date}>
                 {new Date(post.date + "T12:00:00").toLocaleDateString("en-US", {
                   year: "numeric",

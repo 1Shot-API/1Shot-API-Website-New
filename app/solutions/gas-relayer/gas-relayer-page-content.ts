@@ -67,7 +67,11 @@ export const GAS_RELAYER_COMPAT_BODY =
   "Built on open standards. Contact us at info@1shotapi.com about adding your wallet standard to the relayer.";
 
 export const GAS_RELAYER_COMPAT_WALLETS = [
-  { name: "OKX Wallet", tag: "Smart account standard" },
+  {
+    name: "OKX Wallet",
+    tag: "Gas Station case study",
+    href: "/blog/okx-wallet-gas-station",
+  },
   {
     name: "MetaMask",
     tag: "EIP-7710 smart accounts",
@@ -75,10 +79,77 @@ export const GAS_RELAYER_COMPAT_WALLETS = [
   },
 ] as const;
 
+export const RELAYER_READING = [
+  {
+    label: "OKX Wallet Gas Station case study",
+    href: "/blog/okx-wallet-gas-station",
+  },
+  {
+    label: "Gas abstraction for stablecoin products",
+    href: "/blog/gas-abstraction-stablecoin-products",
+  },
+  {
+    label: "How eth_estimateGas quotes a relayer fee",
+    href: "/blog/eth-estimategas-state-overrides",
+  },
+] as const;
+
+export type RelayerFaqItem = {
+  question: string;
+  answer: string;
+  answerLink?: {
+    phrase: string;
+    href: string;
+  };
+};
+
+export const RELAYER_FAQ: RelayerFaqItem[] = [
+  {
+    question: "Is it really free of API keys?",
+    answer:
+      "Yes. The public relayer is a JSON-RPC endpoint at relayer.1shotapi.com/relayers. There is no API key, no SDK, and no vendor signup. The Developer Platform REST API is a separate product with its own account. Start with the gas sponsorship quickstart.",
+    answerLink: {
+      phrase: "gas sponsorship quickstart",
+      href: "/docs/quickstarts/gas-sponsorship-eip7710",
+    },
+  },
+  {
+    question: "Which chains does the relayer support?",
+    answer:
+      "Production includes Arc, Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Linea, Sonic, Monad, and Robinhood. Testnet calls go to relayer.1shotapi.dev for Base Sepolia, Sepolia, and Arc Testnet. Confirm the live set with relayer_getCapabilities. The supported networks page is the matrix of chains and payment tokens.",
+    answerLink: {
+      phrase: "supported networks",
+      href: "/docs/relayer/get-started/overview",
+    },
+  },
+  {
+    question: "How is relayer pricing calculated?",
+    answer:
+      "When network gas is under $0.01, the fee is a flat $0.01 per confirmed transaction. When network gas is over $0.01, the fee is a 20% premium on that gas cost. For example, $0.004 of gas costs $0.01, and $0.10 of gas costs $0.12. There is no charge unless the transaction confirms. See the pricing page for the wallet, relayer, and developer platform.",
+    answerLink: {
+      phrase: "pricing page",
+      href: "/pricing",
+    },
+  },
+  {
+    question: "How do agents use the relayer?",
+    answer:
+      "The user signs an EIP-7710 delegation that scopes what an agent may do. The agent does not hold the user's keys. It POSTs that permission context to relayer_send7710Transaction, or the multichain method, and the relayer executes it. Install the public relayer skill so a coding agent can wire the call.",
+    answerLink: {
+      phrase: "public relayer skill",
+      href: "/.well-known/agent-skills/public-relayer/SKILL.md",
+    },
+  },
+];
+
 export const GAS_RELAYER_CTA_HEADING =
   "Give agents an intent, not your keys.";
 export const GAS_RELAYER_CTA_SUBCOPY =
   "Point at relayer.1shotapi.com/relayers, provide a delegation, and start executing.";
+
+function markdownHref(href: string): string {
+  return href.startsWith("/") ? absoluteUrl(href) : href;
+}
 
 export function buildGasRelayerMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/gas-sponsorship-eip7710");
@@ -92,11 +163,23 @@ export function buildGasRelayerMarkdown(): string {
     (p) => `- **${p.title}** — ${p.body}`,
   ).join("\n");
 
-  const compat = GAS_RELAYER_COMPAT_WALLETS.map((w) =>
-    w.href
-      ? `- **${w.name}** — [${w.tag}](${w.href})`
-      : `- **${w.name}** — ${w.tag}`,
+  const compat = GAS_RELAYER_COMPAT_WALLETS.map(
+    (w) => `- **${w.name}** — [${w.tag}](${markdownHref(w.href)})`,
   ).join("\n");
+
+  const reading = RELAYER_READING.map(
+    (item) => `- [${item.label}](${markdownHref(item.href)})`,
+  ).join("\n");
+
+  const faq = RELAYER_FAQ.map((item) => {
+    const answer = item.answerLink
+      ? item.answer.replace(
+          item.answerLink.phrase,
+          `[${item.answerLink.phrase}](${markdownHref(item.answerLink.href)})`,
+        )
+      : item.answer;
+    return `### ${item.question}\n\n${answer}`;
+  }).join("\n\n");
 
   return `---
 title: ${GAS_RELAYER_TITLE}
@@ -146,11 +229,21 @@ ${GAS_RELAYER_PRICING_BODY}
 - **Under $0.01 gas** — Flat $0.01 fee per transaction. Great for batching.
 - **Over $0.01 gas** — 20% premium applied to the network gas cost.
 
+[See pricing](${absoluteUrl("/pricing")}) for the wallet, relayer, and developer platform.
+
 ## ${GAS_RELAYER_COMPAT_HEADING}
 
 ${GAS_RELAYER_COMPAT_BODY}
 
 ${compat}
+
+## Related reading
+
+${reading}
+
+## FAQ
+
+${faq}
 
 ## ${GAS_RELAYER_CTA_HEADING}
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
@@ -26,6 +27,7 @@ import {
   SEO_TITLE_TAG,
 } from "../../lib/blog/embedded-wallets-session-keys-markdown";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = EMBEDDED_WALLETS_SESSION_KEYS_SLUG;
 const PATH = `/blog/${SLUG}`;
@@ -56,12 +58,14 @@ const PEGLER_PORTABLE_SESSIONS =
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
 
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
+
 const postMeta = getPostBySlug(SLUG);
 const modifiedTime = postMeta?.modifiedDate ?? postMeta?.date;
 export const metadata: Metadata = postMeta
   ? {
       title: { absolute: SEO_TITLE },
-      description: SEO_DESCRIPTION,
+      description: META_DESCRIPTION,
       keywords: [...SEO_KEYWORDS],
       category: SEO_CATEGORY,
       alternates: { canonical: PATH },
@@ -78,7 +82,7 @@ export const metadata: Metadata = postMeta
       },
       openGraph: {
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -98,7 +102,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         images: [{ url: absoluteUrl(OG_IMAGE), alt: OG_IMAGE_ALT }],
       },
     }
@@ -111,13 +115,13 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: SEO_HEADLINE,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.modifiedDate ?? post.date,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
-      ? { "@type": "Person", name: post.author.name, url: post.author.url }
+      ? { "@type": "Person", name: post.author.name, url: post.author.url, jobTitle: post.author.title }
       : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: {
       "@type": "Organization",
@@ -187,17 +191,7 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
               {post.description}
             </p>
             <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-              {post.author ? (
-                <>
-                  <span>
-                    By{" "}
-                    <span className="text-slate-700 font-semibold">
-                      {post.author.name}
-                    </span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                </>
-              ) : null}
+              <BlogByline author={post.author} />
               <time dateTime={post.date}>
                 {new Date(post.date + "T12:00:00").toLocaleDateString("en-US", {
                   year: "numeric",

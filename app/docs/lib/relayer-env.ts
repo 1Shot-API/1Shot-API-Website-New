@@ -8,6 +8,7 @@ export const RELAYER_JWKS_DEV = "https://relayer.1shotapi.dev/.well-known/jwks.j
 export const TESTNET_CHAIN_IDS = new Set(["5042002", "11155111", "84532"]);
 
 export const RELAYER_CHAIN_OPTIONS: ChainSelectorOption[] = [
+  { id: "5042", label: "Arc", logo: "/images/logos/networks/Arc_network.png" },
   { id: "1", label: "Ethereum", logo: "/images/logos/networks/ethereum-eth-logo.png" },
   { id: "59144", label: "Linea", logo: "/images/logos/networks/linea-logo.png" },
   { id: "42161", label: "Arbitrum", logo: "/images/logos/networks/arbitrum-logo.png" },

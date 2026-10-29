@@ -309,6 +309,12 @@ function PublicRelayerSupportedNetworksTable() {
 
   const mainnetRows: NetworkRow[] = [
     {
+      network: "Arc",
+      chainId: 5042,
+      logo: "/images/logos/networks/Arc_network.png",
+      support: { usdc: true, usdt: false, usdg: false, musd: false },
+    },
+    {
       network: "Ethereum",
       chainId: 1,
       logo: "/images/logos/networks/ethereum-eth-logo.png",
@@ -550,13 +556,14 @@ export async function generateMetadata({
 
   const title = `${doc.title} | 1Shot Docs`;
   const metaDescription = docMetaDescription(doc);
+  const documentTitle = { absolute: title } as const;
   const preview = doc.socialPreview;
   const previewImageUrl = preview
     ? absoluteUrl(encodeURI(preview.src))
     : undefined;
 
   return {
-    title,
+    title: documentTitle,
     description: metaDescription,
     ...(doc.draft ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: path },

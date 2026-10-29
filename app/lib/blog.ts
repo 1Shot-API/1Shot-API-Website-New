@@ -45,21 +45,52 @@ import {
   ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG,
   SEO_CATEGORY as ARC_ONRAMP_SEO_CATEGORY,
 } from "./blog/1shot-wallet-arc-onramp-kit-markdown";
-
+import {
+  SEO_DESCRIPTION as AUTOMATED_CRYPTO_SAVINGS_SEO_DESCRIPTION,
+  SEO_HEADLINE as AUTOMATED_CRYPTO_SAVINGS_SEO_HEADLINE,
+  AUTOMATED_CRYPTO_SAVINGS_SLUG,
+  SEO_CATEGORY as AUTOMATED_CRYPTO_SAVINGS_SEO_CATEGORY,
+} from "./blog/automated-crypto-savings-markdown";
+import {
+  SEO_DESCRIPTION as STATE_OVERRIDES_SEO_DESCRIPTION,
+  SEO_HEADLINE as STATE_OVERRIDES_SEO_HEADLINE,
+  ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
+  SEO_CATEGORY as STATE_OVERRIDES_SEO_CATEGORY,
+} from "./blog/eth-estimategas-state-overrides-markdown";
 const DEFAULT_AUTHOR: BlogAuthor = {
-  name: "The 1Shot API Team",
-  url: "https://www.1shotapi.com",
-  title: "1Shot API",
+  name: "Todd Chapman",
+  url: "https://www.linkedin.com/in/todd-chapman/",
+  title: "CEO and Co-Founder",
 };
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
+    slug: ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
+    title: STATE_OVERRIDES_SEO_HEADLINE,
+    description: STATE_OVERRIDES_SEO_DESCRIPTION,
+    date: "2026-10-21",
+    modifiedDate: "2026-10-21",
+    seoCategory: STATE_OVERRIDES_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: AUTOMATED_CRYPTO_SAVINGS_SLUG,
+    title: AUTOMATED_CRYPTO_SAVINGS_SEO_HEADLINE,
+    description: AUTOMATED_CRYPTO_SAVINGS_SEO_DESCRIPTION,
+    date: "2026-10-05",
+    modifiedDate: "2026-10-05",
+    seoCategory: AUTOMATED_CRYPTO_SAVINGS_SEO_CATEGORY,
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
+  {
     slug: ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG,
     title: ARC_ONRAMP_SEO_HEADLINE,
     description: ARC_ONRAMP_SEO_DESCRIPTION,
-    date: "2026-09-16",
-    modifiedDate: "2026-09-20",
+    date: "2026-09-23",
+    modifiedDate: "2026-09-23",
     seoCategory: ARC_ONRAMP_SEO_CATEGORY,
     category: "Announcement",
     author: DEFAULT_AUTHOR,
@@ -140,7 +171,11 @@ export const BLOG_POSTS: BlogListItem[] = [
       "We are publishing Agent Governance Discovery (AGD), an open specification for machine-readable governance metadata, so APIs, relayers, and MCP servers can tell agents where their policies live, without assuming anyone ever opens a browser.",
     date: "2026-05-25",
     category: "Technical",
-    author: DEFAULT_AUTHOR,
+    author: {
+      name: "Charlie Sibbach",
+      url: "https://www.linkedin.com/in/charlie-sibbach/",
+      title: "CTO and Co-Founder",
+    },
   },
   {
     slug: "metamask-1shot-api-dev-cook-off",

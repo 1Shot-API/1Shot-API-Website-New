@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
@@ -24,6 +25,7 @@ import {
   SEO_TITLE_TAG,
 } from "../../lib/blog/1shot-wallet-arc-onramp-kit-markdown";
 import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG;
 const PATH = `/blog/${SLUG}`;
@@ -47,15 +49,19 @@ const ONRAMPER_FAILURE_URL =
 const ARC_APP_KIT_URL = "https://docs.arc.io/app-kit/onramp";
 const ARC_RAMP_URL = "https://docs.arc.io/integrate/on-off-ramps";
 const CCTP_URL = "https://www.circle.com/cross-chain-transfer-protocol";
+const COINOPERATED_URL = "https://coinoperated.finance";
+const COINOPERATED_ANNOUNCEMENT_POST = "/blog/automated-crypto-savings";
 
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
+
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
 
 const postMeta = getPostBySlug(SLUG);
 export const metadata: Metadata = postMeta
   ? {
       title: { absolute: SEO_TITLE },
-      description: SEO_DESCRIPTION,
+      description: META_DESCRIPTION,
       keywords: [...SEO_KEYWORDS],
       category: postMeta.category,
       alternates: { canonical: PATH },
@@ -72,7 +78,7 @@ export const metadata: Metadata = postMeta
       },
       openGraph: {
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         url: absoluteUrl(PATH),
         type: "article",
         publishedTime: postMeta.date,
@@ -92,7 +98,7 @@ export const metadata: Metadata = postMeta
       twitter: {
         ...TWITTER_CARD_BASE,
         title: SEO_HEADLINE,
-        description: SEO_DESCRIPTION,
+        description: META_DESCRIPTION,
         images: [{ url: OG_IMAGE, alt: OG_IMAGE_ALT }],
       },
     }
@@ -107,13 +113,13 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: SEO_HEADLINE,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
-      ? { "@type": "Organization", name: post.author.name, url: post.author.url }
+      ? { "@type": "Person", name: post.author.name, url: post.author.url, jobTitle: post.author.title }
       : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: {
       "@type": "Organization",
@@ -171,17 +177,7 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
               {post.description}
             </p>
             <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-              {post.author ? (
-                <>
-                  <span>
-                    By{" "}
-                    <span className="text-slate-700 font-semibold">
-                      {post.author.name}
-                    </span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                </>
-              ) : null}
+              <BlogByline author={post.author} />
               <time dateTime={post.date}>
                 {new Date(post.date + "T12:00:00").toLocaleDateString("en-US", {
                   year: "numeric",
@@ -494,6 +490,55 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                   pricing at the wallet layer
                 </li>
               </ul>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-headline text-xl font-semibold text-slate-900">
+                Coin Operated shows the stack in action
+              </h2>
+              <p>
+                <a
+                  href={COINOPERATED_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  CoinOperated
+                </a>{" "}
+                is a consumer app that automates recurring Bitcoin and Ethereum
+                purchases. A user chooses how much to buy, selects Bitcoin,
+                Ethereum, or both, and sets a schedule. The plan is funded with
+                USDC, purchases are delivered to the user&apos;s personal
+                wallet, and the user can change or pause the schedule at any
+                time.
+              </p>
+              <p>
+                That simple experience depends on several pieces working
+                together. Arc Onramp Kit gives the user a path from fiat to
+                USDC on Arc. 1Shot provides the passkey-backed wallet,
+                programmable permissions, gas abstraction, and execution that
+                carry out the plan behind the interface.
+              </p>
+              <p>
+                CoinOperated shows what the 1Shot stack is designed to enable.
+                Product teams can build around the financial action their
+                customers want to complete, while the wallet, funding,
+                permissions, and transaction mechanics stay out of the way. Read
+                the{" "}
+                <Link href={COINOPERATED_ANNOUNCEMENT_POST} className={linkClass}>
+                  CoinOperated launch announcement
+                </Link>{" "}
+                or explore the app at{" "}
+                <a
+                  href={COINOPERATED_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  coinoperated.finance
+                </a>
+                .
+              </p>
             </section>
 
             <section className="space-y-4">

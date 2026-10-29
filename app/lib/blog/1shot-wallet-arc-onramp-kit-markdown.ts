@@ -58,6 +58,9 @@ export function build1ShotWalletArcOnrampKitMarkdown(): string {
   const whoControls = absoluteUrl("/blog/who-actually-controls-an-embedded-wallet");
   const embeddedWallets = absoluteUrl("/blog/what-are-embedded-wallets");
   const sessionKeys = absoluteUrl("/blog/embedded-wallets-session-keys");
+  const coinOperatedAnnouncement = absoluteUrl(
+    "/blog/automated-crypto-savings",
+  );
 
   return `---
 title: "${SEO_HEADLINE}"
@@ -137,6 +140,14 @@ This pricing model is especially important for enterprise products, where user g
 - Transactions without a separate native-gas-token experience
 - Scoped permissions for recurring workflows, applications, and AI agents
 - A wallet architecture without per-user or per-signature pricing at the wallet layer
+
+## Coin Operated shows the stack in action
+
+[CoinOperated](https://coinoperated.finance) is a consumer app that automates recurring Bitcoin and Ethereum purchases. A user chooses how much to buy, selects Bitcoin, Ethereum, or both, and sets a schedule. The plan is funded with USDC, purchases are delivered to the user's personal wallet, and the user can change or pause the schedule at any time.
+
+That simple experience depends on several pieces working together. Arc Onramp Kit gives the user a path from fiat to USDC on Arc. 1Shot provides the passkey-backed wallet, programmable permissions, gas abstraction, and execution that carry out the plan behind the interface.
+
+CoinOperated shows what the 1Shot stack is designed to enable. Product teams can build around the financial action their customers want to complete, while the wallet, funding, permissions, and transaction mechanics stay out of the way. Read the [CoinOperated launch announcement](${coinOperatedAnnouncement}) or explore the app at [coinoperated.finance](https://coinoperated.finance).
 
 ## Start with the first successful transaction
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogByline } from "../../components/BlogByline";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
@@ -10,6 +11,7 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
+import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "the-future-of-embedded-wallets";
 const POST = {
@@ -20,9 +22,9 @@ const POST = {
   date: "2026-05-03",
   category: "Technical",
   author: {
-    name: "The 1Shot API Team",
-    url: "https://www.1shotapi.com",
-    title: "1Shot API",
+    name: "Todd Chapman",
+    url: "https://www.linkedin.com/in/todd-chapman/",
+    title: "CEO and Co-Founder",
   },
 } as const;
 const PATH = `/blog/${SLUG}`;
@@ -43,10 +45,11 @@ const SEO_KEYWORDS = [
   "EIP-7702 wallet",
   "EIP-4337 gas overhead",
 ];
+const META_DESCRIPTION = pageMetaDescription(SEO_DESCRIPTION);
 
 export const metadata: Metadata = {
-  title: `${POST.title} | 1Shot API Blog`,
-  description: SEO_DESCRIPTION,
+  title: { absolute: `${POST.title} | 1Shot API Blog` },
+  description: META_DESCRIPTION,
   keywords: SEO_KEYWORDS,
   category: "Embedded wallets",
   alternates: { canonical: PATH },
@@ -63,7 +66,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: POST.title,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     type: "article",
     publishedTime: POST.date,
@@ -76,7 +79,7 @@ export const metadata: Metadata = {
   twitter: {
     ...TWITTER_CARD_BASE,
     title: POST.title,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     images: [{ url: PREVIEW_IMAGE, alt: POST.title }],
   },
 };
@@ -87,13 +90,13 @@ export default function FutureEmbeddedWalletsBlogPage() {
   const articleJsonLd = {
     "@type": "BlogPosting",
     headline: post.title,
-    description: SEO_DESCRIPTION,
+    description: META_DESCRIPTION,
     url: absoluteUrl(PATH),
     datePublished: post.date,
     dateModified: post.date,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
-      ? { "@type": "Person", name: post.author.name, url: post.author.url }
+      ? { "@type": "Person", name: post.author.name, url: post.author.url, jobTitle: post.author.title }
       : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: {
       "@type": "Organization",
@@ -151,17 +154,7 @@ export default function FutureEmbeddedWalletsBlogPage() {
               {post.description}
             </p>
             <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-              {post.author ? (
-                <>
-                  <span>
-                    By{" "}
-                    <span className="text-slate-700 font-semibold">
-                      {post.author.name}
-                    </span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                </>
-              ) : null}
+              <BlogByline author={post.author} />
               <time dateTime={post.date}>
                 {new Date(post.date + "T12:00:00").toLocaleDateString("en-US", {
                   year: "numeric",
@@ -307,6 +300,16 @@ export default function FutureEmbeddedWalletsBlogPage() {
                   $399/month for 10,000 MAUs.
                 </li>
               </ul>
+              <p>
+                1Shot prices are on the{" "}
+                <Link
+                  href="/pricing"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  pricing page
+                </Link>
+                .
+              </p>
               <p>
                 The fees add up fast. But the money isn&apos;t even the most
                 insidious part. Every one of these vendors requires a business

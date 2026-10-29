@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
-import { TWITTER_CARD_BASE, absoluteUrl } from "../lib/site";
+import { SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../lib/site";
 
 const PATH = "/terms-of-service";
 const TITLE = "Terms of Service";
@@ -43,11 +44,8 @@ export default function TermsOfServicePage() {
             <p>
               These Terms of Service ("Terms") govern your access to and use of
               the website at{" "}
-              <a
-                href="https://www.1shotapi.com"
-                className="text-[#239aaa] hover:underline"
-              >
-                https://www.1shotapi.com
+              <a href={SITE_URL} className="text-[#239aaa] hover:underline">
+                {SITE_URL}
               </a>{" "}
               and all related APIs, SDKs, tools, documentation, and services
               (collectively, the "Service") operated by 1Shot API, Inc. ("1Shot
@@ -574,8 +572,11 @@ export default function TermsOfServicePage() {
             <Section title="10. Fees, Billing & Taxes" />
             <Subsection title="10.1 Fees" />
             <p>
-              Fees for the Service and plan details are described on our pricing
-              page or in your order form.
+              Fees for the Service and plan details are described on our{" "}
+              <Link href="/pricing" className="text-[#239aaa] hover:underline">
+                pricing page
+              </Link>{" "}
+              or in your order form.
             </p>
 
             <Subsection title="10.2 Billing" />

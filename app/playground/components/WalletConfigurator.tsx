@@ -1378,6 +1378,105 @@ export function WalletConfigurator({
                   onChange={(value) => patch("cancelDelegationReject", value)}
                 />
                 <TextField
+                  id="cancel-delegation-skip-onchain-label"
+                  label="Cancel permission skip onchain label"
+                  value={form.cancelDelegationSkipOnchainLabel}
+                  onChange={(value) =>
+                    patch("cancelDelegationSkipOnchainLabel", value)
+                  }
+                />
+                <TextField
+                  id="cancel-delegation-skip-onchain-ack"
+                  label="Cancel permission skip onchain acknowledgement"
+                  value={form.cancelDelegationSkipOnchainAcknowledgement}
+                  onChange={(value) =>
+                    patch("cancelDelegationSkipOnchainAcknowledgement", value)
+                  }
+                />
+                <TextField
+                  id="cancel-delegation-insufficient-balance"
+                  label="Cancel permission insufficient balance"
+                  value={form.cancelDelegationInsufficientBalanceError}
+                  onChange={(value) =>
+                    patch("cancelDelegationInsufficientBalanceError", value)
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-title"
+                  label="Activate offline permissions title"
+                  value={form.activateOfflinePermissionsTitle}
+                  onChange={(value) =>
+                    patch("activateOfflinePermissionsTitle", value)
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-body"
+                  label="Activate offline permissions body"
+                  value={form.activateOfflinePermissionsBody}
+                  onChange={(value) =>
+                    patch("activateOfflinePermissionsBody", value)
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-chains-label"
+                  label="Activate offline permissions chains label"
+                  value={form.activateOfflinePermissionsChainsLabel}
+                  onChange={(value) =>
+                    patch("activateOfflinePermissionsChainsLabel", value)
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-pay-from-label"
+                  label="Activate offline permissions pay from label"
+                  value={form.activateOfflinePermissionsPayFromLabel}
+                  onChange={(value) =>
+                    patch("activateOfflinePermissionsPayFromLabel", value)
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-fee-label"
+                  label="Activate offline permissions fee label"
+                  value={form.activateOfflinePermissionsFeeLabel}
+                  onChange={(value) =>
+                    patch("activateOfflinePermissionsFeeLabel", value)
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-insufficient-balance-error"
+                  label="Activate offline permissions insufficient balance error"
+                  value={form.activateOfflinePermissionsInsufficientBalanceError}
+                  onChange={(value) =>
+                    patch(
+                      "activateOfflinePermissionsInsufficientBalanceError",
+                      value,
+                    )
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-no-usdc-error"
+                  label="Activate offline permissions no USDC error"
+                  value={form.activateOfflinePermissionsNoUsdcError}
+                  onChange={(value) =>
+                    patch("activateOfflinePermissionsNoUsdcError", value)
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-confirm"
+                  label="Activate offline permissions confirm"
+                  value={form.activateOfflinePermissionsConfirm}
+                  onChange={(value) =>
+                    patch("activateOfflinePermissionsConfirm", value)
+                  }
+                />
+                <TextField
+                  id="activate-offline-permissions-reject"
+                  label="Activate offline permissions reject"
+                  value={form.activateOfflinePermissionsReject}
+                  onChange={(value) =>
+                    patch("activateOfflinePermissionsReject", value)
+                  }
+                />
+                <TextField
                   id="transfer-tokens-sent-title"
                   label="Transfer sent title"
                   value={form.transferTokensSentTitle}
