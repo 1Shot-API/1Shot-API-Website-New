@@ -268,15 +268,22 @@ export interface IAllowedCalldataEntry {
 
 export type IFunctionCallCalldataMode = "none" | "allowed" | "exact";
 
-export function buildExpiryRules(
+export function buildPermissionLifetimeRules(
   startDateSeconds: number,
   lifetimeSeconds: number,
 ): IExecutionPermissionRequest["rules"] {
   if (!Number.isFinite(lifetimeSeconds) || lifetimeSeconds <= 0) {
     return undefined;
   }
-  const expiry = startDateSeconds + lifetimeSeconds;
-  return [{ type: "expiry", data: { expiry } }];
+  return [
+    {
+      type: "timestamp",
+      data: {
+        afterThreshold: startDateSeconds,
+        beforeThreshold: startDateSeconds + lifetimeSeconds,
+      },
+    },
+  ];
 }
 
 function requestBase(
@@ -390,7 +397,7 @@ export function buildErc20TransferAmountRequest(
       tokenAddress: getAddress(params.tokenAddress as `0x${string}`),
       maxAmount: `0x${maxAmount.toString(16)}`,
     },
-    buildExpiryRules(params.startDateSeconds, params.lifetimeSeconds),
+    buildPermissionLifetimeRules(params.startDateSeconds, params.lifetimeSeconds),
   );
 }
 
@@ -470,7 +477,7 @@ export function buildErc20StreamingRequest(
       amountPerSecond: `0x${amountPerSecond.toString(16)}`,
       startTime: params.startDateSeconds,
     },
-    buildExpiryRules(params.startDateSeconds, params.lifetimeSeconds),
+    buildPermissionLifetimeRules(params.startDateSeconds, params.lifetimeSeconds),
   );
 }
 
@@ -515,7 +522,7 @@ export function buildNativeTransferAmountRequest(
     {
       maxAmount: `0x${maxAmount.toString(16)}`,
     },
-    buildExpiryRules(params.startDateSeconds, params.lifetimeSeconds),
+    buildPermissionLifetimeRules(params.startDateSeconds, params.lifetimeSeconds),
   );
 }
 
@@ -580,7 +587,7 @@ export function buildNativeStreamingRequest(
       amountPerSecond: `0x${amountPerSecond.toString(16)}`,
       startTime: params.startDateSeconds,
     },
-    buildExpiryRules(params.startDateSeconds, params.lifetimeSeconds),
+    buildPermissionLifetimeRules(params.startDateSeconds, params.lifetimeSeconds),
   );
 }
 
@@ -634,7 +641,7 @@ export function buildNativePeriodTransferRequest(
       periodDuration: params.periodDuration,
       startDate: params.startDateSeconds,
     },
-    buildExpiryRules(params.startDateSeconds, params.lifetimeSeconds),
+    buildPermissionLifetimeRules(params.startDateSeconds, params.lifetimeSeconds),
   );
 }
 
@@ -688,7 +695,7 @@ export function buildErc721TransferRequest(
       tokenAddress: getAddress(params.tokenAddress as `0x${string}`),
       tokenId: `0x${tokenId.toString(16)}`,
     },
-    buildExpiryRules(params.startDateSeconds, params.lifetimeSeconds),
+    buildPermissionLifetimeRules(params.startDateSeconds, params.lifetimeSeconds),
   );
 }
 
@@ -748,7 +755,7 @@ export function buildOwnershipTransferRequest(
         ? { newOwner: getAddress(newOwnerTrimmed as `0x${string}`) }
         : {}),
     },
-    buildExpiryRules(params.startDateSeconds, params.lifetimeSeconds),
+    buildPermissionLifetimeRules(params.startDateSeconds, params.lifetimeSeconds),
   );
 }
 
@@ -852,7 +859,7 @@ export function buildFunctionCallRequest(
     params.delegateAddress,
     FUNCTION_CALL,
     data,
-    buildExpiryRules(params.startDateSeconds, params.lifetimeSeconds),
+    buildPermissionLifetimeRules(params.startDateSeconds, params.lifetimeSeconds),
   );
 }
 
@@ -1018,8 +1025,11 @@ export function buildErc20PeriodicRequest(
 ): Omit<IExecutionPermissionRequest, "from"> {
   const amountTrimmed = params.amountPerPeriod.trim();
   const periodAmount = parseUnits(amountTrimmed, params.tokenDecimals);
-  const expiry = params.startDateSeconds + params.lifetimeSeconds;
   const memoTrimmed = params.userMemo?.trim();
+  const rules = buildPermissionLifetimeRules(
+    params.startDateSeconds,
+    params.lifetimeSeconds,
+  );
 
   return {
     chainId: EVMChainId(params.chainId as `0x${string}`),
@@ -1035,7 +1045,7 @@ export function buildErc20PeriodicRequest(
         ...(memoTrimmed ? { justification: memoTrimmed } : {}),
       },
     },
-    rules: [{ type: "expiry", data: { expiry } }],
+    ...(rules && rules.length > 0 ? { rules } : {}),
   };
 }
 

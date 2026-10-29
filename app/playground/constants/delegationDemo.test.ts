@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  buildErc20PeriodicRequest,
   buildErc20StreamingRequest,
   buildErc20TransferAmountRequest,
   buildFunctionCallRequest,
@@ -8,7 +9,7 @@ import {
   buildNativeStreamingRequest,
   buildErc721TransferRequest,
   buildOwnershipTransferRequest,
-  buildExpiryRules,
+  buildPermissionLifetimeRules,
   DEFAULT_LIFETIME_SECONDS,
   defaultErc20StreamingValues,
   defaultErc20TransferAmountValues,
@@ -16,6 +17,7 @@ import {
   delegationTokensForChain,
   demoLiFiOutputTokenAddress,
   ERC20_STREAMING,
+  ERC20_TOKEN_PERIODIC,
   ERC20_TRANSFER_AMOUNT,
   ERC721_TRANSFER,
   FUNCTION_CALL,
@@ -178,7 +180,7 @@ describe("kit scope permission builders", () => {
   const startDateSeconds = 1_700_000_000;
   const lifetimeSeconds = DEFAULT_LIFETIME_SECONDS;
 
-  it("buildErc20TransferAmountRequest sets permission data and expiry rules", () => {
+  it("buildErc20TransferAmountRequest sets permission data and timestamp lifetime rules", () => {
     const tokens = delegationTokensForChain(chainId);
     const values = defaultErc20TransferAmountValues(chainId);
     const token = tokens[0]!;
@@ -193,7 +195,10 @@ describe("kit scope permission builders", () => {
     });
     assert.equal(request.permission.type, ERC20_TRANSFER_AMOUNT);
     assert.ok(request.permission.data.maxAmount);
-    assert.deepEqual(request.rules, buildExpiryRules(startDateSeconds, lifetimeSeconds));
+    assert.deepEqual(
+      request.rules,
+      buildPermissionLifetimeRules(startDateSeconds, lifetimeSeconds),
+    );
   });
 
   it("buildErc20StreamingRequest includes startTime", () => {
@@ -213,7 +218,30 @@ describe("kit scope permission builders", () => {
     });
     assert.equal(request.permission.type, ERC20_STREAMING);
     assert.equal(request.permission.data.startTime, startDateSeconds);
-    assert.deepEqual(request.rules, buildExpiryRules(startDateSeconds, lifetimeSeconds));
+    assert.deepEqual(
+      request.rules,
+      buildPermissionLifetimeRules(startDateSeconds, lifetimeSeconds),
+    );
+  });
+
+  it("buildErc20PeriodicRequest uses timestamp lifetime rules", () => {
+    const tokens = delegationTokensForChain(chainId);
+    const token = tokens[0]!;
+    const request = buildErc20PeriodicRequest({
+      chainId,
+      delegateAddress: delegate,
+      tokenAddress: token.address,
+      tokenDecimals: token.decimals,
+      amountPerPeriod: "1",
+      periodIntervalSeconds: 86_400,
+      startDateSeconds,
+      lifetimeSeconds,
+    });
+    assert.equal(request.permission.type, ERC20_TOKEN_PERIODIC);
+    assert.deepEqual(
+      request.rules,
+      buildPermissionLifetimeRules(startDateSeconds, lifetimeSeconds),
+    );
   });
 
   it("buildNativeStreamingRequest omits rules when lifetime is zero", () => {

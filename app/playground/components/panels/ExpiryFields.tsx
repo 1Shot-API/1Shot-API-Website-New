@@ -45,7 +45,7 @@ export function ExpiryFields({
         }}
       />
       <p className="text-muted-foreground m-0 text-xs">
-        Total permission lifetime (expiry rule). Default is{" "}
+        Total permission lifetime (timestamp caveat — valid before end). Default is{" "}
         {DEFAULT_LIFETIME_SECONDS / SECONDS_PER_DAY} days.
       </p>
     </div>
