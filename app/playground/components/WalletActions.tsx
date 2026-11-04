@@ -282,7 +282,6 @@ export function WalletActions({
             ready={ready}
             busy={busy}
             chainId={chainId}
-            onChainChange={onChainChange}
             onAddAsset={onAddAsset}
           />
         </PlaygroundPanelAnchor>

@@ -1,6 +1,6 @@
 import type { TestActionSection } from "../components/WalletActions";
 import type { SignMode } from "./signDemo";
-import { FOCUS_USDC_ARC } from "./walletCatalog";
+import { FOCUS_USDC_ARC, SOLANA_USDC_MAINNET } from "./walletCatalog";
 
 const DEMO_ADD_ASSET_ICON_URL =
   "https://raw.githubusercontent.com/1Shot-API/embedded-wallet/refs/heads/develop/src/assets/images/tokens/CircleUSDC.svg";
@@ -47,11 +47,17 @@ await proxy.rpc("unfocusWallet");`,
   chainId: "0x1",
   assetAddress: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
   iconUrl: "${DEMO_ADD_ASSET_ICON_URL}", // optional HTTPS icon
+});
+
+await proxy.rpc("addAsset", {
+  chainId: "${SOLANA_USDC_MAINNET.chainId}",
+  assetAddress: "${SOLANA_USDC_MAINNET.assetAddress}",
+  iconUrl: "${DEMO_ADD_ASSET_ICON_URL}",
 });`,
   onrampBridge: `await proxy.rpc("bridge", {
   amount: "10.50", // omit to let the user enter it
   sourceChainId: 8453, // decimal; omit → session chain
-  destinationChainId: 42161, // decimal; omit → user picks
+  destinationChainId: 42161, // decimal, or "${SOLANA_USDC_MAINNET.chainId}"
   speed: "fast", // "fast" | "slow"
 });`,
   onramp: `await proxy.rpc("onramp", {
