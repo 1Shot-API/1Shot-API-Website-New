@@ -63,7 +63,7 @@ import {
   type SignMode,
 } from "./constants/signDemo";
 import { BRIDGE_SESSION_SOURCE } from "./constants/bridgeDemo";
-import { chainIdToNumber } from "./constants/walletCatalog";
+import { chainIdToNumber, isSolanaAddAssetChain } from "./constants/walletCatalog";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { TooltipProvider } from "./components/ui/tooltip";
 import { DEMO_ISSUER_PUBLIC_JWK } from "./oid4/demo-keys";
@@ -147,6 +147,11 @@ function normalizeHostChainId(value: string): OWSChainId {
     return ChainUtils.asSolanaChainId(value);
   }
   return ChainUtils.asEVMChainId(`0x${BigInt(value).toString(16)}`);
+}
+
+/** Solana CCTP ids stay strings. EVM catalog ids are decimal for the bridge RPC. */
+function bridgeChainParam(chainId: string): string | number {
+  return isSolanaAddAssetChain(chainId) ? chainId : chainIdToNumber(chainId);
 }
 
 /** MetaMask-like branding panel size (also default in ows-provider). */
@@ -1270,10 +1275,10 @@ export function WalletPlaygroundApp() {
     const params: Record<string, string | number> = {};
     if (trimmedAmount) params.amount = trimmedAmount;
     if (bridgeSourceChainId !== BRIDGE_SESSION_SOURCE) {
-      params.sourceChainId = chainIdToNumber(bridgeSourceChainId);
+      params.sourceChainId = bridgeChainParam(bridgeSourceChainId);
     }
     if (bridgeDestinationChainId) {
-      params.destinationChainId = chainIdToNumber(bridgeDestinationChainId);
+      params.destinationChainId = bridgeChainParam(bridgeDestinationChainId);
     }
     if (bridgeSpeed) {
       params.speed = bridgeSpeed;

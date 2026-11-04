@@ -472,7 +472,72 @@ export function findPlaygroundChain(
   );
 }
 
+const SOLANA_LOGO = "/images/logos/networks/solana-logo.svg";
+
+/** Circle native USDC for playground Add Asset and Bridge. Kept out of the session catalog. */
+export const SOLANA_USDC_MAINNET = {
+  chainId: "solana:mainnet",
+  assetAddress: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  label: "Solana",
+  networkType: "mainnet",
+  logo: SOLANA_LOGO,
+  weight: 88,
+} as const;
+
+/** Circle devnet USDC for playground Add Asset and Bridge. Kept out of the session catalog. */
+export const SOLANA_USDC_DEVNET = {
+  chainId: "solana:devnet",
+  assetAddress: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  label: "Solana Devnet",
+  networkType: "testnet",
+  logo: SOLANA_LOGO,
+  weight: 88,
+} as const;
+
+const SOLANA_ADD_ASSET_CHAINS = [
+  SOLANA_USDC_MAINNET,
+  SOLANA_USDC_DEVNET,
+] as const;
+
+export function isSolanaAddAssetChain(chainId: string): boolean {
+  return SOLANA_ADD_ASSET_CHAINS.some((chain) => chain.chainId === chainId);
+}
+
+export interface IAddAssetChainOption {
+  value: string;
+  label: string;
+  logo: string;
+  weight: number;
+  networkType: PlaygroundNetworkType;
+}
+
+/** Session catalog plus Solana USDC. Does not feed the connection bar or swaps. */
+export function addAssetChainOptions(): readonly IAddAssetChainOption[] {
+  return [
+    ...HOST_CHAINS.map((chain) => ({
+      value: chain.value,
+      label: chain.label,
+      logo: chain.logo,
+      weight: chain.weight,
+      networkType: (chain.isTestnet
+        ? "testnet"
+        : "mainnet") as PlaygroundNetworkType,
+    })),
+    ...SOLANA_ADD_ASSET_CHAINS.map((chain) => ({
+      value: chain.chainId,
+      label: chain.label,
+      logo: chain.logo,
+      weight: chain.weight,
+      networkType: chain.networkType,
+    })),
+  ];
+}
+
 export function usdcAddressForChain(chainId: string): string {
+  const solana = SOLANA_ADD_ASSET_CHAINS.find(
+    (chain) => chain.chainId === chainId,
+  );
+  if (solana) return solana.assetAddress;
   const chain = findPlaygroundChain(chainId);
   if (!chain || chain.primaryStablecoin.symbol !== "USDC") return "";
   return chain.primaryStablecoin.address;
