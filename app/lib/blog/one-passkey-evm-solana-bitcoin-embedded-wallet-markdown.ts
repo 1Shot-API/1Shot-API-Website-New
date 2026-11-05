@@ -240,6 +240,8 @@ The alternative has been to stitch together embedded wallet SDKs per chain, with
 
 All three addresses are created the moment the user creates their passkey. Nothing extra to set up, and no seed phrase to write down.
 
+The passkey produces a WebAuthn PRF secret inside the signing layer. That secret becomes one secp256k1 key. The EVM address and the Bitcoin Native SegWit address both come from that key. Solana's ed25519 key is derived from the secp256k1 key with HKDF. The app receives addresses and signatures only.
+
 It works through the WebAuthn PRF extension, a feature of passkeys that lets a passkey produce a secret only it can reproduce. The wallet expands that secret into one secp256k1 key:
 
 - **EVM** (Ethereum, Base, Arbitrum, and other EVM networks) uses that secp256k1 key.
