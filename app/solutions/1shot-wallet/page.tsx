@@ -157,9 +157,11 @@ function HeroSection() {
           <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] max-w-4xl">
             The{" "}
             <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-              permissionless
+              free
             </span>{" "}
-            embedded{"\u00A0"}wallet{" "}
+            embedded
+            <br />
+            wallet{"\u00A0"}
             <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               you own
             </span>
@@ -167,9 +169,8 @@ function HeroSection() {
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
             Stop renting your user layer from middlemen. Let customers hold,
-            move, and spend stablecoins directly in your existing product
-            experience. Fully non-custodial, with no API keys, paymasters,
-            middlemen, or rent fees.
+            move, and spend Bitcoin and stablecoins directly in your existing product
+            experience. Fully non-custodial, with no API keys, paymasters, or rent fees.
           </p>
 
           <div className="mb-10 flex flex-wrap gap-3">
@@ -459,8 +460,8 @@ function EnterpriseUseCasesSection() {
             Embedded wallet infrastructure for product teams
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Ship passkey-native accounts, stablecoin balances, and agent
-            permissions without renting a closed user layer from a wallet
+            Ship free passkey-native accounts for Bitcoin, Solana and EVM
+            networks without renting a closed user layer from a wallet
             vendor.{" "}
             <Link
               href="/blog/what-are-embedded-wallets"
