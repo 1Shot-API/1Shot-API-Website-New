@@ -193,7 +193,9 @@ function featureTableMarkdown(): string {
 
 export function buildOnePasskeyEvmSolanaBitcoinMarkdown(): string {
   const page = absoluteUrl(`/blog/${ONE_PASSKEY_EVM_SOLANA_BITCOIN_SLUG}`);
-  const wallet = absoluteUrl("/solutions/1shot-wallet");
+  const whoControls = absoluteUrl(
+    "/blog/who-actually-controls-an-embedded-wallet",
+  );
   const walletQuickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
   const usdcBridging = absoluteUrl("/docs/embedded-wallet/usdc-bridging");
   const pricing = absoluteUrl("/pricing");
@@ -244,7 +246,7 @@ It works through the WebAuthn PRF extension, a feature of passkeys that lets a p
 - **Bitcoin** uses the same secp256k1 key, encoded as a Native SegWit (\`bc1q…\`) address.
 - **Solana** uses an ed25519 key derived from that secp256k1 key.
 
-Signing runs in the wallet's isolated signing layer. Your app receives addresses and signatures, and the private keys stay in that layer. 1Shot can't access them either. [How the custody model works](${wallet}).
+Signing runs in the wallet's isolated signing layer. Your app receives addresses and signatures, and the private keys stay in that layer. 1Shot can't access them either. [How the custody model works](${whoControls}).
 
 **Recovery.** When passkeys sync through a service like iCloud Keychain or Google Password Manager, all three wallets come back on the user's new device.
 
@@ -291,7 +293,7 @@ ${BITCOIN_SNIPPET}
 Coding agents can do the integration for you:
 
 \`\`\`bash
-npx skills add 1Shot-API/skills/1shot-wallet -g -a cursor -y
+npx skills add 1Shot-API/skills/1shot-wallet
 \`\`\`
 
 Full guide: [the 1Shot Wallet quickstart](${walletQuickstart}).

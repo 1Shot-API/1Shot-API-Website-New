@@ -40,7 +40,7 @@ const PATH = `/blog/${SLUG}`;
 const HERO_VIDEO = "/images/blog/3Wallets.mp4";
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 
-const WALLET_PAGE = "/solutions/1shot-wallet";
+const WHO_CONTROLS_POST = "/blog/who-actually-controls-an-embedded-wallet";
 const WALLET_QUICKSTART = "/docs/quickstarts/1shot-wallet";
 const USDC_BRIDGING = "/docs/embedded-wallet/usdc-bridging";
 const PRICING = "/pricing";
@@ -333,7 +333,7 @@ export default function OnePasskeyEvmSolanaBitcoinBlogPage() {
                 Signing runs in the wallet&apos;s isolated signing layer. Your
                 app receives addresses and signatures, and the private keys stay
                 in that layer. 1Shot can&apos;t access them either.{" "}
-                <Link href={WALLET_PAGE} className={linkClass}>
+                <Link href={WHO_CONTROLS_POST} className={linkClass}>
                   How the custody model works
                 </Link>
                 .
@@ -415,7 +415,7 @@ export default function OnePasskeyEvmSolanaBitcoinBlogPage() {
               <CodeBlock>{BITCOIN_SNIPPET}</CodeBlock>
               <p>Coding agents can do the integration for you:</p>
               <CodeBlock>
-                npx skills add 1Shot-API/skills/1shot-wallet -g -a cursor -y
+                npx skills add 1Shot-API/skills/1shot-wallet
               </CodeBlock>
               <p>
                 Full guide:{" "}
