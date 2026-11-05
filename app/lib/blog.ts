@@ -57,6 +57,13 @@ import {
   ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
   SEO_CATEGORY as STATE_OVERRIDES_SEO_CATEGORY,
 } from "./blog/eth-estimategas-state-overrides-markdown";
+import {
+  SEO_DESCRIPTION as ONE_PASSKEY_SEO_DESCRIPTION,
+  SEO_HEADLINE as ONE_PASSKEY_SEO_HEADLINE,
+  ONE_PASSKEY_EVM_SOLANA_BITCOIN_SLUG,
+  SEO_CATEGORY as ONE_PASSKEY_SEO_CATEGORY,
+} from "./blog/one-passkey-evm-solana-bitcoin-embedded-wallet-markdown";
+
 const DEFAULT_AUTHOR: BlogAuthor = {
   name: "Todd Chapman",
   url: "https://www.linkedin.com/in/todd-chapman/",
@@ -65,6 +72,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: ONE_PASSKEY_EVM_SOLANA_BITCOIN_SLUG,
+    title: ONE_PASSKEY_SEO_HEADLINE,
+    description: ONE_PASSKEY_SEO_DESCRIPTION,
+    date: "2026-11-04",
+    modifiedDate: "2026-11-04",
+    seoCategory: ONE_PASSKEY_SEO_CATEGORY,
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
     title: STATE_OVERRIDES_SEO_HEADLINE,

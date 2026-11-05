@@ -80,6 +80,9 @@ Primary themes:
 - https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://1shotapi.com/blog/one-passkey-evm-solana-bitcoin-embedded-wallet
+  - Announcement: one passkey creates an EVM address, a Solana address, and a Bitcoin Native SegWit address in the 1Shot embedded wallet. Free on every chain. Hosts choose visible networks, sign Solana through Wallet Standard, read Bitcoin from the host, and bridge USDC with Circle CCTP.
+
 - https://1shotapi.com/blog/eth-estimategas-state-overrides
   - Technical guide to eth_estimateGas state overrides: what the third parameter changes, why a signature check hides gas, and how a 65-byte zero signature on relayer_estimate7710Transaction quotes an ERC-7710 fee before the user signs.
 
