@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { BlogByline } from "../../components/BlogByline";
+import { PasskeyThreeChainsDiagram } from "../../components/PasskeyThreeChainsDiagram";
 import { notFound } from "next/navigation";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
@@ -308,6 +309,7 @@ export default function OnePasskeyEvmSolanaBitcoinBlogPage() {
                 their passkey. Nothing extra to set up, and no seed phrase to
                 write down.
               </p>
+              <PasskeyThreeChainsDiagram />
               <p>
                 It works through the WebAuthn PRF extension, a feature of
                 passkeys that lets a passkey produce a secret only it can
