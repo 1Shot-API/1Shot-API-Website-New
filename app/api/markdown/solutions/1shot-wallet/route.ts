@@ -48,9 +48,9 @@ description: ${WALLET_DESCRIPTION}
 
 ${WALLET_DESCRIPTION}
 
-## The permissionless embedded wallet you own
+## The free embedded wallet you own
 
-Stop renting your user layer from middlemen. Let customers hold, move, and spend stablecoins directly in your existing product experience. Fully non-custodial, with no API keys, paymasters, middlemen, or rent fees.
+Stop renting your user layer from middlemen. Let customers hold, move, and spend Bitcoin and stablecoins directly in your existing product experience. Fully non-custodial, with no API keys, paymasters, or rent fees.
 
 ### Install the skill
 

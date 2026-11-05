@@ -13,6 +13,8 @@
 - [Pricing](https://1shotapi.com/pricing)
   - Wallet is free: no MAU fees, no signing fees, no API key. Relayer is a flat $0.01 when gas is under $0.01, or a 20% premium when gas is over $0.01. Developer platform plans start at $0/mo.
 - [Blog index](https://1shotapi.com/blog)
+- [One passkey, three chains](https://1shotapi.com/blog/one-passkey-evm-solana-bitcoin-embedded-wallet)
+  - One passkey creates EVM, Solana, and Bitcoin wallets in the free 1Shot embedded wallet: no seed phrase, no API key, and no monthly-active-user fee.
 - [eth_estimateGas state overrides](https://1shotapi.com/blog/eth-estimategas-state-overrides)
   - How to estimate gas before a user signs: Geth state overrides, dummy signatures, and ERC-7710 fee quotes on the 1Shot relayer with one signature.
 - [CoinOperated automated crypto savings announcement](https://1shotapi.com/blog/automated-crypto-savings)

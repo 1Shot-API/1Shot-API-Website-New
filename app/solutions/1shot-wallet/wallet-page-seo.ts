@@ -1,10 +1,10 @@
 export const WALLET_PATH = "/solutions/1shot-wallet";
 
 export const WALLET_TITLE =
-  "Consumer Embedded Wallet for Fintech — Permissionless, Non-Custodial, No User Limits | 1Shot API";
+  "The Free Embedded Wallet for Fintech — Permissionless, Non-Custodial, No User Limits | 1Shot API";
 
 export const WALLET_DESCRIPTION =
-  "Embed a permissionless, non-custodial passkey wallet for consumer fintech use cases — no API keys, no MAU fees, no vendor lock-in. Built for onboarding end users, not treasury or internal corporate ops. Portable accounts and EIP-1193 out of the box.";
+  "Embed a free, non-custodial passkey wallet for consumer fintech use cases — no API keys, no MAU fees, no vendor lock-in.";
 
 export const WALLET_KEYWORDS = [
   "embedded wallet",
