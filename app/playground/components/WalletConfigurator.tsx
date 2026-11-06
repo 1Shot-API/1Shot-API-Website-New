@@ -1386,14 +1386,6 @@ export function WalletConfigurator({
                   }
                 />
                 <TextField
-                  id="cancel-delegation-skip-onchain-ack"
-                  label="Cancel permission skip onchain acknowledgement"
-                  value={form.cancelDelegationSkipOnchainAcknowledgement}
-                  onChange={(value) =>
-                    patch("cancelDelegationSkipOnchainAcknowledgement", value)
-                  }
-                />
-                <TextField
                   id="cancel-delegation-insufficient-balance"
                   label="Cancel permission insufficient balance"
                   value={form.cancelDelegationInsufficientBalanceError}

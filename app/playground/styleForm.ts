@@ -216,7 +216,6 @@ export interface IStyleFormState {
   cancelDelegationConfirm: string;
   cancelDelegationReject: string;
   cancelDelegationSkipOnchainLabel: string;
-  cancelDelegationSkipOnchainAcknowledgement: string;
   cancelDelegationInsufficientBalanceError: string;
   activateOfflinePermissionsTitle: string;
   activateOfflinePermissionsBody: string;
@@ -421,8 +420,6 @@ export const ACME_PRESET: IStyleFormState = {
   cancelDelegationConfirm: "Cancel permission",
   cancelDelegationReject: "Keep",
   cancelDelegationSkipOnchainLabel: "Skip onchain cancellation",
-  cancelDelegationSkipOnchainAcknowledgement:
-    "I acknowledge that this delegation may still be used onchain by anybody that holds it, and that canceling it without submitting an onchain cancellation will only remove it from my wallet",
   cancelDelegationInsufficientBalanceError:
     "Insufficient balance to pay the network fee on {chainName}. Choose another payment token.",
   activateOfflinePermissionsTitle: "Activate offline permissions",
@@ -621,8 +618,6 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   cancelDelegationConfirm: "Cancel permission",
   cancelDelegationReject: "Keep",
   cancelDelegationSkipOnchainLabel: "Skip onchain cancellation",
-  cancelDelegationSkipOnchainAcknowledgement:
-    "I acknowledge that this delegation may still be used onchain by anybody that holds it, and that canceling it without submitting an onchain cancellation will only remove it from my wallet",
   cancelDelegationInsufficientBalanceError:
     "Insufficient balance to pay the network fee on {chainName}. Choose another payment token.",
   activateOfflinePermissionsTitle: "Activate offline permissions",
@@ -851,11 +846,6 @@ export function buildConfigurePayload(
   put(cancelDelegation, "confirmLabel", form.cancelDelegationConfirm);
   put(cancelDelegation, "rejectLabel", form.cancelDelegationReject);
   put(cancelDelegation, "skipOnchainLabel", form.cancelDelegationSkipOnchainLabel);
-  put(
-    cancelDelegation,
-    "skipOnchainAcknowledgement",
-    form.cancelDelegationSkipOnchainAcknowledgement,
-  );
   put(
     cancelDelegation,
     "insufficientBalanceError",
@@ -1456,14 +1446,6 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       const skipOnchainLabel = pickString(cancelDelegation, "skipOnchainLabel");
       if (skipOnchainLabel !== undefined) {
         next.cancelDelegationSkipOnchainLabel = skipOnchainLabel;
-      }
-      const skipOnchainAcknowledgement = pickString(
-        cancelDelegation,
-        "skipOnchainAcknowledgement",
-      );
-      if (skipOnchainAcknowledgement !== undefined) {
-        next.cancelDelegationSkipOnchainAcknowledgement =
-          skipOnchainAcknowledgement;
       }
       const insufficientBalanceError = pickString(
         cancelDelegation,
