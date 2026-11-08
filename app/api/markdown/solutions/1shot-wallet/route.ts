@@ -14,6 +14,7 @@ function buildMarkdown(): string {
   const tutorial = absoluteUrl("/docs/tutorials/passkey-wallet-with-gas-sponsorship");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
   const playground = absoluteUrl("/playground");
+  const blogRoundup = absoluteUrl("/blog/best-embedded-wallets");
   const blogExplainer = absoluteUrl("/blog/what-are-embedded-wallets");
   const blogAlternatives = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
   const blogOnboarding = absoluteUrl("/blog/stablecoin-onboarding-conversion");
@@ -176,7 +177,7 @@ How 1Shot compares to common embedded-wallet vendors:
 | Turnkey | yes | yes | no | yes | API-driven | no |
 | **1Shot** | **no** | **no** | **yes** | **yes** | **yes** | **yes** |
 
-See also: [What are embedded wallets?](${blogExplainer}) and [embedded wallet alternatives analysis](${blogAlternatives}).
+See also: [What are embedded wallets?](${blogExplainer}), [compare embedded wallet pricing](${blogRoundup}), and [embedded wallet alternatives analysis](${blogAlternatives}).
 
 ## FAQ
 
@@ -194,6 +195,7 @@ ${WALLET_CTA_SUBCOPY}
 
 - [Home](${home})
 - [What are embedded wallets?](${blogExplainer})
+- [Compare embedded wallet pricing](${blogRoundup})
 - [Embedded wallet alternatives blog](${blogAlternatives})
 - [Why stablecoin onboarding loses most users](${blogOnboarding})
 - [Pair with the gas relayer](${gasRelayer})

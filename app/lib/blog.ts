@@ -63,6 +63,30 @@ import {
   ONE_PASSKEY_EVM_SOLANA_BITCOIN_SLUG,
   SEO_CATEGORY as ONE_PASSKEY_SEO_CATEGORY,
 } from "./blog/one-passkey-evm-solana-bitcoin-embedded-wallet-markdown";
+import {
+  SEO_DESCRIPTION as BEST_EMBEDDED_WALLETS_SEO_DESCRIPTION,
+  SEO_HEADLINE as BEST_EMBEDDED_WALLETS_SEO_HEADLINE,
+  BEST_EMBEDDED_WALLETS_SLUG,
+  SEO_CATEGORY as BEST_EMBEDDED_WALLETS_SEO_CATEGORY,
+} from "./blog/best-embedded-wallets-markdown";
+import {
+  SEO_DESCRIPTION as VS_PRIVY_SEO_DESCRIPTION,
+  SEO_HEADLINE as VS_PRIVY_SEO_HEADLINE,
+  ONE_SHOT_VS_PRIVY_SLUG,
+  SEO_CATEGORY as VS_PRIVY_SEO_CATEGORY,
+} from "./blog/1shot-vs-privy-markdown";
+import {
+  SEO_DESCRIPTION as VS_DYNAMIC_SEO_DESCRIPTION,
+  SEO_HEADLINE as VS_DYNAMIC_SEO_HEADLINE,
+  ONE_SHOT_VS_DYNAMIC_SLUG,
+  SEO_CATEGORY as VS_DYNAMIC_SEO_CATEGORY,
+} from "./blog/1shot-vs-dynamic-markdown";
+import {
+  SEO_DESCRIPTION as VS_TURNKEY_SEO_DESCRIPTION,
+  SEO_HEADLINE as VS_TURNKEY_SEO_HEADLINE,
+  ONE_SHOT_VS_TURNKEY_SLUG,
+  SEO_CATEGORY as VS_TURNKEY_SEO_CATEGORY,
+} from "./blog/1shot-vs-turnkey-markdown";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
   name: "Todd Chapman",
@@ -72,6 +96,46 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: BEST_EMBEDDED_WALLETS_SLUG,
+    title: BEST_EMBEDDED_WALLETS_SEO_HEADLINE,
+    description: BEST_EMBEDDED_WALLETS_SEO_DESCRIPTION,
+    date: "2026-11-07",
+    modifiedDate: "2026-11-07",
+    seoCategory: BEST_EMBEDDED_WALLETS_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: ONE_SHOT_VS_PRIVY_SLUG,
+    title: VS_PRIVY_SEO_HEADLINE,
+    description: VS_PRIVY_SEO_DESCRIPTION,
+    date: "2026-11-07",
+    modifiedDate: "2026-11-07",
+    seoCategory: VS_PRIVY_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: ONE_SHOT_VS_DYNAMIC_SLUG,
+    title: VS_DYNAMIC_SEO_HEADLINE,
+    description: VS_DYNAMIC_SEO_DESCRIPTION,
+    date: "2026-11-07",
+    modifiedDate: "2026-11-07",
+    seoCategory: VS_DYNAMIC_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: ONE_SHOT_VS_TURNKEY_SLUG,
+    title: VS_TURNKEY_SEO_HEADLINE,
+    description: VS_TURNKEY_SEO_DESCRIPTION,
+    date: "2026-11-07",
+    modifiedDate: "2026-11-07",
+    seoCategory: VS_TURNKEY_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: ONE_PASSKEY_EVM_SOLANA_BITCOIN_SLUG,
     title: ONE_PASSKEY_SEO_HEADLINE,

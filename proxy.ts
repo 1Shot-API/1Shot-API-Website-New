@@ -31,6 +31,10 @@ const MARKDOWN_REWRITES: Record<string, string> = {
     "/api/markdown/blog/eth-estimategas-state-overrides",
   "/blog/one-passkey-evm-solana-bitcoin-embedded-wallet":
     "/api/markdown/blog/one-passkey-evm-solana-bitcoin-embedded-wallet",
+  "/blog/best-embedded-wallets": "/api/markdown/blog/best-embedded-wallets",
+  "/blog/1shot-vs-privy": "/api/markdown/blog/1shot-vs-privy",
+  "/blog/1shot-vs-dynamic": "/api/markdown/blog/1shot-vs-dynamic",
+  "/blog/1shot-vs-turnkey": "/api/markdown/blog/1shot-vs-turnkey",
 };
 
 // RFC 8288 Link headers for agent discovery on the homepage.
@@ -114,6 +118,10 @@ export const config = {
     "/blog/automated-crypto-savings",
     "/blog/eth-estimategas-state-overrides",
     "/blog/one-passkey-evm-solana-bitcoin-embedded-wallet",
+    "/blog/best-embedded-wallets",
+    "/blog/1shot-vs-privy",
+    "/blog/1shot-vs-dynamic",
+    "/blog/1shot-vs-turnkey",
     "/1shotprompts",
     "/1shotprompts/:path*",
   ],

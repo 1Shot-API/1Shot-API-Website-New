@@ -476,6 +476,13 @@ function EnterpriseUseCasesSection() {
             >
               See why stablecoin onboarding loses most users.
               <Icon name="open_in_new" className="text-base" />
+            </Link>{" "}
+            <Link
+              href="/blog/best-embedded-wallets"
+              className="inline-flex items-center gap-1 text-[#0c6bb8] font-semibold hover:text-[#0a5e9f] transition-colors"
+            >
+              Compare embedded wallet pricing.
+              <Icon name="open_in_new" className="text-base" />
             </Link>
           </p>
         </div>
