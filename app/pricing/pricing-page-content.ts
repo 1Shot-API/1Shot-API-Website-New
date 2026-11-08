@@ -74,6 +74,7 @@ export const PRICING_CTA_SUBCOPY =
 
 export function buildPricingMarkdown(): string {
   const wallet = absoluteUrl("/solutions/1shot-wallet");
+  const roundup = absoluteUrl("/blog/best-embedded-wallets");
   const relayer = absoluteUrl("/solutions/gas-relayer");
   const platform = absoluteUrl("/solutions/devplatform");
   const terms = absoluteUrl("/legal/public-infrastructure-terms");
@@ -115,6 +116,7 @@ ${walletBullets}
 ${PRICING_WALLET_RELAYER_NOTE}
 
 - [1Shot Wallet](${wallet})
+- [Compare embedded wallet pricing](${roundup})
 
 ## ${PRICING_RELAYER_HEADING}
 

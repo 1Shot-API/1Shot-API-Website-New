@@ -11,7 +11,7 @@ export const SEO_TITLE_TAG =
   "1Shot vs Privy: Pricing, Custody & Lock-in (2026)";
 
 export const SEO_DESCRIPTION =
-  "A free Privy alternative with no MAU fees or API keys. Compare pricing at scale, key export, chains and onramps.";
+  "1Shot Wallet is $0 at 100,000 users. Privy's published rates are about $6,500 a month. Compare custody, key export, chains, lock-in and the Arc onramp.";
 
 export const SEO_CATEGORY = "Embedded wallet";
 
@@ -187,6 +187,11 @@ function costTableMarkdown(): string {
 export function buildOneShotVsPrivyMarkdown(): string {
   const page = absoluteUrl(`/blog/${ONE_SHOT_VS_PRIVY_SLUG}`);
   const roundup = absoluteUrl(ROUNDUP_PATH);
+  const vsDynamic = absoluteUrl("/blog/1shot-vs-dynamic");
+  const vsTurnkey = absoluteUrl("/blog/1shot-vs-turnkey");
+  const whatAre = absoluteUrl("/blog/what-are-embedded-wallets");
+  const whoControls = absoluteUrl("/blog/who-actually-controls-an-embedded-wallet");
+  const ripEssay = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
   const pricing = absoluteUrl("/pricing");
   const wallet = absoluteUrl("/solutions/1shot-wallet");
   const architecture = absoluteUrl("/docs/embedded-wallet/architecture");
@@ -213,7 +218,7 @@ Privy and 1Shot both give your users a self-custodial wallet inside your app, bu
 
 Privy, now part of Stripe, is the more established platform, with more login options and a deeper enterprise feature set. 1Shot is the better fit if you want stablecoin and multi-chain wallets without per-user costs, or you want users to always be able to take their keys with them.
 
-Pricing below is from Privy's public pricing page as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}).
+Pricing below is from Privy's public pricing page as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Dynamic](${vsDynamic}) and [1Shot vs Turnkey](${vsTurnkey}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}). The opinion piece is [RIP Embedded Wallets](${ripEssay}).
 
 ## At a glance
 

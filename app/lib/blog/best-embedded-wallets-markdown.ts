@@ -8,10 +8,10 @@ export const SEO_HEADLINE =
 
 /** Shorter, keyword-front-loaded variant that survives SERP truncation. */
 export const SEO_TITLE_TAG =
-  "Best Embedded Wallets 2026: Pricing Compared at 1K–1M Users";
+  "Best Embedded Wallets 2026: Pricing at 1K–1M Users";
 
 export const SEO_DESCRIPTION =
-  "Compare Privy, Dynamic, Turnkey, Para, thirdweb and 1Shot on cost at scale, key custody, chains and onramps. Sourced and dated.";
+  "Compare Privy, Dynamic, Turnkey, Para, thirdweb and 1Shot. At 100,000 users, published list prices run from $0 (1Shot) to about $6,500 a month (Privy).";
 
 export const SEO_CATEGORY = "Embedded wallet";
 

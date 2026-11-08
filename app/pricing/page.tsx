@@ -200,6 +200,10 @@ function WalletSection() {
           <Link href="/solutions/1shot-wallet" className={linkClassName}>
             Explore the wallet
           </Link>
+          .{" "}
+          <Link href="/blog/best-embedded-wallets" className={linkClassName}>
+            Compare embedded wallet pricing
+          </Link>
           .
         </p>
       </div>

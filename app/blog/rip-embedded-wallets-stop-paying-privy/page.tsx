@@ -187,6 +187,23 @@ export default function RipEmbeddedWalletsBlogPage() {
                 </Link>{" "}
                 are that category, and the moment passed in the summer of 2025.
               </p>
+              <p>
+                For sourced 2026 prices, see{" "}
+                <Link
+                  href="/blog/1shot-vs-privy"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  1Shot vs Privy
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/blog/1shot-vs-turnkey"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  1Shot vs Turnkey
+                </Link>
+                . This piece is the argument; those are the comparisons.
+              </p>
             </section>
 
             <section className="space-y-4">

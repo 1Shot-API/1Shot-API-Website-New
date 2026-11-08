@@ -11,7 +11,7 @@ export const SEO_TITLE_TAG =
   "1Shot vs Dynamic: Free Embedded Wallet, No MAU Fees";
 
 export const SEO_DESCRIPTION =
-  "Compare 1Shot and Dynamic (Fireblocks) on pricing at scale, Enterprise-only features, key export, chains and onramps.";
+  "1Shot is $0 at any scale, with no API key. Dynamic starts at $249 a month, and gas sponsorship is Enterprise-only. Compare key export, chains and onramps.";
 
 export const SEO_CATEGORY = "Embedded wallet";
 
@@ -155,6 +155,10 @@ function costTableMarkdown(): string {
 export function buildOneShotVsDynamicMarkdown(): string {
   const page = absoluteUrl(`/blog/${ONE_SHOT_VS_DYNAMIC_SLUG}`);
   const roundup = absoluteUrl(ROUNDUP_PATH);
+  const vsPrivy = absoluteUrl("/blog/1shot-vs-privy");
+  const vsTurnkey = absoluteUrl("/blog/1shot-vs-turnkey");
+  const whatAre = absoluteUrl("/blog/what-are-embedded-wallets");
+  const whoControls = absoluteUrl("/blog/who-actually-controls-an-embedded-wallet");
   const pricing = absoluteUrl("/pricing");
   const wallet = absoluteUrl("/solutions/1shot-wallet");
   const architecture = absoluteUrl("/docs/embedded-wallet/architecture");
@@ -181,7 +185,7 @@ Dynamic is built around connecting the wallets users already have, with an embed
 
 If most of your users arrive with MetaMask or Phantom, Dynamic's 800+ wallet connectors are hard to beat. If you want every user to get a wallet inside your product without per-user fees, 1Shot is the simpler, cheaper option.
 
-Dynamic's pricing below is from its public pricing page, now hosted by Fireblocks, as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}).
+Dynamic's pricing below is from its public pricing page, now hosted by Fireblocks, as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Privy](${vsPrivy}) and [1Shot vs Turnkey](${vsTurnkey}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}).
 
 ## At a glance
 

@@ -35,6 +35,10 @@ const SLUG = ONE_SHOT_VS_DYNAMIC_SLUG;
 const PATH = `/blog/${SLUG}`;
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 
+const VS_PRIVY = "/blog/1shot-vs-privy";
+const VS_TURNKEY = "/blog/1shot-vs-turnkey";
+const WHAT_ARE = "/blog/what-are-embedded-wallets";
+const WHO_CONTROLS = "/blog/who-actually-controls-an-embedded-wallet";
 const PRICING = "/pricing";
 const WALLET = "/solutions/1shot-wallet";
 const ARCHITECTURE = "/docs/embedded-wallet/architecture";
@@ -261,6 +265,22 @@ export default function OneShotVsDynamicBlogPage() {
               part of{" "}
               <Link href={ROUNDUP_PATH} className={linkClass}>
                 Best Embedded Wallets in 2026
+              </Link>
+              . See also{" "}
+              <Link href={VS_PRIVY} className={linkClass}>
+                1Shot vs Privy
+              </Link>{" "}
+              and{" "}
+              <Link href={VS_TURNKEY} className={linkClass}>
+                1Shot vs Turnkey
+              </Link>
+              , plus{" "}
+              <Link href={WHAT_ARE} className={linkClass}>
+                what an embedded wallet is
+              </Link>{" "}
+              and{" "}
+              <Link href={WHO_CONTROLS} className={linkClass}>
+                who controls the key
               </Link>
               .
             </p>
