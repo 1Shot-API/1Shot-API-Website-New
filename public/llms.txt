@@ -13,6 +13,14 @@
 - [Pricing](https://1shotapi.com/pricing)
   - Wallet is free: no MAU fees, no signing fees, no API key. Relayer is a flat $0.01 when gas is under $0.01, or a 20% premium when gas is over $0.01. Developer platform plans start at $0/mo.
 - [Blog index](https://1shotapi.com/blog)
+- [Best embedded wallets in 2026](https://1shotapi.com/blog/best-embedded-wallets)
+  - Pricing and features for Privy, Dynamic, Turnkey, Para, thirdweb, and 1Shot at 1,000 to 1,000,000 users. Sources checked November 4, 2026.
+- [1Shot vs Privy](https://1shotapi.com/blog/1shot-vs-privy)
+  - Free Privy alternative: no MAU fees or API keys. Compares pricing at scale, key export, chains, and the Arc USDC onramp.
+- [1Shot vs Dynamic](https://1shotapi.com/blog/1shot-vs-dynamic)
+  - Embedded wallet without MAU fees versus Dynamic (Fireblocks): Enterprise-only features, key export, chains, and onramps.
+- [1Shot vs Turnkey](https://1shotapi.com/blog/1shot-vs-turnkey)
+  - Free hosted wallet versus Turnkey key infrastructure: cost per signature, policies, chains, onramps, and setup.
 - [One passkey, three chains](https://1shotapi.com/blog/one-passkey-evm-solana-bitcoin-embedded-wallet)
   - One passkey creates EVM, Solana, and Bitcoin wallets in the free 1Shot embedded wallet: no seed phrase, no API key, and no monthly-active-user fee.
 - [eth_estimateGas state overrides](https://1shotapi.com/blog/eth-estimategas-state-overrides)

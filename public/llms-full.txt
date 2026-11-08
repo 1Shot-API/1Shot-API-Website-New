@@ -80,6 +80,18 @@ Primary themes:
 - https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://1shotapi.com/blog/best-embedded-wallets
+  - Comparison of Privy, Dynamic, Turnkey, Para, thirdweb, and 1Shot on published cost at 1,000 to 1,000,000 users, key custody, chains, and onramps. Sources checked November 4, 2026.
+
+- https://1shotapi.com/blog/1shot-vs-privy
+  - 1Shot versus Privy on pricing at scale, enclave custody versus passkey-derived keys, key export, chains, and the Arc USDC onramp.
+
+- https://1shotapi.com/blog/1shot-vs-dynamic
+  - 1Shot versus Dynamic (Fireblocks) on MAU pricing, Enterprise-only gas sponsorship and delegated access, external wallet connection, and key export.
+
+- https://1shotapi.com/blog/1shot-vs-turnkey
+  - 1Shot hosted wallet versus Turnkey key infrastructure: per-signature pricing, policy engines, chains, and onramp KYB.
+
 - https://1shotapi.com/blog/one-passkey-evm-solana-bitcoin-embedded-wallet
   - Announcement: one passkey creates an EVM address, a Solana address, and a Bitcoin Native SegWit address in the 1Shot embedded wallet. Free on every chain. Hosts choose visible networks, sign Solana through Wallet Standard, read Bitcoin from the host, and bridge USDC with Circle CCTP.
 

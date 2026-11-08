@@ -50,6 +50,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vinext/cloudflare": "latest",
+    "@vitejs/plugin-react": "^6.1.0",
     "@vitejs/plugin-rsc": "latest",
     "react-server-dom-webpack": "^19.2.8",
     "tailwindcss": "^4.0.0",
@@ -57,7 +58,11 @@
     "vite": "latest",
     "wrangler": "latest"
   },
+  "resolutions": {
+    "@1shotapi/ows-types": "0.13.0"
+  },
   "overrides": {
+    "@1shotapi/ows-types": "0.13.0",
     "uuid": "^11.1.1",
     "react-inspector": "^9.0.0",
     "react-debounce-input": {

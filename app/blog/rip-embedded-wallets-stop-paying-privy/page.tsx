@@ -762,6 +762,13 @@ export default function RipEmbeddedWalletsBlogPage() {
                   why stablecoin onboarding loses most users before the first
                   transaction
                 </Link>
+                , and{" "}
+                <Link
+                  href="/blog/1shot-vs-privy"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  1Shot vs Privy: pricing, custody and lock-in
+                </Link>
                 .
               </p>
             </section>
