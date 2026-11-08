@@ -1,4 +1,4 @@
-import { absoluteUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from "../site";
+import { absoluteUrl } from "../site";
 
 export const ONE_SHOT_VS_DYNAMIC_SLUG = "1shot-vs-dynamic";
 
@@ -15,10 +15,11 @@ export const SEO_DESCRIPTION =
 
 export const SEO_CATEGORY = "Embedded wallet";
 
-export const OG_IMAGE = DEFAULT_OG_IMAGE;
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_ALT = DEFAULT_OG_IMAGE_ALT;
+export const OG_IMAGE = "/images/blog/1shot-vs-dynamic.png";
+export const OG_IMAGE_WIDTH = 1024;
+export const OG_IMAGE_HEIGHT = 537;
+export const OG_IMAGE_ALT =
+  "1Shot vs Dynamic comparison card: $0 at any scale, no API key, no backend, and gasless without an Enterprise plan";
 
 export const SEO_KEYWORDS = [
   "1Shot vs Dynamic",
@@ -160,6 +161,7 @@ export function buildOneShotVsDynamicMarkdown(): string {
   const onePasskey = absoluteUrl(
     "/blog/one-passkey-evm-solana-bitcoin-embedded-wallet",
   );
+  const image = absoluteUrl(OG_IMAGE);
 
   const faqBlock = BLOG_FAQ.map(
     (item) => `### ${item.question}\n\n${item.answer}`,
@@ -172,6 +174,8 @@ canonical: ${page}
 ---
 
 # ${SEO_HEADLINE}
+
+![${OG_IMAGE_ALT}](${image})
 
 Dynamic is built around connecting the wallets users already have, with an embedded wallet for everyone else. 1Shot is built around the embedded wallet itself: a passkey wallet on EVM, Solana and Bitcoin that's free at any scale and needs no API key.
 

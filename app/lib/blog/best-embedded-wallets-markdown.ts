@@ -1,4 +1,4 @@
-import { absoluteUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from "../site";
+import { absoluteUrl } from "../site";
 
 export const BEST_EMBEDDED_WALLETS_SLUG = "best-embedded-wallets";
 
@@ -15,10 +15,11 @@ export const SEO_DESCRIPTION =
 
 export const SEO_CATEGORY = "Embedded wallet";
 
-export const OG_IMAGE = DEFAULT_OG_IMAGE;
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_ALT = DEFAULT_OG_IMAGE_ALT;
+export const OG_IMAGE = "/images/blog/best-embedded-wallets.png";
+export const OG_IMAGE_WIDTH = 1024;
+export const OG_IMAGE_HEIGHT = 537;
+export const OG_IMAGE_ALT =
+  "2026 guide to the best embedded wallets, pricing compared at 1,000 to 1,000,000 users: 1Shot, Privy, Dynamic, Turnkey, Para, and thirdweb";
 
 export const SEO_KEYWORDS = [
   "embedded wallet",
@@ -301,6 +302,7 @@ export function buildBestEmbeddedWalletsMarkdown(): string {
   const vsDynamic = absoluteUrl(VS_DYNAMIC_PATH);
   const vsTurnkey = absoluteUrl(VS_TURNKEY_PATH);
   const paraPortability = "https://docs.getpara.com/v2/concepts/portability";
+  const image = absoluteUrl(OG_IMAGE);
 
   const faqBlock = BLOG_FAQ.map(
     (item) => `### ${item.question}\n\n${item.answer}`,
@@ -313,6 +315,8 @@ canonical: ${page}
 ---
 
 # ${SEO_HEADLINE}
+
+![${OG_IMAGE_ALT}](${image})
 
 We compared six embedded wallet providers on what they cost at 1,000 to 1,000,000 users, how keys are held, which chains they support and what you need to integrate. Prices are from each provider's public pricing page as of November 4, 2026.
 

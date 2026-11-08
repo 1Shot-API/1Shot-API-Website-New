@@ -1,4 +1,4 @@
-import { absoluteUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from "../site";
+import { absoluteUrl } from "../site";
 
 export const ONE_SHOT_VS_PRIVY_SLUG = "1shot-vs-privy";
 
@@ -15,10 +15,11 @@ export const SEO_DESCRIPTION =
 
 export const SEO_CATEGORY = "Embedded wallet";
 
-export const OG_IMAGE = DEFAULT_OG_IMAGE;
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_ALT = DEFAULT_OG_IMAGE_ALT;
+export const OG_IMAGE = "/images/blog/1shot-vs-privy.png";
+export const OG_IMAGE_WIDTH = 1024;
+export const OG_IMAGE_HEIGHT = 537;
+export const OG_IMAGE_ALT =
+  "1Shot vs Privy comparison card: $0 for 1Shot Wallet at 100,000 users, about $6,500 per month for Privy at published rates";
 
 export const SEO_KEYWORDS = [
   "1Shot vs Privy",
@@ -192,6 +193,7 @@ export function buildOneShotVsPrivyMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
   const networks = absoluteUrl("/docs/relayer/get-started/overview");
   const github = "https://github.com/1Shot-API/embedded-wallet";
+  const image = absoluteUrl(OG_IMAGE);
 
   const faqBlock = BLOG_FAQ.map(
     (item) => `### ${item.question}\n\n${item.answer}`,
@@ -204,6 +206,8 @@ canonical: ${page}
 ---
 
 # ${SEO_HEADLINE}
+
+![${OG_IMAGE_ALT}](${image})
 
 Privy and 1Shot both give your users a self-custodial wallet inside your app, but they're priced and built very differently. Privy charges by monthly active user, signature and transaction volume, and needs an app ID from its dashboard. 1Shot Wallet is free at any scale and needs no account or API key.
 

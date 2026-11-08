@@ -1,4 +1,4 @@
-import { absoluteUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT } from "../site";
+import { absoluteUrl } from "../site";
 
 export const ONE_SHOT_VS_TURNKEY_SLUG = "1shot-vs-turnkey";
 
@@ -15,10 +15,11 @@ export const SEO_DESCRIPTION =
 
 export const SEO_CATEGORY = "Embedded wallet";
 
-export const OG_IMAGE = DEFAULT_OG_IMAGE;
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 630;
-export const OG_IMAGE_ALT = DEFAULT_OG_IMAGE_ALT;
+export const OG_IMAGE = "/images/blog/1shot-vs-turnkey.png";
+export const OG_IMAGE_WIDTH = 1024;
+export const OG_IMAGE_HEIGHT = 537;
+export const OG_IMAGE_ALT =
+  "1Shot vs Turnkey comparison card: free, a finished branded UI, fully client-side keys, and no backend component";
 
 export const SEO_KEYWORDS = [
   "1Shot vs Turnkey",
@@ -173,6 +174,7 @@ export function buildOneShotVsTurnkeyMarkdown(): string {
   const wallet = absoluteUrl("/solutions/1shot-wallet");
   const architecture = absoluteUrl("/docs/embedded-wallet/architecture");
   const quickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
+  const image = absoluteUrl(OG_IMAGE);
 
   const faqBlock = BLOG_FAQ.map(
     (item) => `### ${item.question}\n\n${item.answer}`,
@@ -185,6 +187,8 @@ canonical: ${page}
 ---
 
 # ${SEO_HEADLINE}
+
+![${OG_IMAGE_ALT}](${image})
 
 Turnkey and 1Shot solve different layers of the same problem. Turnkey is key infrastructure: secure enclaves, a policy engine and APIs you build a wallet on top of, billed per signature. 1Shot is a finished, hosted wallet your users see and use, free at any scale with no API key.
 

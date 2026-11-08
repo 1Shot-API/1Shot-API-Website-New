@@ -234,6 +234,17 @@ export default function OneShotVsPrivyBlogPage() {
             </p>
           </header>
 
+          <div className="mb-10 md:mb-12 w-full min-w-0 max-w-full">
+            <img
+              src={OG_IMAGE}
+              alt={OG_IMAGE_ALT}
+              width={OG_IMAGE_WIDTH}
+              height={OG_IMAGE_HEIGHT}
+              className="w-full h-auto rounded-2xl border border-slate-200 shadow-sm"
+              fetchPriority="high"
+            />
+          </div>
+
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <p>
               Privy and 1Shot both give your users a self-custodial wallet
