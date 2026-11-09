@@ -80,8 +80,11 @@ Primary themes:
 - https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://1shotapi.com/blog/1shot-vs-coinbase-cdp
+  - 1Shot versus Coinbase CDP Embedded Wallets: $0 versus about $4,975 a month at 100,000 users, enclave custody versus passkey-derived keys, login, chains, onramps, and x402.
+
 - https://1shotapi.com/blog/best-embedded-wallets
-  - Comparison of Privy, Dynamic, Turnkey, Para, thirdweb, and 1Shot on published cost at 1,000 to 1,000,000 users, key custody, chains, and onramps. Sources checked November 4, 2026.
+  - Comparison of Privy, Dynamic, Turnkey, Para, thirdweb, Coinbase CDP, and 1Shot on published cost at 1,000 to 1,000,000 users, key custody, chains, and onramps. Sources checked November 4, 2026; Coinbase CDP on November 8, 2026.
 
 - https://1shotapi.com/blog/1shot-vs-privy
   - 1Shot versus Privy on pricing at scale, enclave custody versus passkey-derived keys, key export, chains, and the Arc USDC onramp.

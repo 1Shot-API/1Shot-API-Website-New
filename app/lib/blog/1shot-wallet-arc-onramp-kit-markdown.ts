@@ -61,6 +61,7 @@ export function build1ShotWalletArcOnrampKitMarkdown(): string {
   const coinOperatedAnnouncement = absoluteUrl(
     "/blog/automated-crypto-savings",
   );
+  const vsCoinbase = absoluteUrl("/blog/1shot-vs-coinbase-cdp");
 
   return `---
 title: "${SEO_HEADLINE}"
@@ -169,6 +170,7 @@ Together, [1Shot Wallet](${wallet}), Arc Onramp Kit, and Circle's USDC infrastru
 - [Embedded Wallet: Built-in USDC Onramp](${usdcOnramp})
 - [Embedded Wallet: Architecture](${walletArchitecture})
 - [1Shot gas abstraction and delegated execution](${gasRelayer})
+- [1Shot vs Coinbase CDP](${vsCoinbase})
 
 Canonical: ${page}
 `;

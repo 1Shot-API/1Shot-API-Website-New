@@ -30,6 +30,7 @@ const OG_IMAGE_HEIGHT = 720;
 const WALLET_PAGE = "/solutions/1shot-wallet";
 const EMBEDDED_WALLETS_POST = "/blog/what-are-embedded-wallets";
 const GAS_RELAYER_PAGE = "/solutions/gas-relayer";
+const VS_COINBASE = "/blog/1shot-vs-coinbase-cdp";
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 const SEO_KEYWORDS = [
   "stablecoin onboarding",
@@ -403,6 +404,14 @@ export default function StablecoinOnboardingConversionBlogPage() {
                     className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
                   >
                     Gas abstraction relayer
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={VS_COINBASE}
+                    className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                  >
+                    1Shot vs Coinbase CDP Embedded Wallets
                   </Link>
                 </li>
               </ul>

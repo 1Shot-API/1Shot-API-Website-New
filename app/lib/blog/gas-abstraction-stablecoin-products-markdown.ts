@@ -99,6 +99,7 @@ export function buildGasAbstractionStablecoinProductsMarkdown(): string {
   );
   const okxCaseStudy = absoluteUrl("/blog/okx-wallet-gas-station");
   const sessionKeys = absoluteUrl("/blog/embedded-wallets-session-keys");
+  const vsCoinbase = absoluteUrl("/blog/1shot-vs-coinbase-cdp");
   const eip4337 = "https://eips.ethereum.org/EIPS/eip-4337";
   const eip7702 = "https://eips.ethereum.org/EIPS/eip-7702";
   const erc7710 = "https://eips.ethereum.org/EIPS/eip-7710";
@@ -369,6 +370,7 @@ ${faqBlock}
 - [Stablecoin onboarding conversion](${stablecoinOnboarding})
 - [OKX Wallet Gas Station case study](${okxCaseStudy})
 - [Session keys for embedded wallets](${sessionKeys})
+- [1Shot vs Coinbase CDP](${vsCoinbase})
 
 Canonical: ${page}
 `;
