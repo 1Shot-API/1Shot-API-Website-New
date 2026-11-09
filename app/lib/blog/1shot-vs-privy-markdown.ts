@@ -189,6 +189,7 @@ export function buildOneShotVsPrivyMarkdown(): string {
   const roundup = absoluteUrl(ROUNDUP_PATH);
   const vsDynamic = absoluteUrl("/blog/1shot-vs-dynamic");
   const vsTurnkey = absoluteUrl("/blog/1shot-vs-turnkey");
+  const vsCoinbase = absoluteUrl("/blog/1shot-vs-coinbase-cdp");
   const whatAre = absoluteUrl("/blog/what-are-embedded-wallets");
   const whoControls = absoluteUrl("/blog/who-actually-controls-an-embedded-wallet");
   const ripEssay = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
@@ -218,7 +219,7 @@ Privy and 1Shot both give your users a self-custodial wallet inside your app, bu
 
 Privy, now part of Stripe, is the more established platform, with more login options and a deeper enterprise feature set. 1Shot is the better fit if you want stablecoin and multi-chain wallets without per-user costs, or you want users to always be able to take their keys with them.
 
-Pricing below is from Privy's public pricing page as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Dynamic](${vsDynamic}) and [1Shot vs Turnkey](${vsTurnkey}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}). The opinion piece is [RIP Embedded Wallets](${ripEssay}).
+Pricing below is from Privy's public pricing page as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Dynamic](${vsDynamic}), [1Shot vs Turnkey](${vsTurnkey}) and [1Shot vs Coinbase CDP](${vsCoinbase}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}). The opinion piece is [RIP Embedded Wallets](${ripEssay}).
 
 ## At a glance
 

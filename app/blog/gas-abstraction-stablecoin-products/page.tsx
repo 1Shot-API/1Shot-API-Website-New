@@ -37,6 +37,7 @@ const GAS_QUICKSTART = "/docs/quickstarts/gas-sponsorship-eip7710";
 const STABLECOIN_ONBOARDING_POST = "/blog/stablecoin-onboarding-conversion";
 const OKX_CASE_STUDY = "/blog/okx-wallet-gas-station";
 const SESSION_KEYS_POST = "/blog/embedded-wallets-session-keys";
+const VS_COINBASE = "/blog/1shot-vs-coinbase-cdp";
 const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 
 const EIP_4337 = "https://eips.ethereum.org/EIPS/eip-4337";
@@ -886,6 +887,11 @@ export default function GasAbstractionStablecoinProductsBlogPage() {
                 <li>
                   <Link href={SESSION_KEYS_POST} className={linkClass}>
                     Session keys for embedded wallets
+                  </Link>
+                </li>
+                <li>
+                  <Link href={VS_COINBASE} className={linkClass}>
+                    1Shot vs Coinbase CDP Embedded Wallets
                   </Link>
                 </li>
                 <li>

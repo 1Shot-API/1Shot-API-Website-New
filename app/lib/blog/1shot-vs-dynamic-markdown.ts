@@ -157,6 +157,7 @@ export function buildOneShotVsDynamicMarkdown(): string {
   const roundup = absoluteUrl(ROUNDUP_PATH);
   const vsPrivy = absoluteUrl("/blog/1shot-vs-privy");
   const vsTurnkey = absoluteUrl("/blog/1shot-vs-turnkey");
+  const vsCoinbase = absoluteUrl("/blog/1shot-vs-coinbase-cdp");
   const whatAre = absoluteUrl("/blog/what-are-embedded-wallets");
   const whoControls = absoluteUrl("/blog/who-actually-controls-an-embedded-wallet");
   const pricing = absoluteUrl("/pricing");
@@ -185,7 +186,7 @@ Dynamic is built around connecting the wallets users already have, with an embed
 
 If most of your users arrive with MetaMask or Phantom, Dynamic's 800+ wallet connectors are hard to beat. If you want every user to get a wallet inside your product without per-user fees, 1Shot is the simpler, cheaper option.
 
-Dynamic's pricing below is from its public pricing page, now hosted by Fireblocks, as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Privy](${vsPrivy}) and [1Shot vs Turnkey](${vsTurnkey}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}).
+Dynamic's pricing below is from its public pricing page, now hosted by Fireblocks, as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Privy](${vsPrivy}), [1Shot vs Turnkey](${vsTurnkey}) and [1Shot vs Coinbase CDP](${vsCoinbase}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}).
 
 ## At a glance
 

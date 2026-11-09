@@ -13,8 +13,10 @@
 - [Pricing](https://1shotapi.com/pricing)
   - Wallet is free: no MAU fees, no signing fees, no API key. Relayer is a flat $0.01 when gas is under $0.01, or a 20% premium when gas is over $0.01. Developer platform plans start at $0/mo.
 - [Blog index](https://1shotapi.com/blog)
+- [1Shot vs Coinbase CDP](https://1shotapi.com/blog/1shot-vs-coinbase-cdp)
+  - Free stablecoin wallet versus Coinbase CDP Embedded Wallets: $0 versus about $4,975 a month at 100,000 users, key custody, login, chains, onramps, and x402.
 - [Best embedded wallets in 2026](https://1shotapi.com/blog/best-embedded-wallets)
-  - Pricing and features for Privy, Dynamic, Turnkey, Para, thirdweb, and 1Shot at 1,000 to 1,000,000 users. Sources checked November 4, 2026.
+  - Pricing and features for Privy, Dynamic, Turnkey, Para, thirdweb, Coinbase CDP, and 1Shot at 1,000 to 1,000,000 users. Sources checked November 4, 2026; Coinbase CDP on November 8, 2026.
 - [1Shot vs Privy](https://1shotapi.com/blog/1shot-vs-privy)
   - Free Privy alternative: no MAU fees or API keys. Compares pricing at scale, key export, chains, and the Arc USDC onramp.
 - [1Shot vs Dynamic](https://1shotapi.com/blog/1shot-vs-dynamic)

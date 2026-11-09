@@ -64,6 +64,12 @@ import {
   SEO_CATEGORY as ONE_PASSKEY_SEO_CATEGORY,
 } from "./blog/one-passkey-evm-solana-bitcoin-embedded-wallet-markdown";
 import {
+  SEO_DESCRIPTION as VS_COINBASE_CDP_SEO_DESCRIPTION,
+  SEO_HEADLINE as VS_COINBASE_CDP_SEO_HEADLINE,
+  ONE_SHOT_VS_COINBASE_CDP_SLUG,
+  SEO_CATEGORY as VS_COINBASE_CDP_SEO_CATEGORY,
+} from "./blog/1shot-vs-coinbase-cdp-markdown";
+import {
   SEO_DESCRIPTION as BEST_EMBEDDED_WALLETS_SEO_DESCRIPTION,
   SEO_HEADLINE as BEST_EMBEDDED_WALLETS_SEO_HEADLINE,
   BEST_EMBEDDED_WALLETS_SLUG,
@@ -97,11 +103,21 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
   {
+    slug: ONE_SHOT_VS_COINBASE_CDP_SLUG,
+    title: VS_COINBASE_CDP_SEO_HEADLINE,
+    description: VS_COINBASE_CDP_SEO_DESCRIPTION,
+    date: "2026-11-08",
+    modifiedDate: "2026-11-08",
+    seoCategory: VS_COINBASE_CDP_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
     slug: BEST_EMBEDDED_WALLETS_SLUG,
     title: BEST_EMBEDDED_WALLETS_SEO_HEADLINE,
     description: BEST_EMBEDDED_WALLETS_SEO_DESCRIPTION,
     date: "2026-11-07",
-    modifiedDate: "2026-11-07",
+    modifiedDate: "2026-11-08",
     seoCategory: BEST_EMBEDDED_WALLETS_SEO_CATEGORY,
     category: "Technical",
     author: DEFAULT_AUTHOR,

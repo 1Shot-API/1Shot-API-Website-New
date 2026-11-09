@@ -38,6 +38,7 @@ const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 
 const VS_DYNAMIC = "/blog/1shot-vs-dynamic";
 const VS_TURNKEY = "/blog/1shot-vs-turnkey";
+const VS_COINBASE = "/blog/1shot-vs-coinbase-cdp";
 const WHAT_ARE = "/blog/what-are-embedded-wallets";
 const WHO_CONTROLS = "/blog/who-actually-controls-an-embedded-wallet";
 const RIP_ESSAY = "/blog/rip-embedded-wallets-stop-paying-privy";
@@ -278,6 +279,10 @@ export default function OneShotVsPrivyBlogPage() {
               and{" "}
               <Link href={VS_TURNKEY} className={linkClass}>
                 1Shot vs Turnkey
+              </Link>{" "}
+              and{" "}
+              <Link href={VS_COINBASE} className={linkClass}>
+                1Shot vs Coinbase CDP
               </Link>
               , plus{" "}
               <Link href={WHAT_ARE} className={linkClass}>

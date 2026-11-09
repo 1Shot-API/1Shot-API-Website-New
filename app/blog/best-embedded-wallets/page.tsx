@@ -22,6 +22,7 @@ import {
   SEO_HEADLINE,
   SEO_KEYWORDS,
   SEO_TITLE_TAG,
+  VS_COINBASE_CDP_PATH,
   VS_DYNAMIC_PATH,
   VS_PRIVY_PATH,
   VS_TURNKEY_PATH,
@@ -271,16 +272,18 @@ export default function BestEmbeddedWalletsBlogPage() {
 
           <div className="text-slate-700 leading-relaxed space-y-8 text-[15px] sm:text-base">
             <p>
-              We compared six embedded wallet providers on what they cost at
+              We compared seven embedded wallet providers on what they cost at
               1,000 to 1,000,000 users, how keys are held, which chains they
               support and what you need to integrate. Prices are from each
-              provider&apos;s public pricing page as of November 4, 2026.
+              provider&apos;s public pricing page as of November 4, 2026, except
+              Coinbase CDP, which was checked November 8, 2026.
             </p>
             <p>
               The short version: 1Shot is the only one that&apos;s free at every
-              scale with no API key. Privy, Dynamic, Turnkey, Para and thirdweb
-              all charge per user or per signature, and each has strengths 1Shot
-              doesn&apos;t, covered below.
+              scale with no API key. Privy, Dynamic, Turnkey, Para, thirdweb and
+              Coinbase CDP all charge per user, per signature or per wallet
+              operation, and each has strengths 1Shot doesn&apos;t, covered
+              below.
             </p>
             <p>
               We make 1Shot, so we&apos;ve linked every competitor figure to its
@@ -340,6 +343,13 @@ export default function BestEmbeddedWalletsBlogPage() {
                   <strong>Privy</strong> includes 50,000 signatures a month,
                   then $0.01 each. Above 10,000 users it switches to a $2,000
                   base plus $0.05 per user.
+                </li>
+                <li>
+                  <strong>Coinbase CDP</strong> includes 5,000 wallet operations
+                  a month free, then $0.005 each. We assumed 10 operations per
+                  user a month (4 sends and 2 signatures). Signing a message is
+                  1 operation, sending a transaction is 2, and creating an
+                  account is 1. Reads are free.
                 </li>
                 <li>
                   <strong>Turnkey</strong> charges per signature. We assumed 5
@@ -418,7 +428,7 @@ export default function BestEmbeddedWalletsBlogPage() {
                 Where the key lives when users sign
               </h2>
               <p>
-                All six call themselves non-custodial, but there are three very
+                All seven call themselves non-custodial, but there are three very
                 different designs, and they differ in what you have to take on
                 trust.
               </p>
@@ -504,6 +514,23 @@ export default function BestEmbeddedWalletsBlogPage() {
               </p>
               <p>
                 <strong>
+                  Coinbase CDP: best for apps that want Coinbase&apos;s brand,
+                  Base swaps and a built-in USDC onramp.
+                </strong>{" "}
+                The first 5,000 wallet operations a month are free, then $0.005
+                each, so 100,000 users at 10 operations each is about $4,975 a
+                month. Keys stay in Coinbase enclaves. A basic wallet needs a
+                free CDP Portal project; the onramp, server wallets and key
+                import need your backend and a CDP Secret API key. There is one
+                wallet per user per project, and it works only on the origin
+                where it was created. Chains are EVM and Solana, with no
+                Bitcoin. Built-in swaps on Base and x402 payments.{" "}
+                <Link href={VS_COINBASE_CDP_PATH} className={linkClass}>
+                  1Shot vs Coinbase CDP
+                </Link>
+              </p>
+              <p>
+                <strong>
                   Turnkey: best for teams that want low-level key
                   infrastructure and fine-grained policies.
                 </strong>{" "}
@@ -558,26 +585,32 @@ export default function BestEmbeddedWalletsBlogPage() {
                   can accept tokens from providers like Auth0, but the wallet
                   provider then sits in your login path (at Dynamic,
                   bring-your-own auth is Enterprise-only), and Privy and Para
-                  bill on authenticated users. If most of your users bring their
-                  own wallet, look at Dynamic or the open-source{" "}
+                  bill on authenticated users. Coinbase CDP also bundles email,
+                  SMS and social sign-in, or accepts your own identity provider
+                  via JWT, and its onramp needs a backend secret. If most of
+                  your users bring their own wallet, look at Dynamic or the
+                  open-source{" "}
                   <ExternalLink href={RAINBOW_KIT}>RainbowKit</ExternalLink>.
                 </li>
                 <li>
                   <strong>What will it cost at your target scale?</strong> Price
-                  your 12-month user goal, not today&apos;s count. Per-user and
-                  per-signature fees are small at 1,000 users and significant at
-                  100,000.
+                  your 12-month user goal, not today&apos;s count. Per-user,
+                  per-signature and per-operation fees are small at 1,000 users
+                  and significant at 100,000.
                 </li>
                 <li>
                   <strong>Which chains do you need?</strong> Full Bitcoin send
-                  support narrows these six to 1Shot and Dynamic. Many EVM
-                  chains favors thirdweb or Privy.
+                  support narrows these seven to 1Shot and Dynamic. Coinbase CDP
+                  covers EVM and Solana. Many EVM chains favors thirdweb or
+                  Privy.
                 </li>
                 <li>
                   <strong>Should users keep one wallet across apps?</strong>{" "}
                   With 1Shot, the same passkey opens the same wallet in any app
                   that embeds it. Para&apos;s universal wallets also travel
-                  between participating apps.
+                  between participating apps. Coinbase CDP does not: one wallet
+                  per user per project, and only on the origin where it was
+                  created.
                 </li>
                 <li>
                   <strong>Can users leave with their keys?</strong> Check
@@ -620,7 +653,10 @@ export default function BestEmbeddedWalletsBlogPage() {
               <h2 className="font-headline text-xl font-semibold text-slate-900">
                 Sources
               </h2>
-              <p>All checked November 4, 2026.</p>
+              <p>
+                All checked November 4, 2026. Coinbase CDP figures were checked
+                November 8, 2026.
+              </p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
                   <strong>Privy:</strong>{" "}
@@ -730,6 +766,24 @@ export default function BestEmbeddedWalletsBlogPage() {
                   ,{" "}
                   <ExternalLink href="https://portal.thirdweb.com/payments/onramp-providers">
                     onramp providers
+                  </ExternalLink>
+                </li>
+                <li>
+                  <strong>Coinbase CDP:</strong>{" "}
+                  <ExternalLink href="https://www.coinbase.com/developer-platform/pricing">
+                    pricing
+                  </ExternalLink>
+                  ,{" "}
+                  <ExternalLink href="https://docs.cdp.coinbase.com/embedded-wallets/pricing">
+                    wallet operations
+                  </ExternalLink>
+                  ,{" "}
+                  <ExternalLink href="https://www.coinbase.com/developer-platform/discover/launches/embedded-wallets-ga">
+                    embedded wallets
+                  </ExternalLink>
+                  ,{" "}
+                  <ExternalLink href="https://docs.cdp.coinbase.com/onramp/additional-resources/faq.md">
+                    onramp FAQ
                   </ExternalLink>
                 </li>
                 <li>

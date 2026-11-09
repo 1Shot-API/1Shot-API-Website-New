@@ -172,6 +172,7 @@ export function buildOneShotVsTurnkeyMarkdown(): string {
   const roundup = absoluteUrl(ROUNDUP_PATH);
   const vsPrivy = absoluteUrl("/blog/1shot-vs-privy");
   const vsDynamic = absoluteUrl("/blog/1shot-vs-dynamic");
+  const vsCoinbase = absoluteUrl("/blog/1shot-vs-coinbase-cdp");
   const whatAre = absoluteUrl("/blog/what-are-embedded-wallets");
   const whoControls = absoluteUrl("/blog/who-actually-controls-an-embedded-wallet");
   const ripEssay = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
@@ -199,7 +200,7 @@ Turnkey and 1Shot solve different layers of the same problem. Turnkey is key inf
 
 If you want fine-grained control over every signature, or you're building treasury, payouts or agent systems with strict policies, Turnkey is a strong foundation. If you want users holding, sending and funding stablecoins this week without building a wallet or paying per transaction, 1Shot is faster and cheaper.
 
-Turnkey's pricing below is from its public pricing page as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Privy](${vsPrivy}) and [1Shot vs Dynamic](${vsDynamic}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}). The opinion piece is [RIP Embedded Wallets](${ripEssay}).
+Turnkey's pricing below is from its public pricing page as of November 4, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Privy](${vsPrivy}), [1Shot vs Dynamic](${vsDynamic}) and [1Shot vs Coinbase CDP](${vsCoinbase}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}). The opinion piece is [RIP Embedded Wallets](${ripEssay}).
 
 ## At a glance
 

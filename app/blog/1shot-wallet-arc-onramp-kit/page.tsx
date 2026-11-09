@@ -51,6 +51,7 @@ const ARC_RAMP_URL = "https://docs.arc.io/integrate/on-off-ramps";
 const CCTP_URL = "https://www.circle.com/cross-chain-transfer-protocol";
 const COINOPERATED_URL = "https://coinoperated.finance";
 const COINOPERATED_ANNOUNCEMENT_POST = "/blog/automated-crypto-savings";
+const VS_COINBASE = "/blog/1shot-vs-coinbase-cdp";
 
 const linkClass =
   "text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]";
@@ -635,6 +636,11 @@ export default function OneShotWalletArcOnrampKitBlogPage() {
                 <li>
                   <Link href={GAS_RELAYER_PAGE} className={linkClass}>
                     1Shot gas abstraction and delegated execution
+                  </Link>
+                </li>
+                <li>
+                  <Link href={VS_COINBASE} className={linkClass}>
+                    1Shot vs Coinbase CDP Embedded Wallets
                   </Link>
                 </li>
               </ul>
