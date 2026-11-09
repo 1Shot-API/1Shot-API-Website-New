@@ -181,6 +181,10 @@ export function buildOneShotVsCoinbaseCdpMarkdown(): string {
   const vsPrivy = absoluteUrl("/blog/1shot-vs-privy");
   const vsDynamic = absoluteUrl("/blog/1shot-vs-dynamic");
   const vsTurnkey = absoluteUrl("/blog/1shot-vs-turnkey");
+  const whatAre = absoluteUrl("/blog/what-are-embedded-wallets");
+  const whoControls = absoluteUrl(
+    "/blog/who-actually-controls-an-embedded-wallet",
+  );
   const onboarding = absoluteUrl("/blog/stablecoin-onboarding-conversion");
   const gasGuide = absoluteUrl("/blog/gas-abstraction-stablecoin-products");
   const arcOnramp = absoluteUrl("/blog/1shot-wallet-arc-onramp-kit");
@@ -204,13 +208,13 @@ canonical: ${page}
 
 ![${OG_IMAGE_ALT}](${image})
 
-If you're choosing a stablecoin wallet platform for your app, Coinbase's CDP Embedded Wallets and 1Shot Wallet are two common options. Both give your users a stablecoin wallet inside your app, and both offer a fee-free USDC onramp. The differences are in pricing, where keys live and how much of Coinbase's platform you sign up for.
+If you're choosing a stablecoin wallet platform for your app, Coinbase's CDP Embedded Wallets and 1Shot Wallet are two common options. Both give your users a stablecoin wallet inside your app. 1Shot charges zero onramp fee on Arc; Coinbase's onramp FAQ lists card and ACH fees. The differences are in pricing, where keys live and how much of Coinbase's platform you sign up for.
 
 CDP charges per wallet operation after 5,000 free a month, keeps keys in Coinbase-run secure enclaves, and needs a CDP Portal project. 1Shot is free at any scale, derives keys entirely on the user's device, and has no account, API key or backend component.
 
 CDP is the better fit if you want Coinbase's brand, its onramp reach and built-in swaps on Base. 1Shot is the better fit if you want costs that don't grow with usage, fully client-side keys, Bitcoin alongside EVM and Solana, or a wallet that follows users across apps.
 
-Coinbase details below are from its public pricing page and docs as of November 8, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Privy](${vsPrivy}), [1Shot vs Dynamic](${vsDynamic}) and [1Shot vs Turnkey](${vsTurnkey}).
+Coinbase details below are from its public pricing page and docs as of November 8, 2026. This comparison is part of [Best Embedded Wallets in 2026](${roundup}). See also [1Shot vs Privy](${vsPrivy}), [1Shot vs Dynamic](${vsDynamic}) and [1Shot vs Turnkey](${vsTurnkey}), plus [what an embedded wallet is](${whatAre}) and [who controls the key](${whoControls}).
 
 ## At a glance
 

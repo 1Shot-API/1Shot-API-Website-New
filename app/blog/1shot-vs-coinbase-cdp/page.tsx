@@ -39,6 +39,8 @@ const SEO_TITLE = `${SEO_TITLE_TAG} | 1Shot`;
 const VS_PRIVY = "/blog/1shot-vs-privy";
 const VS_DYNAMIC = "/blog/1shot-vs-dynamic";
 const VS_TURNKEY = "/blog/1shot-vs-turnkey";
+const WHAT_ARE = "/blog/what-are-embedded-wallets";
+const WHO_CONTROLS = "/blog/who-actually-controls-an-embedded-wallet";
 const ONBOARDING = "/blog/stablecoin-onboarding-conversion";
 const GAS_GUIDE = "/blog/gas-abstraction-stablecoin-products";
 const ARC_ONRAMP = "/blog/1shot-wallet-arc-onramp-kit";
@@ -254,9 +256,10 @@ export default function OneShotVsCoinbaseCdpBlogPage() {
               If you&apos;re choosing a stablecoin wallet platform for your app,
               Coinbase&apos;s CDP Embedded Wallets and 1Shot Wallet are two
               common options. Both give your users a stablecoin wallet inside
-              your app, and both offer a fee-free USDC onramp. The differences
-              are in pricing, where keys live and how much of Coinbase&apos;s
-              platform you sign up for.
+              your app. 1Shot charges zero onramp fee on Arc; Coinbase&apos;s
+              onramp FAQ lists card and ACH fees. The differences are in
+              pricing, where keys live and how much of Coinbase&apos;s platform
+              you sign up for.
             </p>
             <p>
               CDP charges per wallet operation after 5,000 free a month, keeps
@@ -289,6 +292,14 @@ export default function OneShotVsCoinbaseCdpBlogPage() {
               and{" "}
               <Link href={VS_TURNKEY} className={linkClass}>
                 1Shot vs Turnkey
+              </Link>
+              , plus{" "}
+              <Link href={WHAT_ARE} className={linkClass}>
+                what an embedded wallet is
+              </Link>{" "}
+              and{" "}
+              <Link href={WHO_CONTROLS} className={linkClass}>
+                who controls the key
               </Link>
               .
             </p>
