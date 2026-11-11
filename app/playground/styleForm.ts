@@ -113,6 +113,20 @@ export interface IStyleFormState {
   txSignLabel: string;
   txReject: string;
 
+  // Text — Send calls (EIP-5792)
+  callsTitle: string;
+  callsBody: string;
+  callsCallLabel: string;
+  callsReject: string;
+  callsSign: string;
+  callsStatusTitle: string;
+  callsStatusClose: string;
+  callsStatusPending: string;
+  callsStatusConfirmed: string;
+  callsStatusFailed: string;
+  callsStatusReverted: string;
+  callsStatusCallLabel: string;
+
   // Text — Credential offer
   credOfferTitle: string;
   credOfferBody: string;
@@ -328,6 +342,19 @@ export const ACME_PRESET: IStyleFormState = {
   txTitle: "Approve transaction",
   txSignLabel: "Sign",
   txReject: "Reject",
+  callsTitle: "Approve calls",
+  callsBody:
+    "{domain} wants to send these calls together. One confirmation covers the whole batch.",
+  callsCallLabel: "Call {index}",
+  callsReject: "Reject",
+  callsSign: "Confirm",
+  callsStatusTitle: "Call status",
+  callsStatusClose: "Close",
+  callsStatusPending: "Pending",
+  callsStatusConfirmed: "Confirmed",
+  callsStatusFailed: "Failed",
+  callsStatusReverted: "Reverted",
+  callsStatusCallLabel: "Call {index}",
   credOfferTitle: "Accept this credential?",
   credOfferBody: "Review the offer before accepting.",
   credOfferAccept: "Accept",
@@ -530,6 +557,8 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   siweSigningHint: "Confirm in the signing panel…",
   txTitle: "Send transaction",
   txSignLabel: "Sign",
+  callsTitle: "Send calls",
+  callsSign: "Confirm",
   credOfferTitle: "Accept credential offer?",
   credOfferBody: "",
   credPresentTitle: "Share credential?",
@@ -760,6 +789,28 @@ export function buildConfigurePayload(
   put(sendTransaction, "rejectLabel", form.txReject);
   if (Object.keys(sendTransaction).length > 0) {
     copy.sendTransaction = sendTransaction;
+  }
+
+  const sendCalls: Record<string, string> = {};
+  put(sendCalls, "title", form.callsTitle);
+  put(sendCalls, "body", form.callsBody);
+  put(sendCalls, "callLabel", form.callsCallLabel);
+  put(sendCalls, "rejectLabel", form.callsReject);
+  put(sendCalls, "signLabel", form.callsSign);
+  if (Object.keys(sendCalls).length > 0) {
+    copy.sendCalls = sendCalls;
+  }
+
+  const showCallsStatus: Record<string, string> = {};
+  put(showCallsStatus, "title", form.callsStatusTitle);
+  put(showCallsStatus, "closeLabel", form.callsStatusClose);
+  put(showCallsStatus, "pendingLabel", form.callsStatusPending);
+  put(showCallsStatus, "confirmedLabel", form.callsStatusConfirmed);
+  put(showCallsStatus, "failedLabel", form.callsStatusFailed);
+  put(showCallsStatus, "revertedLabel", form.callsStatusReverted);
+  put(showCallsStatus, "callLabel", form.callsStatusCallLabel);
+  if (Object.keys(showCallsStatus).length > 0) {
+    copy.showCallsStatus = showCallsStatus;
   }
 
   const confirmTransfer: Record<string, string> = {};
@@ -1310,6 +1361,40 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (signLabel !== undefined) next.txSignLabel = signLabel;
       const rejectLabel = pickString(sendTransaction, "rejectLabel");
       if (rejectLabel !== undefined) next.txReject = rejectLabel;
+    }
+
+    const sendCalls = asRecord(copy.sendCalls);
+    if (sendCalls) {
+      const title = pickString(sendCalls, "title");
+      if (title !== undefined) next.callsTitle = title;
+      const body = pickString(sendCalls, "body");
+      if (body !== undefined) next.callsBody = body;
+      const callLabel = pickString(sendCalls, "callLabel");
+      if (callLabel !== undefined) next.callsCallLabel = callLabel;
+      const rejectLabel = pickString(sendCalls, "rejectLabel");
+      if (rejectLabel !== undefined) next.callsReject = rejectLabel;
+      const signLabel = pickString(sendCalls, "signLabel");
+      if (signLabel !== undefined) next.callsSign = signLabel;
+    }
+
+    const showCallsStatus = asRecord(copy.showCallsStatus);
+    if (showCallsStatus) {
+      const title = pickString(showCallsStatus, "title");
+      if (title !== undefined) next.callsStatusTitle = title;
+      const closeLabel = pickString(showCallsStatus, "closeLabel");
+      if (closeLabel !== undefined) next.callsStatusClose = closeLabel;
+      const pendingLabel = pickString(showCallsStatus, "pendingLabel");
+      if (pendingLabel !== undefined) next.callsStatusPending = pendingLabel;
+      const confirmedLabel = pickString(showCallsStatus, "confirmedLabel");
+      if (confirmedLabel !== undefined) {
+        next.callsStatusConfirmed = confirmedLabel;
+      }
+      const failedLabel = pickString(showCallsStatus, "failedLabel");
+      if (failedLabel !== undefined) next.callsStatusFailed = failedLabel;
+      const revertedLabel = pickString(showCallsStatus, "revertedLabel");
+      if (revertedLabel !== undefined) next.callsStatusReverted = revertedLabel;
+      const callLabel = pickString(showCallsStatus, "callLabel");
+      if (callLabel !== undefined) next.callsStatusCallLabel = callLabel;
     }
 
     const confirmTransfer = asRecord(copy.confirmTransfer);

@@ -1,5 +1,8 @@
-import { getAddress, isAddress } from "viem";
-import type { CapabilityToken } from "../../../docs/components/relayerBundleUtils";
+import { getAddress, isAddress, parseUnits } from "viem";
+import {
+  tokenDecimals,
+  type CapabilityToken,
+} from "../../../docs/components/relayerBundleUtils";
 import {
   paymentTokenIconSrc,
   truncateTokenAddress,
@@ -22,6 +25,23 @@ import {
   SectionLabel,
 } from "../playgroundUi";
 
+/** Wallet `wallet_sendCalls` rejects bundles larger than this with error 5740. */
+export const MAX_TRANSFER_CALLS = 16;
+
+export interface ITransferDraft {
+  id: string;
+  destination: string;
+  amount: string;
+}
+
+export function emptyTransferDraft(id = crypto.randomUUID()): ITransferDraft {
+  return {
+    id,
+    destination: "",
+    amount: "",
+  };
+}
+
 export interface ITransfersPanelProps {
   ready: boolean;
   busy: boolean;
@@ -34,16 +54,18 @@ export interface ITransfersPanelProps {
   transferBalance: string | null;
   transferBalanceLoading: boolean;
   transferBalanceError: string | null;
-  usdcDestination: string;
-  usdcAmount: string;
+  transferRows: readonly ITransferDraft[];
   status: string;
   statusIsError: boolean;
   usdcOutput: string | null;
   txHash: string | null;
   txExplorerUrl: string | null;
   onTransferTokenChange: (address: string) => void;
-  onUsdcDestinationChange: (address: string) => void;
-  onUsdcAmountChange: (amount: string) => void;
+  onTransferRowsChange: (
+    next:
+      | ITransferDraft[]
+      | ((rows: ITransferDraft[]) => ITransferDraft[]),
+  ) => void;
   onSendTransfer: () => void;
 }
 
@@ -63,6 +85,19 @@ function TokenSelectItem({ token }: { token: CapabilityToken }) {
   );
 }
 
+/** Decimal token amount that `parseUnits` accepts and that is greater than zero. */
+export function parseTransferAmount(
+  amount: string,
+  decimals: number,
+): bigint | null {
+  try {
+    const value = parseUnits(amount.trim(), decimals);
+    return value > 0n ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 export function TransfersPanel({
   ready,
   busy,
@@ -75,16 +110,14 @@ export function TransfersPanel({
   transferBalance,
   transferBalanceLoading,
   transferBalanceError,
-  usdcDestination,
-  usdcAmount,
+  transferRows,
   status,
   statusIsError,
   usdcOutput,
   txHash,
   txExplorerUrl,
   onTransferTokenChange,
-  onUsdcDestinationChange,
-  onUsdcAmountChange,
+  onTransferRowsChange,
   onSendTransfer,
 }: ITransfersPanelProps) {
   const chain = hostChainMeta(chainId);
@@ -95,16 +128,25 @@ export function TransfersPanel({
       getAddress(token.address) === getAddress(transferTokenAddress),
   );
   const amountSymbol = selectedToken?.symbol ?? "token";
+  const amountDecimals =
+    selectedToken != null ? tokenDecimals(selectedToken.decimals) : null;
+  const inputsLocked = !ready || !transferTokenAddress;
+  const several = transferRows.length > 1;
 
-  const sendInputsValid = (() => {
-    if (!transferTokenAddress) return false;
-    if (!isAddress(usdcDestination.trim())) return false;
-    const amount = Number(usdcAmount.trim());
-    return Number.isFinite(amount) && amount > 0;
-  })();
+  const sendInputsValid =
+    amountDecimals != null &&
+    transferRows.length > 0 &&
+    transferRows.length <= MAX_TRANSFER_CALLS &&
+    transferRows.every(
+      (row) =>
+        isAddress(row.destination.trim()) &&
+        parseTransferAmount(row.amount, amountDecimals) != null,
+    );
 
   const sendDisabled =
     !ready || busy || transferTokensLoading || !sendInputsValid;
+  const addDisabled =
+    inputsLocked || busy || transferRows.length >= MAX_TRANSFER_CALLS;
 
   let balanceLine: string;
   if (!account) {
@@ -120,6 +162,15 @@ export function TransfersPanel({
   } else {
     balanceLine = "Select a token";
   }
+
+  const patchRow = (
+    id: string,
+    patch: Partial<Pick<ITransferDraft, "destination" | "amount">>,
+  ) => {
+    onTransferRowsChange((rows) =>
+      rows.map((row) => (row.id === id ? { ...row, ...patch } : row)),
+    );
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -172,39 +223,95 @@ export function TransfersPanel({
       </div>
 
       <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="usdc-destination-input">Destination</Label>
-          <Input
-            id="usdc-destination-input"
-            className="font-mono text-[0.85rem]"
-            spellCheck={false}
-            autoComplete="off"
-            placeholder="0x…"
-            value={usdcDestination}
-            disabled={!ready || !transferTokenAddress}
-            onChange={(event) => onUsdcDestinationChange(event.target.value)}
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="usdc-amount-input">Amount ({amountSymbol})</Label>
-          <Input
-            id="usdc-amount-input"
-            spellCheck={false}
-            autoComplete="off"
-            inputMode="decimal"
-            placeholder="1.0"
-            value={usdcAmount}
-            disabled={!ready || !transferTokenAddress}
-            onChange={(event) => onUsdcAmountChange(event.target.value)}
-          />
-        </div>
+        {transferRows.map((row, index) => (
+          <div
+            key={row.id}
+            className={
+              several
+                ? "border-border flex flex-col gap-3 rounded-lg border p-3"
+                : "flex flex-col gap-3"
+            }
+          >
+            {several ? (
+              <div className="flex items-center justify-between gap-2">
+                <SectionLabel>Transfer {index + 1}</SectionLabel>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="xs"
+                  disabled={busy}
+                  onClick={() =>
+                    onTransferRowsChange((rows) =>
+                      rows.length <= 1
+                        ? rows
+                        : rows.filter((entry) => entry.id !== row.id),
+                    )
+                  }
+                >
+                  Remove
+                </Button>
+              </div>
+            ) : null}
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor={`transfer-destination-${row.id}`}>
+                Destination
+              </Label>
+              <Input
+                id={`transfer-destination-${row.id}`}
+                className="font-mono text-[0.85rem]"
+                spellCheck={false}
+                autoComplete="off"
+                placeholder="0x…"
+                value={row.destination}
+                disabled={inputsLocked}
+                onChange={(event) =>
+                  patchRow(row.id, { destination: event.target.value })
+                }
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor={`transfer-amount-${row.id}`}>
+                Amount ({amountSymbol})
+              </Label>
+              <Input
+                id={`transfer-amount-${row.id}`}
+                spellCheck={false}
+                autoComplete="off"
+                inputMode="decimal"
+                placeholder="1.0"
+                value={row.amount}
+                disabled={inputsLocked}
+                onChange={(event) =>
+                  patchRow(row.id, { amount: event.target.value })
+                }
+              />
+            </div>
+          </div>
+        ))}
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          disabled={addDisabled}
+          onClick={() =>
+            onTransferRowsChange((rows) =>
+              rows.length >= MAX_TRANSFER_CALLS
+                ? rows
+                : [...rows, emptyTransferDraft()],
+            )
+          }
+        >
+          Add transfer
+        </Button>
         <Button
           type="button"
           className="w-full bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
           disabled={sendDisabled}
           onClick={onSendTransfer}
         >
-          Send {amountSymbol}
+          {several
+            ? `Send ${transferRows.length} transfers`
+            : `Send ${amountSymbol}`}
         </Button>
       </div>
 
