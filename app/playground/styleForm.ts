@@ -23,7 +23,8 @@ export interface IStyleFormState {
   fontSans: string;
   dark: boolean;
   /**
-   * Chain ids to pass as `features.allowedChains` (hex `0x…`, or `Bitcoin` / `BitcoinTestnet`).
+   * Chain ids to pass as `features.allowedChains` (hex `0x…`, `Bitcoin` /
+   * `BitcoinTestnet`, or `solana:mainnet` / `solana:devnet`).
    * Empty ⇒ omit (all catalog-enabled chains).
    */
   allowedChainIds: string[];
@@ -1104,7 +1105,8 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
   return undefined;
 }
 
-const ALLOWED_CHAIN_ID_RE = /^(0x[0-9a-fA-F]+|Bitcoin|BitcoinTestnet)$/;
+const ALLOWED_CHAIN_ID_RE =
+  /^(0x[0-9a-fA-F]+|Bitcoin|BitcoinTestnet|solana:mainnet|solana:devnet)$/;
 
 /** Parse pasted `configure` JSON into flat playground form state (DEFAULTS base). */
 export function parseConfigureImportJson(json: string): IStyleFormState {

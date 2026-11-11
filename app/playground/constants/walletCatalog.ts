@@ -79,6 +79,40 @@ const ALL_CHAINS: readonly IChainSeed[] = [
     weight: 75,
   },
   {
+    value: "solana:mainnet",
+    label: "Solana",
+    logo: "/images/logos/networks/solana-logo.svg",
+    blockExplorerUrl: "https://solscan.io",
+    networkType: "mainnet",
+    enabled: true,
+    primaryStablecoin: {
+      address: "",
+      symbol: "",
+      decimals: 6,
+    },
+    nativeSymbol: "SOL",
+    isCctpSource: false,
+    isCctpDestination: false,
+    weight: 88,
+  },
+  {
+    value: "solana:devnet",
+    label: "Solana Devnet",
+    logo: "/images/logos/networks/solana-logo.svg",
+    blockExplorerUrl: "https://solscan.io/?cluster=devnet",
+    networkType: "testnet",
+    enabled: true,
+    primaryStablecoin: {
+      address: "",
+      symbol: "",
+      decimals: 6,
+    },
+    nativeSymbol: "SOL",
+    isCctpSource: false,
+    isCctpDestination: false,
+    weight: 88,
+  },
+  {
     value: "0x13b2",
     label: "Arc",
     logo: "/images/logos/networks/Arc_network.png",
@@ -458,7 +492,7 @@ export const CATALOG_CHAIN_OPTIONS: ReadonlyArray<{
   label: chain.label,
 }));
 
-/** Decimal EIP-155 chain ids for EVM playground chains only (excludes Bitcoin sentinels). */
+/** Decimal EIP-155 chain ids for EVM playground chains only (excludes Bitcoin and Solana). */
 export const PLAYGROUND_CHAIN_IDS: readonly number[] = PLAYGROUND_CHAINS.filter(
   (chain) => chain.value.startsWith("0x"),
 ).map((chain) => Number.parseInt(chain.value, 16));
@@ -474,7 +508,7 @@ export function findPlaygroundChain(
 
 const SOLANA_LOGO = "/images/logos/networks/solana-logo.svg";
 
-/** Circle native USDC for playground Add Asset and Bridge. Kept out of the session catalog. */
+/** Circle native USDC for playground Add Asset and Bridge. */
 export const SOLANA_USDC_MAINNET = {
   chainId: "solana:mainnet",
   assetAddress: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -484,7 +518,7 @@ export const SOLANA_USDC_MAINNET = {
   weight: 88,
 } as const;
 
-/** Circle devnet USDC for playground Add Asset and Bridge. Kept out of the session catalog. */
+/** Circle devnet USDC for playground Add Asset and Bridge. */
 export const SOLANA_USDC_DEVNET = {
   chainId: "solana:devnet",
   assetAddress: "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
@@ -511,8 +545,9 @@ export interface IAddAssetChainOption {
   networkType: PlaygroundNetworkType;
 }
 
-/** Session catalog plus Solana USDC. Does not feed the connection bar or swaps. */
+/** Session catalog. Solana rows already listed there are not repeated. */
 export function addAssetChainOptions(): readonly IAddAssetChainOption[] {
+  const sessionIds = new Set(HOST_CHAINS.map((chain) => chain.value));
   return [
     ...HOST_CHAINS.map((chain) => ({
       value: chain.value,
@@ -523,7 +558,9 @@ export function addAssetChainOptions(): readonly IAddAssetChainOption[] {
         ? "testnet"
         : "mainnet") as PlaygroundNetworkType,
     })),
-    ...SOLANA_ADD_ASSET_CHAINS.map((chain) => ({
+    ...SOLANA_ADD_ASSET_CHAINS.filter(
+      (chain) => !sessionIds.has(chain.chainId),
+    ).map((chain) => ({
       value: chain.chainId,
       label: chain.label,
       logo: chain.logo,
@@ -580,7 +617,9 @@ export function cctpDestinationsForSource(
 }
 
 export function swapMainnetChains(): readonly IPlaygroundChain[] {
-  return PLAYGROUND_CHAINS.filter((chain) => chain.networkType === "mainnet");
+  return PLAYGROUND_CHAINS.filter(
+    (chain) => chain.networkType === "mainnet" && chain.value.startsWith("0x"),
+  );
 }
 
 export function chainIdToNumber(hexChainId: string): number {
