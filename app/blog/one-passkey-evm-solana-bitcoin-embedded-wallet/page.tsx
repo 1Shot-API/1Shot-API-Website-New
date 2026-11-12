@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
-import { BlogByline } from "../../components/BlogByline";
-import { PasskeyThreeChainsDiagram } from "../../components/PasskeyThreeChainsDiagram";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+import type { ReactNode } from "react";
+
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import {
-  SITE_NAME,
-  SITE_URL,
-  TWITTER_CARD_BASE,
-  absoluteUrl,
-} from "../../lib/site";
+import { Nav } from "../../components/Nav";
+import { PasskeyThreeChainsDiagram } from "../../components/PasskeyThreeChainsDiagram";
+import { getPostBySlug } from "../../lib/blog";
 import {
   BLOG_FAQ,
   BITCOIN_SNIPPET,
@@ -33,8 +29,13 @@ import {
   SOLANA_CONNECT_SNIPPET,
   SOLANA_SIGN_MESSAGE_SNIPPET,
 } from "../../lib/blog/one-passkey-evm-solana-bitcoin-embedded-wallet-markdown";
-import { getPostBySlug } from "../../lib/blog";
 import { pageMetaDescription } from "../../lib/meta-description";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 
 const SLUG = ONE_PASSKEY_EVM_SOLANA_BITCOIN_SLUG;
 const PATH = `/blog/${SLUG}`;

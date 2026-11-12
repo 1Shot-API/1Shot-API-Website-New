@@ -1,4 +1,5 @@
 import type { IconName } from "../lib/icon-map";
+
 import { Icon } from "./Icon";
 
 const LIFECYCLE_STEPS = [

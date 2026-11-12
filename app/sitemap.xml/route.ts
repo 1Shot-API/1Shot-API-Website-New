@@ -3,13 +3,13 @@
 // The URL list is derived from the same static routes + dynamic blog
 // posts we surface in the app.
 
+import { DOC_INDEXABLE_PATHS } from "../docs/docs-content";
 import { BLOG_POSTS } from "../lib/blog";
+import { SITE_URL } from "../lib/site";
 import {
   fetchPublishedSkills,
   WELL_KNOWN_AGENT_SKILLS_PREFIX,
 } from "../lib/skills";
-import { SITE_URL } from "../lib/site";
-import { DOC_INDEXABLE_PATHS } from "../docs/docs-content";
 
 type ChangeFrequency =
   | "always"

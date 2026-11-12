@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+
 import { Label } from "./ui/label";
 
 export function SectionLabel({
@@ -45,7 +46,7 @@ export function ResponsePanel({
       <pre className="text-muted-foreground mt-2 max-h-64 overflow-auto font-mono text-xs break-all whitespace-pre-wrap">
         {outputText ?? (
           <span className="text-muted-foreground italic">
-            // Waiting for interaction...
+            {"// Waiting for interaction..."}
           </span>
         )}
       </pre>

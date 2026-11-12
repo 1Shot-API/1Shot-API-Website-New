@@ -5,8 +5,10 @@ import { x402HTTPClient } from "@x402/core/http";
 import type { PaymentRequired, PaymentRequirements } from "@x402/core/types";
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import { getAddress } from "viem";
-import { createX402Eip1193Signer } from "./createX402Eip1193Signer";
+
 import { HOST_CHAINS } from "../components/WalletActions";
+
+import { createX402Eip1193Signer } from "./createX402Eip1193Signer";
 
 const PROXY_PATH = "/playground/x402/proxy";
 

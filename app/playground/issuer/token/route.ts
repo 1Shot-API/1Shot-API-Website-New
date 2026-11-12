@@ -1,6 +1,6 @@
 import { mintAccessToken } from "../../oid4/access-token";
-import { corsJson, corsOptions } from "../../oid4/cors";
 import { PRE_AUTH_CODE } from "../../oid4/constants";
+import { corsJson, corsOptions } from "../../oid4/cors";
 
 export function OPTIONS(request: Request) {
   return corsOptions(request);

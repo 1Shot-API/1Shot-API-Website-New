@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Icon } from "../../components/Icon";
-import { OwsProxyTerminal } from "../../components/OwsProxyTerminal";
+
 import {
   NetworkFeeCard,
   ObservabilityDashboardCard,
   PermissionsCard,
 } from "../../components/HeroCards";
+import { Icon } from "../../components/Icon";
+import { OwsProxyTerminal } from "../../components/OwsProxyTerminal";
 
 type TabId = "features" | "architecture" | "compare";
 

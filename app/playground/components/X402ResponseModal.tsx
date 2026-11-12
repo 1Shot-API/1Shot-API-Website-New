@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+
 import { jsonSafeStringify, type IX402PurchaseResult } from "../lib/x402Playground";
+
 import { Button } from "./ui/button";
 import {
   Dialog,

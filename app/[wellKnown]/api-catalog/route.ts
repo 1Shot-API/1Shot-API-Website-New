@@ -1,5 +1,5 @@
-import { isWellKnownSegment } from "../../lib/well-known-skills-routes";
 import { SITE_URL, absoluteUrl } from "../../lib/site";
+import { isWellKnownSegment } from "../../lib/well-known-skills-routes";
 
 type Params = { params: Promise<{ wellKnown: string }> };
 

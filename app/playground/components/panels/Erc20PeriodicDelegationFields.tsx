@@ -7,7 +7,6 @@ import {
   type IDelegationTokenOption,
   unixToDatetimeLocalValue,
 } from "../../constants/delegationDemo";
-import { ExpiryFields } from "./ExpiryFields";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import {
@@ -17,6 +16,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+
+import { ExpiryFields } from "./ExpiryFields";
 
 export interface IErc20PeriodicDelegationFieldsProps {
   disabled?: boolean;

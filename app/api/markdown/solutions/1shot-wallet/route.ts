@@ -1,3 +1,5 @@
+import { markdownHead, markdownResponse } from "../../../../lib/markdown-response";
+import { absoluteUrl } from "../../../../lib/site";
 import {
   WALLET_CTA_HEADING,
   WALLET_CTA_SUBCOPY,
@@ -6,12 +8,9 @@ import {
   WALLET_TITLE,
   WALLET_USE_CASES,
 } from "../../../../solutions/1shot-wallet/wallet-page-seo";
-import { markdownHead, markdownResponse } from "../../../../lib/markdown-response";
-import { absoluteUrl } from "../../../../lib/site";
 
 function buildMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
-  const tutorial = absoluteUrl("/docs/tutorials/passkey-wallet-with-gas-sponsorship");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
   const playground = absoluteUrl("/playground");
   const blogRoundup = absoluteUrl("/blog/best-embedded-wallets");

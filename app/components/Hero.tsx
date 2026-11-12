@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
+
+import { trackHomeCta } from "../lib/home-analytics";
 import {
   HOME_HERO_EYEBROW,
   HOME_HERO_HEADLINE_LINES,
   HOME_HERO_SUBCOPY,
   HOME_ROUTES,
 } from "../lib/markdown/home-page-content";
-import { trackHomeCta } from "../lib/home-analytics";
 import { EmbeddedWalletHero } from "../solutions/1shot-wallet/EmbeddedWalletHero";
 import { MARKETING_LIVE_WALLET_TAGLINE } from "../solutions/1shot-wallet/wallet-hero-shared";
+
 import { AccentHeading, SectionEyebrow } from "./home/HomePrimitives";
 import { Icon } from "./Icon";
 import { WalletHeroStage } from "./WalletHeroStage";

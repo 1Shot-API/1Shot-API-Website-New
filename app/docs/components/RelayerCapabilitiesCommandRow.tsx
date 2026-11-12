@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CopyCommandRow } from "./CopyCommandRow";
-import { ChainSelector } from "./ChainSelector";
+
 import { RELAYER_CHAIN_OPTIONS, relayerUrlForChain } from "../lib/relayer-env";
+
+import { ChainSelector } from "./ChainSelector";
+import { CopyCommandRow } from "./CopyCommandRow";
 
 function buildCapabilitiesCurl(chainId: string): string {
   const url = relayerUrlForChain(chainId);

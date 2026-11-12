@@ -1,11 +1,14 @@
-import Link from "next/link";
 import {
   FileTextIcon,
   LifeBuoyIcon,
   ShieldCheckIcon,
   WalletIcon,
 } from "lucide-react";
+import Link from "next/link";
+
+import { cn } from "../lib/utils";
 import type { CustodyStep, MockVerifierResult } from "../oid4/validate";
+
 import { Button } from "./ui/button";
 import {
   Card,
@@ -13,7 +16,7 @@ import {
   CardFooter,
   CardHeader,
 } from "./ui/card";
-import { cn } from "../lib/utils";
+
 
 export interface IVerifierPanelProps {
   ready: boolean;
@@ -277,7 +280,7 @@ function VerifierPanelBody({
         <pre className="text-muted-foreground mt-2 max-h-64 overflow-auto font-mono text-xs break-all whitespace-pre-wrap">
           {rawJson ?? (
             <span className="text-muted-foreground italic">
-              // Waiting for presentation…
+              {"// Waiting for presentation…"}
             </span>
           )}
         </pre>

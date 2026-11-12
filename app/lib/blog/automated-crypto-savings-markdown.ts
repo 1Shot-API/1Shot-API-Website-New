@@ -97,8 +97,6 @@ const COINOPERATED_HOW_IT_WORKS = `${COINOPERATED_URL}/how-it-works`;
 const COINOPERATED_FAQ = `${COINOPERATED_URL}/faq`;
 const COINOPERATED_FAQ_RECURRING_ACH = `${COINOPERATED_FAQ}#recurring-ach-deposits`;
 
-const METAMASK_DELEGATION_URL =
-  "https://docs.metamask.io/smart-accounts-kit/concepts/delegation/overview/";
 const LIFI_URL = "https://li.fi";
 const PAXG_URL = "https://www.paxg.com/";
 

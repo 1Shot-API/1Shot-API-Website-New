@@ -1,12 +1,12 @@
 "use client";
 
+import type { ISwapToken } from "../../constants/swapTokens";
+import { cn } from "../../lib/utils";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "../ui/popover";
-import type { ISwapToken } from "../../constants/swapTokens";
-import { cn } from "../../lib/utils";
 
 function TokenIcon({
   logoURI,

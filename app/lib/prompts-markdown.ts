@@ -1,4 +1,5 @@
 import { encodeFunctionData } from "viem";
+
 import { getChainInfo } from "./chains";
 import {
   countReadWriteFunctions,

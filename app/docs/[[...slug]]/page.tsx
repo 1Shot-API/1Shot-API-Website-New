@@ -1,31 +1,32 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Nav } from "../../components/Nav";
+import type { ReactNode } from "react";
+
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
-import { CopyCommandRow } from "../components/CopyCommandRow";
-import { RelayerCapabilitiesCommandRow } from "../components/RelayerCapabilitiesCommandRow";
-import { RelayerFeeDataCommandRow } from "../components/RelayerFeeDataCommandRow";
-import { RelayerEstimateCommandRow } from "../components/RelayerEstimateCommandRow";
-import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
-import { HighlightedCodeBlock } from "../components/HighlightedCodeBlock";
-import { DocNoteBlock } from "../components/DocNoteBlock";
-import { RelayerDelegationBuilder } from "../components/RelayerDelegationBuilder";
-import { RelayerStatusLookup } from "../components/RelayerStatusLookup";
-import { OpenApiRenderer } from "../components/OpenApiRenderer";
-import { OpenRpcRenderer } from "../components/OpenRpcRenderer";
+import { Nav } from "../../components/Nav";
 import {
   SITE_NAME,
   SITE_URL,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
+import { CopyCommandRow } from "../components/CopyCommandRow";
+import { DocNoteBlock } from "../components/DocNoteBlock";
+import { HighlightedCodeBlock } from "../components/HighlightedCodeBlock";
+import { OpenApiRenderer } from "../components/OpenApiRenderer";
+import { OpenRpcRenderer } from "../components/OpenRpcRenderer";
+import { RelayerCapabilitiesCommandRow } from "../components/RelayerCapabilitiesCommandRow";
+import { RelayerDelegationBuilder } from "../components/RelayerDelegationBuilder";
+import { RelayerEstimateCommandRow } from "../components/RelayerEstimateCommandRow";
+import { RelayerFeeDataCommandRow } from "../components/RelayerFeeDataCommandRow";
+import { RelayerStatusLookup } from "../components/RelayerStatusLookup";
+import { RemoteCodeBlock } from "../components/RemoteCodeBlock";
+import devPlatformWebhookSample from "../data/dev-platform-webhook-sample.json";
 import { DOC_NAV_GROUPS, DOC_PAGES, type DocPage } from "../docs-content";
 import { docMetaDescription } from "../lib/doc-meta";
-import devPlatformWebhookSample from "../data/dev-platform-webhook-sample.json";
 
 const devPlatformWebhookSampleFormatted = JSON.stringify(
   devPlatformWebhookSample,

@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
+import { useCallback, useEffect, useRef, useState } from "react";
+
 import { subscribeWalletAnalytics } from "../../lib/wallet-analytics";
-import { WalletShell } from "./WalletShell";
+
 import {
   EMBEDDED_WALLET_FRAME_CLASS,
   LOAD_TIMEOUT_MS,
@@ -14,6 +15,7 @@ import {
   WALLET_URL,
   type EmbeddedWalletHeroProps,
 } from "./wallet-hero-shared";
+import { WalletShell } from "./WalletShell";
 
 type LoadState = "loading" | "ready" | "error";
 
@@ -28,17 +30,6 @@ export function EmbeddedWalletHeroLive({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
 
-  const configureOptions = {
-    copy: {
-      productName: PRODUCT_NAME,
-      tagline,
-    },
-    theme: {
-      primary: "#239aaa",
-      ...(radius ? { radius } : {}),
-    },
-  };
-
   const retry = useCallback(() => {
     setLoadState("loading");
     loadStateRef.current = "loading";
@@ -51,6 +42,17 @@ export function EmbeddedWalletHeroLive({
     if (!container) {
       return;
     }
+
+    const configureOptions = {
+      copy: {
+        productName: PRODUCT_NAME,
+        tagline,
+      },
+      theme: {
+        primary: "#239aaa",
+        ...(radius ? { radius } : {}),
+      },
+    };
 
     let cancelled = false;
     let proxy: OWSProxy | null = null;

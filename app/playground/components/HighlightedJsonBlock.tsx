@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { escapeHtml, highlightWithPrism } from "../../lib/prism-highlight";
 import "prismjs/themes/prism-tomorrow.css";
+import { useEffect, useState } from "react";
 
+import { escapeHtml, highlightWithPrism } from "../../lib/prism-highlight";
 import { cn } from "../lib/utils";
 
 export interface IHighlightedJsonBlockProps {

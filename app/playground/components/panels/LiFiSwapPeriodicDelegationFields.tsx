@@ -1,5 +1,7 @@
 "use client";
 
+import { isAddress, isHex } from "viem";
+
 import {
   DEFAULT_LIFI_PERIOD_AMOUNT,
   DEFAULT_LIFI_SLIPPAGE_BPS,
@@ -17,7 +19,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
-import { isAddress, isHex } from "viem";
 
 function isBytes32Hex(value: string): boolean {
   if (!isHex(value)) return false;

@@ -2,6 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+
 import type { HostMode } from "../components/AppSidebar";
 import type { TestActionSection } from "../components/WalletActions";
 import {

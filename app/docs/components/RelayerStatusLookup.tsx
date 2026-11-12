@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+
 import { CopyCommandRow } from "./CopyCommandRow";
 
 const RELAYER_STATUS_URL_DEFAULT = "https://relayer.1shotapi.com/relayers";

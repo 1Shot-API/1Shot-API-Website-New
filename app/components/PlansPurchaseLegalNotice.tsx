@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import { LEGAL_ROUTES } from "../lib/legal";
 
 const linkClassName =

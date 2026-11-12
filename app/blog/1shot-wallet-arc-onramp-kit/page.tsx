@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+
+import { ArcOnrampFundingFlowDiagram } from "../../components/ArcOnrampFundingFlowDiagram";
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
 import { PermissionlessWalletDiagram } from "../../components/PermissionlessWalletDiagram";
-import { ArcOnrampFundingFlowDiagram } from "../../components/ArcOnrampFundingFlowDiagram";
-import {
-  SITE_NAME,
-  SITE_URL,
-  TWITTER_CARD_BASE,
-  absoluteUrl,
-} from "../../lib/site";
+import { getPostBySlug } from "../../lib/blog";
 import {
   ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG,
   OG_IMAGE,
@@ -24,8 +20,13 @@ import {
   SEO_KEYWORDS,
   SEO_TITLE_TAG,
 } from "../../lib/blog/1shot-wallet-arc-onramp-kit-markdown";
-import { getPostBySlug } from "../../lib/blog";
 import { pageMetaDescription } from "../../lib/meta-description";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 
 const SLUG = ONE_SHOT_WALLET_ARC_ONRAMP_KIT_SLUG;
 const PATH = `/blog/${SLUG}`;

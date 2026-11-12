@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+
+import { trackHomeCta } from "../lib/home-analytics";
 import {
   HOME_CTA_SUBCOPY,
   HOME_ROUTES,
 } from "../lib/markdown/home-page-content";
-import { trackHomeCta } from "../lib/home-analytics";
-import { AccentHeading } from "./home/HomePrimitives";
+
 import { FinalCtaShell } from "./FinalCtaShell";
+import { AccentHeading } from "./home/HomePrimitives";
 
 export function FinalCta() {
   return (

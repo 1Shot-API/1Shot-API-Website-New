@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
-import { Nav } from "../../components/Nav";
+import type { ReactNode } from "react";
+
+import { FinalCtaShell } from "../../components/FinalCtaShell";
 import { Footer } from "../../components/Footer";
+import { AccentHeading } from "../../components/home/HomePrimitives";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import { pageMetaDescription } from "../../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import { FinalCtaShell } from "../../components/FinalCtaShell";
-import { AccentHeading } from "../../components/home/HomePrimitives";
-import { InstallCommand } from "./InstallCommand";
+
 import { EmbeddedWalletHero } from "./EmbeddedWalletHero";
-import { WalletPageTabs } from "./WalletPageTabs";
+import { InstallCommand } from "./InstallCommand";
 import {
   WALLET_CTA_SUBCOPY,
   WALLET_DESCRIPTION,
@@ -29,7 +31,7 @@ import {
   WALLET_USE_CASES,
   type WalletFaqItem,
 } from "./wallet-page-seo";
-import { pageMetaDescription } from "../../lib/meta-description";
+import { WalletPageTabs } from "./WalletPageTabs";
 
 const META_DESCRIPTION = pageMetaDescription(WALLET_DESCRIPTION);
 
@@ -610,6 +612,8 @@ function FaqSection() {
   );
 }
 
+// Kept for when the skill-install demo returns to the page (see "hidden for now" above).
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function SkillInstallDemoSection() {
   const cliOutput = [
     "┌   skills",

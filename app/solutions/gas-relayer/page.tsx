@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Nav } from "../../components/Nav";
+
+import { FinalCtaShell } from "../../components/FinalCtaShell";
 import { Footer } from "../../components/Footer";
+import {
+  PermissionsCard,
+  NetworkFeeCard,
+} from "../../components/HeroCards";
+import { AccentHeading } from "../../components/home/HomePrimitives";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import { PlansPurchaseLegalNotice } from "../../components/PlansPurchaseLegalNotice";
+import { pageMetaDescription } from "../../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import {
-  PermissionsCard,
-  NetworkFeeCard,
-} from "../../components/HeroCards";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
-import { PlansPurchaseLegalNotice } from "../../components/PlansPurchaseLegalNotice";
-import { FinalCtaShell } from "../../components/FinalCtaShell";
-import { AccentHeading } from "../../components/home/HomePrimitives";
+
 import {
   GAS_RELAYER_COMPAT_HEADING,
   GAS_RELAYER_COMPAT_BODY,
@@ -40,7 +43,7 @@ import {
   RELAYER_READING,
   type RelayerFaqItem,
 } from "./gas-relayer-page-content";
-import { pageMetaDescription } from "../../lib/meta-description";
+
 
 const PATH = "/solutions/gas-relayer";
 const TITLE = GAS_RELAYER_TITLE;

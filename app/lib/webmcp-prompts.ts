@@ -1,5 +1,4 @@
-import type { ContractDescriptionModel, ListResponse } from "./prompts";
-import { PROMPTS_PAGE_SIZE } from "./prompts";
+import { type ContractDescriptionModel, type ListResponse , PROMPTS_PAGE_SIZE } from "./prompts";
 import type { WebMcpTool } from "./webmcp-types";
 
 const PROMPTS_PATH = "/1shotprompts";

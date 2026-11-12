@@ -1,5 +1,6 @@
-import { HOME_BENEFITS, HOME_BENEFITS_EYEBROW } from "../lib/markdown/home-page-content";
 import type { IconName } from "../lib/icon-map";
+import { HOME_BENEFITS, HOME_BENEFITS_EYEBROW } from "../lib/markdown/home-page-content";
+
 import {
   AccentHeading,
   ProductIcon,

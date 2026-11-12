@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import { getPostBySlug } from "../../lib/blog";
-import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "okx-wallet-gas-station";
 const PATH = `/blog/${SLUG}`;

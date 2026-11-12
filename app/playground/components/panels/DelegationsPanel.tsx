@@ -6,14 +6,9 @@ import type {
   SupportedExecutionPermissions,
 } from "@1shotapi/ows-types";
 import Link from "next/link";
-import { isAddress } from "viem";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  buildPlaygroundPermissionRequest,
-  PLAYGROUND_IMPLEMENTED_PERMISSION_TYPES,
-  validatePlaygroundPermissionForm,
-  type IPlaygroundDelegationFormState,
-} from "../../constants/delegationFormHandlers";
+import { isAddress } from "viem";
+
 import {
   DEFAULT_AMOUNT_PER_PERIOD,
   defaultUserMemoForPermissionType,
@@ -47,10 +42,21 @@ import {
   type IAllowedCalldataEntry,
   type IFunctionCallCalldataMode,
 } from "../../constants/delegationDemo";
+import {
+  buildPlaygroundPermissionRequest,
+  PLAYGROUND_IMPLEMENTED_PERMISSION_TYPES,
+  validatePlaygroundPermissionForm,
+  type IPlaygroundDelegationFormState,
+} from "../../constants/delegationFormHandlers";
+import { testActionSectionDescription } from "../../constants/testActionSections";
+import {
+  ActionSectionHeading,
+  ResponsePanel,
+  SectionLabel,
+} from "../playgroundUi";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
-import { Textarea } from "../ui/textarea";
 import {
   Select,
   SelectContent,
@@ -58,12 +64,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
-import {
-  ActionSectionHeading,
-  ResponsePanel,
-  SectionLabel,
-} from "../playgroundUi";
-import { testActionSectionDescription } from "../../constants/testActionSections";
+import { Textarea } from "../ui/textarea";
+
 import { Erc20PeriodicDelegationFields } from "./Erc20PeriodicDelegationFields";
 import { Erc20StreamingDelegationFields } from "./Erc20StreamingDelegationFields";
 import { Erc20TransferAmountDelegationFields } from "./Erc20TransferAmountDelegationFields";
@@ -457,15 +459,6 @@ export function DelegationsPanel({
       ? "Enter a valid EVM address."
       : null;
 
-  const selectedToken =
-    tokens.find(
-      (token) => token.address.toLowerCase() === tokenAddress.toLowerCase(),
-    ) ?? tokens[0];
-
-  const selectedLiFiInputToken =
-    tokens.find(
-      (token) => token.address.toLowerCase() === lifiInputToken.toLowerCase(),
-    ) ?? tokens[0];
 
   const selectedApproveToken =
     tokens.find(

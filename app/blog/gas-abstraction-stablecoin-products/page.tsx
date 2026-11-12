@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
-import { JsonLd } from "../../components/JsonLd";
 import { GasAbstractionLifecycleDiagram } from "../../components/GasAbstractionLifecycleDiagram";
 import { GasAbstractionUserFlowDiagram } from "../../components/GasAbstractionUserFlowDiagram";
-import {
-  SITE_NAME,
-  SITE_URL,
-  TWITTER_CARD_BASE,
-  absoluteUrl,
-} from "../../lib/site";
+import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import { getPostBySlug } from "../../lib/blog";
 import {
   BLOG_FAQ,
   GAS_ABSTRACTION_STABLECOIN_PRODUCTS_SLUG,
@@ -26,8 +22,13 @@ import {
   SEO_KEYWORDS,
   SEO_TITLE_TAG,
 } from "../../lib/blog/gas-abstraction-stablecoin-products-markdown";
-import { getPostBySlug } from "../../lib/blog";
 import { pageMetaDescription } from "../../lib/meta-description";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 
 const SLUG = GAS_ABSTRACTION_STABLECOIN_PRODUCTS_SLUG;
 const PATH = `/blog/${SLUG}`;

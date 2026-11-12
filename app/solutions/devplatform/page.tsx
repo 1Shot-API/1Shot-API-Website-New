@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Nav } from "../../components/Nav";
+
+import { FinalCtaShell } from "../../components/FinalCtaShell";
 import { Footer } from "../../components/Footer";
+import { AccentHeading } from "../../components/home/HomePrimitives";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
+import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
+import { Nav } from "../../components/Nav";
+import { PlatformPricingTiers } from "../../components/PlatformPricingTiers";
+import { pageMetaDescription } from "../../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
@@ -13,11 +19,8 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import { FinalCtaShell } from "../../components/FinalCtaShell";
-import { AccentHeading } from "../../components/home/HomePrimitives";
 import { InstallCommand } from "../1shot-wallet/InstallCommand";
-import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
-import { PlatformPricingTiers } from "../../components/PlatformPricingTiers";
+
 import {
   DEVPLATFORM_CTA_SUBCOPY,
   DEVPLATFORM_DESCRIPTION,
@@ -36,7 +39,6 @@ import {
   DEVPLATFORM_WALLETS_BULLETS,
   DEVPLATFORM_WALLETS_HEADING,
 } from "./devplatform-page-content";
-import { pageMetaDescription } from "../../lib/meta-description";
 
 const PATH = "/solutions/devplatform";
 const TITLE = DEVPLATFORM_TITLE;

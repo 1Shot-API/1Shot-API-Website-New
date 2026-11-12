@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
+
 import { trackHomeCta } from "../lib/home-analytics";
 
 type HomeAnalyticsLinkProps = ComponentProps<typeof Link> & {

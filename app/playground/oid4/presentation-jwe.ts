@@ -1,4 +1,5 @@
 import * as jose from "jose";
+
 import { DEMO_VERIFIER_ENC_PRIVATE_JWK } from "./demo-keys";
 
 /** Decrypt a compact JWE VP response (`direct_post.jwt`). */

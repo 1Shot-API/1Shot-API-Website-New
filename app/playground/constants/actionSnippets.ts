@@ -1,4 +1,5 @@
 import type { TestActionSection } from "../components/WalletActions";
+
 import type { SignMode } from "./signDemo";
 import { FOCUS_USDC_ARC, SOLANA_USDC_MAINNET } from "./walletCatalog";
 

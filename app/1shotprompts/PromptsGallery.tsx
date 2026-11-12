@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { ContractDescriptionModel } from "../lib/prompts";
-import { PROMPTS_PAGE_SIZE } from "../lib/prompts";
-import { CHAIN_INFO, getChainInfo, maskAddress } from "../lib/chains";
+
 import { Icon } from "../components/Icon";
+import { CHAIN_INFO, getChainInfo, maskAddress } from "../lib/chains";
+import { type ContractDescriptionModel , PROMPTS_PAGE_SIZE } from "../lib/prompts";
 
 type Props = {
   initialPrompts: ContractDescriptionModel[];

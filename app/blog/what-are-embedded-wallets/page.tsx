@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
-import { TraditionalEmbeddedWalletDiagram } from "../../components/TraditionalEmbeddedWalletDiagram";
-import { PermissionlessWalletDiagram } from "../../components/PermissionlessWalletDiagram";
 import { JsonLd } from "../../components/JsonLd";
-import {
-  SITE_NAME,
-  SITE_URL,
-  TWITTER_CARD_BASE,
-  absoluteUrl,
-} from "../../lib/site";
+import { Nav } from "../../components/Nav";
+import { PermissionlessWalletDiagram } from "../../components/PermissionlessWalletDiagram";
+import { TraditionalEmbeddedWalletDiagram } from "../../components/TraditionalEmbeddedWalletDiagram";
+import { getPostBySlug } from "../../lib/blog";
 import {
   BLOG_FAQ,
   SEO_DESCRIPTION,
   SEO_HEADLINE,
   WHAT_ARE_EMBEDDED_WALLETS_SLUG,
 } from "../../lib/blog/what-are-embedded-wallets-markdown";
-import { getPostBySlug } from "../../lib/blog";
 import { pageMetaDescription } from "../../lib/meta-description";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 
 const SLUG = WHAT_ARE_EMBEDDED_WALLETS_SLUG;
 const PATH = `/blog/${SLUG}`;

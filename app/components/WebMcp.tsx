@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+
 import { WEBMCP_PROMPT_TOOLS } from "../lib/webmcp-prompts";
 
 function supportsWebMcp(): boolean {

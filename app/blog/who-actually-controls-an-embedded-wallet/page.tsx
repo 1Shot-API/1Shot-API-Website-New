@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
-import { Footer } from "../../components/Footer";
+
+import { BlogByline } from "../../components/BlogByline";
 import { EmbeddedWalletControlComparisonDiagram } from "../../components/EmbeddedWalletControlComparisonDiagram";
+import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import {
-  SITE_NAME,
-  SITE_URL,
-  TWITTER_CARD_BASE,
-  absoluteUrl,
-} from "../../lib/site";
+import { Nav } from "../../components/Nav";
+import { getPostBySlug } from "../../lib/blog";
 import {
   BLOG_FAQ,
   OG_IMAGE,
@@ -25,8 +21,13 @@ import {
   SEO_TITLE_TAG,
   WHO_CONTROLS_EMBEDDED_WALLET_SLUG,
 } from "../../lib/blog/who-actually-controls-an-embedded-wallet-markdown";
-import { getPostBySlug } from "../../lib/blog";
 import { pageMetaDescription } from "../../lib/meta-description";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 
 const SLUG = WHO_CONTROLS_EMBEDDED_WALLET_SLUG;
 const PATH = `/blog/${SLUG}`;

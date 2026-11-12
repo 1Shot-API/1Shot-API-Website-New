@@ -1,10 +1,13 @@
-import Link from "next/link";
 import {
   FileTextIcon,
   LifeBuoyIcon,
   ShieldPlusIcon,
   WalletIcon,
 } from "lucide-react";
+import Link from "next/link";
+
+import { cn } from "../lib/utils";
+
 import { Button } from "./ui/button";
 import {
   Card,
@@ -12,7 +15,7 @@ import {
   CardFooter,
   CardHeader,
 } from "./ui/card";
-import { cn } from "../lib/utils";
+
 
 export interface IIssuerPanelProps {
   ready: boolean;
@@ -151,7 +154,7 @@ function IssuerPanelBody({
         <pre className="text-muted-foreground mt-2 max-h-64 overflow-auto font-mono text-xs break-all whitespace-pre-wrap">
           {receiptJson ?? (
             <span className="text-muted-foreground italic">
-              // Waiting for offer acceptance…
+              {"// Waiting for offer acceptance…"}
             </span>
           )}
         </pre>

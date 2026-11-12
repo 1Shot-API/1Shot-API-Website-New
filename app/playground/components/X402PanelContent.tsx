@@ -3,9 +3,10 @@
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { EVMChainId } from "@1shotapi/ows-types";
 import type { PaymentRequired } from "@x402/core/types";
-import Link from "next/link";
 import { ArrowRightLeft } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+
 import { DEFAULT_X402_DEMO_URL } from "../constants/x402Demo";
 import {
   ensureWalletAccount,
@@ -18,11 +19,12 @@ import {
   type IX402PaymentSummary,
   type IX402PurchaseResult,
 } from "../lib/x402Playground";
-import { hostChainMeta } from "./WalletActions";
-import { X402ResponseModal } from "./X402ResponseModal";
+
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+import { hostChainMeta } from "./WalletActions";
+import { X402ResponseModal } from "./X402ResponseModal";
 
 function isValidHttpUrl(value: string): boolean {
   try {

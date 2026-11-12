@@ -1,6 +1,5 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
 import {
   ChainUtils,
@@ -14,6 +13,7 @@ import {
   type IOWSAnalyticsEvent,
   type OWSChainId,
 } from "@1shotapi/ows-types";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createPublicClient,
   custom,
@@ -25,21 +25,16 @@ import {
   type Address,
   type Hex,
 } from "viem";
-import { AppHeader } from "./components/AppHeader";
+
+import { Footer } from "../components/Footer";
+import { type CapabilityToken , tokenDecimals } from "../docs/components/relayerBundleUtils";
+import { trackWalletAnalyticsEvent } from "../lib/wallet-analytics";
+
 import { AnalyticsPanel } from "./components/AnalyticsPanel";
+import { AppHeader } from "./components/AppHeader";
 import { AppSidebar } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
-import { trackWalletAnalyticsEvent } from "../lib/wallet-analytics";
-import type { CapabilityToken } from "../docs/components/relayerBundleUtils";
-import { tokenDecimals } from "../docs/components/relayerBundleUtils";
-import {
-  fetchRelayerChainCapabilities,
-  fetchRelayerTargetAddress,
-} from "./lib/relayerCapabilities";
-import { pickPreferredPaymentToken } from "./lib/paymentTokens";
 import { IssuerPanel } from "./components/IssuerPanel";
-import { TestPanel } from "./components/TestPanel";
-import { VerifierPanel } from "./components/VerifierPanel";
 import type { IPlaygroundDelegationRequest } from "./components/panels/DelegationsPanel";
 import {
   emptyTransferDraft,
@@ -47,7 +42,10 @@ import {
   parseTransferAmount,
   type ITransferDraft,
 } from "./components/panels/TransfersPanel";
-import { Footer } from "../components/Footer";
+import { TestPanel } from "./components/TestPanel";
+import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
+import { TooltipProvider } from "./components/ui/tooltip";
+import { VerifierPanel } from "./components/VerifierPanel";
 import {
   ADD_ASSET_MUSD_ETHEREUM,
   ADD_ASSET_USDC_ETHEREUM,
@@ -56,9 +54,9 @@ import {
   DEFAULT_HOST_CHAIN_ID,
   FOCUS_USDC_ARC,
   FOCUS_USDT_BASE,
-  HOST_CHAINS,
   hostChainMeta,
 } from "./components/WalletActions";
+import { BRIDGE_SESSION_SOURCE } from "./constants/bridgeDemo";
 import {
   buildSiwePersonalMessage,
   defaultTypedDataJsonForChain,
@@ -67,10 +65,13 @@ import {
   syncDemoTypedDataChainId,
   type SignMode,
 } from "./constants/signDemo";
-import { BRIDGE_SESSION_SOURCE } from "./constants/bridgeDemo";
 import { chainIdToNumber, isSolanaAddAssetChain } from "./constants/walletCatalog";
-import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
-import { TooltipProvider } from "./components/ui/tooltip";
+import { usePlaygroundAnchor } from "./hooks/usePlaygroundAnchor";
+import { pickPreferredPaymentToken } from "./lib/paymentTokens";
+import {
+  fetchRelayerChainCapabilities,
+  fetchRelayerTargetAddress,
+} from "./lib/relayerCapabilities";
 import { DEMO_ISSUER_PUBLIC_JWK } from "./oid4/demo-keys";
 import {
   formatOid4NetworkError,
@@ -84,9 +85,8 @@ import {
   validateMockPresentation,
   type MockVerifierResult,
 } from "./oid4/validate";
-import { usePlaygroundAnchor } from "./hooks/usePlaygroundAnchor";
-import { WALLET_IFRAME_URL } from "./wallet";
 import { ACME_PRESET, type IStyleFormState } from "./styleForm";
+import { WALLET_IFRAME_URL } from "./wallet";
 
 /**
  * Minimal shape for in-memory EIP-7715 grants.
