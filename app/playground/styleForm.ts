@@ -75,8 +75,13 @@ export interface IStyleFormState {
 
   // Text — Personal sign
   signTitle: string;
+  signBody: string;
+  signNetworkLabel: string;
+  signAccountLabel: string;
+  signMessageLabel: string;
   signLabel: string;
   signReject: string;
+  signSigningHint: string;
 
   // Text — Typed data (EIP-712)
   typedTitle: string;
@@ -108,10 +113,73 @@ export interface IStyleFormState {
   siweSignLabel: string;
   siweSigningHint: string;
 
+  // Text — Solana sign message
+  solanaSignTitle: string;
+  solanaSignBody: string;
+  solanaSignNetworkLabel: string;
+  solanaSignAccountLabel: string;
+  solanaSignMessageLabel: string;
+  solanaSignLabel: string;
+  solanaSignReject: string;
+  solanaSignSigningHint: string;
+
+  // Text — Solana sign / sign-and-send transaction
+  solanaTxTitleSign: string;
+  solanaTxTitleSignAndSend: string;
+  solanaTxBodySign: string;
+  solanaTxBodySignAndSend: string;
+  solanaTxNetworkLabel: string;
+  solanaTxAccountLabel: string;
+  solanaTxFeePayerLabel: string;
+  solanaTxInstructionsLabel: string;
+  solanaTxRejectLabel: string;
+  solanaTxSignLabel: string;
+  solanaTxSignAndSendLabel: string;
+  solanaTxSigningHint: string;
+  solanaTxSubmittingHint: string;
+
+  // Text — SIWS
+  siwsTitle: string;
+  siwsBody: string;
+  siwsNetworkLabel: string;
+  siwsSigningInWithLabel: string;
+  siwsMessageLabel: string;
+  siwsUriLabel: string;
+  siwsVersionLabel: string;
+  siwsNonceLabel: string;
+  siwsIssuedAtLabel: string;
+  siwsExpirationTimeLabel: string;
+  siwsNotBeforeLabel: string;
+  siwsResourcesLabel: string;
+  siwsRejectLabel: string;
+  siwsSignLabel: string;
+  siwsSigningHint: string;
+
   // Text — Send transaction
   txTitle: string;
   txSignLabel: string;
   txReject: string;
+
+  // Text — Send calls (EIP-5792)
+  callsTitle: string;
+  callsBody: string;
+  callsCallLabel: string;
+  callsReject: string;
+  callsSign: string;
+  callsStatusTitle: string;
+  callsStatusClose: string;
+  callsStatusPending: string;
+  callsStatusConfirmed: string;
+  callsStatusFailed: string;
+  callsStatusReverted: string;
+  callsStatusCallLabel: string;
+
+  // Text — Clear signing (ERC-7730)
+  clearMoreDetailsLabel: string;
+  clearRawTransactionLabel: string;
+  clearRawMessageLabel: string;
+  clearNativeValueLabel: string;
+  clearProvenanceText: string;
 
   // Text — Credential offer
   credOfferTitle: string;
@@ -235,6 +303,24 @@ export interface IStyleFormState {
   passkeyPromptDecryptTitle: string;
   passkeyPromptRelayerTitle: string;
   passkeyPromptBackupTitle: string;
+  passkeyPromptExportPrivateKeyTitle: string;
+
+  // Text — Export private key
+  exportPrivateKeyTitle: string;
+  exportPrivateKeyContinue: string;
+  exportPrivateKeyCancel: string;
+
+  // Text — Import private key
+  importPrivateKeyTitle: string;
+  importPrivateKeyBody: string;
+  importPrivateKeyContinue: string;
+  importPrivateKeyCancel: string;
+
+  // Text — Advanced options
+  advancedOptionsTitle: string;
+  advancedOptionsMenuLabel: string;
+  advancedOptionsBody: string;
+  advancedOptionsChangeAccountLabel: string;
 
   // Text — Bitcoin
   bitcoinAssetName: string;
@@ -244,6 +330,37 @@ export interface IStyleFormState {
   bitcoinRecipientPlaceholder: string;
   bitcoinInvalidAddressError: string;
   bitcoinUnconfirmedLabel: string;
+
+  // Text — Solana
+  solanaAssetName: string;
+  solanaAssetSymbol: string;
+  solanaLoadingBody: string;
+  solanaLoadFailedError: string;
+  solanaRecipientPlaceholder: string;
+  solanaInvalidAddressError: string;
+  solanaReceiveTokenNote: string;
+  solanaAddAssetTitle: string;
+  solanaAddAssetBody: string;
+  solanaAddAssetRentWarning: string;
+  solanaMintAddressLabel: string;
+  solanaMintAddressPlaceholder: string;
+  solanaInvalidMintError: string;
+  solanaAddAssetCancelLabel: string;
+  solanaAddAssetSubmitLabel: string;
+  solanaAddAssetBusyLabel: string;
+  solanaAddAssetFailedError: string;
+  solanaAddAssetInsufficientSolError: string;
+  solanaSendSplTitle: string;
+  solanaCreateRecipientAtaWarning: string;
+  solanaInsufficientSolForAtaError: string;
+  solanaRemoveAssetLabel: string;
+  solanaCloseAtaLabel: string;
+  solanaCloseAtaBusyLabel: string;
+  solanaCloseAtaBody: string;
+  solanaCloseAtaMustEmptyError: string;
+  solanaCloseAtaFailedError: string;
+  solanaStopTrackingLabel: string;
+  solanaStopTrackingBody: string;
 }
 
 export const ACME_PRESET: IStyleFormState = {
@@ -296,8 +413,14 @@ export const ACME_PRESET: IStyleFormState = {
   passkeyTermsError:
     "Accept the Terms of Service and Privacy Policy to continue.",
   signTitle: "Approve signature",
+  signBody:
+    "{domain} is requesting a signature from your Ethereum account. This will not spend tokens or change on-chain balances.",
+  signNetworkLabel: "Network",
+  signAccountLabel: "Account",
+  signMessageLabel: "Message",
   signLabel: "Sign",
   signReject: "Reject",
+  signSigningHint: "Confirm in the signing panel…",
   typedTitle: "Signature request",
   typedBody: "Review request details before you confirm.",
   typedNetworkLabel: "Network",
@@ -325,9 +448,67 @@ export const ACME_PRESET: IStyleFormState = {
   siweRejectLabel: "Cancel",
   siweSignLabel: "Sign in",
   siweSigningHint: "Confirm in the signing panel…",
+  solanaSignTitle: "Sign message",
+  solanaSignBody:
+    "{domain} is requesting a signature from your Solana account. This will not spend tokens or change on-chain balances.",
+  solanaSignNetworkLabel: "Network",
+  solanaSignAccountLabel: "Account",
+  solanaSignMessageLabel: "Message",
+  solanaSignLabel: "Sign",
+  solanaSignReject: "Reject",
+  solanaSignSigningHint: "Confirm in the signing panel…",
+  solanaTxTitleSign: "Sign transaction",
+  solanaTxTitleSignAndSend: "Confirm transaction",
+  solanaTxBodySign:
+    "{domain} is requesting a signature on a Solana transaction. Signing does not submit it to the network.",
+  solanaTxBodySignAndSend:
+    "{domain} is requesting to sign and submit a Solana transaction. You pay network fees from this account.",
+  solanaTxNetworkLabel: "Network",
+  solanaTxAccountLabel: "Account",
+  solanaTxFeePayerLabel: "Fee payer",
+  solanaTxInstructionsLabel: "Instructions",
+  solanaTxRejectLabel: "Reject",
+  solanaTxSignLabel: "Sign",
+  solanaTxSignAndSendLabel: "Confirm",
+  solanaTxSigningHint: "Confirm in the signing panel…",
+  solanaTxSubmittingHint: "Submitting to the network…",
+  siwsTitle: "Sign-in request",
+  siwsBody:
+    "{domain} is requesting to sign in with your Solana account. This will not spend tokens or change on-chain balances.",
+  siwsNetworkLabel: "Network",
+  siwsSigningInWithLabel: "Signing in with",
+  siwsMessageLabel: "Message",
+  siwsUriLabel: "URI",
+  siwsVersionLabel: "Version",
+  siwsNonceLabel: "Nonce",
+  siwsIssuedAtLabel: "Issued at",
+  siwsExpirationTimeLabel: "Expiration time",
+  siwsNotBeforeLabel: "Not before",
+  siwsResourcesLabel: "Resources",
+  siwsRejectLabel: "Cancel",
+  siwsSignLabel: "Sign in",
+  siwsSigningHint: "Confirm in the signing panel…",
   txTitle: "Approve transaction",
   txSignLabel: "Sign",
   txReject: "Reject",
+  callsTitle: "Approve calls",
+  callsBody:
+    "{domain} wants to send these calls together. One confirmation covers the whole batch.",
+  callsCallLabel: "Call {index}",
+  callsReject: "Reject",
+  callsSign: "Confirm",
+  callsStatusTitle: "Call status",
+  callsStatusClose: "Close",
+  callsStatusPending: "Pending",
+  callsStatusConfirmed: "Confirmed",
+  callsStatusFailed: "Failed",
+  callsStatusReverted: "Reverted",
+  callsStatusCallLabel: "Call {index}",
+  clearMoreDetailsLabel: "More details",
+  clearRawTransactionLabel: "Raw transaction",
+  clearRawMessageLabel: "Raw message",
+  clearNativeValueLabel: "Also sends",
+  clearProvenanceText: "Described by the ERC-7730 clear-signing registry",
   credOfferTitle: "Accept this credential?",
   credOfferBody: "Review the offer before accepting.",
   credOfferAccept: "Accept",
@@ -441,6 +622,19 @@ export const ACME_PRESET: IStyleFormState = {
   passkeyPromptDecryptTitle: "Decrypt with passkey",
   passkeyPromptRelayerTitle: "Authenticate with passkey",
   passkeyPromptBackupTitle: "Confirm backup",
+  passkeyPromptExportPrivateKeyTitle: "Export private key",
+  exportPrivateKeyTitle: "Export private key",
+  exportPrivateKeyContinue: "Export key",
+  exportPrivateKeyCancel: "Cancel",
+  importPrivateKeyTitle: "Import private key",
+  importPrivateKeyBody: "Paste a private key to unlock this tab only.",
+  importPrivateKeyContinue: "Import key",
+  importPrivateKeyCancel: "Cancel",
+  advancedOptionsTitle: "Advanced options",
+  advancedOptionsMenuLabel: "Advanced options",
+  advancedOptionsBody:
+    "Import or export your private key, or switch to a different passkey account.",
+  advancedOptionsChangeAccountLabel: "Change account",
   bitcoinAssetName: "Bitcoin",
   bitcoinAssetSymbol: "BTC",
   bitcoinLoadingBody: "Loading…",
@@ -448,6 +642,43 @@ export const ACME_PRESET: IStyleFormState = {
   bitcoinRecipientPlaceholder: "bc1q… or tb1q…",
   bitcoinInvalidAddressError: "Enter a valid SegWit (bc1q / tb1q) address.",
   bitcoinUnconfirmedLabel: "(Unconfirmed)",
+  solanaAssetName: "Solana",
+  solanaAssetSymbol: "SOL",
+  solanaLoadingBody: "Loading…",
+  solanaLoadFailedError: "Failed to load Solana balance",
+  solanaRecipientPlaceholder: "Solana address…",
+  solanaInvalidAddressError: "Enter a valid Solana address.",
+  solanaReceiveTokenNote:
+    "Share your wallet address. Senders create token accounts as needed — you do not need a separate token account address.",
+  solanaAddAssetTitle: "Add Solana asset",
+  solanaAddAssetBody:
+    "Enter an SPL mint address on the current Solana network. Creating the token account costs a small SOL rent deposit (reclaimable later if you close the account).",
+  solanaAddAssetRentWarning: "Estimated rent: ~{rent} SOL (+ network fee).",
+  solanaMintAddressLabel: "Mint address",
+  solanaMintAddressPlaceholder: "Mint address…",
+  solanaInvalidMintError: "Enter a valid Solana mint address.",
+  solanaAddAssetCancelLabel: "Cancel",
+  solanaAddAssetSubmitLabel: "Create & track",
+  solanaAddAssetBusyLabel: "Creating…",
+  solanaAddAssetFailedError: "Failed to add Solana asset",
+  solanaAddAssetInsufficientSolError:
+    "Not enough SOL for token account rent and network fee.",
+  solanaSendSplTitle: "Send {symbol}",
+  solanaCreateRecipientAtaWarning:
+    "Recipient has no token account yet. Creating one costs ~{rent} SOL (paid by you).",
+  solanaInsufficientSolForAtaError:
+    "Not enough SOL to create the recipient token account.",
+  solanaRemoveAssetLabel: "Remove",
+  solanaCloseAtaLabel: "Close account & remove",
+  solanaCloseAtaBusyLabel: "Closing…",
+  solanaCloseAtaBody:
+    "Closes your token account, returns ~{rent} SOL rent to you, and stops tracking. Balance must be zero.",
+  solanaCloseAtaMustEmptyError:
+    "Send all tokens first — the token account must be empty to close.",
+  solanaCloseAtaFailedError: "Failed to close token account",
+  solanaStopTrackingLabel: "Stop tracking",
+  solanaStopTrackingBody:
+    "Hides this asset in the wallet. Your on-chain token account stays open until you close it.",
 };
 
 export const OCEAN_PRESET: IStyleFormState = {
@@ -477,6 +708,8 @@ export const OCEAN_PRESET: IStyleFormState = {
   balTabLabel: "Balances",
   receiveTitle: "Receive to Ocean",
   receiveBody: "Scan or copy your {chainLabel} Ocean address.",
+  exportPrivateKeyTitle: "Export Ocean private key",
+  importPrivateKeyTitle: "Import Ocean private key",
 };
 
 export const DEFAULTS_PRESET: IStyleFormState = {
@@ -509,9 +742,18 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   passkeyTermsError:
     "Accept the Terms of Service and Privacy Policy to continue.",
   signTitle: "Sign message",
+  signBody:
+    "{domain} is requesting a signature from your Ethereum account. This will not spend tokens or change on-chain balances.",
+  signNetworkLabel: "Network",
+  signAccountLabel: "Account",
+  signMessageLabel: "Message",
   signLabel: "Sign",
+  signSigningHint: "Confirm in the signing panel…",
   typedTitle: "Signature request",
-  typedSignLabel: "Sign",
+  txTitle: "Send transaction",
+  txSignLabel: "Sign",
+  callsTitle: "Send calls",
+  callsSign: "Confirm",
   siweTitle: "Sign-in request",
   siweBody:
     "{domain} is requesting to sign in with your Ethereum account. This will not spend tokens or change on-chain balances.",
@@ -528,8 +770,15 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   siweRejectLabel: "Cancel",
   siweSignLabel: "Sign in",
   siweSigningHint: "Confirm in the signing panel…",
-  txTitle: "Send transaction",
-  txSignLabel: "Sign",
+  solanaSignTitle: "Sign message",
+  solanaSignBody:
+    "{domain} is requesting a signature from your Solana account. This will not spend tokens or change on-chain balances.",
+  solanaSignNetworkLabel: "Network",
+  solanaSignAccountLabel: "Account",
+  solanaSignMessageLabel: "Message",
+  solanaSignLabel: "Sign",
+  solanaSignReject: "Reject",
+  solanaSignSigningHint: "Confirm in the signing panel…",
   credOfferTitle: "Accept credential offer?",
   credOfferBody: "",
   credPresentTitle: "Share credential?",
@@ -639,6 +888,14 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   passkeyPromptDecryptTitle: "Decrypt with passkey",
   passkeyPromptRelayerTitle: "Authenticate with passkey",
   passkeyPromptBackupTitle: "Confirm backup",
+  passkeyPromptExportPrivateKeyTitle: "Export private key",
+  exportPrivateKeyTitle: "Export private key",
+  importPrivateKeyTitle: "Import private key",
+  importPrivateKeyBody: "",
+  advancedOptionsTitle: "Advanced options",
+  advancedOptionsMenuLabel: "",
+  advancedOptionsBody: "",
+  advancedOptionsChangeAccountLabel: "",
   bitcoinAssetName: "",
   bitcoinAssetSymbol: "",
   bitcoinLoadingBody: "",
@@ -646,6 +903,35 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   bitcoinRecipientPlaceholder: "",
   bitcoinInvalidAddressError: "",
   bitcoinUnconfirmedLabel: "",
+  solanaAssetName: "",
+  solanaAssetSymbol: "",
+  solanaLoadingBody: "",
+  solanaLoadFailedError: "",
+  solanaRecipientPlaceholder: "",
+  solanaInvalidAddressError: "",
+  solanaReceiveTokenNote: "",
+  solanaAddAssetTitle: "",
+  solanaAddAssetBody: "",
+  solanaAddAssetRentWarning: "",
+  solanaMintAddressLabel: "",
+  solanaMintAddressPlaceholder: "",
+  solanaInvalidMintError: "",
+  solanaAddAssetCancelLabel: "",
+  solanaAddAssetSubmitLabel: "",
+  solanaAddAssetBusyLabel: "",
+  solanaAddAssetFailedError: "",
+  solanaAddAssetInsufficientSolError: "",
+  solanaSendSplTitle: "",
+  solanaCreateRecipientAtaWarning: "",
+  solanaInsufficientSolForAtaError: "",
+  solanaRemoveAssetLabel: "",
+  solanaCloseAtaLabel: "",
+  solanaCloseAtaBusyLabel: "",
+  solanaCloseAtaBody: "",
+  solanaCloseAtaMustEmptyError: "",
+  solanaCloseAtaFailedError: "",
+  solanaStopTrackingLabel: "",
+  solanaStopTrackingBody: "",
 };
 
 function put(
@@ -718,8 +1004,13 @@ export function buildConfigurePayload(
 
   const personalSign: Record<string, string> = {};
   put(personalSign, "title", form.signTitle);
+  put(personalSign, "body", form.signBody);
+  put(personalSign, "networkLabel", form.signNetworkLabel);
+  put(personalSign, "accountLabel", form.signAccountLabel);
+  put(personalSign, "messageLabel", form.signMessageLabel);
   put(personalSign, "signLabel", form.signLabel);
   put(personalSign, "rejectLabel", form.signReject);
+  put(personalSign, "signingHint", form.signSigningHint);
   if (Object.keys(personalSign).length > 0) copy.personalSign = personalSign;
 
   const typedData: Record<string, string> = {};
@@ -754,12 +1045,91 @@ export function buildConfigurePayload(
   put(siwe, "signingHint", form.siweSigningHint);
   if (Object.keys(siwe).length > 0) copy.siwe = siwe;
 
+  const solanaSign: Record<string, string> = {};
+  put(solanaSign, "title", form.solanaSignTitle);
+  put(solanaSign, "body", form.solanaSignBody);
+  put(solanaSign, "networkLabel", form.solanaSignNetworkLabel);
+  put(solanaSign, "accountLabel", form.solanaSignAccountLabel);
+  put(solanaSign, "messageLabel", form.solanaSignMessageLabel);
+  put(solanaSign, "signLabel", form.solanaSignLabel);
+  put(solanaSign, "rejectLabel", form.solanaSignReject);
+  put(solanaSign, "signingHint", form.solanaSignSigningHint);
+  if (Object.keys(solanaSign).length > 0) copy.solanaSign = solanaSign;
+
+  const solanaSignAndSend: Record<string, string> = {};
+  put(solanaSignAndSend, "titleSign", form.solanaTxTitleSign);
+  put(solanaSignAndSend, "titleSignAndSend", form.solanaTxTitleSignAndSend);
+  put(solanaSignAndSend, "bodySign", form.solanaTxBodySign);
+  put(solanaSignAndSend, "bodySignAndSend", form.solanaTxBodySignAndSend);
+  put(solanaSignAndSend, "networkLabel", form.solanaTxNetworkLabel);
+  put(solanaSignAndSend, "accountLabel", form.solanaTxAccountLabel);
+  put(solanaSignAndSend, "feePayerLabel", form.solanaTxFeePayerLabel);
+  put(solanaSignAndSend, "instructionsLabel", form.solanaTxInstructionsLabel);
+  put(solanaSignAndSend, "rejectLabel", form.solanaTxRejectLabel);
+  put(solanaSignAndSend, "signLabel", form.solanaTxSignLabel);
+  put(solanaSignAndSend, "signAndSendLabel", form.solanaTxSignAndSendLabel);
+  put(solanaSignAndSend, "signingHint", form.solanaTxSigningHint);
+  put(solanaSignAndSend, "submittingHint", form.solanaTxSubmittingHint);
+  if (Object.keys(solanaSignAndSend).length > 0) {
+    copy.solanaSignAndSend = solanaSignAndSend;
+  }
+
+  const siws: Record<string, string> = {};
+  put(siws, "title", form.siwsTitle);
+  put(siws, "body", form.siwsBody);
+  put(siws, "networkLabel", form.siwsNetworkLabel);
+  put(siws, "signingInWithLabel", form.siwsSigningInWithLabel);
+  put(siws, "messageLabel", form.siwsMessageLabel);
+  put(siws, "uriLabel", form.siwsUriLabel);
+  put(siws, "versionLabel", form.siwsVersionLabel);
+  put(siws, "nonceLabel", form.siwsNonceLabel);
+  put(siws, "issuedAtLabel", form.siwsIssuedAtLabel);
+  put(siws, "expirationTimeLabel", form.siwsExpirationTimeLabel);
+  put(siws, "notBeforeLabel", form.siwsNotBeforeLabel);
+  put(siws, "resourcesLabel", form.siwsResourcesLabel);
+  put(siws, "rejectLabel", form.siwsRejectLabel);
+  put(siws, "signLabel", form.siwsSignLabel);
+  put(siws, "signingHint", form.siwsSigningHint);
+  if (Object.keys(siws).length > 0) copy.siws = siws;
+
   const sendTransaction: Record<string, string> = {};
   put(sendTransaction, "title", form.txTitle);
   put(sendTransaction, "signLabel", form.txSignLabel);
   put(sendTransaction, "rejectLabel", form.txReject);
   if (Object.keys(sendTransaction).length > 0) {
     copy.sendTransaction = sendTransaction;
+  }
+
+  const sendCalls: Record<string, string> = {};
+  put(sendCalls, "title", form.callsTitle);
+  put(sendCalls, "body", form.callsBody);
+  put(sendCalls, "callLabel", form.callsCallLabel);
+  put(sendCalls, "rejectLabel", form.callsReject);
+  put(sendCalls, "signLabel", form.callsSign);
+  if (Object.keys(sendCalls).length > 0) {
+    copy.sendCalls = sendCalls;
+  }
+
+  const showCallsStatus: Record<string, string> = {};
+  put(showCallsStatus, "title", form.callsStatusTitle);
+  put(showCallsStatus, "closeLabel", form.callsStatusClose);
+  put(showCallsStatus, "pendingLabel", form.callsStatusPending);
+  put(showCallsStatus, "confirmedLabel", form.callsStatusConfirmed);
+  put(showCallsStatus, "failedLabel", form.callsStatusFailed);
+  put(showCallsStatus, "revertedLabel", form.callsStatusReverted);
+  put(showCallsStatus, "callLabel", form.callsStatusCallLabel);
+  if (Object.keys(showCallsStatus).length > 0) {
+    copy.showCallsStatus = showCallsStatus;
+  }
+
+  const clearSigning: Record<string, string> = {};
+  put(clearSigning, "moreDetailsLabel", form.clearMoreDetailsLabel);
+  put(clearSigning, "rawTransactionLabel", form.clearRawTransactionLabel);
+  put(clearSigning, "rawMessageLabel", form.clearRawMessageLabel);
+  put(clearSigning, "nativeValueLabel", form.clearNativeValueLabel);
+  put(clearSigning, "provenanceText", form.clearProvenanceText);
+  if (Object.keys(clearSigning).length > 0) {
+    copy.clearSigning = clearSigning;
   }
 
   const confirmTransfer: Record<string, string> = {};
@@ -933,6 +1303,11 @@ export function buildConfigurePayload(
   if (Object.keys(backup).length > 0) {
     passkeyPrompt.backup = backup;
   }
+  const exportPrivateKeyPrompt: Record<string, string> = {};
+  put(exportPrivateKeyPrompt, "title", form.passkeyPromptExportPrivateKeyTitle);
+  if (Object.keys(exportPrivateKeyPrompt).length > 0) {
+    passkeyPrompt.exportPrivateKey = exportPrivateKeyPrompt;
+  }
   if (Object.keys(passkeyPrompt).length > 0) {
     copy.passkeyPrompt = passkeyPrompt;
   }
@@ -1005,6 +1380,36 @@ export function buildConfigurePayload(
   put(cctpBridge, "successTitle", form.cctpBridgeSentTitle);
   if (Object.keys(cctpBridge).length > 0) copy.cctpBridge = cctpBridge;
 
+  const exportPrivateKey: Record<string, string> = {};
+  put(exportPrivateKey, "title", form.exportPrivateKeyTitle);
+  put(exportPrivateKey, "continueLabel", form.exportPrivateKeyContinue);
+  put(exportPrivateKey, "cancelLabel", form.exportPrivateKeyCancel);
+  if (Object.keys(exportPrivateKey).length > 0) {
+    copy.exportPrivateKey = exportPrivateKey;
+  }
+
+  const importPrivateKey: Record<string, string> = {};
+  put(importPrivateKey, "title", form.importPrivateKeyTitle);
+  put(importPrivateKey, "body", form.importPrivateKeyBody);
+  put(importPrivateKey, "continueLabel", form.importPrivateKeyContinue);
+  put(importPrivateKey, "cancelLabel", form.importPrivateKeyCancel);
+  if (Object.keys(importPrivateKey).length > 0) {
+    copy.importPrivateKey = importPrivateKey;
+  }
+
+  const advancedOptions: Record<string, string> = {};
+  put(advancedOptions, "title", form.advancedOptionsTitle);
+  put(advancedOptions, "menuLabel", form.advancedOptionsMenuLabel);
+  put(advancedOptions, "body", form.advancedOptionsBody);
+  put(
+    advancedOptions,
+    "changeAccountLabel",
+    form.advancedOptionsChangeAccountLabel,
+  );
+  if (Object.keys(advancedOptions).length > 0) {
+    copy.advancedOptions = advancedOptions;
+  }
+
   const bitcoin: Record<string, string> = {};
   put(bitcoin, "assetName", form.bitcoinAssetName);
   put(bitcoin, "assetSymbol", form.bitcoinAssetSymbol);
@@ -1014,6 +1419,52 @@ export function buildConfigurePayload(
   put(bitcoin, "invalidAddressError", form.bitcoinInvalidAddressError);
   put(bitcoin, "unconfirmedLabel", form.bitcoinUnconfirmedLabel);
   if (Object.keys(bitcoin).length > 0) copy.bitcoin = bitcoin;
+
+  const solana: Record<string, string> = {};
+  put(solana, "assetName", form.solanaAssetName);
+  put(solana, "assetSymbol", form.solanaAssetSymbol);
+  put(solana, "loadingBody", form.solanaLoadingBody);
+  put(solana, "loadFailedError", form.solanaLoadFailedError);
+  put(solana, "recipientPlaceholder", form.solanaRecipientPlaceholder);
+  put(solana, "invalidAddressError", form.solanaInvalidAddressError);
+  put(solana, "receiveTokenNote", form.solanaReceiveTokenNote);
+  put(solana, "addAssetTitle", form.solanaAddAssetTitle);
+  put(solana, "addAssetBody", form.solanaAddAssetBody);
+  put(solana, "addAssetRentWarning", form.solanaAddAssetRentWarning);
+  put(solana, "mintAddressLabel", form.solanaMintAddressLabel);
+  put(solana, "mintAddressPlaceholder", form.solanaMintAddressPlaceholder);
+  put(solana, "invalidMintError", form.solanaInvalidMintError);
+  put(solana, "addAssetCancelLabel", form.solanaAddAssetCancelLabel);
+  put(solana, "addAssetSubmitLabel", form.solanaAddAssetSubmitLabel);
+  put(solana, "addAssetBusyLabel", form.solanaAddAssetBusyLabel);
+  put(solana, "addAssetFailedError", form.solanaAddAssetFailedError);
+  put(
+    solana,
+    "addAssetInsufficientSolError",
+    form.solanaAddAssetInsufficientSolError,
+  );
+  put(solana, "sendSplTitle", form.solanaSendSplTitle);
+  put(
+    solana,
+    "createRecipientAtaWarning",
+    form.solanaCreateRecipientAtaWarning,
+  );
+  put(
+    solana,
+    "insufficientSolForAtaError",
+    form.solanaInsufficientSolForAtaError,
+  );
+  put(solana, "removeAssetLabel", form.solanaRemoveAssetLabel);
+  put(solana, "closeAtaLabel", form.solanaCloseAtaLabel);
+  put(solana, "closeAtaBusyLabel", form.solanaCloseAtaBusyLabel);
+  put(solana, "closeAtaBody", form.solanaCloseAtaBody);
+  put(solana, "closeAtaMustEmptyError", form.solanaCloseAtaMustEmptyError);
+  put(solana, "closeAtaFailedError", form.solanaCloseAtaFailedError);
+  put(solana, "stopTrackingLabel", form.solanaStopTrackingLabel);
+  put(solana, "stopTrackingBody", form.solanaStopTrackingBody);
+  if (Object.keys(solana).length > 0) {
+    copy.solana = solana;
+  }
 
   const payload: Record<string, unknown> = { dark: form.dark };
   if (Object.keys(theme).length > 0) payload.theme = theme;
@@ -1228,6 +1679,16 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (signLabel !== undefined) next.signLabel = signLabel;
       const rejectLabel = pickString(personalSign, "rejectLabel");
       if (rejectLabel !== undefined) next.signReject = rejectLabel;
+      const body = pickString(personalSign, "body");
+      if (body !== undefined) next.signBody = body;
+      const networkLabel = pickString(personalSign, "networkLabel");
+      if (networkLabel !== undefined) next.signNetworkLabel = networkLabel;
+      const accountLabel = pickString(personalSign, "accountLabel");
+      if (accountLabel !== undefined) next.signAccountLabel = accountLabel;
+      const messageLabel = pickString(personalSign, "messageLabel");
+      if (messageLabel !== undefined) next.signMessageLabel = messageLabel;
+      const signingHint = pickString(personalSign, "signingHint");
+      if (signingHint !== undefined) next.signSigningHint = signingHint;
     }
 
     const typedData = asRecord(copy.typedData);
@@ -1302,6 +1763,90 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (signingHint !== undefined) next.siweSigningHint = signingHint;
     }
 
+    const solanaSign = asRecord(copy.solanaSign);
+    if (solanaSign) {
+      const title = pickString(solanaSign, "title");
+      if (title !== undefined) next.solanaSignTitle = title;
+      const body = pickString(solanaSign, "body");
+      if (body !== undefined) next.solanaSignBody = body;
+      const networkLabel = pickString(solanaSign, "networkLabel");
+      if (networkLabel !== undefined) next.solanaSignNetworkLabel = networkLabel;
+      const accountLabel = pickString(solanaSign, "accountLabel");
+      if (accountLabel !== undefined) next.solanaSignAccountLabel = accountLabel;
+      const messageLabel = pickString(solanaSign, "messageLabel");
+      if (messageLabel !== undefined) next.solanaSignMessageLabel = messageLabel;
+      const signLabel = pickString(solanaSign, "signLabel");
+      if (signLabel !== undefined) next.solanaSignLabel = signLabel;
+      const rejectLabel = pickString(solanaSign, "rejectLabel");
+      if (rejectLabel !== undefined) next.solanaSignReject = rejectLabel;
+      const signingHint = pickString(solanaSign, "signingHint");
+      if (signingHint !== undefined) next.solanaSignSigningHint = signingHint;
+    }
+
+    const solanaSignAndSend = asRecord(copy.solanaSignAndSend);
+    if (solanaSignAndSend) {
+      const titleSign = pickString(solanaSignAndSend, "titleSign");
+      if (titleSign !== undefined) next.solanaTxTitleSign = titleSign;
+      const titleSignAndSend = pickString(solanaSignAndSend, "titleSignAndSend");
+      if (titleSignAndSend !== undefined) next.solanaTxTitleSignAndSend = titleSignAndSend;
+      const bodySign = pickString(solanaSignAndSend, "bodySign");
+      if (bodySign !== undefined) next.solanaTxBodySign = bodySign;
+      const bodySignAndSend = pickString(solanaSignAndSend, "bodySignAndSend");
+      if (bodySignAndSend !== undefined) next.solanaTxBodySignAndSend = bodySignAndSend;
+      const networkLabel = pickString(solanaSignAndSend, "networkLabel");
+      if (networkLabel !== undefined) next.solanaTxNetworkLabel = networkLabel;
+      const accountLabel = pickString(solanaSignAndSend, "accountLabel");
+      if (accountLabel !== undefined) next.solanaTxAccountLabel = accountLabel;
+      const feePayerLabel = pickString(solanaSignAndSend, "feePayerLabel");
+      if (feePayerLabel !== undefined) next.solanaTxFeePayerLabel = feePayerLabel;
+      const instructionsLabel = pickString(solanaSignAndSend, "instructionsLabel");
+      if (instructionsLabel !== undefined) next.solanaTxInstructionsLabel = instructionsLabel;
+      const rejectLabel = pickString(solanaSignAndSend, "rejectLabel");
+      if (rejectLabel !== undefined) next.solanaTxRejectLabel = rejectLabel;
+      const signLabel = pickString(solanaSignAndSend, "signLabel");
+      if (signLabel !== undefined) next.solanaTxSignLabel = signLabel;
+      const signAndSendLabel = pickString(solanaSignAndSend, "signAndSendLabel");
+      if (signAndSendLabel !== undefined) next.solanaTxSignAndSendLabel = signAndSendLabel;
+      const signingHint = pickString(solanaSignAndSend, "signingHint");
+      if (signingHint !== undefined) next.solanaTxSigningHint = signingHint;
+      const submittingHint = pickString(solanaSignAndSend, "submittingHint");
+      if (submittingHint !== undefined) next.solanaTxSubmittingHint = submittingHint;
+    }
+
+    const siws = asRecord(copy.siws);
+    if (siws) {
+      const title = pickString(siws, "title");
+      if (title !== undefined) next.siwsTitle = title;
+      const body = pickString(siws, "body");
+      if (body !== undefined) next.siwsBody = body;
+      const networkLabel = pickString(siws, "networkLabel");
+      if (networkLabel !== undefined) next.siwsNetworkLabel = networkLabel;
+      const signingInWithLabel = pickString(siws, "signingInWithLabel");
+      if (signingInWithLabel !== undefined) next.siwsSigningInWithLabel = signingInWithLabel;
+      const messageLabel = pickString(siws, "messageLabel");
+      if (messageLabel !== undefined) next.siwsMessageLabel = messageLabel;
+      const uriLabel = pickString(siws, "uriLabel");
+      if (uriLabel !== undefined) next.siwsUriLabel = uriLabel;
+      const versionLabel = pickString(siws, "versionLabel");
+      if (versionLabel !== undefined) next.siwsVersionLabel = versionLabel;
+      const nonceLabel = pickString(siws, "nonceLabel");
+      if (nonceLabel !== undefined) next.siwsNonceLabel = nonceLabel;
+      const issuedAtLabel = pickString(siws, "issuedAtLabel");
+      if (issuedAtLabel !== undefined) next.siwsIssuedAtLabel = issuedAtLabel;
+      const expirationTimeLabel = pickString(siws, "expirationTimeLabel");
+      if (expirationTimeLabel !== undefined) next.siwsExpirationTimeLabel = expirationTimeLabel;
+      const notBeforeLabel = pickString(siws, "notBeforeLabel");
+      if (notBeforeLabel !== undefined) next.siwsNotBeforeLabel = notBeforeLabel;
+      const resourcesLabel = pickString(siws, "resourcesLabel");
+      if (resourcesLabel !== undefined) next.siwsResourcesLabel = resourcesLabel;
+      const rejectLabel = pickString(siws, "rejectLabel");
+      if (rejectLabel !== undefined) next.siwsRejectLabel = rejectLabel;
+      const signLabel = pickString(siws, "signLabel");
+      if (signLabel !== undefined) next.siwsSignLabel = signLabel;
+      const signingHint = pickString(siws, "signingHint");
+      if (signingHint !== undefined) next.siwsSigningHint = signingHint;
+    }
+
     const sendTransaction = asRecord(copy.sendTransaction);
     if (sendTransaction) {
       const title = pickString(sendTransaction, "title");
@@ -1310,6 +1855,52 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (signLabel !== undefined) next.txSignLabel = signLabel;
       const rejectLabel = pickString(sendTransaction, "rejectLabel");
       if (rejectLabel !== undefined) next.txReject = rejectLabel;
+    }
+
+    const sendCalls = asRecord(copy.sendCalls);
+    if (sendCalls) {
+      const title = pickString(sendCalls, "title");
+      if (title !== undefined) next.callsTitle = title;
+      const body = pickString(sendCalls, "body");
+      if (body !== undefined) next.callsBody = body;
+      const callLabel = pickString(sendCalls, "callLabel");
+      if (callLabel !== undefined) next.callsCallLabel = callLabel;
+      const rejectLabel = pickString(sendCalls, "rejectLabel");
+      if (rejectLabel !== undefined) next.callsReject = rejectLabel;
+      const signLabel = pickString(sendCalls, "signLabel");
+      if (signLabel !== undefined) next.callsSign = signLabel;
+    }
+
+    const showCallsStatus = asRecord(copy.showCallsStatus);
+    if (showCallsStatus) {
+      const title = pickString(showCallsStatus, "title");
+      if (title !== undefined) next.callsStatusTitle = title;
+      const closeLabel = pickString(showCallsStatus, "closeLabel");
+      if (closeLabel !== undefined) next.callsStatusClose = closeLabel;
+      const pendingLabel = pickString(showCallsStatus, "pendingLabel");
+      if (pendingLabel !== undefined) next.callsStatusPending = pendingLabel;
+      const confirmedLabel = pickString(showCallsStatus, "confirmedLabel");
+      if (confirmedLabel !== undefined) next.callsStatusConfirmed = confirmedLabel;
+      const failedLabel = pickString(showCallsStatus, "failedLabel");
+      if (failedLabel !== undefined) next.callsStatusFailed = failedLabel;
+      const revertedLabel = pickString(showCallsStatus, "revertedLabel");
+      if (revertedLabel !== undefined) next.callsStatusReverted = revertedLabel;
+      const callLabel = pickString(showCallsStatus, "callLabel");
+      if (callLabel !== undefined) next.callsStatusCallLabel = callLabel;
+    }
+
+    const clearSigning = asRecord(copy.clearSigning);
+    if (clearSigning) {
+      const moreDetailsLabel = pickString(clearSigning, "moreDetailsLabel");
+      if (moreDetailsLabel !== undefined) next.clearMoreDetailsLabel = moreDetailsLabel;
+      const rawTransactionLabel = pickString(clearSigning, "rawTransactionLabel");
+      if (rawTransactionLabel !== undefined) next.clearRawTransactionLabel = rawTransactionLabel;
+      const rawMessageLabel = pickString(clearSigning, "rawMessageLabel");
+      if (rawMessageLabel !== undefined) next.clearRawMessageLabel = rawMessageLabel;
+      const nativeValueLabel = pickString(clearSigning, "nativeValueLabel");
+      if (nativeValueLabel !== undefined) next.clearNativeValueLabel = nativeValueLabel;
+      const provenanceText = pickString(clearSigning, "provenanceText");
+      if (provenanceText !== undefined) next.clearProvenanceText = provenanceText;
     }
 
     const confirmTransfer = asRecord(copy.confirmTransfer);
@@ -1545,6 +2136,11 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
         const title = pickString(backup, "title");
         if (title !== undefined) next.passkeyPromptBackupTitle = title;
       }
+      const exportPrivateKey = asRecord(passkeyPrompt.exportPrivateKey);
+      if (exportPrivateKey) {
+        const title = pickString(exportPrivateKey, "title");
+        if (title !== undefined) next.passkeyPromptExportPrivateKeyTitle = title;
+      }
     }
 
     const credentialOffer = asRecord(copy.credentialOffer);
@@ -1663,6 +2259,120 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (backLabel !== undefined) next.cctpBridgeBack = backLabel;
       const successTitle = pickString(cctpBridge, "successTitle");
       if (successTitle !== undefined) next.cctpBridgeSentTitle = successTitle;
+    }
+
+    const exportPrivateKey = asRecord(copy.exportPrivateKey);
+    if (exportPrivateKey) {
+      const title = pickString(exportPrivateKey, "title");
+      if (title !== undefined) next.exportPrivateKeyTitle = title;
+      const continueLabel = pickString(exportPrivateKey, "continueLabel");
+      if (continueLabel !== undefined) next.exportPrivateKeyContinue = continueLabel;
+      const cancelLabel = pickString(exportPrivateKey, "cancelLabel");
+      if (cancelLabel !== undefined) next.exportPrivateKeyCancel = cancelLabel;
+    }
+
+    const importPrivateKey = asRecord(copy.importPrivateKey);
+    if (importPrivateKey) {
+      const title = pickString(importPrivateKey, "title");
+      if (title !== undefined) next.importPrivateKeyTitle = title;
+      const body = pickString(importPrivateKey, "body");
+      if (body !== undefined) next.importPrivateKeyBody = body;
+      const continueLabel = pickString(importPrivateKey, "continueLabel");
+      if (continueLabel !== undefined) next.importPrivateKeyContinue = continueLabel;
+      const cancelLabel = pickString(importPrivateKey, "cancelLabel");
+      if (cancelLabel !== undefined) next.importPrivateKeyCancel = cancelLabel;
+    }
+
+    const advancedOptions = asRecord(copy.advancedOptions);
+    if (advancedOptions) {
+      const title = pickString(advancedOptions, "title");
+      if (title !== undefined) next.advancedOptionsTitle = title;
+      const menuLabel = pickString(advancedOptions, "menuLabel");
+      if (menuLabel !== undefined) next.advancedOptionsMenuLabel = menuLabel;
+      const body = pickString(advancedOptions, "body");
+      if (body !== undefined) next.advancedOptionsBody = body;
+      const changeAccountLabel = pickString(advancedOptions, "changeAccountLabel");
+      if (changeAccountLabel !== undefined) next.advancedOptionsChangeAccountLabel = changeAccountLabel;
+    }
+
+    const bitcoin = asRecord(copy.bitcoin);
+    if (bitcoin) {
+      const assetName = pickString(bitcoin, "assetName");
+      if (assetName !== undefined) next.bitcoinAssetName = assetName;
+      const assetSymbol = pickString(bitcoin, "assetSymbol");
+      if (assetSymbol !== undefined) next.bitcoinAssetSymbol = assetSymbol;
+      const loadingBody = pickString(bitcoin, "loadingBody");
+      if (loadingBody !== undefined) next.bitcoinLoadingBody = loadingBody;
+      const loadFailedError = pickString(bitcoin, "loadFailedError");
+      if (loadFailedError !== undefined) next.bitcoinLoadFailedError = loadFailedError;
+      const recipientPlaceholder = pickString(bitcoin, "recipientPlaceholder");
+      if (recipientPlaceholder !== undefined) next.bitcoinRecipientPlaceholder = recipientPlaceholder;
+      const invalidAddressError = pickString(bitcoin, "invalidAddressError");
+      if (invalidAddressError !== undefined) next.bitcoinInvalidAddressError = invalidAddressError;
+      const unconfirmedLabel = pickString(bitcoin, "unconfirmedLabel");
+      if (unconfirmedLabel !== undefined) next.bitcoinUnconfirmedLabel = unconfirmedLabel;
+    }
+
+    const solana = asRecord(copy.solana);
+    if (solana) {
+      const assetName = pickString(solana, "assetName");
+      if (assetName !== undefined) next.solanaAssetName = assetName;
+      const assetSymbol = pickString(solana, "assetSymbol");
+      if (assetSymbol !== undefined) next.solanaAssetSymbol = assetSymbol;
+      const loadingBody = pickString(solana, "loadingBody");
+      if (loadingBody !== undefined) next.solanaLoadingBody = loadingBody;
+      const loadFailedError = pickString(solana, "loadFailedError");
+      if (loadFailedError !== undefined) next.solanaLoadFailedError = loadFailedError;
+      const recipientPlaceholder = pickString(solana, "recipientPlaceholder");
+      if (recipientPlaceholder !== undefined) next.solanaRecipientPlaceholder = recipientPlaceholder;
+      const invalidAddressError = pickString(solana, "invalidAddressError");
+      if (invalidAddressError !== undefined) next.solanaInvalidAddressError = invalidAddressError;
+      const receiveTokenNote = pickString(solana, "receiveTokenNote");
+      if (receiveTokenNote !== undefined) next.solanaReceiveTokenNote = receiveTokenNote;
+      const addAssetTitle = pickString(solana, "addAssetTitle");
+      if (addAssetTitle !== undefined) next.solanaAddAssetTitle = addAssetTitle;
+      const addAssetBody = pickString(solana, "addAssetBody");
+      if (addAssetBody !== undefined) next.solanaAddAssetBody = addAssetBody;
+      const addAssetRentWarning = pickString(solana, "addAssetRentWarning");
+      if (addAssetRentWarning !== undefined) next.solanaAddAssetRentWarning = addAssetRentWarning;
+      const mintAddressLabel = pickString(solana, "mintAddressLabel");
+      if (mintAddressLabel !== undefined) next.solanaMintAddressLabel = mintAddressLabel;
+      const mintAddressPlaceholder = pickString(solana, "mintAddressPlaceholder");
+      if (mintAddressPlaceholder !== undefined) next.solanaMintAddressPlaceholder = mintAddressPlaceholder;
+      const invalidMintError = pickString(solana, "invalidMintError");
+      if (invalidMintError !== undefined) next.solanaInvalidMintError = invalidMintError;
+      const addAssetCancelLabel = pickString(solana, "addAssetCancelLabel");
+      if (addAssetCancelLabel !== undefined) next.solanaAddAssetCancelLabel = addAssetCancelLabel;
+      const addAssetSubmitLabel = pickString(solana, "addAssetSubmitLabel");
+      if (addAssetSubmitLabel !== undefined) next.solanaAddAssetSubmitLabel = addAssetSubmitLabel;
+      const addAssetBusyLabel = pickString(solana, "addAssetBusyLabel");
+      if (addAssetBusyLabel !== undefined) next.solanaAddAssetBusyLabel = addAssetBusyLabel;
+      const addAssetFailedError = pickString(solana, "addAssetFailedError");
+      if (addAssetFailedError !== undefined) next.solanaAddAssetFailedError = addAssetFailedError;
+      const addAssetInsufficientSolError = pickString(solana, "addAssetInsufficientSolError");
+      if (addAssetInsufficientSolError !== undefined) next.solanaAddAssetInsufficientSolError = addAssetInsufficientSolError;
+      const sendSplTitle = pickString(solana, "sendSplTitle");
+      if (sendSplTitle !== undefined) next.solanaSendSplTitle = sendSplTitle;
+      const createRecipientAtaWarning = pickString(solana, "createRecipientAtaWarning");
+      if (createRecipientAtaWarning !== undefined) next.solanaCreateRecipientAtaWarning = createRecipientAtaWarning;
+      const insufficientSolForAtaError = pickString(solana, "insufficientSolForAtaError");
+      if (insufficientSolForAtaError !== undefined) next.solanaInsufficientSolForAtaError = insufficientSolForAtaError;
+      const removeAssetLabel = pickString(solana, "removeAssetLabel");
+      if (removeAssetLabel !== undefined) next.solanaRemoveAssetLabel = removeAssetLabel;
+      const closeAtaLabel = pickString(solana, "closeAtaLabel");
+      if (closeAtaLabel !== undefined) next.solanaCloseAtaLabel = closeAtaLabel;
+      const closeAtaBusyLabel = pickString(solana, "closeAtaBusyLabel");
+      if (closeAtaBusyLabel !== undefined) next.solanaCloseAtaBusyLabel = closeAtaBusyLabel;
+      const closeAtaBody = pickString(solana, "closeAtaBody");
+      if (closeAtaBody !== undefined) next.solanaCloseAtaBody = closeAtaBody;
+      const closeAtaMustEmptyError = pickString(solana, "closeAtaMustEmptyError");
+      if (closeAtaMustEmptyError !== undefined) next.solanaCloseAtaMustEmptyError = closeAtaMustEmptyError;
+      const closeAtaFailedError = pickString(solana, "closeAtaFailedError");
+      if (closeAtaFailedError !== undefined) next.solanaCloseAtaFailedError = closeAtaFailedError;
+      const stopTrackingLabel = pickString(solana, "stopTrackingLabel");
+      if (stopTrackingLabel !== undefined) next.solanaStopTrackingLabel = stopTrackingLabel;
+      const stopTrackingBody = pickString(solana, "stopTrackingBody");
+      if (stopTrackingBody !== undefined) next.solanaStopTrackingBody = stopTrackingBody;
     }
 
   }
