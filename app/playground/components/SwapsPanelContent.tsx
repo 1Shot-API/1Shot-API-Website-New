@@ -417,9 +417,9 @@ export function SwapsPanelContent({
       </ExchangeCard>
 
       <p className="max-w-[420px] text-center text-xs leading-relaxed text-neutral-500">
-        Same-chain swaps on Ethereum and Base mainnet. Routes depend on LI.FI
-        network support. Transactions are signed and sent through the 1Shot
-        wallet with gas abstraction.
+        Same-chain swaps on the mainnets listed in the network settings.
+        Routes depend on LI.FI network support. Transactions are signed and
+        sent through the 1Shot wallet with gas abstraction.
       </p>
     </div>
   );
