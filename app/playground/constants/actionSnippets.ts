@@ -63,17 +63,26 @@ await proxy.rpc("addAsset", {
   onramp: `await proxy.rpc("onramp", {
   chainId: 5042, // decimal EIP-155; omit to use the session chain
 });`,
-  transfers: `const hash = await proxy.ethereum.request({
-  method: "eth_sendTransaction",
+  transfers: `// A single transfer still uses eth_sendTransaction and returns a hash.
+const sent = await proxy.ethereum.request({
+  method: "wallet_sendCalls",
   params: [
     {
+      version: "2.0.0",
       from: account,
-      to: tokenAddress,
-      data, // ERC-20 transfer(to, amount)
-      value: "0x0",
-      chainId, // active chain, 0x-prefixed
+      chainId, // active chain, 0x-prefixed, no leading zeros
+      atomicRequired: false,
+      calls: [
+        { to: tokenAddress, data: transferData, value: "0x0" },
+        { to: tokenAddress, data: secondTransferData, value: "0x0" },
+      ],
     },
   ],
+});
+
+const status = await proxy.ethereum.request({
+  method: "wallet_getCallsStatus",
+  params: [sent.id],
 });`,
   delegations: `const granted = await proxy.ethereum.request({
   method: "wallet_requestExecutionPermissions",
