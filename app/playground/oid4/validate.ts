@@ -9,6 +9,7 @@ import {
   type PresentationResult,
 } from "@1shotapi/ows-types";
 import type { SdJwtVcPayload } from "@sd-jwt/sd-jwt-vc";
+
 import { DEMO_ISSUER_PUBLIC_JWK } from "./demo-keys";
 
 export type CustodyStepId =

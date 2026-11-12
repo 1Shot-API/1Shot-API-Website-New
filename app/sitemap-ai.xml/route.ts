@@ -1,9 +1,9 @@
 import { DOC_INDEXABLE_PATHS } from "../docs/docs-content";
+import { SITE_URL } from "../lib/site";
 import {
   fetchPublishedSkills,
   WELL_KNOWN_AGENT_SKILLS_PREFIX,
 } from "../lib/skills";
-import { SITE_URL } from "../lib/site";
 
 type ChangeFrequency =
   | "always"

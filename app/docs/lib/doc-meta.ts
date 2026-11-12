@@ -3,9 +3,9 @@ import {
   sanitizeForMeta,
   truncateAtWordBoundary,
 } from "../../lib/meta-description.ts";
+import type { DocPage } from "../docs-content";
 
 export { sanitizeForMeta };
-import type { DocPage } from "../docs-content";
 
 export const META_DESCRIPTION_MIN = 120;
 export { META_DESCRIPTION_MAX };
@@ -17,7 +17,7 @@ function flattenSectionsForMeta(doc: DocPage): string {
 }
 
 export function docMetaDescription(doc: DocPage): string {
-  let text = doc.description.trim() ? sanitizeForMeta(doc.description) : "";
+  const text = doc.description.trim() ? sanitizeForMeta(doc.description) : "";
 
   if (text.length > META_DESCRIPTION_MAX) {
     return truncateAtWordBoundary(text, META_DESCRIPTION_MAX);

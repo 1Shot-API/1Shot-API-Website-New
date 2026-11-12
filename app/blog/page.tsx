@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Nav } from "../components/Nav";
+
 import { Footer } from "../components/Footer";
 import { Icon } from "../components/Icon";
 import { JsonLd } from "../components/JsonLd";
+import { Nav } from "../components/Nav";
+import { BLOG_POSTS } from "../lib/blog";
+import { pageMetaDescription } from "../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../lib/site";
-import { BLOG_POSTS } from "../lib/blog";
-import { pageMetaDescription } from "../lib/meta-description";
 
 const PATH = "/blog";
 const TITLE = "Blog";
@@ -44,6 +45,14 @@ const BLOG_JSONLD = {
     url: absoluteUrl(`/blog/${post.slug}`),
     datePublished: post.date,
     dateModified: post.date,
+    author: post.author
+      ? {
+          "@type": "Person",
+          name: post.author.name,
+          url: post.author.url,
+          jobTitle: post.author.title,
+        }
+      : undefined,
   })),
 };
 

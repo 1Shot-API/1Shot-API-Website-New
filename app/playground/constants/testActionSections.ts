@@ -1,5 +1,4 @@
-import type { LucideIcon } from "lucide-react";
-import {
+import { type LucideIcon ,
   ArrowLeftRightIcon,
   BanknoteIcon,
   CoinsIcon,
@@ -10,6 +9,7 @@ import {
   ScanEyeIcon,
   ShieldIcon,
 } from "lucide-react";
+
 import type { TestActionSection } from "../components/WalletActions";
 
 export type TestActionSectionMeta = {

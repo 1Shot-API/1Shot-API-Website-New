@@ -1,6 +1,9 @@
 "use client";
 
 import { WalletIcon } from "lucide-react";
+
+import { cn } from "../lib/utils";
+
 import {
   Select,
   SelectContent,
@@ -11,7 +14,6 @@ import {
   SelectValue,
 } from "./ui/select";
 import { HOST_CHAINS } from "./WalletActions";
-import { cn } from "../lib/utils";
 
 export interface IPlaygroundChainSelectOption {
   value: string;

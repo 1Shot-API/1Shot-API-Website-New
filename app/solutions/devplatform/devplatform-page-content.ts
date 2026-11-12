@@ -1,5 +1,5 @@
-import { absoluteUrl } from "../../lib/site";
 import { ONESHOT_MCP_CONFIG_JSON } from "../../lib/markdown/home-page-content";
+import { absoluteUrl } from "../../lib/site";
 
 export const DEVPLATFORM_TITLE = "1Shot API | Self-service Web3 Platform";
 export const DEVPLATFORM_DESCRIPTION =
@@ -112,7 +112,7 @@ export const DEVPLATFORM_PRICING_TIERS = [
     tagline: "Dedicated infra, SLAs, and white-glove support",
     quota: "Unlimited volume & custom integrations",
     cta: "Contact sales",
-    href: "mailto:sales@1shotapi.com",
+    href: "mailto:info@1shotapi.com",
   },
 ] as const;
 
@@ -205,7 +205,7 @@ ${DEVPLATFORM_PRICING_SUBCOPY}
 
 ${pricing}
 
-[Sign up](https://app.1shotapi.com) · [Contact sales](mailto:sales@1shotapi.com)
+[Sign up](https://app.1shotapi.com) · [Contact sales](mailto:info@1shotapi.com)
 
 ## ${DEVPLATFORM_CTA_HEADING}
 

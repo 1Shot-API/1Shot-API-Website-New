@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ComponentProps, ElementType, ReactNode } from "react";
-import { getStyle2Sources } from "../../lib/style2";
+
 import type { IconName } from "../../lib/icon-map";
+import { getStyle2Sources } from "../../lib/style2";
 import { Icon } from "../Icon";
 
 function joinClasses(...classes: Array<string | undefined | false>) {
@@ -64,8 +65,8 @@ export function AccentHeading({
   return (
     <Tag className={joinClasses("home-heading", className)}>
       {before}
+      {before ? " " : null}
       {lineBreakBeforeAccent ? <br /> : null}
-      {!lineBreakBeforeAccent && before ? " " : null}
       <span className="heading-accent">{accent}</span>
       {after}
     </Tag>

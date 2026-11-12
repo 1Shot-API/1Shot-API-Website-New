@@ -1,8 +1,8 @@
+import { WELL_KNOWN_AGENT_SKILLS_PREFIX } from "../../../lib/skills";
 import {
   handleSkillsIndex,
   isWellKnownSegment,
 } from "../../../lib/well-known-skills-routes";
-import { WELL_KNOWN_AGENT_SKILLS_PREFIX } from "../../../lib/skills";
 
 type Params = { params: Promise<{ wellKnown: string }> };
 

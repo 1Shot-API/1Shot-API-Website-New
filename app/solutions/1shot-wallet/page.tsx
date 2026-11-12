@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
-import { Nav } from "../../components/Nav";
+import type { ReactNode } from "react";
+
+import { FinalCtaShell } from "../../components/FinalCtaShell";
 import { Footer } from "../../components/Footer";
+import { AccentHeading } from "../../components/home/HomePrimitives";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import { pageMetaDescription } from "../../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import { FinalCtaShell } from "../../components/FinalCtaShell";
-import { AccentHeading } from "../../components/home/HomePrimitives";
-import { InstallCommand } from "./InstallCommand";
+
 import { EmbeddedWalletHero } from "./EmbeddedWalletHero";
-import { WalletPageTabs } from "./WalletPageTabs";
+import { InstallCommand } from "./InstallCommand";
 import {
   WALLET_CTA_SUBCOPY,
   WALLET_DESCRIPTION,
@@ -29,7 +31,7 @@ import {
   WALLET_USE_CASES,
   type WalletFaqItem,
 } from "./wallet-page-seo";
-import { pageMetaDescription } from "../../lib/meta-description";
+import { WalletPageTabs } from "./WalletPageTabs";
 
 const META_DESCRIPTION = pageMetaDescription(WALLET_DESCRIPTION);
 
@@ -157,9 +159,11 @@ function HeroSection() {
           <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] max-w-4xl">
             The{" "}
             <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-              permissionless
+              free
             </span>{" "}
-            embedded{"\u00A0"}wallet{" "}
+            embedded
+            <br />
+            wallet{"\u00A0"}
             <span className="whitespace-nowrap bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
               you own
             </span>
@@ -167,9 +171,8 @@ function HeroSection() {
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl mb-8 min-w-0 [overflow-wrap:anywhere]">
             Stop renting your user layer from middlemen. Let customers hold,
-            move, and spend stablecoins directly in your existing product
-            experience. Fully non-custodial, with no API keys, paymasters,
-            middlemen, or rent fees.
+            move, and spend Bitcoin and stablecoins directly in your existing product
+            experience. Fully non-custodial, with no API keys, paymasters, or rent fees.
           </p>
 
           <div className="mb-10 flex flex-wrap gap-3">
@@ -459,8 +462,8 @@ function EnterpriseUseCasesSection() {
             Embedded wallet infrastructure for product teams
           </h2>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Ship passkey-native accounts, stablecoin balances, and agent
-            permissions without renting a closed user layer from a wallet
+            Ship free passkey-native accounts for Bitcoin, Solana and EVM
+            networks without renting a closed user layer from a wallet
             vendor.{" "}
             <Link
               href="/blog/what-are-embedded-wallets"
@@ -474,6 +477,13 @@ function EnterpriseUseCasesSection() {
               className="inline-flex items-center gap-1 text-[#0c6bb8] font-semibold hover:text-[#0a5e9f] transition-colors"
             >
               See why stablecoin onboarding loses most users.
+              <Icon name="open_in_new" className="text-base" />
+            </Link>{" "}
+            <Link
+              href="/blog/best-embedded-wallets"
+              className="inline-flex items-center gap-1 text-[#0c6bb8] font-semibold hover:text-[#0a5e9f] transition-colors"
+            >
+              Compare embedded wallet pricing.
               <Icon name="open_in_new" className="text-base" />
             </Link>
           </p>
@@ -602,6 +612,8 @@ function FaqSection() {
   );
 }
 
+// Kept for when the skill-install demo returns to the page (see "hidden for now" above).
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function SkillInstallDemoSection() {
   const cliOutput = [
     "┌   skills",

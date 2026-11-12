@@ -1,4 +1,5 @@
 import { WORLD_LAND_PATHS } from "../lib/world-map";
+
 import { Icon } from "./Icon";
 
 type Token = {

@@ -1,10 +1,35 @@
 import { WalletIcon } from "lucide-react";
+
 import { cn } from "../lib/utils";
-import { Button } from "./ui/button";
+
 import {
   PlaygroundChainSelect,
   playgroundConnectionBarChainSelectTriggerClassName,
 } from "./PlaygroundChainSelect";
+import { Button } from "./ui/button";
+
+const CIRCLE_FAUCET = {
+  href: "https://faucet.circle.com/",
+  label: "Circle Faucet",
+} as const;
+
+const SOLANA_FAUCET = {
+  href: "https://faucet.solana.com/",
+  label: "Solana Faucet",
+} as const;
+
+const CIRCLE_FAUCET_CHAIN_IDS = new Set([
+  "0x4cef52",
+  "0x14a34",
+  "0xaa36a7",
+]);
+
+function faucetsForChain(chainId: string) {
+  const id = chainId.trim().toLowerCase();
+  if (id === "solana:devnet") return [CIRCLE_FAUCET, SOLANA_FAUCET];
+  if (CIRCLE_FAUCET_CHAIN_IDS.has(id)) return [CIRCLE_FAUCET];
+  return [];
+}
 
 function truncateAddress(value: string) {
   if (value.length <= 13) return value;
@@ -39,6 +64,7 @@ export function WalletConnectionBar({
       : "Connecting…";
 
   const isConnected = Boolean(account);
+  const faucets = faucetsForChain(chainId);
 
   return (
     <div className="border-border bg-muted/50 flex flex-col gap-3 rounded-lg border border-dashed p-3">
@@ -95,6 +121,21 @@ export function WalletConnectionBar({
           {walletVisible ? "Hide Wallet" : "Show Wallet"}
         </Button>
       </div>
+      {faucets.length > 0 ? (
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
+          {faucets.map((faucet) => (
+            <a
+              key={faucet.href}
+              href={faucet.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary w-fit text-sm underline underline-offset-2"
+            >
+              {faucet.label}
+            </a>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

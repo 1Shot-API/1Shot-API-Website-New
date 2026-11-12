@@ -16,29 +16,29 @@ export type BlogListItem = {
 };
 
 import {
-  SEO_DESCRIPTION,
-  SEO_HEADLINE,
-  SEO_CATEGORY,
-  WHO_CONTROLS_EMBEDDED_WALLET_SLUG,
-} from "./blog/who-actually-controls-an-embedded-wallet-markdown";
+  SEO_DESCRIPTION as VS_COINBASE_CDP_SEO_DESCRIPTION,
+  SEO_HEADLINE as VS_COINBASE_CDP_SEO_HEADLINE,
+  ONE_SHOT_VS_COINBASE_CDP_SLUG,
+  SEO_CATEGORY as VS_COINBASE_CDP_SEO_CATEGORY,
+} from "./blog/1shot-vs-coinbase-cdp-markdown";
 import {
-  SEO_DESCRIPTION as SESSION_KEYS_SEO_DESCRIPTION,
-  SEO_HEADLINE as SESSION_KEYS_SEO_HEADLINE,
-  EMBEDDED_WALLETS_SESSION_KEYS_SLUG,
-  SEO_CATEGORY as SESSION_KEYS_SEO_CATEGORY,
-} from "./blog/embedded-wallets-session-keys-markdown";
+  SEO_DESCRIPTION as VS_DYNAMIC_SEO_DESCRIPTION,
+  SEO_HEADLINE as VS_DYNAMIC_SEO_HEADLINE,
+  ONE_SHOT_VS_DYNAMIC_SLUG,
+  SEO_CATEGORY as VS_DYNAMIC_SEO_CATEGORY,
+} from "./blog/1shot-vs-dynamic-markdown";
 import {
-  SEO_DESCRIPTION as GAS_ABSTRACTION_SEO_DESCRIPTION,
-  SEO_HEADLINE as GAS_ABSTRACTION_SEO_HEADLINE,
-  GAS_ABSTRACTION_STABLECOIN_PRODUCTS_SLUG,
-  SEO_CATEGORY as GAS_ABSTRACTION_SEO_CATEGORY,
-} from "./blog/gas-abstraction-stablecoin-products-markdown";
+  SEO_DESCRIPTION as VS_PRIVY_SEO_DESCRIPTION,
+  SEO_HEADLINE as VS_PRIVY_SEO_HEADLINE,
+  ONE_SHOT_VS_PRIVY_SLUG,
+  SEO_CATEGORY as VS_PRIVY_SEO_CATEGORY,
+} from "./blog/1shot-vs-privy-markdown";
 import {
-  SEO_DESCRIPTION as SELF_CUSTODIAL_WALLET_SEO_DESCRIPTION,
-  SEO_HEADLINE as SELF_CUSTODIAL_WALLET_SEO_HEADLINE,
-  WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG,
-  SEO_CATEGORY as SELF_CUSTODIAL_WALLET_SEO_CATEGORY,
-} from "./blog/what-is-a-self-custodial-wallet-markdown";
+  SEO_DESCRIPTION as VS_TURNKEY_SEO_DESCRIPTION,
+  SEO_HEADLINE as VS_TURNKEY_SEO_HEADLINE,
+  ONE_SHOT_VS_TURNKEY_SLUG,
+  SEO_CATEGORY as VS_TURNKEY_SEO_CATEGORY,
+} from "./blog/1shot-vs-turnkey-markdown";
 import {
   SEO_DESCRIPTION as ARC_ONRAMP_SEO_DESCRIPTION,
   SEO_HEADLINE as ARC_ONRAMP_SEO_HEADLINE,
@@ -51,16 +51,127 @@ import {
   AUTOMATED_CRYPTO_SAVINGS_SLUG,
   SEO_CATEGORY as AUTOMATED_CRYPTO_SAVINGS_SEO_CATEGORY,
 } from "./blog/automated-crypto-savings-markdown";
-import { SITE_URL } from "./site";
+import {
+  SEO_DESCRIPTION as BEST_EMBEDDED_WALLETS_SEO_DESCRIPTION,
+  SEO_HEADLINE as BEST_EMBEDDED_WALLETS_SEO_HEADLINE,
+  BEST_EMBEDDED_WALLETS_SLUG,
+  SEO_CATEGORY as BEST_EMBEDDED_WALLETS_SEO_CATEGORY,
+} from "./blog/best-embedded-wallets-markdown";
+import {
+  SEO_DESCRIPTION as SESSION_KEYS_SEO_DESCRIPTION,
+  SEO_HEADLINE as SESSION_KEYS_SEO_HEADLINE,
+  EMBEDDED_WALLETS_SESSION_KEYS_SLUG,
+  SEO_CATEGORY as SESSION_KEYS_SEO_CATEGORY,
+} from "./blog/embedded-wallets-session-keys-markdown";
+import {
+  SEO_DESCRIPTION as STATE_OVERRIDES_SEO_DESCRIPTION,
+  SEO_HEADLINE as STATE_OVERRIDES_SEO_HEADLINE,
+  ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
+  SEO_CATEGORY as STATE_OVERRIDES_SEO_CATEGORY,
+} from "./blog/eth-estimategas-state-overrides-markdown";
+import {
+  SEO_DESCRIPTION as GAS_ABSTRACTION_SEO_DESCRIPTION,
+  SEO_HEADLINE as GAS_ABSTRACTION_SEO_HEADLINE,
+  GAS_ABSTRACTION_STABLECOIN_PRODUCTS_SLUG,
+  SEO_CATEGORY as GAS_ABSTRACTION_SEO_CATEGORY,
+} from "./blog/gas-abstraction-stablecoin-products-markdown";
+import {
+  SEO_DESCRIPTION as ONE_PASSKEY_SEO_DESCRIPTION,
+  SEO_HEADLINE as ONE_PASSKEY_SEO_HEADLINE,
+  ONE_PASSKEY_EVM_SOLANA_BITCOIN_SLUG,
+  SEO_CATEGORY as ONE_PASSKEY_SEO_CATEGORY,
+} from "./blog/one-passkey-evm-solana-bitcoin-embedded-wallet-markdown";
+import {
+  SEO_DESCRIPTION as SELF_CUSTODIAL_WALLET_SEO_DESCRIPTION,
+  SEO_HEADLINE as SELF_CUSTODIAL_WALLET_SEO_HEADLINE,
+  WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG,
+  SEO_CATEGORY as SELF_CUSTODIAL_WALLET_SEO_CATEGORY,
+} from "./blog/what-is-a-self-custodial-wallet-markdown";
+import {
+  SEO_DESCRIPTION,
+  SEO_HEADLINE,
+  SEO_CATEGORY,
+  WHO_CONTROLS_EMBEDDED_WALLET_SLUG,
+} from "./blog/who-actually-controls-an-embedded-wallet-markdown";
 
 const DEFAULT_AUTHOR: BlogAuthor = {
-  name: "The 1Shot API Team",
-  url: SITE_URL,
-  title: "1Shot API",
+  name: "Todd Chapman",
+  url: "https://www.linkedin.com/in/todd-chapman/",
+  title: "CEO and Co-Founder",
 };
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: ONE_SHOT_VS_COINBASE_CDP_SLUG,
+    title: VS_COINBASE_CDP_SEO_HEADLINE,
+    description: VS_COINBASE_CDP_SEO_DESCRIPTION,
+    date: "2026-11-08",
+    modifiedDate: "2026-11-08",
+    seoCategory: VS_COINBASE_CDP_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: BEST_EMBEDDED_WALLETS_SLUG,
+    title: BEST_EMBEDDED_WALLETS_SEO_HEADLINE,
+    description: BEST_EMBEDDED_WALLETS_SEO_DESCRIPTION,
+    date: "2026-11-07",
+    modifiedDate: "2026-11-08",
+    seoCategory: BEST_EMBEDDED_WALLETS_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: ONE_SHOT_VS_PRIVY_SLUG,
+    title: VS_PRIVY_SEO_HEADLINE,
+    description: VS_PRIVY_SEO_DESCRIPTION,
+    date: "2026-11-07",
+    modifiedDate: "2026-11-07",
+    seoCategory: VS_PRIVY_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: ONE_SHOT_VS_DYNAMIC_SLUG,
+    title: VS_DYNAMIC_SEO_HEADLINE,
+    description: VS_DYNAMIC_SEO_DESCRIPTION,
+    date: "2026-11-07",
+    modifiedDate: "2026-11-07",
+    seoCategory: VS_DYNAMIC_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: ONE_SHOT_VS_TURNKEY_SLUG,
+    title: VS_TURNKEY_SEO_HEADLINE,
+    description: VS_TURNKEY_SEO_DESCRIPTION,
+    date: "2026-11-07",
+    modifiedDate: "2026-11-07",
+    seoCategory: VS_TURNKEY_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: ONE_PASSKEY_EVM_SOLANA_BITCOIN_SLUG,
+    title: ONE_PASSKEY_SEO_HEADLINE,
+    description: ONE_PASSKEY_SEO_DESCRIPTION,
+    date: "2026-11-04",
+    modifiedDate: "2026-11-04",
+    seoCategory: ONE_PASSKEY_SEO_CATEGORY,
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
+  {
+    slug: ETH_ESTIMATE_GAS_STATE_OVERRIDES_SLUG,
+    title: STATE_OVERRIDES_SEO_HEADLINE,
+    description: STATE_OVERRIDES_SEO_DESCRIPTION,
+    date: "2026-10-21",
+    modifiedDate: "2026-10-21",
+    seoCategory: STATE_OVERRIDES_SEO_CATEGORY,
+    category: "Technical",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: AUTOMATED_CRYPTO_SAVINGS_SLUG,
     title: AUTOMATED_CRYPTO_SAVINGS_SEO_HEADLINE,
@@ -157,7 +268,11 @@ export const BLOG_POSTS: BlogListItem[] = [
       "We are publishing Agent Governance Discovery (AGD), an open specification for machine-readable governance metadata, so APIs, relayers, and MCP servers can tell agents where their policies live, without assuming anyone ever opens a browser.",
     date: "2026-05-25",
     category: "Technical",
-    author: DEFAULT_AUTHOR,
+    author: {
+      name: "Charlie Sibbach",
+      url: "https://www.linkedin.com/in/charlie-sibbach/",
+      title: "CTO and Co-Founder",
+    },
   },
   {
     slug: "metamask-1shot-api-dev-cook-off",

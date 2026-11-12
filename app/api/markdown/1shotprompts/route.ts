@@ -1,5 +1,5 @@
-import { buildPromptSearchMarkdown } from "../../../lib/prompts-markdown";
 import { markdownHead, markdownResponse } from "../../../lib/markdown-response";
+import { buildPromptSearchMarkdown } from "../../../lib/prompts-markdown";
 
 export async function GET(request: Request): Promise<Response> {
   const { searchParams } = new URL(request.url);

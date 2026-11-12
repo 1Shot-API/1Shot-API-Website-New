@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+
 import { Nav } from "../components/Nav";
 import {
   SOCIAL_LINK_PREVIEW,
@@ -8,6 +9,7 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../lib/site";
+
 import { WalletPlaygroundApp } from "./WalletPlaygroundApp";
 
 const PATH = "/playground";

@@ -1,5 +1,6 @@
-import { HOME_BENEFITS, HOME_BENEFITS_EYEBROW } from "../lib/markdown/home-page-content";
 import type { IconName } from "../lib/icon-map";
+import { HOME_BENEFITS, HOME_BENEFITS_EYEBROW } from "../lib/markdown/home-page-content";
+
 import {
   AccentHeading,
   ProductIcon,
@@ -8,8 +9,8 @@ import {
 } from "./home/HomePrimitives";
 
 const BENEFIT_ICONS: IconName[] = [
+  "smart_toy",
   "payments",
-  "fingerprint",
   "lock_open",
   "local_gas_station",
   "credit_card",

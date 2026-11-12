@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import { Icon } from "./Icon";
 
 const BLOG_HREF = "/blog/namefi-agent-native-domain";

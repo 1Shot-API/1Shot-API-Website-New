@@ -1,12 +1,15 @@
-import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
-import {
+import { type LucideIcon ,
   BarChart3Icon,
   FlaskConicalIcon,
   ShieldCheckIcon,
   ShieldPlusIcon,
 } from "lucide-react";
+import Link from "next/link";
+
 import { ICON_MAP } from "../../lib/icon-map";
+import { hrefForHostMode } from "../lib/playgroundAnchors";
+import { cn } from "../lib/utils";
+
 import { Button } from "./ui/button";
 import {
   Sidebar,
@@ -22,8 +25,6 @@ import {
   SidebarRail,
   useSidebar,
 } from "./ui/sidebar";
-import { hrefForHostMode } from "../lib/playgroundAnchors";
-import { cn } from "../lib/utils";
 
 const TELEGRAM_CHANNEL_URL = "https://t.me/oneshotapi";
 

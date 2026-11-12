@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+
 import { Icon } from "../../components/Icon";
 
 export function DocNoteBlock({ children }: { children: ReactNode }) {

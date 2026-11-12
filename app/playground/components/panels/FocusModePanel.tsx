@@ -1,7 +1,7 @@
-import { FOCUS_USDC_ARC } from "../../constants/walletCatalog";
-import { Button } from "../ui/button";
 import { testActionSectionDescription } from "../../constants/testActionSections";
+import { FOCUS_USDC_ARC } from "../../constants/walletCatalog";
 import { ActionSectionHeading } from "../playgroundUi";
+import { Button } from "../ui/button";
 
 export interface IFocusModePanelProps {
   ready: boolean;

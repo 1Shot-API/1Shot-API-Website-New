@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import { getPostBySlug } from "../../lib/blog";
-import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "rip-embedded-wallets-stop-paying-privy";
 const PATH = `/blog/${SLUG}`;
@@ -90,7 +92,7 @@ export default function RipEmbeddedWalletsBlogPage() {
     dateModified: post.date,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
-      ? { "@type": "Person", name: post.author.name, url: post.author.url }
+      ? { "@type": "Person", name: post.author.name, url: post.author.url, jobTitle: post.author.title }
       : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: {
       "@type": "Organization",
@@ -148,17 +150,7 @@ export default function RipEmbeddedWalletsBlogPage() {
               {post.description}
             </p>
             <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-              {post.author ? (
-                <>
-                  <span>
-                    By{" "}
-                    <span className="text-slate-700 font-semibold">
-                      {post.author.name}
-                    </span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                </>
-              ) : null}
+              <BlogByline author={post.author} />
               <time dateTime={post.date}>
                 {new Date(post.date + "T12:00:00").toLocaleDateString("en-US", {
                   year: "numeric",
@@ -195,6 +187,23 @@ export default function RipEmbeddedWalletsBlogPage() {
                   Embedded wallets
                 </Link>{" "}
                 are that category, and the moment passed in the summer of 2025.
+              </p>
+              <p>
+                For sourced 2026 prices, see{" "}
+                <Link
+                  href="/blog/1shot-vs-privy"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  1Shot vs Privy
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/blog/1shot-vs-turnkey"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  1Shot vs Turnkey
+                </Link>
+                . This piece is the argument; those are the comparisons.
               </p>
             </section>
 
@@ -770,6 +779,13 @@ export default function RipEmbeddedWalletsBlogPage() {
                 >
                   why stablecoin onboarding loses most users before the first
                   transaction
+                </Link>
+                , and{" "}
+                <Link
+                  href="/blog/1shot-vs-privy"
+                  className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 transition-colors hover:text-[#0a5e9f]"
+                >
+                  1Shot vs Privy: pricing, custody and lock-in
                 </Link>
                 .
               </p>

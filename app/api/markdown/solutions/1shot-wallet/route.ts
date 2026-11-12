@@ -1,3 +1,5 @@
+import { markdownHead, markdownResponse } from "../../../../lib/markdown-response";
+import { absoluteUrl } from "../../../../lib/site";
 import {
   WALLET_CTA_HEADING,
   WALLET_CTA_SUBCOPY,
@@ -6,14 +8,12 @@ import {
   WALLET_TITLE,
   WALLET_USE_CASES,
 } from "../../../../solutions/1shot-wallet/wallet-page-seo";
-import { markdownHead, markdownResponse } from "../../../../lib/markdown-response";
-import { absoluteUrl } from "../../../../lib/site";
 
 function buildMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/1shot-wallet");
-  const tutorial = absoluteUrl("/docs/tutorials/passkey-wallet-with-gas-sponsorship");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
   const playground = absoluteUrl("/playground");
+  const blogRoundup = absoluteUrl("/blog/best-embedded-wallets");
   const blogExplainer = absoluteUrl("/blog/what-are-embedded-wallets");
   const blogAlternatives = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
   const blogOnboarding = absoluteUrl("/blog/stablecoin-onboarding-conversion");
@@ -48,9 +48,9 @@ description: ${WALLET_DESCRIPTION}
 
 ${WALLET_DESCRIPTION}
 
-## The permissionless embedded wallet you own
+## The free embedded wallet you own
 
-Stop renting your user layer from middlemen. Let customers hold, move, and spend stablecoins directly in your existing product experience. Fully non-custodial, with no API keys, paymasters, middlemen, or rent fees.
+Stop renting your user layer from middlemen. Let customers hold, move, and spend Bitcoin and stablecoins directly in your existing product experience. Fully non-custodial, with no API keys, paymasters, or rent fees.
 
 ### Install the skill
 
@@ -102,6 +102,8 @@ Outcome-scoped permissions for agents.
 
 - EIP-7710 delegations enable outcome-scoped permissions
 - Execute strategies when users are offline, protected by onchain enforcers
+
+See [Embedded Wallet: Delegations](/docs/embedded-wallet/delegations) for the full integration guide.
 
 ### Built-in Gas Abstraction
 
@@ -174,7 +176,7 @@ How 1Shot compares to common embedded-wallet vendors:
 | Turnkey | yes | yes | no | yes | API-driven | no |
 | **1Shot** | **no** | **no** | **yes** | **yes** | **yes** | **yes** |
 
-See also: [What are embedded wallets?](${blogExplainer}) and [embedded wallet alternatives analysis](${blogAlternatives}).
+See also: [What are embedded wallets?](${blogExplainer}), [compare embedded wallet pricing](${blogRoundup}), and [embedded wallet alternatives analysis](${blogAlternatives}).
 
 ## FAQ
 
@@ -192,6 +194,7 @@ ${WALLET_CTA_SUBCOPY}
 
 - [Home](${home})
 - [What are embedded wallets?](${blogExplainer})
+- [Compare embedded wallet pricing](${blogRoundup})
 - [Embedded wallet alternatives blog](${blogAlternatives})
 - [Why stablecoin onboarding loses most users](${blogOnboarding})
 - [Pair with the gas relayer](${gasRelayer})

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Nav } from "../components/Nav";
+
 import { Footer } from "../components/Footer";
 import { Icon } from "../components/Icon";
 import { JsonLd } from "../components/JsonLd";
+import { Nav } from "../components/Nav";
+import { fetchPromptList, fetchTags, PROMPTS_PAGE_SIZE } from "../lib/prompts";
 import {
   SOCIAL_LINK_PREVIEW,
   SOCIAL_LINK_PREVIEW_HEIGHT,
@@ -10,7 +12,7 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../lib/site";
-import { fetchPromptList, fetchTags, PROMPTS_PAGE_SIZE } from "../lib/prompts";
+
 import { PromptsGallery } from "./PromptsGallery";
 
 const PATH = "/1shotprompts";

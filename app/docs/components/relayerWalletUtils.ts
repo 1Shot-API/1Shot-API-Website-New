@@ -1,5 +1,4 @@
-import { getAddress } from "viem";
-import type { Address } from "viem";
+import { getAddress ,type  Address } from "viem";
 
 export type MetaMaskProvider = {
   request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;

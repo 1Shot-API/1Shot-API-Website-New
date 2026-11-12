@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
+import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
 import { SessionKeyDelegationFlowDiagram } from "../../components/SessionKeyDelegationFlowDiagram";
 import { SessionKeyRedelegationDiagram } from "../../components/SessionKeyRedelegationDiagram";
-import { JsonLd } from "../../components/JsonLd";
-import {
-  SITE_NAME,
-  SITE_URL,
-  TWITTER_CARD_BASE,
-  absoluteUrl,
-} from "../../lib/site";
+import { getPostBySlug } from "../../lib/blog";
 import {
   BLOG_FAQ,
   EMBEDDED_WALLETS_SESSION_KEYS_SLUG,
@@ -25,8 +22,13 @@ import {
   SEO_KEYWORDS,
   SEO_TITLE_TAG,
 } from "../../lib/blog/embedded-wallets-session-keys-markdown";
-import { getPostBySlug } from "../../lib/blog";
 import { pageMetaDescription } from "../../lib/meta-description";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 
 const SLUG = EMBEDDED_WALLETS_SESSION_KEYS_SLUG;
 const PATH = `/blog/${SLUG}`;
@@ -120,7 +122,7 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
     dateModified: post.modifiedDate ?? post.date,
     keywords: SEO_KEYWORDS.join(", "),
     author: post.author
-      ? { "@type": "Person", name: post.author.name, url: post.author.url }
+      ? { "@type": "Person", name: post.author.name, url: post.author.url, jobTitle: post.author.title }
       : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: {
       "@type": "Organization",
@@ -190,17 +192,7 @@ export default function EmbeddedWalletsSessionKeysBlogPage() {
               {post.description}
             </p>
             <p className="text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-              {post.author ? (
-                <>
-                  <span>
-                    By{" "}
-                    <span className="text-slate-700 font-semibold">
-                      {post.author.name}
-                    </span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                </>
-              ) : null}
+              <BlogByline author={post.author} />
               <time dateTime={post.date}>
                 {new Date(post.date + "T12:00:00").toLocaleDateString("en-US", {
                   year: "numeric",

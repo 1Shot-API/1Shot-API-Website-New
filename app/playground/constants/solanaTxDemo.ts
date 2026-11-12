@@ -1,4 +1,5 @@
 import type { SolanaChainId } from "@1shotapi/ows-types";
+import { base58 } from "@scure/base";
 import {
   address,
   appendTransactionMessageInstructions,
@@ -11,15 +12,14 @@ import {
   setTransactionMessageLifetimeUsingBlockhash,
   type Blockhash,
 } from "@solana/kit";
-import { getTransferSolInstruction } from "@solana-program/system";
 import {
   SolanaSignAndSendTransaction,
   SolanaSignTransaction,
 } from "@solana/wallet-standard-features";
+import { getTransferSolInstruction } from "@solana-program/system";
 import { getWallets } from "@wallet-standard/app";
 import type { Wallet, WalletAccount } from "@wallet-standard/base";
 import { StandardConnect } from "@wallet-standard/features";
-import { base58 } from "@scure/base";
 
 /** Tiny self-transfer for playground demos (user pays fee). */
 export const DEMO_SOL_TRANSFER_LAMPORTS = 1_000n;

@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useState, type RefCallback } from "react";
+
 import { ICON_MAP } from "../../lib/icon-map";
-import type { IStyleFormState } from "../styleForm";
 import { cn } from "../lib/utils";
+import type { IStyleFormState } from "../styleForm";
+
 import { PlaygroundAsideSectionHeader } from "./PlaygroundAsideSectionHeader";
-import { WalletConfigurator } from "./WalletConfigurator";
 import { Button } from "./ui/button";
+import { WalletConfigurator } from "./WalletConfigurator";
 
 export interface IDesignPanelProps {
   ready: boolean;

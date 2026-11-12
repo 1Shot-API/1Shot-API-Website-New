@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import {
   HOME_OKX_BODY,
   HOME_OKX_CARD_HEADLINE,
@@ -7,12 +8,13 @@ import {
   HOME_PLATFORM_STATS,
   HOME_ROUTES,
 } from "../lib/markdown/home-page-content";
-import { HomeAnalyticsLink } from "./HomeAnalyticsLink";
-import { Icon } from "./Icon";
+
 import {
   AccentHeading,
   SectionEyebrow,
 } from "./home/HomePrimitives";
+import { HomeAnalyticsLink } from "./HomeAnalyticsLink";
+import { Icon } from "./Icon";
 
 const STABLECOIN_LOGOS = [
   {

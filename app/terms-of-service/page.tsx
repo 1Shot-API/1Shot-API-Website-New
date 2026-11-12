@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Nav } from "../components/Nav";
+
 import { Footer } from "../components/Footer";
+import { Nav } from "../components/Nav";
 import { SITE_URL, TWITTER_CARD_BASE, absoluteUrl } from "../lib/site";
 
 const PATH = "/terms-of-service";

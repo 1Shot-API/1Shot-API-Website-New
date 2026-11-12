@@ -1,9 +1,10 @@
+import type { IOWSAnalyticsEvent } from "@1shotapi/ows-types";
+
 import {
   buildWalletGaParams,
   walletEventToGaEventName,
   type WalletAnalyticsSurface,
 } from "../app/lib/wallet-analytics.ts";
-import type { IOWSAnalyticsEvent } from "@1shotapi/ows-types";
 
 function assert(condition: boolean, message: string): void {
   if (!condition) {

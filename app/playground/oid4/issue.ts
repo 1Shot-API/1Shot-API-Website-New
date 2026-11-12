@@ -1,8 +1,9 @@
-import { SDJwtVcInstance } from "@sd-jwt/sd-jwt-vc";
 import {
   CredentialCryptoUtils,
   type CredentialClaimName,
 } from "@1shotapi/ows-types";
+import { SDJwtVcInstance } from "@sd-jwt/sd-jwt-vc";
+
 import { DEMO_ISSUER_PRIVATE_JWK, DEMO_ISSUER_PUBLIC_JWK } from "./demo-keys";
 
 export type IssueSdJwtVcInput = {

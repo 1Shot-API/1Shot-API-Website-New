@@ -1,5 +1,4 @@
-import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import { type NextRequest , NextResponse } from "next/server";
 
 const PERMANENT_REDIRECTS: Record<string, string> = {
   "/solutions/webauthn-prf-wallet": "/solutions/1shot-wallet",
@@ -27,6 +26,15 @@ const MARKDOWN_REWRITES: Record<string, string> = {
     "/api/markdown/blog/1shot-wallet-arc-onramp-kit",
   "/blog/automated-crypto-savings":
     "/api/markdown/blog/automated-crypto-savings",
+  "/blog/eth-estimategas-state-overrides":
+    "/api/markdown/blog/eth-estimategas-state-overrides",
+  "/blog/one-passkey-evm-solana-bitcoin-embedded-wallet":
+    "/api/markdown/blog/one-passkey-evm-solana-bitcoin-embedded-wallet",
+  "/blog/1shot-vs-coinbase-cdp": "/api/markdown/blog/1shot-vs-coinbase-cdp",
+  "/blog/best-embedded-wallets": "/api/markdown/blog/best-embedded-wallets",
+  "/blog/1shot-vs-privy": "/api/markdown/blog/1shot-vs-privy",
+  "/blog/1shot-vs-dynamic": "/api/markdown/blog/1shot-vs-dynamic",
+  "/blog/1shot-vs-turnkey": "/api/markdown/blog/1shot-vs-turnkey",
 };
 
 // RFC 8288 Link headers for agent discovery on the homepage.
@@ -108,6 +116,13 @@ export const config = {
     "/blog/what-is-a-self-custodial-wallet",
     "/blog/1shot-wallet-arc-onramp-kit",
     "/blog/automated-crypto-savings",
+    "/blog/eth-estimategas-state-overrides",
+    "/blog/one-passkey-evm-solana-bitcoin-embedded-wallet",
+    "/blog/1shot-vs-coinbase-cdp",
+    "/blog/best-embedded-wallets",
+    "/blog/1shot-vs-privy",
+    "/blog/1shot-vs-dynamic",
+    "/blog/1shot-vs-turnkey",
     "/1shotprompts",
     "/1shotprompts/:path*",
   ],

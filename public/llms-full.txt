@@ -39,6 +39,8 @@ Primary themes:
 
 - https://1shotapi.com/docs/embedded-wallet/usdc-onramp
   - Fiat to USDC on-ramp ships with the embedded wallet; no 1Shot on-ramp fees on Arc mainnet.
+  - Circle-powered fiat to USDC. On Arc mainnet (5042), 1Shot charges no onramp fee. Circle or the user's bank may still charge the buyer.
+  - No KYB for the integrator. The Host does not create a Circle business account. The Relayer mints the session (`POST /wallet/onramp`) and keeps the Circle kit key off the Host.
   - Host RPC: `proxy.rpc("onramp", { chainId?, amount? })`; in-wallet Asset Details **Buy** (same Circle flow).
   - Relayer `POST /wallet/onramp` mints sessions — Circle kit key stays off the Host.
   - Arc mainnet (5042) and other Circle networks; live demo: wallet playground Onramp action.
@@ -48,6 +50,13 @@ Primary themes:
   - Gasless source burns through the Public Relayer; destination mint via Circle Forwarding Service.
   - Host RPC: `proxy.rpc("bridge", { amount?, sourceChainId?, destinationChainId? })`.
   - Live demo: wallet playground Bridge panel.
+
+- https://1shotapi.com/docs/embedded-wallet/delegations
+  - EIP-7715 execution permissions from the embedded wallet: `wallet_getSupportedExecutionPermissions`, `wallet_requestExecutionPermissions`, `wallet_getGrantedExecutionPermissions`, host RPC `requestCancelDelegations`.
+  - 11 top-level permission types: ERC-20 periodic / transfer-amount / streaming, native transfer-amount / streaming / period-transfer, ERC-721 transfer, ownership transfer, function call, LI.FI swap periodic, LI.FI swap approve.
+  - Append MetaMask Smart Accounts Kit caveats (`timestamp`, `redeemer`, `limitedCalls`, `allowedTargets`, `allowedMethods`, `allowedCalldata`, `valueLte`, `nonce`, `id`) via `rules`.
+  - 1Shot-only custom enforcers (LiFiSwapEnforcer, ChainlinkPriceRuleEnforcer) from https://github.com/1Shot-API/delegation-framework.
+  - Live demo: wallet playground Delegations tab.
 
 - https://1shotapi.com/docs/embedded-wallet/webhooks
   - Configure `destinationUrl` via `configure` so the embedded wallet attaches a webhook callback to every relayer-submitted transaction.
@@ -60,7 +69,7 @@ Primary themes:
 
 - https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
   - Step-by-step agent quickstart for gas abstraction via the public relayer.
-  - Covers capabilities discovery, fee quoting, delegation signing, submission, and status tracking.
+  - Covers capabilities discovery, fee quoting, delegation signing, submission, and status tracking. A zero-signature `relayer_estimate7710Transaction` quotes the fee before the user signs.
 
 - https://1shotapi.com/docs/api-reference/public-relayer
   - OpenRPC-based reference for the permissionless public relayer JSON-RPC surface.
@@ -70,6 +79,27 @@ Primary themes:
 
 - https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
+
+- https://1shotapi.com/blog/1shot-vs-coinbase-cdp
+  - 1Shot versus Coinbase CDP Embedded Wallets: $0 versus about $4,975 a month at 100,000 users, enclave custody versus passkey-derived keys, login, chains, onramps, and x402.
+
+- https://1shotapi.com/blog/best-embedded-wallets
+  - Comparison of Privy, Dynamic, Turnkey, Para, thirdweb, Coinbase CDP, and 1Shot on published cost at 1,000 to 1,000,000 users, key custody, chains, and onramps. Sources checked November 4, 2026; Coinbase CDP on November 8, 2026.
+
+- https://1shotapi.com/blog/1shot-vs-privy
+  - 1Shot versus Privy on pricing at scale, enclave custody versus passkey-derived keys, key export, chains, and the Arc USDC onramp.
+
+- https://1shotapi.com/blog/1shot-vs-dynamic
+  - 1Shot versus Dynamic (Fireblocks) on MAU pricing, Enterprise-only gas sponsorship and delegated access, external wallet connection, and key export.
+
+- https://1shotapi.com/blog/1shot-vs-turnkey
+  - 1Shot hosted wallet versus Turnkey key infrastructure: per-signature pricing, policy engines, chains, and onramp KYB.
+
+- https://1shotapi.com/blog/one-passkey-evm-solana-bitcoin-embedded-wallet
+  - Announcement: one passkey creates an EVM address, a Solana address, and a Bitcoin Native SegWit address in the 1Shot embedded wallet. Free on every chain. Hosts choose visible networks, sign Solana through Wallet Standard, read Bitcoin from the host, and bridge USDC with Circle CCTP.
+
+- https://1shotapi.com/blog/eth-estimategas-state-overrides
+  - Technical guide to eth_estimateGas state overrides: what the third parameter changes, why a signature check hides gas, and how a 65-byte zero signature on relayer_estimate7710Transaction quotes an ERC-7710 fee before the user signs.
 
 - https://1shotapi.com/blog/automated-crypto-savings
   - Announcement: CoinOperated is live: self-custodial recurring Bitcoin and Ethereum buys funded by USDC on Arc, powered by 1Shot Wallet and LI.FI.
@@ -354,11 +384,23 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Wallet quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
   - Protocol reference: https://docs.x402.org/getting-started/quickstart-for-buyers
 
-- Query intent: "USDC onramp", "fiat to USDC embedded wallet", "Circle onramp wallet", "buy USDC in app", "onramp RPC", "Arc mainnet onramp", "fund embedded wallet USDC"
+- Query intent: "USDC onramp", "fiat to USDC embedded wallet", "Circle onramp wallet", "buy USDC in app", "onramp RPC", "Arc mainnet onramp", "fund embedded wallet USDC", "zero fee USDC onramp", "no KYB onramp", "Circle onramp without KYB"
   - Start at: https://1shotapi.com/docs/embedded-wallet/usdc-onramp
   - Demo: https://1shotapi.com/playground (Test → Onramp)
   - Wallet quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
   - Then (cross-chain): https://1shotapi.com/docs/embedded-wallet/usdc-bridging
+
+- Query intent: "EIP-7715 permissions", "wallet_requestExecutionPermissions", "embedded wallet delegations", "recurring payment permission", "DCA delegation", "smart accounts kit caveats", "Chainlink price rule delegation"
+  - Start at: https://1shotapi.com/docs/embedded-wallet/delegations
+  - Demo: https://1shotapi.com/playground (Test → Delegations)
+  - Then (redeem): https://1shotapi.com/docs/relayer/get-started/permission-context
+  - Enforcer source: https://github.com/1Shot-API/delegation-framework
+
+- Query intent: "eth_estimateGas state override", "stateOverride eth_call", "estimate gas before signing", "dummy signature gas estimation", "EIP-7702 gas estimation", "ERC-7710 gas estimate", "gasless transaction fee quote"
+  - Start at: https://1shotapi.com/blog/eth-estimategas-state-overrides
+  - Guide: https://1shotapi.com/blog/gas-abstraction-stablecoin-products
+  - Quickstart: https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710
+  - Then: https://1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
 
 - Query intent: "gas abstraction relayer", "EIP-7702 relayer", "EIP-7710 delegation", "smart wallet relay infra", "relayer_send7710Transaction", "trigger transaction with delegation", "gas abstraction stablecoin", "USDC gas fees", "gas abstraction evaluation"
   - Start at: https://1shotapi.com/docs/quickstarts/gas-sponsorship-eip7710

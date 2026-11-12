@@ -2,19 +2,24 @@
 
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { lazy, Suspense, type ReactNode } from "react";
+
 import type { CapabilityToken } from "../../docs/components/relayerBundleUtils";
 import type { SignMode } from "../constants/signDemo";
-import { WalletConnectionBar } from "./WalletConnectionBar";
+import { testActionSectionDescription } from "../constants/testActionSections";
+
+import { ActionCodeSnippet } from "./ActionCodeSnippet";
 import { AddAssetPanel } from "./panels/AddAssetPanel";
-import { DelegationsPanel } from "./panels/DelegationsPanel";
-import type { IPlaygroundDelegationRequest } from "./panels/DelegationsPanel";
+import { DelegationsPanel ,type  IPlaygroundDelegationRequest } from "./panels/DelegationsPanel";
 import { FocusModePanel } from "./panels/FocusModePanel";
 import { OnrampBridgePanel } from "./panels/OnrampBridgePanel";
 import { OnrampPanel } from "./panels/OnrampPanel";
 import { SigningPanel } from "./panels/SigningPanel";
-import { TransfersPanel } from "./panels/TransfersPanel";
-import { testActionSectionDescription } from "../constants/testActionSections";
+import {
+  TransfersPanel,
+  type ITransferDraft,
+} from "./panels/TransfersPanel";
 import { ActionSectionHeading } from "./playgroundUi";
+import { WalletConnectionBar } from "./WalletConnectionBar";
 
 const SwapsPanel = lazy(async () => {
   const mod = await import("./SwapsPanel");
@@ -109,8 +114,7 @@ export interface IWalletActionsProps {
   message: string;
   signMode: SignMode;
   typedDataJson: string;
-  usdcDestination: string;
-  usdcAmount: string;
+  transferRows: readonly ITransferDraft[];
   transferTokens: CapabilityToken[];
   transferTokenAddress: string;
   transferTokensLoading: boolean;
@@ -129,8 +133,11 @@ export interface IWalletActionsProps {
   onMessageChange: (message: string) => void;
   onSignModeChange: (mode: SignMode) => void;
   onTypedDataJsonChange: (json: string) => void;
-  onUsdcDestinationChange: (address: string) => void;
-  onUsdcAmountChange: (amount: string) => void;
+  onTransferRowsChange: (
+    next:
+      | ITransferDraft[]
+      | ((rows: ITransferDraft[]) => ITransferDraft[]),
+  ) => void;
   onTransferTokenChange: (address: string) => void;
   onSendTransfer: () => void;
   onSign: () => void;
@@ -190,8 +197,7 @@ export function WalletActions({
   message,
   signMode,
   typedDataJson,
-  usdcDestination,
-  usdcAmount,
+  transferRows,
   transferTokens,
   transferTokenAddress,
   transferTokensLoading,
@@ -210,8 +216,7 @@ export function WalletActions({
   onMessageChange,
   onSignModeChange,
   onTypedDataJsonChange,
-  onUsdcDestinationChange,
-  onUsdcAmountChange,
+  onTransferRowsChange,
   onTransferTokenChange,
   onSendTransfer,
   onSign,
@@ -261,6 +266,8 @@ export function WalletActions({
         onToggleWallet={onToggleWallet}
       />
 
+      <ActionCodeSnippet activeSection={activeSection} signMode={signMode} />
+
       {activeSection === "focus" ? (
         <PlaygroundPanelAnchor section="focus">
           <FocusModePanel
@@ -283,7 +290,6 @@ export function WalletActions({
             ready={ready}
             busy={busy}
             chainId={chainId}
-            onChainChange={onChainChange}
             onAddAsset={onAddAsset}
           />
         </PlaygroundPanelAnchor>
@@ -359,16 +365,14 @@ export function WalletActions({
             transferBalance={transferBalance}
             transferBalanceLoading={transferBalanceLoading}
             transferBalanceError={transferBalanceError}
-            usdcDestination={usdcDestination}
-            usdcAmount={usdcAmount}
+            transferRows={transferRows}
             status={status}
             statusIsError={statusIsError}
             usdcOutput={usdcOutput}
             txHash={txHash}
             txExplorerUrl={txExplorerUrl}
             onTransferTokenChange={onTransferTokenChange}
-            onUsdcDestinationChange={onUsdcDestinationChange}
-            onUsdcAmountChange={onUsdcAmountChange}
+            onTransferRowsChange={onTransferRowsChange}
             onSendTransfer={onSendTransfer}
           />
         </PlaygroundPanelAnchor>

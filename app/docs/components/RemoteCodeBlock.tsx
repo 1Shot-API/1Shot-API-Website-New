@@ -1,13 +1,14 @@
 "use client";
 
+import "prismjs/themes/prism-tomorrow.css";
 import { useEffect, useState } from "react";
+
+import { Icon } from "../../components/Icon";
 import {
   escapeHtml,
   highlightWithPrism,
   type PrismLanguage,
 } from "../../lib/prism-highlight";
-import "prismjs/themes/prism-tomorrow.css";
-import { Icon } from "../../components/Icon";
 
 type RemoteCodeFile = {
   id: string;

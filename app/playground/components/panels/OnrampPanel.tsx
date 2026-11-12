@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { hostChainMeta } from "../../constants/walletCatalog";
-import { Button } from "../ui/button";
+
 import { testActionSectionDescription } from "../../constants/testActionSections";
+import { hostChainMeta } from "../../constants/walletCatalog";
 import { ActionSectionHeading } from "../playgroundUi";
+import { Button } from "../ui/button";
 
 export interface IOnrampPanelProps {
   ready: boolean;
@@ -42,9 +43,7 @@ export function OnrampPanel({
       <p className="text-muted-foreground text-xs">
         Uses the chain selected in the connection bar above (
         <span className="text-foreground font-medium">{chainLabel}</span>
-        ). Calls{" "}
-        <code className="text-xs">proxy.rpc(&quot;onramp&quot;, {"{ chainId }"})</code>{" "}
-        with the decimal EIP-155 id for that network. See{" "}
+        ). See{" "}
         <Link
           href="/docs/embedded-wallet/usdc-onramp"
           className="text-primary underline underline-offset-2"

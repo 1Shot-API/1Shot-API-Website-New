@@ -1,24 +1,27 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import { EWalletPresentationMode, OWSProxy } from "@1shotapi/ows-provider";
+import { useCallback, useEffect, useRef, useState } from "react";
+
 import { subscribeWalletAnalytics } from "../../lib/wallet-analytics";
-import { WalletShell } from "./WalletShell";
+
 import {
   EMBEDDED_WALLET_FRAME_CLASS,
   LOAD_TIMEOUT_MS,
+  DEFAULT_TAGLINE,
   PRODUCT_NAME,
   WALLET_SIZE_X,
   WALLET_SIZE_Y,
   WALLET_URL,
   type EmbeddedWalletHeroProps,
 } from "./wallet-hero-shared";
+import { WalletShell } from "./WalletShell";
 
 type LoadState = "loading" | "ready" | "error";
 
 export function EmbeddedWalletHeroLive({
   analyticsSurface,
-  tagline = "Permissionless Embedded Wallet",
+  tagline = DEFAULT_TAGLINE,
   radius,
 }: EmbeddedWalletHeroProps) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -26,17 +29,6 @@ export function EmbeddedWalletHeroLive({
   const [loadState, setLoadState] = useState<LoadState>("loading");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
-
-  const configureOptions = {
-    copy: {
-      productName: PRODUCT_NAME,
-      tagline,
-    },
-    theme: {
-      primary: "#239aaa",
-      ...(radius ? { radius } : {}),
-    },
-  };
 
   const retry = useCallback(() => {
     setLoadState("loading");
@@ -50,6 +42,17 @@ export function EmbeddedWalletHeroLive({
     if (!container) {
       return;
     }
+
+    const configureOptions = {
+      copy: {
+        productName: PRODUCT_NAME,
+        tagline,
+      },
+      theme: {
+        primary: "#239aaa",
+        ...(radius ? { radius } : {}),
+      },
+    };
 
     let cancelled = false;
     let proxy: OWSProxy | null = null;

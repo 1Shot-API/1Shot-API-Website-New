@@ -1,5 +1,5 @@
-import { DEVPLATFORM_PRICING_TIERS } from "../solutions/devplatform/devplatform-page-content";
 import { absoluteUrl } from "../lib/site";
+import { DEVPLATFORM_PRICING_TIERS } from "../solutions/devplatform/devplatform-page-content";
 
 export const PRICING_PATH = "/pricing";
 
@@ -74,6 +74,7 @@ export const PRICING_CTA_SUBCOPY =
 
 export function buildPricingMarkdown(): string {
   const wallet = absoluteUrl("/solutions/1shot-wallet");
+  const roundup = absoluteUrl("/blog/best-embedded-wallets");
   const relayer = absoluteUrl("/solutions/gas-relayer");
   const platform = absoluteUrl("/solutions/devplatform");
   const terms = absoluteUrl("/legal/public-infrastructure-terms");
@@ -115,6 +116,7 @@ ${walletBullets}
 ${PRICING_WALLET_RELAYER_NOTE}
 
 - [1Shot Wallet](${wallet})
+- [Compare embedded wallet pricing](${roundup})
 
 ## ${PRICING_RELAYER_HEADING}
 
@@ -138,7 +140,7 @@ Plans and purchases are subject to the [Developer Terms](${developerTerms}).
 
 - [Developer platform](${platform})
 - [Start free](https://app.1shotapi.com)
-- [Contact sales](mailto:sales@1shotapi.com)
+- [Contact sales](mailto:info@1shotapi.com)
 
 ## FAQ
 

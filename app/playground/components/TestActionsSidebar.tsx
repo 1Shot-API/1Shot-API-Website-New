@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { ChevronRightIcon, FlaskConicalIcon } from "lucide-react";
+import Link from "next/link";
+
 import type { SignMode } from "../constants/signDemo";
 import {
   TEST_ACTION_SECTION_ICONS,
@@ -9,9 +10,10 @@ import {
 } from "../constants/testActionSections";
 import { hrefForTestSection } from "../lib/playgroundAnchors";
 import { cn } from "../lib/utils";
-import type { TestActionSection } from "./WalletActions";
+
 import { PlaygroundAsideSectionHeader } from "./PlaygroundAsideSectionHeader";
 import { Separator } from "./ui/separator";
+import type { TestActionSection } from "./WalletActions";
 
 const NAV_ROW_CLASS = cn(
   "flex w-full items-center gap-3 rounded-md border-l-4 border-transparent px-3 py-2.5 text-left text-sm transition-colors",

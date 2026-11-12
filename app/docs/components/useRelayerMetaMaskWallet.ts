@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { getAddress } from "viem";
-import type { Address } from "viem";
+import { getAddress ,type  Address } from "viem";
+
 import {
   accountMismatchMessage,
   fetchActiveAccount,

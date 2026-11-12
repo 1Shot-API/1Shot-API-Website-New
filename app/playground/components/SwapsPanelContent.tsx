@@ -4,6 +4,7 @@ import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { EVMChainId } from "@1shotapi/ows-types";
 import { useEffect, useMemo, useState } from "react";
 import { formatUnits, parseUnits } from "viem";
+
 import {
   defaultFromToken,
   defaultToToken,
@@ -18,6 +19,7 @@ import {
 } from "../constants/swapTokens";
 import { useDebouncedLifiQuote } from "../hooks/useDebouncedLifiQuote";
 import { executeLifiSwap } from "../lib/executeLifiSwap";
+
 import { ExchangeCard } from "./swaps/ExchangeCard";
 import {
   SwapAmountField,
@@ -415,9 +417,9 @@ export function SwapsPanelContent({
       </ExchangeCard>
 
       <p className="max-w-[420px] text-center text-xs leading-relaxed text-neutral-500">
-        Same-chain swaps on Ethereum and Base mainnet. Routes depend on LI.FI
-        network support. Transactions are signed and sent through the 1Shot
-        wallet with gas abstraction.
+        Same-chain swaps on the mainnets listed in the network settings.
+        Routes depend on LI.FI network support. Transactions are signed and
+        sent through the 1Shot wallet with gas abstraction.
       </p>
     </div>
   );

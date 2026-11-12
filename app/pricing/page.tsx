@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer } from "../components/Footer";
+
 import { FinalCtaShell } from "../components/FinalCtaShell";
+import { Footer } from "../components/Footer";
+import { AccentHeading } from "../components/home/HomePrimitives";
 import { Icon } from "../components/Icon";
 import { JsonLd } from "../components/JsonLd";
 import { Nav } from "../components/Nav";
-import { AccentHeading } from "../components/home/HomePrimitives";
-import { PlatformPricingTiers } from "../components/PlatformPricingTiers";
 import { PlansPurchaseLegalNotice } from "../components/PlansPurchaseLegalNotice";
-import { pageMetaDescription } from "../lib/meta-description";
+import { PlatformPricingTiers } from "../components/PlatformPricingTiers";
 import { LEGAL_ROUTES } from "../lib/legal";
+import { pageMetaDescription } from "../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
@@ -20,6 +21,7 @@ import {
   absoluteUrl,
 } from "../lib/site";
 import { DEVPLATFORM_PRICING_TIERS } from "../solutions/devplatform/devplatform-page-content";
+
 import {
   PRICING_CTA_ACCENT,
   PRICING_CTA_BEFORE,
@@ -199,6 +201,10 @@ function WalletSection() {
           {PRICING_WALLET_RELAYER_NOTE}{" "}
           <Link href="/solutions/1shot-wallet" className={linkClassName}>
             Explore the wallet
+          </Link>
+          .{" "}
+          <Link href="/blog/best-embedded-wallets" className={linkClassName}>
+            Compare embedded wallet pricing
           </Link>
           .
         </p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import { FOOTER_LEGAL_LINKS } from "../lib/legal";
 
 type SocialLink = {

@@ -1,10 +1,10 @@
 export const WALLET_PATH = "/solutions/1shot-wallet";
 
 export const WALLET_TITLE =
-  "Consumer Embedded Wallet for Fintech — Permissionless, Non-Custodial, No User Limits | 1Shot API";
+  "The Free Embedded Wallet for Fintech — Permissionless, Non-Custodial, No User Limits | 1Shot API";
 
 export const WALLET_DESCRIPTION =
-  "Embed a permissionless, non-custodial passkey wallet for consumer fintech use cases — no API keys, no MAU fees, no vendor lock-in. Built for onboarding end users, not treasury or internal corporate ops. Portable accounts and EIP-1193 out of the box.";
+  "Embed a free, non-custodial passkey wallet for consumer fintech use cases — no API keys, no MAU fees, no vendor lock-in.";
 
 export const WALLET_KEYWORDS = [
   "embedded wallet",
@@ -55,6 +55,15 @@ export const WALLET_FAQ: WalletFaqItem[] = [
     answerLink: {
       phrase: "pricing page",
       href: "/pricing",
+    },
+  },
+  {
+    question: "Do I need KYB to offer an onramp?",
+    answer:
+      "No. The Circle fiat-to-USDC onramp is built into the wallet, and the integrator does not complete Circle KYB or hold the Circle kit key. Users buy USDC with a card or bank transfer. On Arc, 1Shot charges no onramp fee. See the USDC onramp docs for networks and the host onramp RPC.",
+    answerLink: {
+      phrase: "USDC onramp docs",
+      href: "/docs/embedded-wallet/usdc-onramp",
     },
   },
   {

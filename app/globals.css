@@ -599,6 +599,7 @@
   .product-scene__composition {
     position: relative;
     z-index: 1;
+    container-type: inline-size;
     display: flex;
     align-items: center;
     justify-content: center;

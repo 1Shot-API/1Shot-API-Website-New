@@ -47,6 +47,7 @@ export function buildStablecoinOnboardingConversionMarkdown(): string {
   const wallet = absoluteUrl("/solutions/1shot-wallet");
   const embeddedWallets = absoluteUrl("/blog/what-are-embedded-wallets");
   const gasRelayer = absoluteUrl("/solutions/gas-relayer");
+  const vsCoinbase = absoluteUrl("/blog/1shot-vs-coinbase-cdp");
   const onramperData =
     "https://www.linkedin.com/pulse/onramper-round-up-data-edition-onramper-t2gae";
   const onramperCheckout =
@@ -127,6 +128,7 @@ ${faqBlock}
 - [Explore the 1Shot Wallet](${wallet})
 - [What are embedded wallets?](${embeddedWallets})
 - [Gas abstraction relayer](${gasRelayer})
+- [1Shot vs Coinbase CDP](${vsCoinbase})
 
 ## Sources
 

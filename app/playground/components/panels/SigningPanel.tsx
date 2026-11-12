@@ -1,7 +1,5 @@
 import { ChainUtils } from "@1shotapi/ows-types";
-import { Button } from "../ui/button";
-import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
-import { Textarea } from "../ui/textarea";
+
 import type { SignMode } from "../../constants/signDemo";
 import { testActionSectionDescription } from "../../constants/testActionSections";
 import {
@@ -9,6 +7,9 @@ import {
   ResponsePanel,
   SectionLabel,
 } from "../playgroundUi";
+import { Button } from "../ui/button";
+import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
+import { Textarea } from "../ui/textarea";
 
 export interface ISigningPanelProps {
   ready: boolean;
@@ -24,7 +25,9 @@ export interface ISigningPanelProps {
   onSignModeChange: (mode: SignMode) => void;
   onTypedDataJsonChange: (json: string) => void;
   onSign: () => void;
+  /** Solana only: Wallet Standard `solana:signAndSendTransaction` demo (SOL self-transfer). */
   onSolanaSignAndSend: () => void;
+  /** Solana only: Wallet Standard `solana:signTransaction` demo (signed, not submitted). */
   onSolanaSignTransaction: () => void;
 }
 
@@ -46,7 +49,10 @@ export function SigningPanel({
   onSolanaSignTransaction,
 }: ISigningPanelProps) {
   const isSolana = ChainUtils.isSolanaChainId(chainId);
-  const effectiveMode = isSolana && signMode === "typedData" ? "message" : signMode;
+  // EIP-712 has no Solana equivalent; show the message tab until the chain is EVM again.
+  const effectiveMode =
+    isSolana && signMode === "typedData" ? "message" : signMode;
+  const siws = isSolana && effectiveMode === "siwe";
 
   return (
     <div className="flex flex-col gap-4">
@@ -87,15 +93,13 @@ export function SigningPanel({
             <TabsTrigger
               value="siwe"
               className="flex-1"
-              title={
-                isSolana ? "proxy.solana.signIn — Sign-In With Solana" : undefined
-              }
+              title={isSolana ? "Sign-In With Solana" : undefined}
             >
               {isSolana ? "SIWS" : "SIWE"}
             </TabsTrigger>
           </TabsList>
         </Tabs>
-        {!isSolana && signMode === "typedData" ? (
+        {effectiveMode === "typedData" ? (
           <>
             <SectionLabel htmlFor="typed-data-input">
               Typed Data JSON
@@ -110,10 +114,10 @@ export function SigningPanel({
               onChange={(event) => onTypedDataJsonChange(event.target.value)}
             />
           </>
-        ) : isSolana && effectiveMode === "siwe" ? (
+        ) : siws ? (
           <p className="text-muted-foreground m-0 text-sm">
-            SIWS calls <code className="text-xs">proxy.solana.signIn</code> —
-            the wallet builds the message and shows a consent modal.
+            SIWS calls <code className="text-xs">proxy.solana.signIn</code>.
+            The wallet builds the sign-in message and shows its consent modal.
           </p>
         ) : (
           <>
@@ -139,7 +143,7 @@ export function SigningPanel({
           disabled={!ready || busy}
           onClick={onSign}
         >
-          {isSolana && effectiveMode === "siwe" ? "Sign in" : "Sign"}
+          {siws ? "Sign in" : "Sign"}
         </Button>
         {isSolana ? (
           <>
@@ -150,7 +154,7 @@ export function SigningPanel({
               onClick={onSolanaSignAndSend}
               title="Wallet Standard solana:signAndSendTransaction"
             >
-              Sign & send SOL
+              Sign &amp; send SOL
             </Button>
             <Button
               type="button"

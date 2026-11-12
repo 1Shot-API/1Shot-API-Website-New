@@ -1,8 +1,8 @@
-import { corsJson, corsOptions } from "../../../oid4/cors";
 import {
   KYC_CREDENTIAL_CONFIG_ID,
   PRE_AUTH_CODE,
 } from "../../../oid4/constants";
+import { corsJson, corsOptions } from "../../../oid4/cors";
 import { issuerBaseFromRequest } from "../../../oid4/origins";
 
 export function OPTIONS(request: Request) {

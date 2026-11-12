@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+
 import { Icon } from "../../components/Icon";
 
 const DEFAULT_COMMAND = "npx skills add 1Shot-API/skills/1shot-wallet";
