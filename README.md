@@ -13,8 +13,8 @@ Marketing site for 1Shot API, built with **[vinext](https://github.com/hi-ogawa/
 ## Local development
 
 ```bash
-npm install
-npm run dev
+yarn install
+yarn dev
 ```
 
 The dev server starts at `http://localhost:5173` with HMR. File layout follows Next.js App Router conventions; no `next/*` imports need rewriting — vinext shims them.
@@ -23,15 +23,15 @@ The dev server starts at `http://localhost:5173` with HMR. File layout follows N
 
 | Script            | Purpose                                                |
 | ----------------- | ------------------------------------------------------ |
-| `npm run dev`     | Vite dev server with HMR                               |
-| `npm run build`   | Production build (multi-environment App Router)        |
-| `npm run start`   | Run the built output locally                           |
-| `npm run deploy`  | Build + deploy to Cloudflare Workers (production)      |
-| `npm run preview` | Build + deploy to a Workers preview environment        |
-| `npm run lint`    | Lint (delegates to eslint/oxlint)                      |
-| `npm run check:doc-meta` | Validate docs page meta descriptions            |
-| `npm run check:home-markdown` | Validate homepage agent markdown alignment |
-| `npm run cf-typegen` | Generate TypeScript types from `wrangler.jsonc`     |
+| `yarn dev`         | Vite dev server with HMR                               |
+| `yarn build`       | Production build (multi-environment App Router)        |
+| `yarn start`       | Run the built output locally                           |
+| `yarn deploy`      | Build + deploy to Cloudflare Workers (production)      |
+| `yarn preview`     | Build + deploy to a Workers preview environment        |
+| `yarn lint`        | Lint (delegates to eslint/oxlint)                      |
+| `yarn check:doc-meta`     | Validate docs page meta descriptions            |
+| `yarn check:home-markdown`     | Validate homepage agent markdown alignment |
+| `yarn cf-typegen`     | Generate TypeScript types from `wrangler.jsonc`     |
 
 ## Project structure
 
@@ -114,7 +114,7 @@ You can also trigger a deploy manually from the **Actions** tab → **Deploy to 
 
 ```bash
 npx wrangler login    # first time only
-npm run deploy
+yarn deploy
 ```
 
 ## Adding a custom domain later
