@@ -22,7 +22,6 @@ import {
   formatUnits,
   getAddress,
   isAddress,
-  parseUnits,
   type Address,
   type Hex,
 } from "viem";
@@ -37,6 +36,12 @@ import { AppSidebar } from "./components/AppSidebar";
 import { DesignPanel } from "./components/DesignPanel";
 import { IssuerPanel } from "./components/IssuerPanel";
 import type { IPlaygroundDelegationRequest } from "./components/panels/DelegationsPanel";
+import {
+  emptyTransferDraft,
+  MAX_TRANSFER_CALLS,
+  parseTransferAmount,
+  type ITransferDraft,
+} from "./components/panels/TransfersPanel";
 import { TestPanel } from "./components/TestPanel";
 import { SidebarInset, SidebarProvider } from "./components/ui/sidebar";
 import { TooltipProvider } from "./components/ui/tooltip";
@@ -98,6 +103,23 @@ type SessionGrant = {
   id: string;
   response: ISessionExecutionPermission;
 };
+
+function callsStatusCode(status: unknown): number {
+  if (status == null || typeof status !== "object" || !("status" in status)) {
+    return 0;
+  }
+  return Number((status as { status: unknown }).status);
+}
+
+function callsReceiptHash(status: unknown): string | null {
+  if (status == null || typeof status !== "object" || !("receipts" in status)) {
+    return null;
+  }
+  const receipts = (status as { receipts: unknown }).receipts;
+  if (!Array.isArray(receipts) || receipts.length === 0) return null;
+  const hash = (receipts[0] as { transactionHash?: unknown }).transactionHash;
+  return typeof hash === "string" && hash.startsWith("0x") ? hash : null;
+}
 
 function truncateHex(value: string, head = 10, tail = 6): string {
   if (value.length <= head + tail + 1) return value;
@@ -183,8 +205,9 @@ export function WalletPlaygroundApp() {
   const [typedDataJson, setTypedDataJson] = useState(() =>
     defaultTypedDataJsonForChain(DEFAULT_HOST_CHAIN_ID),
   );
-  const [usdcDestination, setUsdcDestination] = useState("");
-  const [usdcAmount, setUsdcAmount] = useState("");
+  const [transferRows, setTransferRows] = useState<ITransferDraft[]>(() => [
+    emptyTransferDraft("transfer-1"),
+  ]);
   const [transferTokens, setTransferTokens] = useState<CapabilityToken[]>([]);
   const [transferTokenAddress, setTransferTokenAddress] = useState("");
   const [transferTokensLoading, setTransferTokensLoading] = useState(false);
@@ -930,67 +953,134 @@ export function WalletPlaygroundApp() {
       clearUsdcOutputs();
       return;
     }
-
-    const destinationRaw = usdcDestination.trim();
-    if (!isAddress(destinationRaw)) {
-      reportStatus("Enter a valid destination address.", true);
+    if (transferRows.length === 0 || transferRows.length > MAX_TRANSFER_CALLS) {
+      reportStatus(
+        `A batch can include at most ${MAX_TRANSFER_CALLS} transfers.`,
+        true,
+      );
       clearUsdcOutputs();
       return;
     }
 
     const decimals = tokenDecimals(listed.decimals);
-    let amount: bigint;
-    try {
-      amount = parseUnits(usdcAmount.trim(), decimals);
-    } catch {
-      reportStatus("Enter a valid token amount.", true);
-      clearUsdcOutputs();
-      return;
-    }
-    if (amount <= 0n) {
-      reportStatus("Amount must be greater than zero.", true);
-      clearUsdcOutputs();
-      return;
+    const parsed: { to: Address; amount: bigint }[] = [];
+    for (const row of transferRows) {
+      const destinationRaw = row.destination.trim();
+      if (!isAddress(destinationRaw)) {
+        reportStatus("Enter a valid destination address.", true);
+        clearUsdcOutputs();
+        return;
+      }
+      const amount = parseTransferAmount(row.amount, decimals);
+      if (amount == null) {
+        reportStatus("Enter a valid token amount.", true);
+        clearUsdcOutputs();
+        return;
+      }
+      parsed.push({ to: getAddress(destinationRaw) as Address, amount });
     }
 
     setBusy(true);
     clearUsdcOutputs();
     const symbol = listed.symbol ?? "token";
-    reportStatus(`Preparing ${symbol} transfer…`);
+    const batch = parsed.length > 1;
+    reportStatus(
+      batch
+        ? `Preparing ${parsed.length} ${symbol} transfers…`
+        : `Preparing ${symbol} transfer…`,
+    );
 
     void (async () => {
       try {
         const account = await resolveAccount(proxy);
         const token = getAddress(transferTokenAddress) as Address;
-        const to = getAddress(destinationRaw) as Address;
-        const data = encodeFunctionData({
-          abi: erc20Abi,
-          functionName: "transfer",
-          args: [to, amount],
-        }) as Hex;
-        const activeChainId = EVMChainId(chainId as `0x${string}`);
 
-        reportStatus("Approve the transaction in the wallet…");
-        const hash = (await proxy.ethereum.request({
-          method: "eth_sendTransaction",
+        if (!batch) {
+          const only = parsed[0];
+          if (!only) return;
+          const data = encodeFunctionData({
+            abi: erc20Abi,
+            functionName: "transfer",
+            args: [only.to, only.amount],
+          }) as Hex;
+          const activeChainId = EVMChainId(chainId as `0x${string}`);
+
+          reportStatus("Approve the transaction in the wallet…");
+          const hash = (await proxy.ethereum.request({
+            method: "eth_sendTransaction",
+            params: [
+              {
+                from: account,
+                to: EVMAccountAddress(token),
+                data: HexString(data),
+                value: HexString("0x0"),
+                chainId: activeChainId,
+              },
+            ],
+          })) as EVMTransactionHash;
+
+          setUsdcOutput(`Transaction hash:\n${hash}`);
+          setTxHash(hash);
+          if (meta?.blockExplorerUrl) {
+            setTxExplorerUrl(`${meta.blockExplorerUrl}/tx/${hash}`);
+          }
+          reportStatus(`${symbol} sent. Hash ${hash}`);
+          await refreshTransferBalance();
+          return;
+        }
+
+        const callsChainId = `0x${BigInt(chainId).toString(16)}`;
+        reportStatus("Approve the batch in the wallet…");
+        const sent = (await proxy.ethereum.request({
+          method: "wallet_sendCalls",
           params: [
             {
+              version: "2.0.0",
               from: account,
-              to: EVMAccountAddress(token),
-              data: HexString(data),
-              value: HexString("0x0"),
-              chainId: activeChainId,
+              chainId: callsChainId,
+              atomicRequired: false,
+              calls: parsed.map((call) => ({
+                to: token,
+                data: encodeFunctionData({
+                  abi: erc20Abi,
+                  functionName: "transfer",
+                  args: [call.to, call.amount],
+                }),
+                value: "0x0",
+              })),
             },
           ],
-        })) as EVMTransactionHash;
+        })) as { id: string };
 
-        setUsdcOutput(`Transaction hash:\n${hash}`);
-        setTxHash(hash);
-        if (meta?.blockExplorerUrl) {
-          setTxExplorerUrl(`${meta.blockExplorerUrl}/tx/${hash}`);
+        setUsdcOutput(`Bundle id:\n${sent.id}\n\nWaiting for status…`);
+        reportStatus(`Batch accepted. Id ${sent.id}`);
+
+        let last = "";
+        for (let attempt = 0; attempt < 20; attempt += 1) {
+          const callsStatus = await proxy.ethereum.request({
+            method: "wallet_getCallsStatus",
+            params: [sent.id],
+          });
+          last = JSON.stringify(callsStatus, null, 2);
+          setUsdcOutput(`Bundle id:\n${sent.id}\n\n${last}`);
+          const code = callsStatusCode(callsStatus);
+          if (code === 200 || code === 400 || code === 500) {
+            const hash = callsReceiptHash(callsStatus);
+            if (hash) {
+              setTxHash(hash);
+              if (meta?.blockExplorerUrl) {
+                setTxExplorerUrl(`${meta.blockExplorerUrl}/tx/${hash}`);
+              }
+            }
+            if (code === 200) {
+              await refreshTransferBalance();
+            }
+            reportStatus(`Batch status ${code}`, code !== 200);
+            return;
+          }
+          await new Promise((resolve) => setTimeout(resolve, 1000));
         }
-        reportStatus(`${symbol} sent. Hash ${hash}`);
-        await refreshTransferBalance();
+        reportStatus("Batch still pending. Poll wallet_getCallsStatus again.");
       } catch (error) {
         reportStatus(
           error instanceof Error ? error.message : "Failed to send token",
@@ -1397,8 +1487,7 @@ export function WalletPlaygroundApp() {
     message,
     signMode,
     typedDataJson,
-    usdcDestination,
-    usdcAmount,
+    transferRows,
     transferTokens,
     transferTokenAddress,
     transferTokensLoading,
@@ -1416,8 +1505,7 @@ export function WalletPlaygroundApp() {
     onMessageChange: setMessage,
     onSignModeChange: handleSignModeChange,
     onTypedDataJsonChange: setTypedDataJson,
-    onUsdcDestinationChange: setUsdcDestination,
-    onUsdcAmountChange: setUsdcAmount,
+    onTransferRowsChange: setTransferRows,
     onTransferTokenChange: setTransferTokenAddress,
     onSendTransfer: handleSendTransfer,
     onConnect: handleConnect,
