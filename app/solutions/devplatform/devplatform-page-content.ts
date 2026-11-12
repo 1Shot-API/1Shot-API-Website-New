@@ -1,5 +1,5 @@
-import { absoluteUrl } from "../../lib/site";
 import { ONESHOT_MCP_CONFIG_JSON } from "../../lib/markdown/home-page-content";
+import { absoluteUrl } from "../../lib/site";
 
 export const DEVPLATFORM_TITLE = "1Shot API | Self-service Web3 Platform";
 export const DEVPLATFORM_DESCRIPTION =

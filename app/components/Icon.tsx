@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+
 import {
   FALLBACK_ICON,
   ICON_MAP,

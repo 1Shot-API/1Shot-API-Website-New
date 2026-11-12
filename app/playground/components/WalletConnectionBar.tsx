@@ -1,10 +1,12 @@
 import { WalletIcon } from "lucide-react";
+
 import { cn } from "../lib/utils";
-import { Button } from "./ui/button";
+
 import {
   PlaygroundChainSelect,
   playgroundConnectionBarChainSelectTriggerClassName,
 } from "./PlaygroundChainSelect";
+import { Button } from "./ui/button";
 
 function truncateAddress(value: string) {
   if (value.length <= 13) return value;

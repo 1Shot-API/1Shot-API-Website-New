@@ -1,3 +1,4 @@
+import type { IconName } from "../lib/icon-map";
 import {
   HOME_EVIDENCE_ARC,
   HOME_EVIDENCE_CIRCLE,
@@ -9,13 +10,13 @@ import {
   HOME_ONRAMP_BODY,
   HOME_ONRAMP_TITLE,
 } from "../lib/markdown/home-page-content";
-import type { IconName } from "../lib/icon-map";
-import { Icon } from "./Icon";
+
 import {
   AccentHeading,
   OnRampPartnerMarks,
   SectionEyebrow,
 } from "./home/HomePrimitives";
+import { Icon } from "./Icon";
 
 const STEP_ICONS: IconName[] = [
   "person_add",

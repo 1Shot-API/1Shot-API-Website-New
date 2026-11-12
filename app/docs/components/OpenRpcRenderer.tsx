@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+
 import { Icon } from "../../components/Icon";
 
 type OpenRpcSchema = {
@@ -127,7 +128,6 @@ export function OpenRpcRenderer({ specUrl }: OpenRpcRendererProps) {
     };
   }, [specUrl]);
 
-  const methods = useMemo(() => spec?.methods ?? [], [spec]);
   const resolvedMethods = useMemo(() => {
     if (!spec?.methods) return [];
     return spec.methods.map(

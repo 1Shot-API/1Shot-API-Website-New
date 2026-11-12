@@ -1,23 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
 import { erc7715ProviderActions } from "@metamask/smart-accounts-kit/actions";
 import { decodeDelegations } from "@metamask/smart-accounts-kit/utils";
-import { createWalletClient, custom, getAddress } from "viem";
-import type { Address } from "viem";
-import { CopyCommandRow } from "./CopyCommandRow";
-import { ChainSelector } from "./ChainSelector";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createWalletClient, custom, getAddress ,type  Address } from "viem";
+
 import {
   RELAYER_CHAIN_OPTIONS,
   RELAYER_DELEGATION_SECRET_EXAMPLE,
   relayerUrlForChain,
 } from "../lib/relayer-env";
+
+import { ChainSelector } from "./ChainSelector";
+import { CopyCommandRow } from "./CopyCommandRow";
 import { RelayerBundlePlanNote } from "./RelayerBundlePlanNote";
-import {
-  buildEstimateBodyFromSend,
-  RELAYER_ESTIMATE_BODY_EVENT,
-  RELAYER_ESTIMATE_BODY_STORAGE_KEY,
-} from "./RelayerEstimateCommandRow";
 import {
   buildFeeAndWorkExecutions,
   parseRelayerMinFee,
@@ -29,6 +25,11 @@ import {
   type CapabilityToken,
   type FeeData,
 } from "./relayerBundleUtils";
+import {
+  buildEstimateBodyFromSend,
+  RELAYER_ESTIMATE_BODY_EVENT,
+  RELAYER_ESTIMATE_BODY_STORAGE_KEY,
+} from "./RelayerEstimateCommandRow";
 import {
   assertActiveAccountMatches,
   assertDelegationDelegator,
@@ -107,9 +108,6 @@ export function RelayerDelegationBuilder() {
   const working = connectWorking || signWorking;
 
   const relayerUrl = useMemo(() => relayerUrlForChain(chainId), [chainId]);
-  const selectedChain =
-    RELAYER_CHAIN_OPTIONS.find((option) => option.id === chainId) ??
-    RELAYER_CHAIN_OPTIONS[0];
   const selectedToken = tokens.find(
     (token) => token.address.toLowerCase() === tokenAddress.toLowerCase(),
   );

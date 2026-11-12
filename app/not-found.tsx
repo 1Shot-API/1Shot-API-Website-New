@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Nav } from "./components/Nav";
+
 import { Footer } from "./components/Footer";
+import { Nav } from "./components/Nav";
 import { TWITTER_CARD_BASE } from "./lib/site";
 
 const TITLE = "Page not found";

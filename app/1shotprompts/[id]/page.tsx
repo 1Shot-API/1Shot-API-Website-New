@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import {
+  enrichFunctions,
+  fetchContractAbi,
+  fetchPromptById,
+} from "../../lib/prompts";
 import {
   SITE_NAME,
   SITE_URL,
@@ -12,11 +18,7 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import {
-  enrichFunctions,
-  fetchContractAbi,
-  fetchPromptById,
-} from "../../lib/prompts";
+
 import { PromptDetail } from "./PromptDetail";
 
 type PageProps = {

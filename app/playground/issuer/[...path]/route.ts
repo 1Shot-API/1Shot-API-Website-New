@@ -1,5 +1,5 @@
-import { corsJson, corsOptions } from "../../oid4/cors";
 import { KYC_CREDENTIAL_CONFIG_ID } from "../../oid4/constants";
+import { corsJson, corsOptions } from "../../oid4/cors";
 import { issuerBaseFromRequest } from "../../oid4/origins";
 
 type Params = { params: Promise<{ path: string[] }> };

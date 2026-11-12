@@ -1,14 +1,15 @@
 "use client";
 
-import { Clock, Settings } from "lucide-react";
 import { EVMChainId } from "@1shotapi/ows-types";
+import { Clock, Settings } from "lucide-react";
+
+import { SWAP_MAINNET_CHAINS } from "../../constants/swapTokens";
+import { cn } from "../../lib/utils";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "../ui/popover";
-import { SWAP_MAINNET_CHAINS } from "../../constants/swapTokens";
-import { cn } from "../../lib/utils";
 
 export function SwapSettingsPopover({
   selectedChainId,

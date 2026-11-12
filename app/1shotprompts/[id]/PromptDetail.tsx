@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type {
-  ContractDescriptionModel,
-  ContractFunctionDescription,
-} from "../../lib/prompts";
-import { isReadFunction } from "../../lib/prompts";
-import { getChainInfo, maskAddress } from "../../lib/chains";
+
 import { Icon } from "../../components/Icon";
+import { getChainInfo, maskAddress } from "../../lib/chains";
 import type { IconName } from "../../lib/icon-map";
+import {
+  type ContractDescriptionModel,
+  type ContractFunctionDescription,
+ isReadFunction } from "../../lib/prompts";
 
 type Props = {
   prompt: ContractDescriptionModel;

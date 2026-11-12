@@ -2,20 +2,21 @@
 
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { lazy, Suspense, type ReactNode } from "react";
+
 import type { CapabilityToken } from "../../docs/components/relayerBundleUtils";
 import type { SignMode } from "../constants/signDemo";
+import { testActionSectionDescription } from "../constants/testActionSections";
+
 import { ActionCodeSnippet } from "./ActionCodeSnippet";
-import { WalletConnectionBar } from "./WalletConnectionBar";
 import { AddAssetPanel } from "./panels/AddAssetPanel";
-import { DelegationsPanel } from "./panels/DelegationsPanel";
-import type { IPlaygroundDelegationRequest } from "./panels/DelegationsPanel";
+import { DelegationsPanel ,type  IPlaygroundDelegationRequest } from "./panels/DelegationsPanel";
 import { FocusModePanel } from "./panels/FocusModePanel";
 import { OnrampBridgePanel } from "./panels/OnrampBridgePanel";
 import { OnrampPanel } from "./panels/OnrampPanel";
 import { SigningPanel } from "./panels/SigningPanel";
 import { TransfersPanel } from "./panels/TransfersPanel";
-import { testActionSectionDescription } from "../constants/testActionSections";
 import { ActionSectionHeading } from "./playgroundUi";
+import { WalletConnectionBar } from "./WalletConnectionBar";
 
 const SwapsPanel = lazy(async () => {
   const mod = await import("./SwapsPanel");

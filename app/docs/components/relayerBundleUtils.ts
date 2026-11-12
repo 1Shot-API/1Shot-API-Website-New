@@ -4,8 +4,7 @@ import {
   erc20Abi,
   getAddress,
   parseUnits,
-} from "viem";
-import type { Address, Hex } from "viem";
+type  Address,type  Hex } from "viem";
 import { bytesToHex } from "viem/utils";
 
 export type CapabilityToken = {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import { TWITTER_CARD_BASE, absoluteUrl } from "./site";
 
 export type LegalRoute = {

@@ -1,9 +1,16 @@
 import { getAddress, isAddress } from "viem";
+
 import type { CapabilityToken } from "../../../docs/components/relayerBundleUtils";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import {
   paymentTokenIconSrc,
   truncateTokenAddress,
 } from "../../lib/paymentTokens";
+import {
+  ActionSectionHeading,
+  ResponsePanel,
+  SectionLabel,
+} from "../playgroundUi";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
@@ -15,12 +22,6 @@ import {
   SelectValue,
 } from "../ui/select";
 import { hostChainMeta } from "../WalletActions";
-import { testActionSectionDescription } from "../../constants/testActionSections";
-import {
-  ActionSectionHeading,
-  ResponsePanel,
-  SectionLabel,
-} from "../playgroundUi";
 
 export interface ITransfersPanelProps {
   ready: boolean;

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+
 import { Style2Field } from "./HomePrimitives";
 
 export type ProductShotId =

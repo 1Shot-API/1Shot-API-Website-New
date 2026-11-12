@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Nav } from "./components/Nav";
-import { Hero } from "./components/Hero";
-import { HomeProductJourney } from "./components/HomeProductJourney";
-import { HomeEnterpriseBenefits } from "./components/HomeEnterpriseBenefits";
-import { OKXCustomerSpotlight } from "./components/OKXCustomerSpotlight";
-import { HomeUseCases } from "./components/HomeUseCases";
-import { HomeTechnicalSection } from "./components/HomeTechnicalSection";
+
 import { FinalCta } from "./components/FinalCta";
 import { Footer } from "./components/Footer";
+import { Hero } from "./components/Hero";
+import { HomeEnterpriseBenefits } from "./components/HomeEnterpriseBenefits";
+import { HomeProductJourney } from "./components/HomeProductJourney";
+import { HomeTechnicalSection } from "./components/HomeTechnicalSection";
+import { HomeUseCases } from "./components/HomeUseCases";
 import { JsonLd } from "./components/JsonLd";
+import { Nav } from "./components/Nav";
+import { OKXCustomerSpotlight } from "./components/OKXCustomerSpotlight";
 import {
   HOME_DESCRIPTION,
   HOME_TITLE,

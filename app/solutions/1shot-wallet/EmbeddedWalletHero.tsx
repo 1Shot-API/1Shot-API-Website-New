@@ -6,8 +6,9 @@ import {
   useState,
   type ComponentType,
 } from "react";
+
 import { trackHomeCta } from "../../lib/home-analytics";
-import { WalletShell } from "./WalletShell";
+
 import {
   DEFAULT_TAGLINE,
   DESKTOP_AUTO_LOAD_MIN_WIDTH,
@@ -15,6 +16,7 @@ import {
   PRODUCT_NAME,
   type EmbeddedWalletHeroProps,
 } from "./wallet-hero-shared";
+import { WalletShell } from "./WalletShell";
 
 export type { EmbeddedWalletHeroProps } from "./wallet-hero-shared";
 export { WalletShell } from "./WalletShell";

@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import { CheckIcon, CopyIcon } from "lucide-react";
+import { useState } from "react";
+
 import { HighlightedCodeBlock } from "../../docs/components/HighlightedCodeBlock";
 import { actionSnippetCode } from "../constants/actionSnippets";
 import type { SignMode } from "../constants/signDemo";
-import type { TestActionSection } from "./WalletActions";
-import { Button } from "./ui/button";
 import { cn } from "../lib/utils";
+
+import { Button } from "./ui/button";
+import type { TestActionSection } from "./WalletActions";
 
 export interface IActionCodeSnippetProps {
   activeSection: TestActionSection;

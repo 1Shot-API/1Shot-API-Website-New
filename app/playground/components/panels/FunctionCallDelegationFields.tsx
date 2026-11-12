@@ -1,5 +1,7 @@
 "use client";
 
+import { isAddress, isHex } from "viem";
+
 import {
   DEFAULT_FUNCTION_CALL_MAX_VALUE,
   isBytes32Hex,
@@ -11,8 +13,8 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
+
 import { ExpiryFields } from "./ExpiryFields";
-import { isAddress, isHex } from "viem";
 
 export interface IFunctionCallDelegationFieldsProps {
   disabled?: boolean;

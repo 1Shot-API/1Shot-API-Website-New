@@ -1,5 +1,5 @@
-import { buildPromptDetailMarkdown } from "../../../../lib/prompts-markdown";
 import { markdownHead, markdownResponse } from "../../../../lib/markdown-response";
+import { buildPromptDetailMarkdown } from "../../../../lib/prompts-markdown";
 
 type Params = { params: Promise<{ id: string }> };
 

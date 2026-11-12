@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { hostChainMeta } from "../../constants/walletCatalog";
-import { Button } from "../ui/button";
+
 import { testActionSectionDescription } from "../../constants/testActionSections";
+import { hostChainMeta } from "../../constants/walletCatalog";
 import { ActionSectionHeading } from "../playgroundUi";
+import { Button } from "../ui/button";
 
 export interface IOnrampPanelProps {
   ready: boolean;

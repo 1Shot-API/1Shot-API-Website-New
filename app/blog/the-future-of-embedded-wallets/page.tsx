@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+
 import { BlogByline } from "../../components/BlogByline";
-import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import { pageMetaDescription } from "../../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "the-future-of-embedded-wallets";
 const POST = {

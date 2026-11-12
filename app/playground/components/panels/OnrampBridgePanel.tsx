@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useMemo } from "react";
+
 import {
   BRIDGE_SESSION_SOURCE,
   BRIDGE_SOURCE_CHAINS,
@@ -9,11 +10,13 @@ import {
   isBridgeAmountValid,
   type BridgeSpeedOption,
 } from "../../constants/bridgeDemo";
+import { testActionSectionDescription } from "../../constants/testActionSections";
 import { findPlaygroundChain } from "../../constants/walletCatalog";
 import {
   PlaygroundChainSelect,
   type IPlaygroundChainSelectOption,
 } from "../PlaygroundChainSelect";
+import { ActionSectionHeading } from "../playgroundUi";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
@@ -24,8 +27,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
-import { testActionSectionDescription } from "../../constants/testActionSections";
-import { ActionSectionHeading } from "../playgroundUi";
 
 export interface IOnrampBridgePanelProps {
   ready: boolean;

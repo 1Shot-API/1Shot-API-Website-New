@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
-import {
-  SITE_NAME,
-  SITE_URL,
-  TWITTER_CARD_BASE,
-  absoluteUrl,
-} from "../../lib/site";
+import { Nav } from "../../components/Nav";
+import { getPostBySlug } from "../../lib/blog";
 import {
   AUTOMATED_CRYPTO_SAVINGS_SLUG,
   BLOG_FAQ,
@@ -28,8 +24,13 @@ import {
   YOUTUBE_ACH_RECURRING_SHORT_EMBED,
   YOUTUBE_ACH_RECURRING_SHORT_URL,
 } from "../../lib/blog/automated-crypto-savings-markdown";
-import { getPostBySlug } from "../../lib/blog";
 import { pageMetaDescription } from "../../lib/meta-description";
+import {
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_CARD_BASE,
+  absoluteUrl,
+} from "../../lib/site";
 
 const SLUG = AUTOMATED_CRYPTO_SAVINGS_SLUG;
 const PATH = `/blog/${SLUG}`;

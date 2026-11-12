@@ -1,12 +1,16 @@
 "use client";
 
+import { FileTextIcon, LifeBuoyIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { FileTextIcon, LifeBuoyIcon } from "lucide-react";
+
 import {
   testActionSectionIcon,
   testActionSectionLabel,
 } from "../constants/testActionSections";
+import { cn } from "../lib/utils";
+
+import { TestActionsSidebar } from "./TestActionsSidebar";
 import { Button } from "./ui/button";
 import {
   Card,
@@ -19,8 +23,6 @@ import {
   type IWalletActionsProps,
   type TestActionSection,
 } from "./WalletActions";
-import { TestActionsSidebar } from "./TestActionsSidebar";
-import { cn } from "../lib/utils";
 
 type MobilePane = "actions" | "panel";
 

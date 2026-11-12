@@ -4,9 +4,10 @@ import {
   HOME_USE_CASES_HEADING_ACCENT,
   HOME_USE_CASES_HEADING_BEFORE,
 } from "../lib/markdown/home-page-content";
+
+import { AccentHeading, SectionEyebrow } from "./home/HomePrimitives";
 import { HomeAnalyticsLink } from "./HomeAnalyticsLink";
 import { Icon } from "./Icon";
-import { AccentHeading, SectionEyebrow } from "./home/HomePrimitives";
 
 export function HomeUseCases() {
   return (

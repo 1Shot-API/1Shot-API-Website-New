@@ -1,9 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
 import type { IOWSAnalyticsEvent } from "@1shotapi/ows-types";
 import { BarChart3Icon } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+
+import { HighlightedJsonBlock } from "./HighlightedJsonBlock";
 import { Button } from "./ui/button";
 import {
   Card,
@@ -19,7 +21,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-import { HighlightedJsonBlock } from "./HighlightedJsonBlock";
 
 const MAX_VISIBLE = 50;
 

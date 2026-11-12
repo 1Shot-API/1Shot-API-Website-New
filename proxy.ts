@@ -1,5 +1,4 @@
-import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import { type NextRequest , NextResponse } from "next/server";
 
 const PERMANENT_REDIRECTS: Record<string, string> = {
   "/solutions/webauthn-prf-wallet": "/solutions/1shot-wallet",

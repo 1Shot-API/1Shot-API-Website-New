@@ -1,6 +1,3 @@
-import { Button } from "../ui/button";
-import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
-import { Textarea } from "../ui/textarea";
 import type { SignMode } from "../../constants/signDemo";
 import { testActionSectionDescription } from "../../constants/testActionSections";
 import {
@@ -8,6 +5,9 @@ import {
   ResponsePanel,
   SectionLabel,
 } from "../playgroundUi";
+import { Button } from "../ui/button";
+import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
+import { Textarea } from "../ui/textarea";
 
 export interface ISigningPanelProps {
   ready: boolean;

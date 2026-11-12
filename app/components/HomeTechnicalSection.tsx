@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+
+import { trackHomeCta } from "../lib/home-analytics";
 import {
   HOME_ARCHITECTURE_TRUST_POINTS,
   HOME_DEV_PATHS,
@@ -10,14 +12,14 @@ import {
   HOME_TECH_EYEBROW,
   HOME_TECH_INTRO,
 } from "../lib/markdown/home-page-content";
-import { trackHomeCta } from "../lib/home-analytics";
-import { Icon } from "./Icon";
-import { OwsProxyTerminal } from "./OwsProxyTerminal";
+
 import {
   AccentHeading,
   EvidenceLine,
   SectionEyebrow,
 } from "./home/HomePrimitives";
+import { Icon } from "./Icon";
+import { OwsProxyTerminal } from "./OwsProxyTerminal";
 
 const TECHNICAL_LINKS = [
   ...HOME_DEV_PATHS.map(({ title, href }) => ({ title, href })),

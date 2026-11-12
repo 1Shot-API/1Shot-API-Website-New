@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import { Footer } from "../../components/Footer";
 import { LegalDocumentShell } from "../../components/LegalDocumentShell";
 import { LEGAL_ROUTES, legalPageMetadata } from "../../lib/legal";

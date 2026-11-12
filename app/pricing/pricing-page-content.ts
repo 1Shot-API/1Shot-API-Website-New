@@ -1,5 +1,5 @@
-import { DEVPLATFORM_PRICING_TIERS } from "../solutions/devplatform/devplatform-page-content";
 import { absoluteUrl } from "../lib/site";
+import { DEVPLATFORM_PRICING_TIERS } from "../solutions/devplatform/devplatform-page-content";
 
 export const PRICING_PATH = "/pricing";
 

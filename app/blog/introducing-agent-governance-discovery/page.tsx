@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Link from "next/link";
-import { BlogByline } from "../../components/BlogByline";
 import { notFound } from "next/navigation";
-import { Nav } from "../../components/Nav";
+import type { ReactNode } from "react";
+
+import { BlogByline } from "../../components/BlogByline";
 import { Footer } from "../../components/Footer";
 import { JsonLd } from "../../components/JsonLd";
+import { Nav } from "../../components/Nav";
+import { getPostBySlug } from "../../lib/blog";
+import { pageMetaDescription } from "../../lib/meta-description";
 import {
   SITE_NAME,
   SITE_URL,
@@ -15,8 +18,6 @@ import {
   TWITTER_CARD_BASE,
   absoluteUrl,
 } from "../../lib/site";
-import { getPostBySlug } from "../../lib/blog";
-import { pageMetaDescription } from "../../lib/meta-description";
 
 const SLUG = "introducing-agent-governance-discovery";
 const PATH = `/blog/${SLUG}`;

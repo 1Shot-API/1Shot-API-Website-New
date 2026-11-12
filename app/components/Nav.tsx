@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+
+import type { IconName } from "../lib/icon-map";
 import {
   OPEN_SOLUTIONS_MENU_EVENT,
-  openSolutionsMenu,
 } from "../lib/solutions-menu";
+
 import { Icon } from "./Icon";
-import type { IconName } from "../lib/icon-map";
 
 type SolutionItem = {
   label: string;
