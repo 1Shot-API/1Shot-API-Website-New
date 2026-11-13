@@ -30,14 +30,32 @@ const PUBLIC_RPC: Record<string, string> = {
   "solana:testnet": "https://api.testnet.solana.com",
 };
 
-export function publicSolanaRpcUrl(chainId: SolanaChainId): string {
-  return PUBLIC_RPC[String(chainId)] ?? PUBLIC_RPC["solana:devnet"]!;
+/**
+ * Build-time RPC overrides (e.g. an Alchemy URL whose key allowlists this site's origin).
+ * Literal `process.env.NEXT_PUBLIC_*` reads so the bundler inlines them.
+ * The public mainnet-beta endpoint answers browser requests with HTTP 403, so mainnet
+ * needs an override; devnet's public endpoint works as a fallback.
+ */
+const RPC_OVERRIDES: Record<string, string | undefined> = {
+  "solana:mainnet": process.env.NEXT_PUBLIC_SOLANA_RPC_URL?.trim() || undefined,
+  "solana:devnet":
+    process.env.NEXT_PUBLIC_SOLANA_DEVNET_RPC_URL?.trim() || undefined,
+};
+
+const RPC_OVERRIDE_ENV: Record<string, string> = {
+  "solana:mainnet": "NEXT_PUBLIC_SOLANA_RPC_URL",
+  "solana:devnet": "NEXT_PUBLIC_SOLANA_DEVNET_RPC_URL",
+};
+
+export function solanaRpcUrl(chainId: SolanaChainId): string {
+  const key = String(chainId);
+  return RPC_OVERRIDES[key] ?? PUBLIC_RPC[key] ?? PUBLIC_RPC["solana:devnet"]!;
 }
 
 export async function fetchLatestBlockhash(
   chainId: SolanaChainId,
 ): Promise<{ blockhash: string; lastValidBlockHeight: bigint }> {
-  const response = await fetch(publicSolanaRpcUrl(chainId), {
+  const response = await fetch(solanaRpcUrl(chainId), {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
@@ -48,7 +66,12 @@ export async function fetchLatestBlockhash(
     }),
   });
   if (!response.ok) {
-    throw new Error(`Solana RPC HTTP ${response.status}`);
+    const envName = RPC_OVERRIDE_ENV[String(chainId)];
+    const hint =
+      envName && !RPC_OVERRIDES[String(chainId)]
+        ? ` from the public ${String(chainId)} endpoint. Set ${envName} to an RPC URL that allows this origin.`
+        : "";
+    throw new Error(`Solana RPC HTTP ${response.status}${hint}`);
   }
   const body = (await response.json()) as {
     result?: { value: { blockhash: string; lastValidBlockHeight: number } };

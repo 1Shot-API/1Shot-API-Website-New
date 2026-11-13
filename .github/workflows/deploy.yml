@@ -52,6 +52,9 @@ jobs:
       - name: Build
         env:
           NEXT_PUBLIC_SITE_URL: https://1shotapi.com
+          # Public (inlined into the playground bundle); set as repository variables.
+          NEXT_PUBLIC_SOLANA_RPC_URL: ${{ vars.SOLANA_RPC_URL }}
+          NEXT_PUBLIC_SOLANA_DEVNET_RPC_URL: ${{ vars.SOLANA_DEVNET_RPC_URL }}
         run: yarn build
 
       - name: Deploy (production)
