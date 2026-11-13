@@ -141,6 +141,8 @@ export interface IWalletActionsProps {
   onTransferTokenChange: (address: string) => void;
   onSendTransfer: () => void;
   onSign: () => void;
+  onSolanaSignAndSend: () => void;
+  onSolanaSignTransaction: () => void;
   walletVisible: boolean;
   onToggleWallet: () => void;
   onFocusUsdcArc: () => void;
@@ -218,6 +220,8 @@ export function WalletActions({
   onTransferTokenChange,
   onSendTransfer,
   onSign,
+  onSolanaSignAndSend,
+  onSolanaSignTransaction,
   walletVisible,
   onToggleWallet,
   onFocusUsdcArc,
@@ -330,6 +334,7 @@ export function WalletActions({
           <SigningPanel
             ready={ready}
             busy={busy}
+            chainId={chainId}
             message={message}
             signMode={signMode}
             typedDataJson={typedDataJson}
@@ -340,6 +345,8 @@ export function WalletActions({
             onSignModeChange={onSignModeChange}
             onTypedDataJsonChange={onTypedDataJsonChange}
             onSign={onSign}
+            onSolanaSignAndSend={onSolanaSignAndSend}
+            onSolanaSignTransaction={onSolanaSignTransaction}
           />
         </PlaygroundPanelAnchor>
       ) : null}

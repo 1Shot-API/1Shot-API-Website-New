@@ -12,11 +12,11 @@ Guidance for AI agents working on the **1Shot API marketing site**. Primary goal
 ## Commands
 
 ```bash
-npm install
-npm run dev       # http://localhost:5173
-npm run build
-npm run deploy    # production Workers deploy
-npm run lint
+yarn install
+yarn dev       # http://localhost:5173
+yarn build
+yarn deploy    # production Workers deploy
+yarn lint
 ```
 
 Do **not** rewrite `next/*` imports — vinext shims them (`next/link`, `next/image`, `next/server`, etc.).

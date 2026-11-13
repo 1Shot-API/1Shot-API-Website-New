@@ -1,9 +1,10 @@
 "use client";
 
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
-import type {
-  IExecutionPermissionRequest,
-  SupportedExecutionPermissions,
+import {
+  ChainUtils,
+  type IExecutionPermissionRequest,
+  type SupportedExecutionPermissions,
 } from "@1shotapi/ows-types";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -265,11 +266,13 @@ export function DelegationsPanel({
     availableTypes.includes(selectedPermissionType);
 
   const hasLoadedSupportedRef = useRef(false);
+  // EIP-7715 is EVM-only; on Solana / Bitcoin the panel shows a note and makes no requests.
+  const evmChain = ChainUtils.isEVMChainId(chainId);
 
   const loadSupported = useCallback(
     (force = false) => {
       const provider = getEthereumProvider();
-      if (!ready || !provider) {
+      if (!evmChain || !ready || !provider) {
         hasLoadedSupportedRef.current = false;
         setSupportedState({ kind: "loading" });
         return;
@@ -309,7 +312,7 @@ export function DelegationsPanel({
         }
       })();
     },
-    [getEthereumProvider, ready],
+    [evmChain, getEthereumProvider, ready],
   );
 
   useEffect(() => {
@@ -658,13 +661,20 @@ export function DelegationsPanel({
       <div className="flex flex-col gap-1.5">
         <SectionLabel>Delegations (EIP-7715)</SectionLabel>
 
-        {supportedState.kind === "loading" ? (
+        {!evmChain ? (
+          <p className="text-muted-foreground m-0 text-sm">
+            EIP-7715 delegations are EVM-only. Switch to an EVM chain using the
+            connection bar to request permissions.
+          </p>
+        ) : null}
+
+        {evmChain && supportedState.kind === "loading" ? (
           <p className="text-muted-foreground m-0 text-sm">
             Loading supported permissions…
           </p>
         ) : null}
 
-        {supportedState.kind === "error" ? (
+        {evmChain && supportedState.kind === "error" ? (
           <div className="flex flex-col gap-2">
             <p className="text-destructive m-0 text-sm" role="alert">
               {supportedState.message}
@@ -681,7 +691,7 @@ export function DelegationsPanel({
           </div>
         ) : null}
 
-        {supportedState.kind === "ready" ? (
+        {evmChain && supportedState.kind === "ready" ? (
           <>
             {availableTypes.length === 0 ? (
               <p className="text-muted-foreground m-0 text-sm">
@@ -1033,7 +1043,7 @@ export function DelegationsPanel({
                     size="sm"
                     variant="outline"
                     className="self-start sm:shrink-0"
-                    disabled={!ready || busy}
+                    disabled={!evmChain || !ready || busy}
                     onClick={() => onCancelDelegation(grant.id)}
                   >
                     Cancel
