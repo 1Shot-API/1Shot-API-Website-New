@@ -102,7 +102,7 @@ export const BLOG_FAQ = [
   {
     question: "How quickly do new descriptors show up?",
     answer:
-      "The relayer mirrors the Ethereum registry every hour and when it starts. A descriptor merged into the registry appears on the next mirror, in every app already embedding 1Shot Wallet.",
+      "The relayer tracks the latest commit on the Ethereum registry's master branch and refreshes that mirror every hour. A descriptor merged into the registry appears on the next mirror, in every app already embedding 1Shot Wallet.",
   },
   {
     question: "Does clear signing make every transaction safe?",
@@ -189,7 +189,7 @@ The consent screen also notes that the display comes from the Ethereum clear-sig
 Your app doesn't change anything. When it asks for a signature, the embedded wallet looks up a descriptor on the 1Shot Public Relayer and renders the intent on the consent screen.
 
 - **Your app** sends the request as usual. It doesn't call the registry, run one or supply an API key. If you've followed the [1Shot Wallet quickstart](${walletQuickstart}), clear signing is already on.
-- **The relayer** keeps a mirror of the [Ethereum clear-signing registry](${REGISTRY_URL}). It refreshes every hour and when it starts, tracking the latest commit of the registry's \`master\` branch by default.
+- **The relayer** keeps a mirror of the [Ethereum clear-signing registry](${REGISTRY_URL}). It tracks the latest commit on the registry's \`master\` branch and refreshes that mirror every hour.
 - **No wallet release needed.** A descriptor merged into the registry is live on the next mirror, in every app that already embeds [1Shot Wallet](${wallet}).
 
 ## Which prompts change
@@ -211,6 +211,8 @@ When the registry has no descriptor, nothing breaks: the wallet shows its generi
 
 Supporting ERC-7730 usually means bundling the registry into your wallet and shipping a release every time it changes. The 1Shot Public Relayer gives you an alternative: two read-only lookups, open to any wallet, with no API key or account.
 
+Registry files reference other files and shared field definitions. The lookup merges those in and returns one descriptor for the method you asked about, so you do not walk that tree yourself.
+
 | Route | Use it for | Query parameters |
 | --- | --- | --- |
 | \`GET /clear-signing/calldata\` | A contract call | \`chainId\`, \`address\`, \`selector\` |
@@ -222,7 +224,7 @@ Both routes are served on \`https://relayer.1shotapi.com\` (mainnet) and \`https
 ${CALLDATA_CURL}
 \`\`\`
 
-A hit for that 1inch \`clipperSwap\` lookup looks like this. \`context\`, \`metadata\`, and the rest of the fields are omitted:
+A hit for that 1inch \`clipperSwap\` lookup looks like this. Shared field references are already filled in on the real response. \`context\`, \`metadata\`, and most fields are omitted from this example:
 
 \`\`\`json
 ${LOOKUP_RESULT}

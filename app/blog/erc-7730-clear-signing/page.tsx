@@ -451,10 +451,9 @@ export default function Erc7730ClearSigningBlogPage() {
                   <ExternalLink href={REGISTRY_URL}>
                     Ethereum clear-signing registry
                   </ExternalLink>
-                  . It refreshes every hour and when it starts, tracking the
-                  latest commit of the registry&apos;s{" "}
+                  . It tracks the latest commit on the registry&apos;s{" "}
                   <code className="font-mono text-[0.92em]">master</code> branch
-                  by default.
+                  and refreshes that mirror every hour.
                 </li>
                 <li>
                   <strong className="font-semibold text-slate-900">
@@ -520,6 +519,12 @@ export default function Erc7730ClearSigningBlogPage() {
                 1Shot Public Relayer gives you an alternative: two read-only
                 lookups, open to any wallet, with no API key or account.
               </p>
+              <p>
+                Registry files reference other files and shared field
+                definitions. The lookup merges those in and returns one
+                descriptor for the method you asked about, so you do not walk
+                that tree yourself.
+              </p>
               <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
                 <table className="min-w-full text-sm text-left">
                   <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
@@ -577,10 +582,11 @@ export default function Erc7730ClearSigningBlogPage() {
               <p>
                 A hit for that 1inch{" "}
                 <code className="font-mono text-[0.92em]">clipperSwap</code> lookup
-                looks like this.{" "}
+                looks like this. Shared field references are already filled in
+                on the real response.{" "}
                 <code className="font-mono text-[0.92em]">context</code>,{" "}
-                <code className="font-mono text-[0.92em]">metadata</code>, and the
-                rest of the fields are omitted:
+                <code className="font-mono text-[0.92em]">metadata</code>, and
+                most fields are omitted from this example:
               </p>
               <CodeBlock>{LOOKUP_RESULT}</CodeBlock>
               <p>
