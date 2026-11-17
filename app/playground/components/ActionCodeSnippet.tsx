@@ -15,6 +15,7 @@ export interface IActionCodeSnippetProps {
   activeSection: TestActionSection;
   signMode: SignMode;
   yieldMode?: "deposit" | "withdraw";
+  yieldChainId?: string;
   className?: string;
 }
 
@@ -22,9 +23,15 @@ export function ActionCodeSnippet({
   activeSection,
   signMode,
   yieldMode = "deposit",
+  yieldChainId,
   className,
 }: IActionCodeSnippetProps) {
-  const code = actionSnippetCode(activeSection, signMode, yieldMode);
+  const code = actionSnippetCode(
+    activeSection,
+    signMode,
+    yieldMode,
+    yieldChainId,
+  );
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {

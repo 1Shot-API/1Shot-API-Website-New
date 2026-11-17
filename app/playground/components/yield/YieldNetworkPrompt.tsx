@@ -2,6 +2,7 @@
 
 import { ArrowRightLeft } from "lucide-react";
 
+import { AAVE_MARKETS } from "../../constants/aaveYield";
 import { Button } from "../ui/button";
 
 export function YieldNetworkPrompt({
@@ -13,7 +14,7 @@ export function YieldNetworkPrompt({
   currentNetworkLabel: string;
   switching: boolean;
   error: string | null;
-  onSwitch: () => void;
+  onSwitch: (chainId: `0x${string}`) => void;
 }) {
   return (
     <div
@@ -31,27 +32,31 @@ export function YieldNetworkPrompt({
             id="yield-network-prompt-title"
             className="text-sm font-semibold text-amber-950"
           >
-            Switch to Arc
+            Switch network
           </h3>
           <p
             id="yield-network-prompt-description"
             className="mt-1 text-sm leading-relaxed text-amber-900/80"
           >
-            Your wallet is on <strong>{currentNetworkLabel}</strong>. This
-            deposit supplies USDC on <strong>Arc</strong> — switch networks to
-            continue.
+            Your wallet is on <strong>{currentNetworkLabel}</strong>. Aave USDC
+            runs on Ethereum, Base, Arbitrum, or Arc.
           </p>
           {error ? (
             <p className="mt-2 text-xs text-red-600">{error}</p>
           ) : null}
-          <Button
-            type="button"
-            className="mt-3 bg-amber-700 text-white hover:bg-amber-800"
-            disabled={switching}
-            onClick={onSwitch}
-          >
-            {switching ? "Switching…" : "Switch to Arc"}
-          </Button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {AAVE_MARKETS.map((market) => (
+              <Button
+                key={market.chainId}
+                type="button"
+                className="bg-amber-700 text-white hover:bg-amber-800"
+                disabled={switching}
+                onClick={() => onSwitch(market.chainId)}
+              >
+                {switching ? "Switching…" : market.label}
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

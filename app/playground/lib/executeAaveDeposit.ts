@@ -17,15 +17,41 @@ import {
 } from "viem";
 
 import {
-  AAVE_USDC_VAULT_ADDRESS,
-  ARC_MAINNET_CHAIN_ID_NUMBER,
-  ARC_USDC_ADDRESS,
+  AAVE_V3_WITHDRAW_ALL,
+  type IAaveMarket,
 } from "../constants/aaveYield";
+
+const aaveV3PoolAbi = [
+  {
+    type: "function",
+    name: "supply",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "asset", type: "address" },
+      { name: "amount", type: "uint256" },
+      { name: "onBehalfOf", type: "address" },
+      { name: "referralCode", type: "uint16" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "withdraw",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "asset", type: "address" },
+      { name: "amount", type: "uint256" },
+      { name: "to", type: "address" },
+    ],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+] as const;
 
 export interface IExecuteAaveUsdcDepositParams {
   provider: EIP1193Provider;
   account: string;
   amount: bigint;
+  market: IAaveMarket;
   onPhase?: (phase: "approve" | "deposit") => void;
 }
 
@@ -61,11 +87,12 @@ export async function executeAaveUsdcDeposit({
   provider,
   account,
   amount,
+  market,
   onPhase,
 }: IExecuteAaveUsdcDepositParams): Promise<IExecuteAaveUsdcDepositResult> {
   const owner = getAddress(account) as Address;
-  const token = getAddress(ARC_USDC_ADDRESS) as Address;
-  const vault = getAddress(AAVE_USDC_VAULT_ADDRESS) as Address;
+  const token = getAddress(market.usdc) as Address;
+  const target = getAddress(market.target) as Address;
 
   const client = createPublicClient({
     transport: custom(provider),
@@ -75,7 +102,7 @@ export async function executeAaveUsdcDeposit({
     address: token,
     abi: erc20Abi,
     functionName: "allowance",
-    args: [owner, vault],
+    args: [owner, target],
   });
 
   let approveHash: EVMTransactionHash | undefined;
@@ -84,27 +111,34 @@ export async function executeAaveUsdcDeposit({
     const data = encodeFunctionData({
       abi: erc20Abi,
       functionName: "approve",
-      args: [vault, amount],
+      args: [target, amount],
     }) as Hex;
 
     approveHash = await sendTransaction(provider, account, {
       to: token,
       data,
-      chainId: ARC_MAINNET_CHAIN_ID_NUMBER,
+      chainId: market.chainIdNumber,
     });
   }
 
   onPhase?.("deposit");
-  const depositData = encodeFunctionData({
-    abi: erc4626Abi,
-    functionName: "deposit",
-    args: [amount, owner],
-  }) as Hex;
+  const depositData =
+    market.kind === "v3"
+      ? (encodeFunctionData({
+          abi: aaveV3PoolAbi,
+          functionName: "supply",
+          args: [token, amount, owner, 0],
+        }) as Hex)
+      : (encodeFunctionData({
+          abi: erc4626Abi,
+          functionName: "deposit",
+          args: [amount, owner],
+        }) as Hex);
 
   const depositHash = await sendTransaction(provider, account, {
-    to: vault,
+    to: target,
     data: depositData,
-    chainId: ARC_MAINNET_CHAIN_ID_NUMBER,
+    chainId: market.chainIdNumber,
   });
 
   return approveHash ? { approveHash, depositHash } : { depositHash };
@@ -114,8 +148,12 @@ export interface IExecuteAaveUsdcWithdrawParams {
   provider: EIP1193Provider;
   account: string;
   amount: bigint;
-  /** "assets" calls withdraw; "shares" calls redeem of the full share balance. */
-  mode: "assets" | "shares";
+  market: IAaveMarket;
+  /**
+   * V4 "assets" is vault.withdraw, "shares" is vault.redeem.
+   * V3 "assets" is pool.withdraw of the amount; "max" withdraws the whole position.
+   */
+  mode: "assets" | "shares" | "max";
   onPhase?: (phase: "withdraw") => void;
 }
 
@@ -127,32 +165,52 @@ export async function executeAaveUsdcWithdraw({
   provider,
   account,
   amount,
+  market,
   mode,
   onPhase,
 }: IExecuteAaveUsdcWithdrawParams): Promise<IExecuteAaveUsdcWithdrawResult> {
   const owner = getAddress(account) as Address;
-  const vault = getAddress(AAVE_USDC_VAULT_ADDRESS) as Address;
+  const target = getAddress(market.target) as Address;
+  const token = getAddress(market.usdc) as Address;
 
   onPhase?.("withdraw");
-  const data = (
-    mode === "assets"
-      ? encodeFunctionData({
-          abi: erc4626Abi,
-          functionName: "withdraw",
-          args: [amount, owner, owner],
-        })
-      : encodeFunctionData({
-          abi: erc4626Abi,
-          functionName: "redeem",
-          args: [amount, owner, owner],
-        })
-  ) as Hex;
+  const data = encodeWithdrawData(market, mode, amount, owner, token);
 
   const withdrawHash = await sendTransaction(provider, account, {
-    to: vault,
+    to: target,
     data,
-    chainId: ARC_MAINNET_CHAIN_ID_NUMBER,
+    chainId: market.chainIdNumber,
   });
 
   return { withdrawHash };
+}
+
+function encodeWithdrawData(
+  market: IAaveMarket,
+  mode: "assets" | "shares" | "max",
+  amount: bigint,
+  owner: Address,
+  token: Address,
+): Hex {
+  if (market.kind === "v3") {
+    return encodeFunctionData({
+      abi: aaveV3PoolAbi,
+      functionName: "withdraw",
+      args: [token, mode === "max" ? AAVE_V3_WITHDRAW_ALL : amount, owner],
+    }) as Hex;
+  }
+
+  if (mode === "shares") {
+    return encodeFunctionData({
+      abi: erc4626Abi,
+      functionName: "redeem",
+      args: [amount, owner, owner],
+    }) as Hex;
+  }
+
+  return encodeFunctionData({
+    abi: erc4626Abi,
+    functionName: "withdraw",
+    args: [amount, owner, owner],
+  }) as Hex;
 }

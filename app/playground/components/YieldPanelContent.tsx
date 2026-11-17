@@ -17,12 +17,10 @@ import {
 
 import {
   AAVE_LOGO_URI,
-  AAVE_USDC_VAULT_ADDRESS,
   AAVE_USDC_VAULT_ICON_URL,
   AAVE_YIELD_MAX_RESERVE,
-  ARC_MAINNET_CHAIN_ID,
-  ARC_USDC_ADDRESS,
-  ARC_USDC_DECIMALS,
+  findAaveMarket,
+  USDC_DECIMALS,
   ARC_USDC_LOGO_URI,
 } from "../constants/aaveYield";
 import { findPlaygroundChain } from "../constants/walletCatalog";
@@ -36,10 +34,6 @@ import { YieldNetworkPrompt } from "./yield/YieldNetworkPrompt";
 
 function networkLabel(chainId: string): string {
   return findPlaygroundChain(chainId)?.label ?? "your current network";
-}
-
-function isArcMainnet(chainId: string): boolean {
-  return chainId.toLowerCase() === ARC_MAINNET_CHAIN_ID;
 }
 
 function formatTokenAmount(value: bigint, decimals: number): string {
@@ -61,6 +55,7 @@ export function YieldPanelContent({
   getEthereumProvider,
   onSwapDestinationReceived,
   onModeChange,
+  onMarketChange,
 }: {
   ready: boolean;
   account: string | null;
@@ -72,6 +67,7 @@ export function YieldPanelContent({
     iconUrl?: string;
   }) => Promise<boolean>;
   onModeChange?: (mode: "deposit" | "withdraw") => void;
+  onMarketChange?: (chainId: `0x${string}`) => void;
 }) {
   const [mode, setMode] = useState<"deposit" | "withdraw">("deposit");
   const [withdrawMax, setWithdrawMax] = useState(false);
@@ -83,7 +79,7 @@ export function YieldPanelContent({
   const [shareBalance, setShareBalance] = useState<bigint | null>(null);
   const [positionLoading, setPositionLoading] = useState(false);
   const [positionError, setPositionError] = useState<string | null>(null);
-  const [shareDecimals, setShareDecimals] = useState(ARC_USDC_DECIMALS);
+  const [shareDecimals, setShareDecimals] = useState(USDC_DECIMALS);
   const [shareSymbol, setShareSymbol] = useState("shares");
   const [previewShares, setPreviewShares] = useState<bigint | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
@@ -95,6 +91,7 @@ export function YieldPanelContent({
   const [completed, setCompleted] = useState<{
     hash: string;
     explorerUrl: string;
+    explorerLabel: string;
     kind: "deposit" | "withdraw";
   } | null>(null);
   const [switchingNetwork, setSwitchingNetwork] = useState(false);
@@ -102,13 +99,14 @@ export function YieldPanelContent({
     null,
   );
 
-  const needsNetworkSwitch = Boolean(account) && !isArcMainnet(chainId);
+  const market = findAaveMarket(chainId);
+  const needsNetworkSwitch = Boolean(account) && market == null;
   const formDisabled = needsNetworkSwitch || switchingNetwork || depositing;
 
   const amountUnits = (() => {
     if (amount.trim() === "") return null;
     try {
-      return parseUnits(amount.trim(), ARC_USDC_DECIMALS);
+      return parseUnits(amount.trim(), USDC_DECIMALS);
     } catch {
       return null;
     }
@@ -160,7 +158,7 @@ export function YieldPanelContent({
       : null;
   const feeReserveLabel = formatTokenAmount(
     AAVE_YIELD_MAX_RESERVE,
-    ARC_USDC_DECIMALS,
+    USDC_DECIMALS,
   );
   const amountError = completed
     ? null
@@ -177,6 +175,10 @@ export function YieldPanelContent({
   useEffect(() => {
     onModeChange?.(mode);
   }, [mode, onModeChange]);
+
+  useEffect(() => {
+    if (market) onMarketChange?.(market.chainId);
+  }, [market, onMarketChange]);
 
   useEffect(() => {
     if (!needsNetworkSwitch) {
@@ -202,10 +204,12 @@ export function YieldPanelContent({
     setUsdcBalanceError(null);
     setPositionLoading(true);
     setPositionError(null);
+    const active = findAaveMarket(chainId);
+    if (!active) return;
     const client = createPublicClient({ transport: custom(provider) });
     const owner = getAddress(account) as Address;
-    const usdc = getAddress(ARC_USDC_ADDRESS) as Address;
-    const vault = getAddress(AAVE_USDC_VAULT_ADDRESS) as Address;
+    const usdc = getAddress(active.usdc) as Address;
+    const receipt = getAddress(active.receipt) as Address;
 
     void (async () => {
       try {
@@ -228,36 +232,51 @@ export function YieldPanelContent({
       }
 
       try {
-        const [decimals, symbol, shares] = await Promise.all([
-          client.readContract({
-            address: vault,
-            abi: erc20Abi,
-            functionName: "decimals",
-          }),
-          client.readContract({
-            address: vault,
-            abi: erc20Abi,
-            functionName: "symbol",
-          }),
-          client.readContract({
-            address: vault,
+        if (active.kind === "v3") {
+          const supplied = await client.readContract({
+            address: receipt,
             abi: erc20Abi,
             functionName: "balanceOf",
             args: [owner],
-          }),
-        ]);
-        const assets = await client.readContract({
-          address: vault,
-          abi: erc4626Abi,
-          functionName: "convertToAssets",
-          args: [shares],
-        });
-        if (cancelled) return;
-        setShareDecimals(decimals);
-        setShareSymbol(symbol);
-        setShareBalance(shares);
-        setPositionUsdc(assets);
-        setPositionError(null);
+          });
+          if (cancelled) return;
+          setShareDecimals(USDC_DECIMALS);
+          setShareSymbol("USDC");
+          setShareBalance(null);
+          setPositionUsdc(supplied);
+          setPositionError(null);
+        } else {
+          const [decimals, symbol, shares] = await Promise.all([
+            client.readContract({
+              address: receipt,
+              abi: erc20Abi,
+              functionName: "decimals",
+            }),
+            client.readContract({
+              address: receipt,
+              abi: erc20Abi,
+              functionName: "symbol",
+            }),
+            client.readContract({
+              address: receipt,
+              abi: erc20Abi,
+              functionName: "balanceOf",
+              args: [owner],
+            }),
+          ]);
+          const assets = await client.readContract({
+            address: receipt,
+            abi: erc4626Abi,
+            functionName: "convertToAssets",
+            args: [shares],
+          });
+          if (cancelled) return;
+          setShareDecimals(decimals);
+          setShareSymbol(symbol);
+          setShareBalance(shares);
+          setPositionUsdc(assets);
+          setPositionError(null);
+        }
       } catch {
         if (cancelled) return;
         setPositionUsdc(null);
@@ -282,7 +301,20 @@ export function YieldPanelContent({
 
   useEffect(() => {
     const provider = getEthereumProvider();
-    const previewAmount = withdrawing ? withdrawAmount : parsedAmount;
+    const active = findAaveMarket(chainId);
+    const previewAmount = withdrawing
+      ? withdrawMax
+        ? positionUsdc
+        : withdrawAmount
+      : parsedAmount;
+    if (active?.kind === "v3") {
+      setShareDecimals(USDC_DECIMALS);
+      setShareSymbol("USDC");
+      setPreviewShares(previewAmount);
+      setPreviewError(null);
+      setPreviewLoading(false);
+      return;
+    }
     if (withdrawing && withdrawMax && shareBalance != null) {
       setPreviewShares(shareBalance);
       setPreviewError(null);
@@ -294,7 +326,8 @@ export function YieldPanelContent({
       !account ||
       needsNetworkSwitch ||
       previewAmount == null ||
-      !provider
+      !provider ||
+      !active
     ) {
       setPreviewShares(null);
       setPreviewError(null);
@@ -310,13 +343,13 @@ export function YieldPanelContent({
       const client = createPublicClient({ transport: custom(provider) });
       const read = withdrawing
         ? client.readContract({
-            address: getAddress(AAVE_USDC_VAULT_ADDRESS) as Address,
+            address: getAddress(active.target) as Address,
             abi: erc4626Abi,
             functionName: "previewWithdraw",
             args: [previewAmount],
           })
         : client.readContract({
-            address: getAddress(AAVE_USDC_VAULT_ADDRESS) as Address,
+            address: getAddress(active.target) as Address,
             abi: erc4626Abi,
             functionName: "previewDeposit",
             args: [previewAmount],
@@ -348,9 +381,11 @@ export function YieldPanelContent({
     };
   }, [
     account,
+    chainId,
     getEthereumProvider,
     needsNetworkSwitch,
     parsedAmount,
+    positionUsdc,
     ready,
     shareBalance,
     withdrawAmount,
@@ -358,7 +393,7 @@ export function YieldPanelContent({
     withdrawing,
   ]);
 
-  const switchToArc = async () => {
+  const switchToChain = async (nextChainId: `0x${string}`) => {
     const provider = getEthereumProvider();
     if (!provider) return;
 
@@ -367,7 +402,7 @@ export function YieldPanelContent({
     try {
       await provider.request({
         method: "wallet_switchEthereumChain",
-        params: [{ chainId: EVMChainId(ARC_MAINNET_CHAIN_ID) }],
+        params: [{ chainId: EVMChainId(nextChainId) }],
       });
     } catch (error) {
       setNetworkSwitchError(
@@ -394,7 +429,7 @@ export function YieldPanelContent({
     const cap = withdrawing ? positionUsdc : usdcBalance;
     if (cap != null && value.trim() !== "") {
       try {
-        if (parseUnits(value.trim(), ARC_USDC_DECIMALS) > cap) {
+        if (parseUnits(value.trim(), USDC_DECIMALS) > cap) {
           return;
         }
       } catch {
@@ -411,11 +446,11 @@ export function YieldPanelContent({
     if (withdrawing) {
       if (positionUsdc == null || positionUsdc <= 0n) return;
       setWithdrawMax(true);
-      setAmount(formatUnits(positionUsdc, ARC_USDC_DECIMALS));
+      setAmount(formatUnits(positionUsdc, USDC_DECIMALS));
     } else {
       if (maxSpendable <= 0n) return;
       setWithdrawMax(false);
-      setAmount(formatUnits(maxSpendable, ARC_USDC_DECIMALS));
+      setAmount(formatUnits(maxSpendable, USDC_DECIMALS));
     }
     setDepositError(null);
     setCompleted(null);
@@ -430,9 +465,9 @@ export function YieldPanelContent({
 
   const handleDeposit = () => {
     const provider = getEthereumProvider();
-    if (!provider || !account || parsedAmount == null) return;
+    if (!provider || !account || !market || parsedAmount == null) return;
     if (needsNetworkSwitch) {
-      setDepositError("Switch your wallet to Arc before depositing.");
+      setDepositError("Switch to a supported network before depositing.");
       return;
     }
 
@@ -444,8 +479,8 @@ export function YieldPanelContent({
     void (async () => {
       try {
         const added = await onSwapDestinationReceived?.({
-          chainId: ARC_MAINNET_CHAIN_ID,
-          assetAddress: AAVE_USDC_VAULT_ADDRESS,
+          chainId: market.chainId,
+          assetAddress: market.receipt,
           iconUrl: AAVE_USDC_VAULT_ICON_URL,
         });
         if (added !== true) {
@@ -457,15 +492,17 @@ export function YieldPanelContent({
           provider,
           account,
           amount: parsedAmount,
+          market,
           onPhase: (phase) => {
             setDepositStep(phase === "approve" ? "Approve USDC…" : "Deposit…");
           },
         });
-        const explorerBase = findPlaygroundChain(ARC_MAINNET_CHAIN_ID)
+        const explorerBase = findPlaygroundChain(market.chainId)
           ?.blockExplorerUrl;
         setCompleted({
           kind: "deposit",
           hash: result.depositHash,
+          explorerLabel: market.label,
           explorerUrl: `${explorerBase ?? "https://explorer.arc.io"}/tx/${result.depositHash}`,
         });
         setAmount("");
@@ -486,13 +523,16 @@ export function YieldPanelContent({
 
   const handleWithdraw = () => {
     const provider = getEthereumProvider();
-    const shares = shareBalance;
-    if (!provider || !account) return;
+    if (!provider || !account || !market) return;
     if (needsNetworkSwitch) {
-      setDepositError("Switch your wallet to Arc before withdrawing.");
+      setDepositError("Switch to a supported network before withdrawing.");
       return;
     }
-    const amountToSend = withdrawMax ? shares : withdrawAmount;
+    const amountToSend = withdrawMax
+      ? market.kind === "v3"
+        ? positionUsdc
+        : shareBalance
+      : withdrawAmount;
     if (amountToSend == null || amountToSend <= 0n) return;
 
     setDepositing(true);
@@ -506,16 +546,22 @@ export function YieldPanelContent({
           provider,
           account,
           amount: amountToSend,
-          mode: withdrawMax ? "shares" : "assets",
+          market,
+          mode: withdrawMax
+            ? market.kind === "v3"
+              ? "max"
+              : "shares"
+            : "assets",
           onPhase: () => {
             setDepositStep("Withdraw…");
           },
         });
-        const explorerBase = findPlaygroundChain(ARC_MAINNET_CHAIN_ID)
+        const explorerBase = findPlaygroundChain(market.chainId)
           ?.blockExplorerUrl;
         setCompleted({
           kind: "withdraw",
           hash: result.withdrawHash,
+          explorerLabel: market.label,
           explorerUrl: `${explorerBase ?? "https://explorer.arc.io"}/tx/${result.withdrawHash}`,
         });
         setAmount("");
@@ -540,7 +586,9 @@ export function YieldPanelContent({
     completed != null ||
     (withdrawing
       ? withdrawMax
-        ? shareBalance == null || shareBalance <= 0n
+        ? market?.kind === "v3"
+          ? positionUsdc == null || positionUsdc <= 0n
+          : shareBalance == null || shareBalance <= 0n
         : withdrawAmount == null
       : parsedAmount == null);
 
@@ -550,14 +598,14 @@ export function YieldPanelContent({
       : positionLoading
         ? "Reading position…"
         : positionUsdc != null
-          ? `${formatTokenAmount(positionUsdc, ARC_USDC_DECIMALS)} USDC supplied`
+          ? `${formatTokenAmount(positionUsdc, USDC_DECIMALS)} USDC supplied`
           : null
     : usdcBalanceError
     ? usdcBalanceError
     : usdcBalanceLoading
       ? "Reading balance…"
       : usdcBalance != null
-        ? `${formatTokenAmount(usdcBalance, ARC_USDC_DECIMALS)} USDC`
+        ? `${formatTokenAmount(usdcBalance, USDC_DECIMALS)} USDC`
         : null;
 
   if (!ready) {
@@ -581,8 +629,8 @@ export function YieldPanelContent({
           currentNetworkLabel={networkLabel(chainId)}
           switching={switchingNetwork}
           error={networkSwitchError}
-          onSwitch={() => {
-            void switchToArc();
+          onSwitch={(nextChainId) => {
+            void switchToChain(nextChainId);
           }}
         />
       ) : null}
@@ -597,7 +645,9 @@ export function YieldPanelContent({
           <span className="text-sm font-semibold text-neutral-900">
             Aave USDC
           </span>
-          <span className="text-xs text-neutral-500">Arc</span>
+          <span className="text-xs text-neutral-500">
+            {market?.label ?? "Aave"}
+          </span>
         </div>
 
         <div className="mb-4 grid grid-cols-2 gap-1 rounded-lg bg-neutral-100 p-1">
@@ -684,8 +734,8 @@ export function YieldPanelContent({
                         (withdrawing
                           ? positionUsdc == null ||
                             positionUsdc <= 0n ||
-                            shareBalance == null ||
-                            shareBalance <= 0n
+                            (market?.kind !== "v3" &&
+                              (shareBalance == null || shareBalance <= 0n))
                           : maxSpendable <= 0n)
                       }
                       title={
@@ -717,7 +767,7 @@ export function YieldPanelContent({
                 : positionError
                   ? positionError
                   : positionUsdc != null
-                    ? `Supplied ${formatTokenAmount(positionUsdc, ARC_USDC_DECIMALS)} USDC`
+                    ? `Supplied ${formatTokenAmount(positionUsdc, USDC_DECIMALS)} USDC`
                     : "Supplied —"}
             </p>
 
@@ -727,7 +777,13 @@ export function YieldPanelContent({
               : parsedAmount != null) && !needsNetworkSwitch ? (
               <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3">
                 <p className="mb-2 text-xs text-neutral-500">
-                  {withdrawing ? "Shares burned" : "Receive"}
+                  {market?.kind === "v3"
+                    ? withdrawing
+                      ? "Withdraw"
+                      : "Supply"
+                    : withdrawing
+                      ? "Shares burned"
+                      : "Receive"}
                 </p>
                 {previewLoading ? (
                   <p className="text-sm text-neutral-500">Previewing shares…</p>
@@ -763,8 +819,8 @@ export function YieldPanelContent({
                     </p>
                     <p className="mt-1 text-xs text-emerald-800/80">
                       {completed.kind === "withdraw"
-                        ? "USDC was withdrawn from the Aave vault on Arc."
-                        : "USDC was supplied to the Aave vault on Arc."}
+                        ? `USDC was withdrawn from Aave on ${completed.explorerLabel}.`
+                        : `USDC was supplied to Aave on ${completed.explorerLabel}.`}
                     </p>
                     <p className="mt-2 font-mono text-xs text-emerald-900/70">
                       {truncateHash(completed.hash)}
@@ -776,7 +832,7 @@ export function YieldPanelContent({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700"
                       >
-                        View on Arc explorer
+                        View on {completed.explorerLabel} explorer
                         <ExternalLink className="size-3.5" aria-hidden />
                       </a>
                       <button
@@ -834,10 +890,9 @@ export function YieldPanelContent({
       </div>
 
       <p className="max-w-[420px] text-center text-xs leading-relaxed text-neutral-500">
-        Deposits USDC on Arc into the Aave USDC vault. The wallet asks you to
-        track the vault token, then approve and deposit. A withdrawal burns
-        vault shares and returns USDC. The relayer fee is paid in USDC from
-        the wallet, including when you withdraw.
+        Deposit or withdraw USDC on Ethereum, Base, Arbitrum, or Arc. The
+        wallet tracks the Aave receipt token before a deposit. The relayer fee
+        is paid in USDC from the wallet, including when you withdraw.
       </p>
     </div>
   );

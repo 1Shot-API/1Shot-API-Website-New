@@ -15,6 +15,7 @@ export function YieldPanel({
   getEthereumProvider,
   onSwapDestinationReceived,
   onModeChange,
+  onMarketChange,
 }: {
   ready: boolean;
   account: string | null;
@@ -26,6 +27,7 @@ export function YieldPanel({
     iconUrl?: string;
   }) => Promise<boolean>;
   onModeChange?: (mode: "deposit" | "withdraw") => void;
+  onMarketChange?: (chainId: `0x${string}`) => void;
 }) {
   return (
     <div className="flex justify-center [overflow-anchor:none]">
@@ -41,6 +43,7 @@ export function YieldPanel({
           getEthereumProvider={getEthereumProvider}
           onSwapDestinationReceived={onSwapDestinationReceived}
           onModeChange={onModeChange}
+          onMarketChange={onMarketChange}
         />
       </Suspense>
     </div>

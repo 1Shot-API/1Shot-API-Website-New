@@ -4,6 +4,7 @@ import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { lazy, Suspense, useState, type ReactNode } from "react";
 
 import type { CapabilityToken } from "../../docs/components/relayerBundleUtils";
+import { ARC_AAVE_MARKET } from "../constants/aaveYield";
 import type { SignMode } from "../constants/signDemo";
 import { testActionSectionDescription } from "../constants/testActionSections";
 
@@ -267,6 +268,7 @@ export function WalletActions({
   onSwapDestinationReceived,
 }: IWalletActionsProps) {
   const [yieldMode, setYieldMode] = useState<"deposit" | "withdraw">("deposit");
+  const [yieldChainId, setYieldChainId] = useState(ARC_AAVE_MARKET.chainId);
 
   return (
     <section className="flex flex-col gap-5" aria-label="Wallet actions">
@@ -285,6 +287,7 @@ export function WalletActions({
         activeSection={activeSection}
         signMode={signMode}
         yieldMode={yieldMode}
+        yieldChainId={yieldChainId}
       />
 
       {activeSection === "focus" ? (
@@ -461,6 +464,7 @@ export function WalletActions({
                 getEthereumProvider={getEthereumProvider}
                 onSwapDestinationReceived={onSwapDestinationReceived}
                 onModeChange={setYieldMode}
+                onMarketChange={setYieldChainId}
               />
             </Suspense>
           </div>
