@@ -57,7 +57,7 @@ export const TEST_ACTION_SECTIONS: Record<
   swaps: {
     label: "Swaps",
     description:
-      "Cross-chain swaps powered by LI.FI using the embedded wallet provider.",
+      "Cross-chain swaps demo powered by LI.FI using the embedded wallet provider with clear signing.",
   },
   x402: {
     label: "x402",
