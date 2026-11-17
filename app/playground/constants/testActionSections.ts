@@ -8,6 +8,7 @@ import { type LucideIcon ,
   RepeatIcon,
   ScanEyeIcon,
   ShieldIcon,
+  SproutIcon,
 } from "lucide-react";
 
 import type { TestActionSection } from "../components/WalletActions";
@@ -59,6 +60,11 @@ export const TEST_ACTION_SECTIONS: Record<
     description:
       "Cross-chain swaps demo powered by LI.FI using the embedded wallet provider with clear signing.",
   },
+  yield: {
+    label: "Yield",
+    description:
+      "Deposit Arc USDC into the Aave USDC vault. The wallet switches to Arc and tracks the vault token before the deposit.",
+  },
   x402: {
     label: "x402",
     description:
@@ -76,6 +82,7 @@ export const TEST_ACTION_SECTION_ICONS: Record<TestActionSection, LucideIcon> =
     transfers: ArrowLeftRightIcon,
     delegations: ShieldIcon,
     swaps: RepeatIcon,
+    yield: SproutIcon,
     x402: CoinsIcon,
   };
 

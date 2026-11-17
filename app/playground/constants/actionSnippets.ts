@@ -1,5 +1,11 @@
 import type { TestActionSection } from "../components/WalletActions";
 
+import {
+  AAVE_USDC_VAULT_ADDRESS,
+  AAVE_USDC_VAULT_ICON_URL,
+  ARC_MAINNET_CHAIN_ID,
+  ARC_USDC_ADDRESS,
+} from "./aaveYield";
 import type { SignMode } from "./signDemo";
 import { FOCUS_USDC_ARC, SOLANA_USDC_MAINNET } from "./walletCatalog";
 
@@ -33,8 +39,54 @@ const signature = await proxy.ethereum.request({
 });`,
 };
 
+const YIELD_SNIPPETS = {
+  deposit: `await proxy.rpc("addAsset", {
+  chainId: "${ARC_MAINNET_CHAIN_ID}",
+  assetAddress: "${AAVE_USDC_VAULT_ADDRESS}",
+  iconUrl: "${AAVE_USDC_VAULT_ICON_URL}",
+});
+
+await provider.request({
+  method: "eth_sendTransaction",
+  params: [
+    {
+      from: account,
+      to: "${ARC_USDC_ADDRESS}",
+      data: approveData, // USDC.approve(vault, amount)
+      value: "0x0",
+      chainId: "${ARC_MAINNET_CHAIN_ID}",
+    },
+  ],
+});
+
+const depositHash = await provider.request({
+  method: "eth_sendTransaction",
+  params: [
+    {
+      from: account,
+      to: "${AAVE_USDC_VAULT_ADDRESS}",
+      data: depositData, // vault.deposit(amount, account)
+      value: "0x0",
+      chainId: "${ARC_MAINNET_CHAIN_ID}",
+    },
+  ],
+});`,
+  withdraw: `const withdrawHash = await provider.request({
+  method: "eth_sendTransaction",
+  params: [
+    {
+      from: account,
+      to: "${AAVE_USDC_VAULT_ADDRESS}",
+      data: withdrawData, // vault.withdraw(amount, account, account)
+      value: "0x0",
+      chainId: "${ARC_MAINNET_CHAIN_ID}",
+    },
+  ],
+});`,
+} as const;
+
 const SECTION_SNIPPETS: Record<
-  Exclude<TestActionSection, "signing">,
+  Exclude<TestActionSection, "signing" | "yield">,
   string
 > = {
   focus: `await proxy.rpc("focusWallet", {
@@ -121,9 +173,13 @@ await proxy.rpc("requestCancelDelegations", {
 export function actionSnippetCode(
   section: TestActionSection,
   signMode: SignMode,
+  yieldMode: "deposit" | "withdraw" = "deposit",
 ): string {
   if (section === "signing") {
     return SIGNING_SNIPPETS[signMode];
+  }
+  if (section === "yield") {
+    return YIELD_SNIPPETS[yieldMode];
   }
   return SECTION_SNIPPETS[section];
 }

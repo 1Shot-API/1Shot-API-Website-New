@@ -24,6 +24,7 @@ const TEST_SECTIONS = new Set<TestActionSection>([
   "transfers",
   "delegations",
   "swaps",
+  "yield",
   "x402",
 ]);
 

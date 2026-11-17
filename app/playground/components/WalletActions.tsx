@@ -1,7 +1,7 @@
 "use client";
 
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
-import { lazy, Suspense, type ReactNode } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 
 import type { CapabilityToken } from "../../docs/components/relayerBundleUtils";
 import type { SignMode } from "../constants/signDemo";
@@ -24,6 +24,11 @@ import { WalletConnectionBar } from "./WalletConnectionBar";
 const SwapsPanel = lazy(async () => {
   const mod = await import("./SwapsPanel");
   return { default: mod.SwapsPanel };
+});
+
+const YieldPanel = lazy(async () => {
+  const mod = await import("./YieldPanel");
+  return { default: mod.YieldPanel };
 });
 
 const X402PanelContent = lazy(async () => {
@@ -82,6 +87,7 @@ export type TestTaskTab =
   | "transfers"
   | "delegations"
   | "swaps"
+  | "yield"
   | "x402";
 export type TestActionSection =
   | "focus"
@@ -260,6 +266,8 @@ export function WalletActions({
   getEthereumProvider,
   onSwapDestinationReceived,
 }: IWalletActionsProps) {
+  const [yieldMode, setYieldMode] = useState<"deposit" | "withdraw">("deposit");
+
   return (
     <section className="flex flex-col gap-5" aria-label="Wallet actions">
       <WalletConnectionBar
@@ -273,7 +281,11 @@ export function WalletActions({
         onToggleWallet={onToggleWallet}
       />
 
-      <ActionCodeSnippet activeSection={activeSection} signMode={signMode} />
+      <ActionCodeSnippet
+        activeSection={activeSection}
+        signMode={signMode}
+        yieldMode={yieldMode}
+      />
 
       {activeSection === "focus" ? (
         <PlaygroundPanelAnchor section="focus">
@@ -428,6 +440,30 @@ export function WalletActions({
             />
           </Suspense>
         </div>
+        </PlaygroundPanelAnchor>
+      ) : null}
+
+      {activeSection === "yield" ? (
+        <PlaygroundPanelAnchor section="yield">
+          <div className="flex flex-col gap-4 [overflow-anchor:none]">
+            <ActionSectionHeading
+              description={testActionSectionDescription("yield")}
+            />
+            <Suspense
+              fallback={
+                <p className="text-muted-foreground text-sm">Loading yield…</p>
+              }
+            >
+              <YieldPanel
+                ready={ready}
+                account={account}
+                chainId={chainId}
+                getEthereumProvider={getEthereumProvider}
+                onSwapDestinationReceived={onSwapDestinationReceived}
+                onModeChange={setYieldMode}
+              />
+            </Suspense>
+          </div>
         </PlaygroundPanelAnchor>
       ) : null}
 
