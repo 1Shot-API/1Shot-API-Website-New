@@ -3,7 +3,15 @@
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
 import { EVMChainId } from "@1shotapi/ows-types";
 import { useEffect, useMemo, useState } from "react";
-import { formatUnits, parseUnits } from "viem";
+import {
+  createPublicClient,
+  custom,
+  erc20Abi,
+  formatUnits,
+  getAddress,
+  parseUnits,
+  type Address,
+} from "viem";
 
 import {
   defaultFromToken,
@@ -12,9 +20,10 @@ import {
   findSwapToken,
   getChainLogo,
   getSwapTokensForChain,
+  isNativeToken,
   resolveSwapChainId,
   swapChainLabel,
-  tokenDisplayLogo,
+  swapDestinationNeedsTracking,
   walletMatchesSelectedSwapChain,
 } from "../constants/swapTokens";
 import { useDebouncedLifiQuote } from "../hooks/useDebouncedLifiQuote";
@@ -56,11 +65,17 @@ export function SwapsPanelContent({
   account,
   chainId,
   getEthereumProvider,
+  onSwapDestinationReceived,
 }: {
   ready: boolean;
   account: string | null;
   chainId: string;
   getEthereumProvider: () => EIP1193Provider | null;
+  onSwapDestinationReceived?: (asset: {
+    chainId: string;
+    assetAddress: string;
+    iconUrl?: string;
+  }) => Promise<boolean>;
 }) {
   const [selectedChainId, setSelectedChainId] = useState(() =>
     resolveSwapChainId(chainId),
@@ -68,6 +83,10 @@ export function SwapsPanelContent({
   const [fromTokenAddress, setFromTokenAddress] = useState<string>("");
   const [toTokenAddress, setToTokenAddress] = useState<string>("");
   const [amount, setAmount] = useState("");
+  const [fromBalance, setFromBalance] = useState<bigint | null>(null);
+  const [fromBalanceLoading, setFromBalanceLoading] = useState(false);
+  const [fromBalanceError, setFromBalanceError] = useState<string | null>(null);
+  const [balanceRefresh, setBalanceRefresh] = useState(0);
   const [swapping, setSwapping] = useState(false);
   const [swapError, setSwapError] = useState<string | null>(null);
   const [completedSwap, setCompletedSwap] = useState<{
@@ -114,22 +133,96 @@ export function SwapsPanelContent({
     setCompletedSwap(null);
   }, [selectedChainId]);
 
-  const parsedAmount = useMemo(() => {
+  useEffect(() => {
+    const provider = getEthereumProvider();
+    const token = findSwapToken(selectedChainId, fromTokenAddress);
+    if (!ready || !account || !token || needsNetworkSwitch || !provider) {
+      setFromBalance(null);
+      setFromBalanceError(null);
+      setFromBalanceLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setFromBalance(null);
+    setFromBalanceLoading(true);
+    setFromBalanceError(null);
+    const client = createPublicClient({
+      transport: custom(provider),
+    });
+    const owner = getAddress(account) as Address;
+    const read = isNativeToken(token.address)
+      ? client.getBalance({ address: owner })
+      : client.readContract({
+          address: getAddress(token.address) as Address,
+          abi: erc20Abi,
+          functionName: "balanceOf",
+          args: [owner],
+        });
+
+    void read
+      .then((value) => {
+        if (!cancelled) setFromBalance(value);
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setFromBalance(null);
+        setFromBalanceError(
+          error instanceof Error ? error.message : "Could not read token balance.",
+        );
+      })
+      .finally(() => {
+        if (!cancelled) setFromBalanceLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    account,
+    balanceRefresh,
+    fromTokenAddress,
+    getEthereumProvider,
+    needsNetworkSwitch,
+    ready,
+    selectedChainId,
+  ]);
+
+  const amountUnits = useMemo(() => {
     if (!fromToken || amount.trim() === "") {
       return null;
     }
     try {
-      const value = parseUnits(amount.trim(), fromToken.decimals);
-      return value > 0n ? value : null;
+      return parseUnits(amount.trim(), fromToken.decimals);
     } catch {
       return null;
     }
   }, [amount, fromToken]);
 
+  const balanceKnown =
+    fromBalance != null && !fromBalanceLoading && fromBalanceError == null;
+  const exceedsBalance =
+    balanceKnown && amountUnits != null && amountUnits > fromBalance;
+
+  const parsedAmount =
+    balanceKnown && amountUnits != null && amountUnits > 0n && !exceedsBalance
+      ? amountUnits
+      : null;
+
   const amountError =
-    amount.trim() !== "" && parsedAmount === null
+    amount.trim() !== "" && amountUnits === null
       ? "Enter a valid amount."
       : null;
+
+  useEffect(() => {
+    if (!fromToken || fromBalance == null || amount.trim() === "") return;
+    try {
+      if (parseUnits(amount.trim(), fromToken.decimals) <= fromBalance) return;
+      setAmount(formatUnits(fromBalance, fromToken.decimals));
+    } catch {
+      // Leave partial input in place.
+    }
+  }, [amount, fromBalance, fromToken]);
 
   const { quote, quoting, quoteError, refreshQuote, clearQuote, inputsValid } =
     useDebouncedLifiQuote({
@@ -155,12 +248,6 @@ export function SwapsPanelContent({
           quote.action.toToken.decimals,
         )
       : null;
-
-  const fromDisplayLogo = tokenDisplayLogo(
-    fromToken,
-    quote?.action.fromToken.logoURI,
-  );
-  const toDisplayLogo = tokenDisplayLogo(toToken, quote?.action.toToken.logoURI);
 
   const clearSwapFeedback = () => {
     setSwapError(null);
@@ -224,6 +311,8 @@ export function SwapsPanelContent({
 
   const handleFromTokenChange = (address: string) => {
     setFromTokenAddress(address);
+    setFromBalance(null);
+    setFromBalanceError(null);
     clearQuote();
     clearSwapFeedback();
   };
@@ -235,7 +324,23 @@ export function SwapsPanelContent({
   };
 
   const handleAmountChange = (value: string) => {
+    if (fromToken && fromBalance != null && value.trim() !== "") {
+      try {
+        if (parseUnits(value.trim(), fromToken.decimals) > fromBalance) {
+          return;
+        }
+      } catch {
+        // Keep partial input such as "1." while the user is still typing.
+      }
+    }
     setAmount(value);
+    clearQuote();
+    clearSwapFeedback();
+  };
+
+  const handleMax = () => {
+    if (!fromToken || fromBalance == null || fromBalance === 0n) return;
+    setAmount(formatUnits(fromBalance, fromToken.decimals));
     clearQuote();
     clearSwapFeedback();
   };
@@ -267,6 +372,22 @@ export function SwapsPanelContent({
           throw new Error("No quote available. Check amount and tokens.");
         }
 
+        if (
+          toToken &&
+          swapDestinationNeedsTracking(selectedChainId, toToken)
+        ) {
+          const added = await onSwapDestinationReceived?.({
+            chainId: selectedChainId,
+            assetAddress: toToken.address,
+            iconUrl:
+              toToken.trackIconUrl ??
+              (toToken.logoURI.startsWith("https://")
+                ? toToken.logoURI
+                : undefined),
+          });
+          if (added === false) return;
+        }
+
         const result = await executeLifiSwap({
           provider,
           account,
@@ -281,6 +402,7 @@ export function SwapsPanelContent({
               ? `${explorerBase}/tx/${result.swapHash}`
               : null,
         });
+        setBalanceRefresh((value) => value + 1);
       } catch (error) {
         setSwapError(
           error instanceof Error ? error.message : "Swap failed.",
@@ -347,11 +469,7 @@ export function SwapsPanelContent({
         <div className="flex items-stretch gap-1">
           <TokenPicker
             label="From"
-            token={
-              fromToken
-                ? { ...fromToken, logoURI: fromDisplayLogo ?? fromToken.logoURI }
-                : undefined
-            }
+            token={fromToken}
             tokens={chainTokens}
             chainLogo={chainLogo}
             disabled={swapFormDisabled}
@@ -359,11 +477,7 @@ export function SwapsPanelContent({
           />
           <TokenPicker
             label="To"
-            token={
-              toToken
-                ? { ...toToken, logoURI: toDisplayLogo ?? toToken.logoURI }
-                : undefined
-            }
+            token={toToken}
             tokens={chainTokens}
             chainLogo={chainLogo}
             disabled={swapFormDisabled}
@@ -372,15 +486,20 @@ export function SwapsPanelContent({
         </div>
 
         <SwapAmountField
-          token={
-            fromToken
-              ? { ...fromToken, logoURI: fromDisplayLogo ?? fromToken.logoURI }
-              : undefined
-          }
+          token={fromToken}
           amount={amount}
           amountError={amountError}
+          balanceLabel={
+            fromToken && fromBalance != null
+              ? `${formatUnits(fromBalance, fromToken.decimals)} ${fromToken.symbol}`
+              : null
+          }
+          balanceLoading={fromBalanceLoading}
+          balanceError={fromBalanceError}
+          maxDisabled={fromBalance == null || fromBalance === 0n}
           disabled={swapFormDisabled}
           onAmountChange={handleAmountChange}
+          onMax={handleMax}
         />
 
         <SwapReceivePreview

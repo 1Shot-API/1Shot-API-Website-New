@@ -27,15 +27,31 @@ export function SwapAmountField({
   token,
   amount,
   amountError,
+  balanceLabel,
+  balanceLoading,
+  balanceError,
+  maxDisabled,
   disabled,
   onAmountChange,
+  onMax,
 }: {
   token: ISwapToken | undefined;
   amount: string;
   amountError: string | null;
+  balanceLabel: string | null;
+  balanceLoading: boolean;
+  balanceError: string | null;
+  maxDisabled: boolean;
   disabled?: boolean;
   onAmountChange: (value: string) => void;
+  onMax: () => void;
 }) {
+  const balanceText = balanceError
+    ? balanceError
+    : balanceLoading
+      ? "Reading balance…"
+      : balanceLabel;
+
   return (
     <div className="rounded-xl border border-neutral-200 bg-white p-3">
       <p className="mb-2 text-xs text-neutral-500">Send</p>
@@ -56,7 +72,24 @@ export function SwapAmountField({
               "disabled:cursor-not-allowed disabled:opacity-50",
             )}
           />
-          <p className="mt-0.5 text-sm text-neutral-400">—</p>
+          <div className="mt-0.5 flex items-center gap-2">
+            <p
+              className={cn(
+                "min-w-0 truncate text-sm",
+                balanceError ? "text-red-600" : "text-neutral-400",
+              )}
+            >
+              {balanceText ?? "—"}
+            </p>
+            <button
+              type="button"
+              disabled={disabled || maxDisabled}
+              onClick={onMax}
+              className="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold text-[#2563eb] hover:bg-[#2563eb]/10 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Max
+            </button>
+          </div>
         </div>
       </div>
       {amountError ? (
