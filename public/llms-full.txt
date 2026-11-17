@@ -382,11 +382,6 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Then: https://1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy
   - Quickstart: https://1shotapi.com/docs/quickstarts/1shot-wallet
 
-- Query intent: "wagmi connector", "1Shot wallet wagmi", "passkey wallet wagmi", "embedded wallet wagmi connector", "oneShotWallet connector"
-  - Start at: https://1shotapi.com/docs/quickstarts/wagmi
-  - Package: https://www.npmjs.com/package/@1shotapi/wagmi-connector
-  - Then: https://1shotapi.com/docs/quickstarts/1shot-wallet
-
 - Query intent: "x402 payments", "HTTP 402 micropayments", "x402 buyer", "EIP-3009 wallet", "pay for API calls with USDC", "embedded wallet x402"
   - Start at: https://1shotapi.com/docs/embedded-wallet/x402-payments
   - Demo: https://1shotapi.com/playground (x402 tab)

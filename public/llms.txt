@@ -47,7 +47,6 @@
   - How session keys, ERC-7710/7715 delegations, and gas abstraction combine into bounded, revocable authority for embedded wallets and AI agents.
 - [Embedded wallets analysis post](https://1shotapi.com/blog/rip-embedded-wallets-stop-paying-privy)
 - [1Shot Wallet solution](https://1shotapi.com/solutions/1shot-wallet): embedded wallet, Privy alternative, passkey wallet for enterprise
-- [Quickstart: 1Shot Wallet + wagmi](https://1shotapi.com/docs/quickstarts/wagmi): add the passkey wallet to any wagmi app with the `oneShotWallet()` connector from `@1shotapi/wagmi-connector` — standard wagmi hooks, no API keys
 - [Embedded Wallet: x402 Payments](https://1shotapi.com/docs/embedded-wallet/x402-payments): pay HTTP 402-gated APIs from your Host app with EIP-3009 via the 1Shot embedded wallet (@x402/core, @x402/evm)
 - [Embedded Wallet: Built-in USDC Onramp](https://1shotapi.com/docs/embedded-wallet/usdc-onramp): Circle fiat-to-USDC onramp built into the wallet. Zero 1Shot onramp fee on Arc. No KYB for the integrator — the Host does not open a Circle account or hold the Circle kit key. Users buy with card or bank transfer from Asset Details Buy or the host `onramp` RPC.
 - [Embedded Wallet: USDC Bridging](https://1shotapi.com/docs/embedded-wallet/usdc-bridging): move native USDC cross-chain with Circle CCTP V2 — gasless source burns via the Public Relayer and host RPC bridge
