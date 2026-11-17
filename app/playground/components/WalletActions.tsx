@@ -186,6 +186,12 @@ export interface IWalletActionsProps {
   onCancelDelegation: (id: string) => void;
   onGetGrantedPermissions: () => void;
   getEthereumProvider: () => EIP1193Provider | null;
+  /** Before a swap into a non-USDC, non-native token, ask the wallet to track it. */
+  onSwapDestinationReceived?: (asset: {
+    chainId: string;
+    assetAddress: string;
+    iconUrl?: string;
+  }) => Promise<boolean>;
 }
 
 export function WalletActions({
@@ -252,6 +258,7 @@ export function WalletActions({
   onCancelDelegation,
   onGetGrantedPermissions,
   getEthereumProvider,
+  onSwapDestinationReceived,
 }: IWalletActionsProps) {
   return (
     <section className="flex flex-col gap-5" aria-label="Wallet actions">
@@ -417,6 +424,7 @@ export function WalletActions({
               account={account}
               chainId={chainId}
               getEthereumProvider={getEthereumProvider}
+              onSwapDestinationReceived={onSwapDestinationReceived}
             />
           </Suspense>
         </div>
