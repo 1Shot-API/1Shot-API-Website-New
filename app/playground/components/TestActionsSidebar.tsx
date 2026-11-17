@@ -79,6 +79,7 @@ export function TestActionsSidebar({
         : "EIP-7715",
     ),
     sidebarItem("swaps", "LiFi"),
+    sidebarItem("yield", "Aave"),
     sidebarItem("x402", "Demo"),
   ];
 

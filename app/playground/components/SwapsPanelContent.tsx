@@ -215,14 +215,21 @@ export function SwapsPanelContent({
       : null;
 
   useEffect(() => {
-    if (!fromToken || fromBalance == null || amount.trim() === "") return;
+    if (
+      completedSwap != null ||
+      !fromToken ||
+      fromBalance == null ||
+      amount.trim() === ""
+    ) {
+      return;
+    }
     try {
       if (parseUnits(amount.trim(), fromToken.decimals) <= fromBalance) return;
       setAmount(formatUnits(fromBalance, fromToken.decimals));
     } catch {
       // Leave partial input in place.
     }
-  }, [amount, fromBalance, fromToken]);
+  }, [amount, completedSwap, fromBalance, fromToken]);
 
   const { quote, quoting, quoteError, refreshQuote, clearQuote, inputsValid } =
     useDebouncedLifiQuote({
@@ -231,7 +238,11 @@ export function SwapsPanelContent({
       fromTokenAddress,
       toTokenAddress,
       parsedAmount,
-      enabled: ready && Boolean(account) && !needsNetworkSwitch,
+      enabled:
+        ready &&
+        Boolean(account) &&
+        !needsNetworkSwitch &&
+        completedSwap == null,
     });
 
   const receiveAmount =
@@ -402,6 +413,8 @@ export function SwapsPanelContent({
               ? `${explorerBase}/tx/${result.swapHash}`
               : null,
         });
+        setAmount("");
+        clearQuote();
         setBalanceRefresh((value) => value + 1);
       } catch (error) {
         setSwapError(
