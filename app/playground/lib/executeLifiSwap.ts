@@ -19,6 +19,7 @@ import {
 import { isNativeToken } from "../constants/swapTokens";
 
 import type { ILifiQuote } from "./lifiQuote";
+import { sendCallsAndWait } from "./walletSendCalls";
 
 export interface IExecuteLifiSwapParams {
   provider: EIP1193Provider;
@@ -54,11 +55,11 @@ async function sendTransaction(
   })) as EVMTransactionHash;
 }
 
-async function ensureErc20Allowance(
+async function approveCallIfNeeded(
   provider: EIP1193Provider,
   account: string,
   quote: ILifiQuote,
-): Promise<EVMTransactionHash | undefined> {
+): Promise<{ to: string; data: Hex } | undefined> {
   const fromToken = quote.action.fromToken.address;
   if (isNativeToken(fromToken)) {
     return undefined;
@@ -84,18 +85,14 @@ async function ensureErc20Allowance(
     return undefined;
   }
 
-  const data = encodeFunctionData({
-    abi: erc20Abi,
-    functionName: "approve",
-    args: [spender, maxUint256],
-  }) as Hex;
-
-  return sendTransaction(provider, account, {
+  return {
     to: token,
-    data,
-    value: "0x0",
-    chainId: quote.transactionRequest.chainId,
-  });
+    data: encodeFunctionData({
+      abi: erc20Abi,
+      functionName: "approve",
+      args: [spender, maxUint256],
+    }) as Hex,
+  };
 }
 
 export async function executeLifiSwap({
@@ -103,12 +100,26 @@ export async function executeLifiSwap({
   account,
   quote,
 }: IExecuteLifiSwapParams): Promise<IExecuteLifiSwapResult> {
-  const approveHash = await ensureErc20Allowance(provider, account, quote);
-  const swapHash = await sendTransaction(
+  const approve = await approveCallIfNeeded(provider, account, quote);
+  const swap = quote.transactionRequest;
+  if (!approve) {
+    const swapHash = await sendTransaction(provider, account, swap);
+    return { swapHash };
+  }
+
+  const swapHash = await sendCallsAndWait(
     provider,
     account,
-    quote.transactionRequest,
+    swap.chainId,
+    [
+      { to: approve.to, data: approve.data, value: "0x0" },
+      {
+        to: swap.to,
+        data: swap.data,
+        value: swap.value ?? "0x0",
+      },
+    ],
   );
 
-  return approveHash ? { approveHash, swapHash } : { swapHash };
+  return { swapHash };
 }
