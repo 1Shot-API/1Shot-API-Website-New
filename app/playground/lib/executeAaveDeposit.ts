@@ -21,6 +21,8 @@ import {
   type IAaveMarket,
 } from "../constants/aaveYield";
 
+import { sendCallsAndWait } from "./walletSendCalls";
+
 const aaveV3PoolAbi = [
   {
     type: "function",
@@ -105,22 +107,6 @@ export async function executeAaveUsdcDeposit({
     args: [owner, target],
   });
 
-  let approveHash: EVMTransactionHash | undefined;
-  if (allowance < amount) {
-    onPhase?.("approve");
-    const data = encodeFunctionData({
-      abi: erc20Abi,
-      functionName: "approve",
-      args: [target, amount],
-    }) as Hex;
-
-    approveHash = await sendTransaction(provider, account, {
-      to: token,
-      data,
-      chainId: market.chainIdNumber,
-    });
-  }
-
   onPhase?.("deposit");
   const depositData =
     market.kind === "v3"
@@ -135,13 +121,32 @@ export async function executeAaveUsdcDeposit({
           args: [amount, owner],
         }) as Hex);
 
-  const depositHash = await sendTransaction(provider, account, {
-    to: target,
-    data: depositData,
-    chainId: market.chainIdNumber,
-  });
+  if (allowance >= amount) {
+    const depositHash = await sendTransaction(provider, account, {
+      to: target,
+      data: depositData,
+      chainId: market.chainIdNumber,
+    });
+    return { depositHash };
+  }
 
-  return approveHash ? { approveHash, depositHash } : { depositHash };
+  const approveData = encodeFunctionData({
+    abi: erc20Abi,
+    functionName: "approve",
+    args: [target, amount],
+  }) as Hex;
+
+  const depositHash = await sendCallsAndWait(
+    provider,
+    account,
+    market.chainIdNumber,
+    [
+      { to: token, data: approveData, value: "0x0" },
+      { to: target, data: depositData, value: "0x0" },
+    ],
+  );
+
+  return { depositHash };
 }
 
 export interface IExecuteAaveUsdcWithdrawParams {

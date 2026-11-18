@@ -64,28 +64,18 @@ function yieldSnippet(
   iconUrl: "${AAVE_USDC_VAULT_ICON_URL}",
 });
 
-await provider.request({
-  method: "eth_sendTransaction",
+const sent = await provider.request({
+  method: "wallet_sendCalls",
   params: [
     {
+      version: "2.0.0",
       from: account,
-      to: "${market.usdc}",
-      data: approveData, // USDC.approve(pool, amount)
-      value: "0x0",
       chainId: "${market.chainId}",
-    },
-  ],
-});
-
-const depositHash = await provider.request({
-  method: "eth_sendTransaction",
-  params: [
-    {
-      from: account,
-      to: "${market.target}",
-      data: supplyData, // pool.supply(usdc, amount, account, 0)
-      value: "0x0",
-      chainId: "${market.chainId}",
+      atomicRequired: true,
+      calls: [
+        { to: "${market.usdc}", data: approveData, value: "0x0" }, // USDC.approve(pool, amount)
+        { to: "${market.target}", data: supplyData, value: "0x0" }, // pool.supply(usdc, amount, account, 0)
+      ],
     },
   ],
 });`;
@@ -112,28 +102,18 @@ const depositHash = await provider.request({
   iconUrl: "${AAVE_USDC_VAULT_ICON_URL}",
 });
 
-await provider.request({
-  method: "eth_sendTransaction",
+const sent = await provider.request({
+  method: "wallet_sendCalls",
   params: [
     {
+      version: "2.0.0",
       from: account,
-      to: "${market.usdc}",
-      data: approveData, // USDC.approve(vault, amount)
-      value: "0x0",
       chainId: "${market.chainId}",
-    },
-  ],
-});
-
-const depositHash = await provider.request({
-  method: "eth_sendTransaction",
-  params: [
-    {
-      from: account,
-      to: "${market.target}",
-      data: depositData, // vault.deposit(amount, account)
-      value: "0x0",
-      chainId: "${market.chainId}",
+      atomicRequired: true,
+      calls: [
+        { to: "${market.usdc}", data: approveData, value: "0x0" }, // USDC.approve(vault, amount)
+        { to: "${market.target}", data: depositData, value: "0x0" }, // vault.deposit(amount, account)
+      ],
     },
   ],
 });`;
@@ -206,15 +186,22 @@ const status = await proxy.ethereum.request({
 await proxy.rpc("requestCancelDelegations", {
   permissionContexts: [granted[0].context],
 });`,
-  swaps: `const hash = await provider.request({
-  method: "eth_sendTransaction",
+  swaps: `const sent = await provider.request({
+  method: "wallet_sendCalls",
   params: [
     {
+      version: "2.0.0",
       from: account,
-      to: quote.transactionRequest.to,
-      data: quote.transactionRequest.data,
-      value: quote.transactionRequest.value ?? "0x0",
       chainId,
+      atomicRequired: true,
+      calls: [
+        { to: tokenAddress, data: approveData, value: "0x0" },
+        {
+          to: quote.transactionRequest.to,
+          data: quote.transactionRequest.data,
+          value: quote.transactionRequest.value ?? "0x0",
+        },
+      ],
     },
   ],
 });`,
