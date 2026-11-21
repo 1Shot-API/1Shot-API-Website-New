@@ -197,6 +197,18 @@ export async function startWalletConnectSession(options: {
     };
   }
 
+  function noteDeclined(metadata?: PeerMetadata) {
+    handlers.onStatus("You declined this request.", false);
+    returnToDapp(
+      {
+        name: metadata?.name || "app",
+        url: metadata?.url ?? "",
+        redirect: metadata?.redirect,
+      },
+      handlers.onReturn,
+    );
+  }
+
   async function declineAuth(reason = getSdkError("USER_REJECTED")) {
     const auth = activeAuth;
     activeAuth = null;
@@ -329,7 +341,12 @@ export async function startWalletConnectSession(options: {
       })
       .catch(async (error: unknown) => {
         await failRequest(request, error);
-        handlers.onStatus(messageOf(error), true);
+        if (!isUserRejected(error)) {
+          handlers.onStatus(messageOf(error), true);
+          return;
+        }
+        const peer = walletKit.getActiveSessions()[request.topic]?.peer.metadata;
+        noteDeclined(peer);
       });
   }
 
@@ -450,6 +467,7 @@ export async function startWalletConnectSession(options: {
       if (activeAuth) {
         if (verifyState(activeAuth.verifyContext) === "threat") return;
         const auth = activeAuth;
+        const metadata = auth.params.requester.metadata;
         inFlight = true;
         try {
           await approveAuthentication(auth);
@@ -458,7 +476,11 @@ export async function startWalletConnectSession(options: {
             ? getSdkError("USER_REJECTED")
             : sdkErrorForFailure(error);
           await declineAuth(reason);
-          handlers.onStatus(messageOf(error), true);
+          if (isUserRejected(error)) {
+            noteDeclined(metadata);
+          } else {
+            handlers.onStatus(messageOf(error), true);
+          }
         } finally {
           inFlight = false;
         }
@@ -496,24 +518,36 @@ export async function startWalletConnectSession(options: {
         publishSessions();
         returnToDapp(session.peer.metadata, handlers.onReturn);
       } catch (error) {
+        const metadata = proposal.params.proposer.metadata;
         const reason = isUserRejected(error)
           ? getSdkError("USER_REJECTED")
           : sdkErrorForFailure(error);
         await declineProposal(reason);
-        handlers.onStatus(messageOf(error), true);
+        if (isUserRejected(error)) {
+          noteDeclined(metadata);
+        } else {
+          handlers.onStatus(messageOf(error), true);
+        }
       } finally {
         inFlight = false;
       }
     },
     async rejectProposal() {
       if (activeAuth) {
+        const metadata = activeAuth.params.requester.metadata;
         await declineAuth();
+        noteDeclined(metadata);
         return;
       }
+      const metadata = activeProposal?.params.proposer.metadata;
       await declineProposal();
+      noteDeclined(metadata);
     },
     async rejectRequest() {
       const request = activeRequest;
+      const metadata = request
+        ? walletKit.getActiveSessions()[request.topic]?.peer.metadata
+        : undefined;
       activeRequest = null;
       handlers.onRequest(null);
       if (!request) return;
@@ -521,6 +555,7 @@ export async function startWalletConnectSession(options: {
         code: 4001,
         message: "This domain is flagged as malicious.",
       });
+      noteDeclined(metadata);
     },
     async disconnect(topic: string) {
       await walletKit.disconnectSession({
