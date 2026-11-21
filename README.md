@@ -145,6 +145,7 @@ Set these on your Cloudflare Worker (or in a local `.env` for testing):
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`            | Enables Plausible. Set to the domain registered in Plausible (e.g. `1shotapi.com`).       |
 | `NEXT_PUBLIC_PLAUSIBLE_SRC`               | (optional) Override the Plausible script URL for self-hosted instances.                    |
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID`          | Enables Google Analytics 4. Use the `G-XXXXXXXXXX` measurement ID.                        |
+| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID`    | Public WalletConnect Cloud project id for `/walletconnect`. Inlined at build time. Without it the page still loads the wallet and shows that WalletConnect is not configured. |
 
 If none of the analytics variables are set, no tracking script is emitted.
 
