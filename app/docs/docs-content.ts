@@ -1720,7 +1720,7 @@ function trackWalletAnalyticsEvent(
           },
         ],
         trailParagraphs: [
-          "The live marketing site implementation lives in `app/lib/wallet-analytics.ts` and uses `wallet_surface` values `homepage`, `wallet_page`, and `playground`.",
+          "The live marketing site implementation lives in `app/lib/wallet-analytics.ts` and uses `wallet_surface` values `homepage`, `wallet_page`, `playground`, and `walletconnect`.",
         ],
       },
       {
