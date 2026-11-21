@@ -191,7 +191,7 @@ export function WalletConnectHost() {
         </button>
       ) : null}
 
-      {consent ? (
+      {consent && !busy ? (
         <div className="fixed inset-0 z-30 flex items-end justify-center bg-slate-950/45 p-4 sm:items-center">
           <div
             aria-labelledby={titleId}
