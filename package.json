@@ -15,7 +15,7 @@
     "deploy": "vinext-cloudflare deploy",
     "preview": "vinext-cloudflare deploy --preview",
     "lint": "vinext lint",
-    "test": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types --test app/playground/constants/delegationDemo.test.ts",
+    "test": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types --test app/playground/constants/delegationDemo.test.ts app/walletconnect/solana.test.ts",
     "check:doc-meta": "node --experimental-strip-types scripts/check-doc-meta.ts",
     "check:home-markdown": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types scripts/check-home-markdown.ts",
     "check:wallet-analytics": "node --import ./scripts/register-ts-resolve.mjs --experimental-strip-types scripts/check-wallet-analytics.ts",

@@ -56,3 +56,5 @@ export function supportedEip155Namespace(address: string): {
     accounts: chains.map((chain) => `${chain}:${address}`),
   };
 }
+
+export { supportedSolanaNamespace } from "./solana";

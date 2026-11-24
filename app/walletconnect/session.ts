@@ -1,13 +1,27 @@
 import type { OWSProxy } from "@1shotapi/ows-provider";
-import { EVMChainId } from "@1shotapi/ows-types";
+import { Base64String, EVMChainId, SolanaChainId } from "@1shotapi/ows-types";
 import { WalletKit, type WalletKitTypes } from "@reown/walletkit";
 import { Core } from "@walletconnect/core";
 import { buildApprovedNamespaces, buildAuthObject, getSdkError, populateAuthPayload } from "@walletconnect/utils";
 
 import { SITE_URL } from "../lib/site";
 
-import { supportedEip155Namespace, SUPPORTED_EIP155_CHAIN_IDS, EIP155_METHODS } from "./chains";
+import {
+  EIP155_METHODS,
+  SUPPORTED_EIP155_CHAIN_IDS,
+  supportedEip155Namespace,
+  supportedSolanaNamespace,
+} from "./chains";
 import type { WalletConnectLaunch } from "./link";
+import {
+  requiredString,
+  requiredStringArray,
+  signedTransactionBase64,
+  solanaRequestBody,
+  walletMessageFromBase58,
+  walletSolanaChain,
+  walletTransactionMessage,
+} from "./solana";
 import type {
   ConsentProposal,
   ConsentRequest,
@@ -93,6 +107,23 @@ export function returnToDapp(
   }, 0);
 }
 
+function isEvmHexChainId(chainId: string): boolean {
+  return /^0x[0-9a-fA-F]+$/.test(chainId);
+}
+
+function proposalSolanaRequest(params: {
+  requiredNamespaces?: object;
+  optionalNamespaces?: object;
+}): "required" | "optional" | "none" {
+  if (params.requiredNamespaces && "solana" in params.requiredNamespaces) {
+    return "required";
+  }
+  if (params.optionalNamespaces && "solana" in params.optionalNamespaces) {
+    return "optional";
+  }
+  return "none";
+}
+
 function hexChainId(chainId: string): `0x${string}` {
   const decimal = chainId.startsWith("eip155:")
     ? chainId.slice("eip155:".length)
@@ -140,7 +171,8 @@ export async function startWalletConnectSession(options: {
   };
 
   const onChainChanged = (...params: unknown[]) => {
-    const next = typeof params[0] === "string" ? params[0] : lastChainId;
+    const next = typeof params[0] === "string" ? params[0] : "";
+    if (!isEvmHexChainId(next)) return;
     lastChainId = next;
     void emitToSessions("chainChanged", next, next);
   };
@@ -295,7 +327,88 @@ export async function startWalletConnectSession(options: {
     }
   }
 
+  async function fulfillSolanaRequest(request: IncomingRequest): Promise<unknown> {
+    const walletChain = walletSolanaChain(request.chainId);
+    if (!walletChain) {
+      throw new Error(`Unsupported Solana chain ${request.chainId}`);
+    }
+    await proxy.rpc("switchChain", { chainId: walletChain });
+    const body = solanaRequestBody(request.params);
+    const account = await proxy.solana.getAccountAddress();
+
+    if (request.method === "solana_signMessage") {
+      const signed = await proxy.solana.signMessage({
+        messages: [Base64String(walletMessageFromBase58(requiredString(body, "message")))],
+      });
+      const signature = signed.signatures[0];
+      if (!signature) throw new Error("Solana message signature missing");
+      return { signature };
+    }
+
+    if (request.method === "solana_signTransaction") {
+      const transaction = requiredString(body, "transaction");
+      const signed = await proxy.solana.signTransaction({
+        transactions: [Base64String(walletTransactionMessage(transaction))],
+      });
+      const signature = signed.signatures[0];
+      if (!signature) throw new Error("Solana transaction signature missing");
+      return {
+        signature,
+        transaction: signedTransactionBase64({
+          transaction,
+          signer: typeof body.pubkey === "string" ? body.pubkey : account,
+          signature,
+        }),
+      };
+    }
+
+    if (request.method === "solana_signAllTransactions") {
+      const transactions = requiredStringArray(body, "transactions");
+      const signer = typeof body.pubkey === "string" ? body.pubkey : account;
+      const signed = await proxy.solana.signTransaction({
+        transactions: transactions.map((transaction) =>
+          Base64String(walletTransactionMessage(transaction)),
+        ),
+      });
+      if (signed.signatures.length !== transactions.length) {
+        throw new Error("Solana signature count does not match the transactions");
+      }
+      return {
+        transactions: transactions.map((transaction, index) =>
+          signedTransactionBase64({
+            transaction,
+            signer,
+            signature: signed.signatures[index]!,
+          }),
+        ),
+      };
+    }
+
+    if (request.method === "solana_signAndSendTransaction") {
+      const sent = await proxy.solana.signAndSendTransaction({
+        transaction: Base64String(
+          walletTransactionMessage(requiredString(body, "transaction")),
+        ),
+        chainId: SolanaChainId(walletChain),
+      });
+      return { signature: sent.signature };
+    }
+
+    throw new Error(`Unsupported Solana method ${request.method}`);
+  }
+
   async function fulfillRequest(request: IncomingRequest) {
+    if (request.chainId.startsWith("solana:")) {
+      const result = await fulfillSolanaRequest(request);
+      await walletKit.respondSessionRequest({
+        topic: request.topic,
+        response: { id: request.id, jsonrpc: "2.0", result },
+      });
+      const session = walletKit.getActiveSessions()[request.topic];
+      if (session) returnToDapp(session.peer.metadata, handlers.onReturn);
+      return;
+    }
+
     if (request.chainId.startsWith("eip155:")) {
       const requestedHex = hexChainId(request.chainId);
       const current = String(
@@ -502,11 +615,26 @@ export async function startWalletConnectSession(options: {
           await proxy.ethereum.request({ method: "eth_chainId" }),
         );
         lastChainId = chainIdHex;
+        const supportedNamespaces: Parameters<
+          typeof buildApprovedNamespaces
+        >[0]["supportedNamespaces"] = {
+          eip155: supportedEip155Namespace(address),
+        };
+        const solanaRequest = proposalSolanaRequest(proposal.params);
+        if (solanaRequest === "required") {
+          const solanaAddress = await proxy.solana.getAccountAddress();
+          supportedNamespaces.solana = supportedSolanaNamespace(solanaAddress);
+        } else if (solanaRequest === "optional") {
+          try {
+            const solanaAddress = await proxy.solana.getAccountAddress();
+            supportedNamespaces.solana = supportedSolanaNamespace(solanaAddress);
+          } catch {
+            // Optional Solana is unavailable. Approve the Ethereum session.
+          }
+        }
         const namespaces = buildApprovedNamespaces({
           proposal: proposal.params,
-          supportedNamespaces: {
-            eip155: supportedEip155Namespace(address),
-          },
+          supportedNamespaces,
         });
         const session = await walletKit.approveSession({
           id: proposal.id,
