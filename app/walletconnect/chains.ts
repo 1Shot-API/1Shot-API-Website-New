@@ -58,3 +58,4 @@ export function supportedEip155Namespace(address: string): {
 }
 
 export { supportedSolanaNamespace } from "./solana";
+export { supportedBitcoinNamespace } from "./bitcoin";

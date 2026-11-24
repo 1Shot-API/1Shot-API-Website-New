@@ -1,5 +1,10 @@
 import type { OWSProxy } from "@1shotapi/ows-provider";
-import { Base64String, EVMChainId, SolanaChainId } from "@1shotapi/ows-types";
+import {
+  Base64String,
+  BitcoinChainId,
+  EVMChainId,
+  SolanaChainId,
+} from "@1shotapi/ows-types";
 import { WalletKit, type WalletKitTypes } from "@reown/walletkit";
 import { Core } from "@walletconnect/core";
 import { buildApprovedNamespaces, buildAuthObject, getSdkError, populateAuthPayload } from "@walletconnect/utils";
@@ -7,8 +12,13 @@ import { buildApprovedNamespaces, buildAuthObject, getSdkError, populateAuthPayl
 import { SITE_URL } from "../lib/site";
 
 import {
+  proposalNamespaceRequest,
+  walletBitcoinChain,
+} from "./bitcoin";
+import {
   EIP155_METHODS,
   SUPPORTED_EIP155_CHAIN_IDS,
+  supportedBitcoinNamespace,
   supportedEip155Namespace,
   supportedSolanaNamespace,
 } from "./chains";
@@ -111,17 +121,15 @@ function isEvmHexChainId(chainId: string): boolean {
   return /^0x[0-9a-fA-F]+$/.test(chainId);
 }
 
-function proposalSolanaRequest(params: {
-  requiredNamespaces?: object;
-  optionalNamespaces?: object;
-}): "required" | "optional" | "none" {
-  if (params.requiredNamespaces && "solana" in params.requiredNamespaces) {
-    return "required";
-  }
-  if (params.optionalNamespaces && "solana" in params.optionalNamespaces) {
-    return "optional";
-  }
-  return "none";
+function requiredNamespaceChains(
+  params: { requiredNamespaces?: object },
+  namespace: string,
+): string[] {
+  const required = params.requiredNamespaces as
+    | Record<string, { chains?: string[] }>
+    | undefined;
+  const chains = required?.[namespace]?.chains;
+  return Array.isArray(chains) ? chains : [];
 }
 
 function hexChainId(chainId: string): `0x${string}` {
@@ -397,7 +405,41 @@ export async function startWalletConnectSession(options: {
     throw new Error(`Unsupported Solana method ${request.method}`);
   }
 
+  async function fulfillBitcoinRequest(request: IncomingRequest): Promise<unknown> {
+    const walletChain = walletBitcoinChain(request.chainId);
+    if (!walletChain) {
+      throw new Error(`Unsupported Bitcoin chain ${request.chainId}`);
+    }
+    await proxy.rpc("switchChain", { chainId: walletChain });
+    const body = solanaRequestBody(request.params);
+    if (request.method === "getAccountAddresses") {
+      return proxy.bitcoin.getAccountAddresses({ chainId: walletChain });
+    }
+    if (
+      request.method === "signPsbt" ||
+      request.method === "signMessage" ||
+      request.method === "sendTransfer"
+    ) {
+      return proxy.rpc(`bitcoin.${request.method}`, {
+        ...body,
+        chainId: walletChain,
+      });
+    }
+    throw new Error(`Unsupported Bitcoin method ${request.method}`);
+  }
+
   async function fulfillRequest(request: IncomingRequest) {
+    if (request.chainId.startsWith("bip122:")) {
+      const result = await fulfillBitcoinRequest(request);
+      await walletKit.respondSessionRequest({
+        topic: request.topic,
+        response: { id: request.id, jsonrpc: "2.0", result },
+      });
+      const session = walletKit.getActiveSessions()[request.topic];
+      if (session) returnToDapp(session.peer.metadata, handlers.onReturn);
+      return;
+    }
+
     if (request.chainId.startsWith("solana:")) {
       const result = await fulfillSolanaRequest(request);
       await walletKit.respondSessionRequest({
@@ -454,12 +496,23 @@ export async function startWalletConnectSession(options: {
       })
       .catch(async (error: unknown) => {
         await failRequest(request, error);
-        if (!isUserRejected(error)) {
-          handlers.onStatus(messageOf(error), true);
+        const peer = walletKit.getActiveSessions()[request.topic]?.peer.metadata;
+        if (isUserRejected(error)) {
+          noteDeclined(peer);
           return;
         }
-        const peer = walletKit.getActiveSessions()[request.topic]?.peer.metadata;
-        noteDeclined(peer);
+        if (request.chainId.startsWith("bip122:")) {
+          returnToDapp(
+            {
+              name: peer?.name || "app",
+              url: peer?.url ?? "",
+              redirect: peer?.redirect,
+            },
+            handlers.onReturn,
+          );
+          return;
+        }
+        handlers.onStatus(messageOf(error), true);
       });
   }
 
@@ -620,7 +673,7 @@ export async function startWalletConnectSession(options: {
         >[0]["supportedNamespaces"] = {
           eip155: supportedEip155Namespace(address),
         };
-        const solanaRequest = proposalSolanaRequest(proposal.params);
+        const solanaRequest = proposalNamespaceRequest(proposal.params, "solana");
         if (solanaRequest === "required") {
           const solanaAddress = await proxy.solana.getAccountAddress();
           supportedNamespaces.solana = supportedSolanaNamespace(solanaAddress);
@@ -630,6 +683,38 @@ export async function startWalletConnectSession(options: {
             supportedNamespaces.solana = supportedSolanaNamespace(solanaAddress);
           } catch {
             // Optional Solana is unavailable. Approve the Ethereum session.
+          }
+        }
+        const bitcoinRequest = proposalNamespaceRequest(proposal.params, "bip122");
+        if (bitcoinRequest !== "none") {
+          const readBitcoin = async (chainId: "Bitcoin" | "BitcoinTestnet") => {
+            try {
+              const [entry] = await proxy.bitcoin.getAccountAddresses({
+                chainId: BitcoinChainId(chainId),
+              });
+              return entry?.address;
+            } catch {
+              return undefined;
+            }
+          };
+          const mainnet = await readBitcoin("Bitcoin");
+          const testnet = await readBitcoin("BitcoinTestnet");
+          const bitcoinNamespace = supportedBitcoinNamespace({ mainnet, testnet });
+          const requiredChains =
+            bitcoinRequest === "required"
+              ? requiredNamespaceChains(proposal.params, "bip122")
+              : [];
+          const missing = requiredChains.filter(
+            (chain) => !bitcoinNamespace.chains.includes(chain),
+          );
+          if (
+            bitcoinRequest === "required" &&
+            (bitcoinNamespace.accounts.length === 0 || missing.length > 0)
+          ) {
+            throw new Error("No Bitcoin address available");
+          }
+          if (bitcoinNamespace.accounts.length > 0) {
+            supportedNamespaces.bip122 = bitcoinNamespace;
           }
         }
         const namespaces = buildApprovedNamespaces({
