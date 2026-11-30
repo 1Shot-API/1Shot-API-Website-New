@@ -80,6 +80,9 @@ Primary themes:
 - https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://1shotapi.com/blog/solana-server-wallets
+  - Announcement: Solana server wallets on the 1Shot API Developer Platform (chainId -1 mainnet, -2 devnet). Register or create SPL Token and Token-2022 mints with REST transfer, mintTo, burn, createAta, freeze and thaw operations; import Anchor programs (0.30+) from JSON or the on-chain IDL and call instructions by name; simulate, estimate and encode before sending; read IDL-decoded accounts; track status by polling or with TransactionExecutionSuccess/Failure webhooks. Includes a sourced comparison with Coinbase CDP, Circle, thirdweb, Turnkey and Privy.
+
 - https://1shotapi.com/blog/erc-7730-clear-signing
   - 1Shot Wallet supports ERC-7730 clear signing: matching contract calls and EIP-712 prompts show an intent such as "Swap 1,500.25 USDC for 0.42 ETH" instead of raw hex. The public relayer mirrors the Ethereum clear-signing registry hourly (default ref `master`) and serves `GET /clear-signing/calldata` and `GET /clear-signing/eip712` with no API key. A miss is HTTP 200 `{ "found": false }`. Decoded ERC-20 transfers, Sign-In with Ethereum, and wallet_sendCalls batches keep their existing screens.
 
