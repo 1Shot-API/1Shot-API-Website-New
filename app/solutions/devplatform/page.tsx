@@ -30,7 +30,6 @@ import {
   DEVPLATFORM_PRICING_HEADING,
   DEVPLATFORM_PRICING_SUBCOPY,
   DEVPLATFORM_PRICING_TIERS,
-  DEVPLATFORM_SOLANA_ANNOUNCEMENT,
   DEVPLATFORM_TITLE,
   DEVPLATFORM_TX_BODY,
   DEVPLATFORM_TX_BULLETS,
@@ -140,13 +139,6 @@ function HeroSection() {
 
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-7">
-          <Link
-            href={DEVPLATFORM_SOLANA_ANNOUNCEMENT.href}
-            className="inline-flex items-center gap-1.5 mb-5 rounded-full border border-cyan-200 bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-[#1d7f8d] hover:bg-cyan-50 transition-colors"
-          >
-            {DEVPLATFORM_SOLANA_ANNOUNCEMENT.label}
-            <Icon name="arrow_forward" className="text-base" />
-          </Link>
           <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] [overflow-wrap:anywhere]">
             One platform to ship{" "}
             <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">

@@ -10,11 +10,6 @@ export const DEVPLATFORM_HERO_HEADLINE =
 export const DEVPLATFORM_HERO_SUBCOPY =
   "Server wallets, prebuilt contract skills, a unified transaction dashboard, and real-time webhooks. The full stack for teams building agents, neobanks, and money flows on EVM and Solana.";
 
-export const DEVPLATFORM_SOLANA_ANNOUNCEMENT = {
-  label: "New: Solana server wallets",
-  href: "/blog/solana-server-wallets",
-} as const;
-
 export const DEVPLATFORM_PILLARS_HEADING =
   "A complete backend for any Web3 product";
 export const DEVPLATFORM_PILLARS_SUBCOPY =
@@ -143,8 +138,6 @@ ${DEVPLATFORM_DESCRIPTION}
 ## ${DEVPLATFORM_HERO_HEADLINE}
 
 ${DEVPLATFORM_HERO_SUBCOPY}
-
-[${DEVPLATFORM_SOLANA_ANNOUNCEMENT.label}](${absoluteUrl(DEVPLATFORM_SOLANA_ANNOUNCEMENT.href)})
 
 - [Launch the dashboard](https://app.1shotapi.com)
 - [View documentation](${docs})
