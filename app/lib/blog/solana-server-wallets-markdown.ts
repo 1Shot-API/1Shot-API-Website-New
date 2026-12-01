@@ -188,7 +188,7 @@ export const BLOG_FAQ = [
   {
     question: "Which Solana networks are supported?",
     answer:
-      "Solana mainnet and Solana devnet. Solana has no EVM chain id, so 1Shot API uses chainId -1 for mainnet and -2 for devnet. Every other field works the same as on EVM wallets.",
+      "Solana mainnet (chainId -1) and Solana devnet (chainId -2). We don't support Solana testnet, which is mainly used by validators to test new releases. Solana has no EVM chain id, so 1Shot API uses negative ids. Every other field works the same as on EVM wallets.",
   },
   {
     question: "Does it support Token-2022?",
@@ -270,7 +270,9 @@ Several platforms offer Solana server wallets today, including Coinbase CDP, Cir
 
 ## Provision a Solana wallet
 
-Create the wallet with \`chainId: -1\` for Solana mainnet or \`-2\` for devnet. Solana has no EVM chain id, so 1Shot uses negative ids. The response has the wallet's base58 address.
+Create the wallet with \`chainId: -1\` for Solana mainnet or \`-2\` for Solana devnet. Solana has no EVM chain id, so 1Shot uses negative ids. The response has the wallet's base58 address.
+
+We support Solana **devnet**, not Solana testnet. Devnet is the network Solana developers build and test apps on, with free SOL from the faucet. Testnet is mainly used by validators to test new Solana releases.
 
 \`\`\`bash
 ${PROVISION_SNIPPET}

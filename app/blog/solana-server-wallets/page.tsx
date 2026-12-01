@@ -312,9 +312,15 @@ export default function SolanaServerWalletsBlogPage() {
               </div>
               <p>
                 Create the wallet with <Code>chainId: -1</Code> for Solana
-                mainnet or <Code>-2</Code> for devnet. Solana has no EVM chain
-                id, so 1Shot uses negative ids. The response has the
+                mainnet or <Code>-2</Code> for Solana devnet. Solana has no EVM
+                chain id, so 1Shot uses negative ids. The response has the
                 wallet&apos;s base58 address.
+              </p>
+              <p>
+                We support Solana <strong>devnet</strong>, not Solana testnet.
+                Devnet is the network Solana developers build and test apps on,
+                with free SOL from the faucet. Testnet is mainly used by
+                validators to test new Solana releases.
               </p>
               <CodeBlock>{PROVISION_SNIPPET}</CodeBlock>
               <p>

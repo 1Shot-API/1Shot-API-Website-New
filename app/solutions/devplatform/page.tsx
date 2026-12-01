@@ -6,7 +6,6 @@ import { Footer } from "../../components/Footer";
 import { AccentHeading } from "../../components/home/HomePrimitives";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
-import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
 import { Nav } from "../../components/Nav";
 import { PlatformPricingTiers } from "../../components/PlatformPricingTiers";
 import { pageMetaDescription } from "../../lib/meta-description";
@@ -31,6 +30,7 @@ import {
   DEVPLATFORM_PRICING_HEADING,
   DEVPLATFORM_PRICING_SUBCOPY,
   DEVPLATFORM_PRICING_TIERS,
+  DEVPLATFORM_SOLANA_ANNOUNCEMENT,
   DEVPLATFORM_TITLE,
   DEVPLATFORM_TX_BODY,
   DEVPLATFORM_TX_BULLETS,
@@ -108,7 +108,6 @@ export default function DevPlatformPage() {
       <Nav />
       <main className="pt-20">
         <HeroSection />
-        <NamefiCustomerSpotlight />
         <PillarsSection />
         <WalletsMockSection />
         <TransactionsMockSection />
@@ -141,6 +140,13 @@ function HeroSection() {
 
       <div className="relative z-10 w-full min-w-0 max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-7">
+          <Link
+            href={DEVPLATFORM_SOLANA_ANNOUNCEMENT.href}
+            className="inline-flex items-center gap-1.5 mb-5 rounded-full border border-cyan-200 bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-[#1d7f8d] hover:bg-cyan-50 transition-colors"
+          >
+            {DEVPLATFORM_SOLANA_ANNOUNCEMENT.label}
+            <Icon name="arrow_forward" className="text-base" />
+          </Link>
           <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] [overflow-wrap:anywhere]">
             One platform to ship{" "}
             <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
@@ -258,22 +264,7 @@ function PillarsSection() {
                 {p.title}
               </h3>
               <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed max-w-md">
-                {"promptsLink" in p && p.promptsLink ? (
-                  <>
-                    Pull from the{" "}
-                    <Link
-                      href="/1shotprompts"
-                      className="font-semibold text-[#239aaa] hover:underline"
-                    >
-                      1Shot Prompts
-                    </Link>{" "}
-                    library of pre-verified smart contracts, or generate
-                    endpoints for any custom, unverified contract with or
-                    without an ABI.
-                  </>
-                ) : (
-                  p.body
-                )}
+                {p.body}
               </p>
             </article>
           ))}
@@ -341,11 +332,11 @@ function ServerWalletsMock() {
       bal: "0.05 ETH",
     },
     {
-      name: "Gas Reserve",
-      chainLabel: "Polygon",
-      chainLogo: "/images/logos/networks/polygon-logo.png",
-      addr: "0x99B...d221",
-      bal: "120 POL",
+      name: "Rewards Treasury",
+      chainLabel: "Solana",
+      chainLogo: "/images/logos/networks/solana-logo.svg",
+      addr: "7xKp...9fQ2",
+      bal: "4.5 SOL",
     },
     {
       name: "L2 Liquidity",
@@ -368,7 +359,7 @@ function ServerWalletsMock() {
             Ethereum
           </span>
           <span className="px-3 py-1.5 text-slate-500 whitespace-nowrap">
-            Polygon
+            Solana
           </span>
           <span className="px-3 py-1.5 text-slate-500 whitespace-nowrap">
             Base
