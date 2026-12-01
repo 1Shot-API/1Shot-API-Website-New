@@ -3,17 +3,12 @@ import { absoluteUrl } from "../../lib/site";
 
 export const DEVPLATFORM_TITLE = "1Shot API | Self-service Web3 Platform";
 export const DEVPLATFORM_DESCRIPTION =
-  "Institutional-grade server wallets, prebuilt smart-contract skills, a unified transaction dashboard, and real-time webhooks — all in one developer platform.";
+  "Institutional-grade EVM and Solana server wallets, prebuilt smart-contract skills, a unified transaction dashboard, and real-time webhooks — all in one developer platform.";
 
 export const DEVPLATFORM_HERO_HEADLINE =
   "One platform to ship production-grade Web3 — without the boilerplate.";
 export const DEVPLATFORM_HERO_SUBCOPY =
-  "Server wallets, prebuilt contract skills, a unified transaction dashboard, and real-time webhooks. The full stack for teams building agents, neobanks, and money flows on EVM.";
-
-export const DEVPLATFORM_NAMEFI_TITLE =
-  "Autonomous Domains: Namefi × 1Shot API";
-export const DEVPLATFORM_NAMEFI_BODY =
-  "AI agents can now purchase domain names, pay in USDC, and configure DNS records — without any human intervention. Here's the infrastructure stack that made Namefi the world's first agent-native domain registrar.";
+  "Server wallets, prebuilt contract skills, a unified transaction dashboard, and real-time webhooks. The full stack for teams building agents, neobanks, and money flows on EVM and Solana.";
 
 export const DEVPLATFORM_PILLARS_HEADING =
   "A complete backend for any Web3 product";
@@ -21,11 +16,6 @@ export const DEVPLATFORM_PILLARS_SUBCOPY =
   "Batteries-included infrastructure so your team can focus on product instead of plumbing.";
 
 export const DEVPLATFORM_PILLARS = [
-  {
-    title: "Import verified contracts or bring your own",
-    body: "Pull from the 1Shot Prompts library of pre-verified smart contracts, or generate endpoints for any custom, unverified contract with or without an ABI.",
-    promptsLink: true,
-  },
   {
     title: "Unlimited team members",
     body: "Invite your whole org at no extra cost. Role-based access, per-project permissions, and SSO-friendly auth out of the box.",
@@ -39,19 +29,15 @@ export const DEVPLATFORM_PILLARS = [
     body: "Subscribe to confirmations, failures, and mempool events. Signed payloads, automatic retries, and per-project delivery logs.",
   },
   {
-    title: "Most popular EVM chains supported",
-    body: "Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche, Linea, and more — with consistent APIs across every network.",
-  },
-  {
-    title: "Private x402 Facilitator",
-    body: "Facilitate x402 payments in any compatible token from relayer wallets you control with the fastest settlement times available.",
+    title: "EVM chains and Solana supported",
+    body: "Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Avalanche, Linea, Arc and more, plus Solana mainnet and devnet — with consistent APIs across every network.",
   },
 ] as const;
 
 export const DEVPLATFORM_WALLETS_HEADING =
   "Institutional-grade signing, managed for you";
 export const DEVPLATFORM_WALLETS_BODY =
-  "Programmatic signing wallets across every supported chain, with real-time balance tracking, role-scoped access, and keys secured in Google KMS. Provision a wallet in seconds — no HSM operator required.";
+  "Programmatic signing wallets on EVM and Solana, with real-time balance tracking, role-scoped access, and keys secured in Google KMS. Provision a wallet in seconds — no HSM operator required.";
 export const DEVPLATFORM_WALLETS_BULLETS = [
   "Per-project spending limits and approvers",
   "Balance & asset-distribution analytics out of the box",
@@ -118,24 +104,19 @@ export const DEVPLATFORM_PRICING_TIERS = [
 
 export const DEVPLATFORM_CTA_HEADING = "Get started in under a minute.";
 export const DEVPLATFORM_CTA_SUBCOPY =
-  "Sign in, spin up a server wallet, import a contract skill, and start sending real transactions — no call with sales required.";
+  "Sign in, spin up an EVM or Solana server wallet, import a contract skill or Anchor program, and start sending real transactions — no call with sales required.";
 
 export function buildDevplatformMarkdown(): string {
   const docs = absoluteUrl("/docs/dev-platform/get-started/overview");
   const promptsLibrary = absoluteUrl("/1shotprompts");
-  const namefiCase = absoluteUrl("/blog/namefi-agent-native-domain");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
   const openapi = absoluteUrl("/openapi/m2mGatewaySpec.yaml");
   const x402Doc = absoluteUrl("/docs/dev-platform/get-started/x402-facilitator");
   const home = absoluteUrl("/");
 
-  const pillars = DEVPLATFORM_PILLARS.map((p) => {
-    const body =
-      "promptsLink" in p && p.promptsLink
-        ? `Pull from the [1Shot Prompts](${promptsLibrary}) library of pre-verified smart contracts, or generate endpoints for any custom, unverified contract with or without an ABI.`
-        : p.body;
-    return `- **${p.title}** — ${body}`;
-  }).join("\n");
+  const pillars = DEVPLATFORM_PILLARS.map(
+    (p) => `- **${p.title}** — ${p.body}`,
+  ).join("\n");
 
   const pricing = DEVPLATFORM_PRICING_TIERS.map((t) => {
     const priceLabel = t.priceSuffix
@@ -172,12 +153,6 @@ npx skills add 1Shot-API/skills/1shot-api
 \`\`\`json
 ${ONESHOT_MCP_CONFIG_JSON}
 \`\`\`
-
-## Customer Spotlight — ${DEVPLATFORM_NAMEFI_TITLE}
-
-${DEVPLATFORM_NAMEFI_BODY}
-
-[Read the full case study](${namefiCase})
 
 ## ${DEVPLATFORM_PILLARS_HEADING}
 

@@ -88,6 +88,12 @@ import {
   SEO_CATEGORY as ONE_PASSKEY_SEO_CATEGORY,
 } from "./blog/one-passkey-evm-solana-bitcoin-embedded-wallet-markdown";
 import {
+  SEO_DESCRIPTION as SOLANA_SERVER_WALLETS_SEO_DESCRIPTION,
+  SEO_HEADLINE as SOLANA_SERVER_WALLETS_SEO_HEADLINE,
+  SOLANA_SERVER_WALLETS_SLUG,
+  SEO_CATEGORY as SOLANA_SERVER_WALLETS_SEO_CATEGORY,
+} from "./blog/solana-server-wallets-markdown";
+import {
   SEO_DESCRIPTION as SELF_CUSTODIAL_WALLET_SEO_DESCRIPTION,
   SEO_HEADLINE as SELF_CUSTODIAL_WALLET_SEO_HEADLINE,
   WHAT_IS_A_SELF_CUSTODIAL_WALLET_SLUG,
@@ -108,6 +114,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: SOLANA_SERVER_WALLETS_SLUG,
+    title: SOLANA_SERVER_WALLETS_SEO_HEADLINE,
+    description: SOLANA_SERVER_WALLETS_SEO_DESCRIPTION,
+    date: "2026-11-30",
+    modifiedDate: "2026-11-30",
+    seoCategory: SOLANA_SERVER_WALLETS_SEO_CATEGORY,
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: ERC_7730_CLEAR_SIGNING_SLUG,
     title: CLEAR_SIGNING_SEO_HEADLINE,
