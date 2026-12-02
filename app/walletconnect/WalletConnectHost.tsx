@@ -2,13 +2,22 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+import { readWalletConnectLaunch } from "./link";
+import {
+  RequestClaims,
+  type RequestLock,
+  type WalletConnectTabMode,
+} from "./requestClaims";
 import type {
   ConsentProposal,
   ConsentRequest,
   ReturnTarget,
+  SessionSummary,
   WalletConnectActions,
 } from "./types";
 import { verifyLabel } from "./verify";
+
+type HostStatus = { message: string; isError: boolean };
 
 export function WalletConnectHost() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -18,6 +27,10 @@ export function WalletConnectHost() {
   const [proposal, setProposal] = useState<ConsentProposal | null>(null);
   const [request, setRequest] = useState<ConsentRequest | null>(null);
   const [returnTarget, setReturnTarget] = useState<ReturnTarget | null>(null);
+  const [status, setStatus] = useState<HostStatus | null>(null);
+  const [sessions, setSessions] = useState<SessionSummary[]>([]);
+  const [mode, setMode] = useState<WalletConnectTabMode | null>(null);
+  const [waiting, setWaiting] = useState(0);
   const [busy, setBusy] = useState(false);
   const titleId = useId();
 
@@ -26,31 +39,73 @@ export function WalletConnectHost() {
     if (!container) return;
     let cancelled = false;
     let stop: (() => void) | undefined;
+    let requestLock: RequestLock | null = null;
 
     void (async () => {
       try {
+        // Claim before the heavy client chunk loads so the open tab leaves it to us.
+        const launch = readWalletConnectLaunch(
+          window.location.search,
+          window.location.hash,
+        );
+        const claims = new RequestClaims();
+        if (launch.kind === "request") {
+          claims.markTopicOpensTabs(launch.sessionTopic);
+          requestLock = await claims.tryHold(launch.requestId);
+          if (!requestLock && !cancelled) {
+            // A StrictMode remount can race the previous mount's release.
+            await new Promise((resolve) => window.setTimeout(resolve, 250));
+            requestLock = await claims.tryHold(launch.requestId);
+          }
+          if (cancelled) {
+            requestLock?.release();
+            return;
+          }
+          if (!requestLock) {
+            setMode("request");
+            setStatus({
+              message: "This request is open in another 1Shot Wallet tab.",
+              isError: false,
+            });
+            window.close();
+            return;
+          }
+        }
         const { mountWalletConnectHost } = await import("./client");
         if (cancelled) return;
-        const actions = await mountWalletConnectHost(container, {
-          onProposal: (next) => {
-            if (!cancelled) setProposal(next);
+        const actions = await mountWalletConnectHost(
+          container,
+          { launch, claims, requestLock },
+          {
+            onProposal: (next) => {
+              if (!cancelled) setProposal(next);
+            },
+            onRequest: (next) => {
+              if (!cancelled) setRequest(next);
+            },
+            onSessions: (next) => {
+              if (!cancelled) setSessions(next);
+            },
+            onStatus: (message, isError = false) => {
+              if (!cancelled) setStatus(message ? { message, isError } : null);
+            },
+            onReturn: (target) => {
+              if (!cancelled) setReturnTarget(target);
+            },
+            onWaiting: (count) => {
+              if (!cancelled) setWaiting(count);
+            },
           },
-          onRequest: (next) => {
-            if (!cancelled) setRequest(next);
-          },
-          onSessions: () => {},
-          onStatus: () => {},
-          onReturn: (target) => {
-            if (!cancelled) setReturnTarget(target);
-          },
-        });
+        );
         if (cancelled) {
           actions.stop();
           return;
         }
         actionsRef.current = actions;
+        setMode(actions.mode);
         stop = () => actions.stop();
       } catch (error) {
+        requestLock?.release();
         if (cancelled) return;
         console.warn(
           "[walletconnect] failed to start",
@@ -62,9 +117,25 @@ export function WalletConnectHost() {
     return () => {
       cancelled = true;
       stop?.();
+      requestLock?.release();
       actionsRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (waiting === 0) return;
+    const baseTitle = document.title;
+    const flagged = `(${waiting}) Confirm request - 1Shot Wallet`;
+    const sync = () => {
+      document.title = document.hidden ? flagged : baseTitle;
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      document.removeEventListener("visibilitychange", sync);
+      document.title = baseTitle;
+    };
+  }, [waiting]);
 
   useEffect(() => {
     if (!proposal && !request) return;
@@ -110,21 +181,83 @@ export function WalletConnectHost() {
     window.close();
   }
 
+  const showSessions = mode === "hub" && sessions.length > 0;
+  // Closing is the only way back (AppKit opens us with noopener), so offer it
+  // only when every connected app reopens 1Shot for its next request.
+  const hubReturnName =
+    showSessions && sessions.every((session) => session.opensOwnTabs)
+      ? sessions.length === 1
+        ? sessions[0].name || "app"
+        : "your apps"
+      : null;
+
   return (
-    <div className="walletconnect-backdrop fixed inset-0 flex items-center justify-center p-4 text-[var(--color-text-primary)]">
+    <div className="walletconnect-backdrop fixed inset-0 flex flex-col items-center justify-center gap-3 p-4 text-[var(--color-text-primary)]">
       <div
-        className="relative h-[min(600px,calc(100dvh-2rem))] w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-2xl shadow-[var(--panel-shadow)]"
+        className="relative h-[min(600px,calc(100dvh-8rem))] w-[min(360px,calc(100vw-2rem))] shrink-0 overflow-hidden rounded-2xl shadow-[var(--panel-shadow)]"
       >
         <div ref={containerRef} className="absolute inset-0" />
       </div>
 
-      {returnTarget ? (
+      {status || showSessions ? (
+        <div className="w-[min(360px,calc(100vw-2rem))] space-y-2 text-sm">
+          {status ? (
+            <p
+              aria-live="polite"
+              className={
+                status.isError
+                  ? "text-red-700"
+                  : "text-[var(--color-text-body)]"
+              }
+              role={status.isError ? "alert" : "status"}
+            >
+              {status.message}
+            </p>
+          ) : null}
+          {showSessions ? (
+            <ul className="space-y-1">
+              {sessions.map((session) => (
+                <li
+                  className="flex items-center justify-between gap-3 rounded-xl bg-[var(--color-surface)] px-3 py-2"
+                  key={session.topic}
+                >
+                  <span className="min-w-0 truncate">
+                    <span className="font-medium">{session.name || "App"}</span>
+                    <span className="ml-2 text-[var(--color-text-muted)]">
+                      {session.url}
+                    </span>
+                  </span>
+                  <button
+                    className="shrink-0 text-xs font-medium text-[var(--color-action)]"
+                    onClick={() => void actionsRef.current?.disconnect(session.topic)}
+                    type="button"
+                  >
+                    Disconnect
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
+
+      {returnTarget && mode === "request" ? (
         <button
           className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-full bg-[var(--color-action)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--panel-shadow)]"
           onClick={returnToApp}
           type="button"
         >
           Return to {returnTarget.name || "app"}
+        </button>
+      ) : null}
+
+      {hubReturnName && !consent ? (
+        <button
+          className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-full bg-[var(--color-action)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--panel-shadow)]"
+          onClick={() => window.close()}
+          type="button"
+        >
+          Return to {hubReturnName}
         </button>
       ) : null}
 

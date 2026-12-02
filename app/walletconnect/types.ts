@@ -1,3 +1,4 @@
+import type { WalletConnectTabMode } from "./requestClaims";
 import type { VerifyState } from "./verify";
 
 export type ConsentProposal = {
@@ -20,6 +21,8 @@ export type SessionSummary = {
   topic: string;
   name: string;
   url: string;
+  /** Learned from a dApp tab: the app opens its own 1Shot tab per request. */
+  opensOwnTabs: boolean;
 };
 
 export type ReturnTarget = {
@@ -33,9 +36,12 @@ export type WalletConnectHandlers = {
   onSessions: (sessions: SessionSummary[]) => void;
   onStatus: (message: string | null, isError?: boolean) => void;
   onReturn: (target: ReturnTarget) => void;
+  /** Requests this tab is currently asking the user to confirm. */
+  onWaiting: (count: number) => void;
 };
 
 export type WalletConnectActions = {
+  mode: WalletConnectTabMode;
   approveProposal: () => Promise<void>;
   rejectProposal: () => Promise<void>;
   rejectRequest: () => Promise<void>;
