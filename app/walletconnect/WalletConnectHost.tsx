@@ -192,7 +192,7 @@ export function WalletConnectHost() {
       : null;
 
   return (
-    <div className="walletconnect-backdrop fixed inset-0 flex flex-col items-center justify-center gap-3 p-4 text-[var(--color-text-primary)]">
+    <div className="walletconnect-backdrop fixed inset-0 flex flex-col items-center justify-[safe_center] gap-3 overflow-y-auto p-4 text-[var(--color-text-primary)]">
       <div
         className="relative h-[min(600px,calc(100dvh-8rem))] w-[min(360px,calc(100vw-2rem))] shrink-0 overflow-hidden rounded-2xl shadow-[var(--panel-shadow)]"
       >
@@ -215,7 +215,7 @@ export function WalletConnectHost() {
             </p>
           ) : null}
           {showSessions ? (
-            <ul className="space-y-1">
+            <ul className="max-h-40 space-y-1 overflow-y-auto overscroll-contain pr-1">
               {sessions.map((session) => (
                 <li
                   className="flex items-center justify-between gap-3 rounded-xl bg-[var(--color-surface)] px-3 py-2"
