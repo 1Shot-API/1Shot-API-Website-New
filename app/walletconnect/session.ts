@@ -1,13 +1,48 @@
 import type { OWSProxy } from "@1shotapi/ows-provider";
-import { EVMChainId } from "@1shotapi/ows-types";
+import {
+  Base64String,
+  BitcoinChainId,
+  EVMChainId,
+  SolanaChainId,
+} from "@1shotapi/ows-types";
 import { WalletKit, type WalletKitTypes } from "@reown/walletkit";
 import { Core } from "@walletconnect/core";
 import { buildApprovedNamespaces, buildAuthObject, getSdkError, populateAuthPayload } from "@walletconnect/utils";
 
 import { SITE_URL } from "../lib/site";
 
-import { supportedEip155Namespace, SUPPORTED_EIP155_CHAIN_IDS, EIP155_METHODS } from "./chains";
+import {
+  proposalNamespaceRequest,
+  walletBitcoinChain,
+} from "./bitcoin";
+import {
+  EIP155_METHODS,
+  SUPPORTED_EIP155_CHAIN_IDS,
+  supportedBitcoinNamespace,
+  supportedEip155Namespace,
+  supportedSolanaNamespace,
+} from "./chains";
 import type { WalletConnectLaunch } from "./link";
+import {
+  claimDelayMs,
+  isExpired,
+  isOpensTabsKey,
+  isQuietMethod,
+  originOf,
+  shouldHandle,
+  type RequestClaims,
+  type RequestLock,
+  type WalletConnectTabMode,
+} from "./requestClaims";
+import {
+  requiredString,
+  requiredStringArray,
+  signedTransactionBase64,
+  solanaRequestBody,
+  walletMessageFromBase58,
+  walletSolanaChain,
+  walletTransactionMessage,
+} from "./solana";
 import type {
   ConsentProposal,
   ConsentRequest,
@@ -23,7 +58,22 @@ type IncomingRequest = {
   method: string;
   params: unknown;
   chainId: string;
+  expiryTimestamp?: number;
   verifyContext: VerifyContext;
+};
+
+type RequestOutcome =
+  | { kind: "answered" }
+  | { kind: "declined" }
+  | { kind: "failed"; message: string; returnAnyway: boolean };
+
+/** Sign-client engine method missing from its public `IEngine` typing. */
+type PendingRequestEngine = {
+  deletePendingSessionRequest(
+    id: number,
+    reason: { message: string; code: number },
+    expirerHasDeleted?: boolean,
+  ): Promise<void>;
 };
 
 type PeerMetadata = {
@@ -93,6 +143,21 @@ export function returnToDapp(
   }, 0);
 }
 
+function isEvmHexChainId(chainId: string): boolean {
+  return /^0x[0-9a-fA-F]+$/.test(chainId);
+}
+
+function requiredNamespaceChains(
+  params: { requiredNamespaces?: object },
+  namespace: string,
+): string[] {
+  const required = params.requiredNamespaces as
+    | Record<string, { chains?: string[] }>
+    | undefined;
+  const chains = required?.[namespace]?.chains;
+  return Array.isArray(chains) ? chains : [];
+}
+
 function hexChainId(chainId: string): `0x${string}` {
   const decimal = chainId.startsWith("eip155:")
     ? chainId.slice("eip155:".length)
@@ -104,13 +169,30 @@ function displayUrl(origin: string | undefined, metadataUrl: string): string {
   return origin || metadataUrl;
 }
 
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function nowSeconds(): number {
+  return Math.floor(Date.now() / 1000);
+}
+
+const PENDING_POLL_MS = 500;
+const PENDING_POLL_ATTEMPTS = 20;
+const PENDING_SCAN_MS = 1000;
+
 export async function startWalletConnectSession(options: {
   proxy: OWSProxy;
   projectId: string;
   launch: WalletConnectLaunch;
+  mode: WalletConnectTabMode;
+  claims: RequestClaims;
+  requestLock: RequestLock | null;
   handlers: WalletConnectHandlers;
-}): Promise<WalletConnectActions> {
-  const { proxy, handlers } = options;
+}): Promise<Omit<WalletConnectActions, "mode">> {
+  const { proxy, handlers, mode, claims } = options;
+  const launchRequestId =
+    options.launch.kind === "request" ? options.launch.requestId : null;
   const core = new Core({ projectId: options.projectId });
   const walletKit = await WalletKit.init({
     core,
@@ -126,7 +208,22 @@ export async function startWalletConnectSession(options: {
   let activeProposal: WalletKitTypes.SessionProposal | null = null;
   let activeAuth: WalletKitTypes.SessionAuthenticate | null = null;
   let activeRequest: IncomingRequest | null = null;
+  let resolveThreat: (() => void) | null = null;
   let inFlight = false;
+  let requestLock = options.requestLock;
+  const seenRequests = new Set<number>();
+  let hubQueue: Promise<void> = Promise.resolve();
+  let waiting = 0;
+
+  const setWaiting = (delta: number) => {
+    waiting = Math.max(0, waiting + delta);
+    handlers.onWaiting(waiting);
+  };
+
+  const releaseRequestLock = () => {
+    requestLock?.release();
+    requestLock = null;
+  };
 
   const publishSessions = () => {
     const sessions = Object.values(walletKit.getActiveSessions()).map(
@@ -134,13 +231,15 @@ export async function startWalletConnectSession(options: {
         topic: session.topic,
         name: session.peer.metadata.name,
         url: session.peer.metadata.url,
+        opensOwnTabs: sessionOpensOwnTabs(session.topic),
       }),
     );
     handlers.onSessions(sessions);
   };
 
   const onChainChanged = (...params: unknown[]) => {
-    const next = typeof params[0] === "string" ? params[0] : lastChainId;
+    const next = typeof params[0] === "string" ? params[0] : "";
+    if (!isEvmHexChainId(next)) return;
     lastChainId = next;
     void emitToSessions("chainChanged", next, next);
   };
@@ -198,6 +297,13 @@ export async function startWalletConnectSession(options: {
   }
 
   function noteDeclined(metadata?: PeerMetadata) {
+    if (mode === "hub") {
+      handlers.onStatus(
+        `You declined the request from ${metadata?.name || "the app"}.`,
+        false,
+      );
+      return;
+    }
     handlers.onStatus("You declined this request.", false);
     returnToDapp(
       {
@@ -206,6 +312,25 @@ export async function startWalletConnectSession(options: {
         redirect: metadata?.redirect,
       },
       handlers.onReturn,
+    );
+  }
+
+  function noteConnected(metadata: PeerMetadata, topic: string | null) {
+    handlers.onStatus(null);
+    publishSessions();
+    if (mode === "request") {
+      returnToDapp(metadata, handlers.onReturn);
+      return;
+    }
+    const name = metadata.name || "the app";
+    const origin = originOf(metadata.url);
+    if (claims.opensOwnTabs({ topic, origin })) {
+      handlers.onStatus(`Connected to ${name}.`, false);
+      return;
+    }
+    handlers.onStatus(
+      `Connected to ${name}. Keep this tab open while you use ${name}.`,
+      false,
     );
   }
 
@@ -255,11 +380,9 @@ export async function startWalletConnectSession(options: {
     });
     activeAuth = null;
     handlers.onProposal(null);
-    handlers.onStatus(null);
-    publishSessions();
-    returnToDapp(
+    noteConnected(
       session?.peer.metadata ?? auth.params.requester.metadata,
-      handlers.onReturn,
+      session?.topic ?? null,
     );
   }
 
@@ -276,6 +399,7 @@ export async function startWalletConnectSession(options: {
   }
 
   async function failRequest(request: IncomingRequest, error: unknown) {
+    claims.markAnswered(request.id);
     const err = error as { code?: number; message?: string };
     const rejected = isUserRejected(error);
     try {
@@ -295,7 +419,118 @@ export async function startWalletConnectSession(options: {
     }
   }
 
+  async function fulfillSolanaRequest(request: IncomingRequest): Promise<unknown> {
+    const walletChain = walletSolanaChain(request.chainId);
+    if (!walletChain) {
+      throw new Error(`Unsupported Solana chain ${request.chainId}`);
+    }
+    await proxy.rpc("switchChain", { chainId: walletChain });
+    const body = solanaRequestBody(request.params);
+    const account = await proxy.solana.getAccountAddress();
+
+    if (request.method === "solana_signMessage") {
+      const signed = await proxy.solana.signMessage({
+        messages: [Base64String(walletMessageFromBase58(requiredString(body, "message")))],
+      });
+      const signature = signed.signatures[0];
+      if (!signature) throw new Error("Solana message signature missing");
+      return { signature };
+    }
+
+    if (request.method === "solana_signTransaction") {
+      const transaction = requiredString(body, "transaction");
+      const signed = await proxy.solana.signTransaction({
+        transactions: [Base64String(walletTransactionMessage(transaction))],
+      });
+      const signature = signed.signatures[0];
+      if (!signature) throw new Error("Solana transaction signature missing");
+      return {
+        signature,
+        transaction: signedTransactionBase64({
+          transaction,
+          signer: typeof body.pubkey === "string" ? body.pubkey : account,
+          signature,
+        }),
+      };
+    }
+
+    if (request.method === "solana_signAllTransactions") {
+      const transactions = requiredStringArray(body, "transactions");
+      const signer = typeof body.pubkey === "string" ? body.pubkey : account;
+      const signed = await proxy.solana.signTransaction({
+        transactions: transactions.map((transaction) =>
+          Base64String(walletTransactionMessage(transaction)),
+        ),
+      });
+      if (signed.signatures.length !== transactions.length) {
+        throw new Error("Solana signature count does not match the transactions");
+      }
+      return {
+        transactions: transactions.map((transaction, index) =>
+          signedTransactionBase64({
+            transaction,
+            signer,
+            signature: signed.signatures[index]!,
+          }),
+        ),
+      };
+    }
+
+    if (request.method === "solana_signAndSendTransaction") {
+      const sent = await proxy.solana.signAndSendTransaction({
+        transaction: Base64String(
+          walletTransactionMessage(requiredString(body, "transaction")),
+        ),
+        chainId: SolanaChainId(walletChain),
+      });
+      return { signature: sent.signature };
+    }
+
+    throw new Error(`Unsupported Solana method ${request.method}`);
+  }
+
+  async function fulfillBitcoinRequest(request: IncomingRequest): Promise<unknown> {
+    const walletChain = walletBitcoinChain(request.chainId);
+    if (!walletChain) {
+      throw new Error(`Unsupported Bitcoin chain ${request.chainId}`);
+    }
+    await proxy.rpc("switchChain", { chainId: walletChain });
+    const body = solanaRequestBody(request.params);
+    if (request.method === "getAccountAddresses") {
+      return proxy.bitcoin.getAccountAddresses({ chainId: walletChain });
+    }
+    if (
+      request.method === "signPsbt" ||
+      request.method === "signMessage" ||
+      request.method === "sendTransfer"
+    ) {
+      return proxy.rpc(`bitcoin.${request.method}`, {
+        ...body,
+        chainId: walletChain,
+      });
+    }
+    throw new Error(`Unsupported Bitcoin method ${request.method}`);
+  }
+
+  async function respond(request: IncomingRequest, result: unknown) {
+    claims.markAnswered(request.id);
+    await walletKit.respondSessionRequest({
+      topic: request.topic,
+      response: { id: request.id, jsonrpc: "2.0", result },
+    });
+  }
+
   async function fulfillRequest(request: IncomingRequest) {
+    if (request.chainId.startsWith("bip122:")) {
+      await respond(request, await fulfillBitcoinRequest(request));
+      return;
+    }
+
+    if (request.chainId.startsWith("solana:")) {
+      await respond(request, await fulfillSolanaRequest(request));
+      return;
+    }
+
     if (request.chainId.startsWith("eip155:")) {
       const requestedHex = hexChainId(request.chainId);
       const current = String(
@@ -315,39 +550,193 @@ export async function startWalletConnectSession(options: {
       params: normalizeRequestParams(request.params),
     } as Parameters<OWSProxy["ethereum"]["request"]>[0]);
 
-    await walletKit.respondSessionRequest({
-      topic: request.topic,
-      response: { id: request.id, jsonrpc: "2.0", result },
-    });
-
-    const session = walletKit.getActiveSessions()[request.topic];
-    if (session) returnToDapp(session.peer.metadata, handlers.onReturn);
+    await respond(request, result);
   }
 
-  function presentRequest(request: IncomingRequest) {
-    const session = walletKit.getActiveSessions()[request.topic];
+  function peerOf(request: IncomingRequest): PeerMetadata | undefined {
+    return walletKit.getActiveSessions()[request.topic]?.peer.metadata;
+  }
+
+  /** Drive the wallet for one request and answer the dApp. Never navigates. */
+  async function handleRequest(request: IncomingRequest): Promise<RequestOutcome> {
     if (verifyState(request.verifyContext) === "threat") {
       activeRequest = request;
       handlers.onStatus(null);
-      handlers.onRequest(requestConsent(request, session?.peer.metadata));
+      handlers.onRequest(requestConsent(request, peerOf(request)));
+      await new Promise<void>((resolve) => {
+        resolveThreat = resolve;
+      });
+      return { kind: "declined" };
+    }
+    handlers.onStatus(null);
+    try {
+      await fulfillRequest(request);
+      return { kind: "answered" };
+    } catch (error) {
+      await failRequest(request, error);
+      if (isUserRejected(error)) return { kind: "declined" };
+      return {
+        kind: "failed",
+        message: messageOf(error),
+        returnAnyway: request.chainId.startsWith("bip122:"),
+      };
+    }
+  }
+
+  function finishRequest(
+    request: IncomingRequest,
+    outcome: RequestOutcome,
+    quiet = false,
+  ) {
+    const peer = peerOf(request);
+    if (outcome.kind === "declined") {
+      noteDeclined(peer);
       return;
     }
-    activeRequest = null;
-    handlers.onRequest(null);
-    handlers.onStatus("Confirm the request in the wallet.", false);
-    void fulfillRequest(request)
-      .then(() => {
-        handlers.onStatus(null);
+    if (mode === "hub") {
+      if (outcome.kind === "failed") {
+        handlers.onStatus(outcome.message, true);
+      } else if (!quiet) {
+        handlers.onStatus(`Done. Switch back to ${peer?.name || "the app"}.`, false);
+      }
+      return;
+    }
+    if (outcome.kind === "failed" && !outcome.returnAnyway) {
+      handlers.onStatus(outcome.message, true);
+      return;
+    }
+    handlers.onStatus(null);
+    returnToDapp(
+      {
+        name: peer?.name || "app",
+        url: peer?.url ?? "",
+        redirect: peer?.redirect,
+      },
+      handlers.onReturn,
+    );
+  }
+
+  /**
+   * Remove a request from this tab's queue without answering it. Sign-client
+   * emits one request at a time and only moves on after a response or an
+   * expiry, so a request answered by another tab would otherwise stall this one.
+   */
+  async function dropPending(requestId: number, message: string) {
+    const engine = walletKit.engine.signClient.engine as unknown as PendingRequestEngine;
+    try {
+      await engine.deletePendingSessionRequest(
+        requestId,
+        { message, code: 0 },
+        true,
+      );
+    } catch {
+      // Already removed.
+    }
+  }
+
+  function answeredElsewhere() {
+    releaseRequestLock();
+    handlers.onStatus("This request was answered in another 1Shot Wallet tab.", false);
+    window.close();
+  }
+
+  async function runInRequestTab(request: IncomingRequest) {
+    if (claims.wasAnswered(request.id)) {
+      answeredElsewhere();
+      return;
+    }
+    try {
+      const outcome = await handleRequest(request);
+      releaseRequestLock();
+      finishRequest(request, outcome);
+    } finally {
+      releaseRequestLock();
+    }
+  }
+
+  function sessionOpensOwnTabs(topic: string): boolean {
+    const url = walletKit.getActiveSessions()[topic]?.peer.metadata.url;
+    return claims.opensOwnTabs({ topic, origin: originOf(url) });
+  }
+
+  /**
+   * Claim runs outside the one-at-a-time line, so waiting on another tab's
+   * lock never holds up requests from other apps.
+   */
+  async function claimInHub(request: IncomingRequest) {
+    await delay(claimDelayMs(sessionOpensOwnTabs(request.topic)));
+    const lock =
+      (await claims.tryHold(request.id)) ?? (await claims.hold(request.id));
+    if (claims.wasAnswered(request.id)) {
+      await dropPending(request.id, "Answered in another tab");
+      lock.release();
+      queuePendingRequests();
+      return;
+    }
+    hubQueue = hubQueue
+      .then(() => handleInHub(request, lock))
+      .catch((error: unknown) => {
+        handlers.onStatus(messageOf(error), true);
       })
-      .catch(async (error: unknown) => {
-        await failRequest(request, error);
-        if (!isUserRejected(error)) {
-          handlers.onStatus(messageOf(error), true);
-          return;
-        }
-        const peer = walletKit.getActiveSessions()[request.topic]?.peer.metadata;
-        noteDeclined(peer);
-      });
+      .then(() => queuePendingRequests());
+  }
+
+  async function handleInHub(request: IncomingRequest, lock: RequestLock) {
+    try {
+      if (claims.wasAnswered(request.id)) {
+        await dropPending(request.id, "Answered in another tab");
+        return;
+      }
+      // The claim wait and the line can outlast the request.
+      if (
+        isExpired(request.expiryTimestamp, nowSeconds()) ||
+        !walletKit.getPendingSessionRequests().some((item) => item.id === request.id)
+      ) {
+        await dropPending(request.id, "Request expired");
+        return;
+      }
+      const quiet = isQuietMethod(request.method);
+      if (!quiet) setWaiting(1);
+      try {
+        const outcome = await handleRequest(request);
+        finishRequest(request, outcome, quiet);
+      } finally {
+        if (!quiet) setWaiting(-1);
+      }
+    } finally {
+      lock.release();
+    }
+  }
+
+  /** Requests WalletConnect already holds for this tab but has not emitted. */
+  function queuePendingRequests() {
+    for (const pending of walletKit.getPendingSessionRequests()) {
+      acceptRequest(fromPending(pending));
+    }
+  }
+
+  function acceptRequest(request: IncomingRequest) {
+    if (!shouldHandle(mode, launchRequestId, request.id)) return;
+    if (seenRequests.has(request.id)) return;
+    seenRequests.add(request.id);
+
+    if (isExpired(request.expiryTimestamp, nowSeconds())) {
+      void dropPending(request.id, "Request expired");
+      handlers.onStatus(
+        `An earlier request from ${peerOf(request)?.name || "the app"} expired.`,
+        false,
+      );
+      if (mode === "request") releaseRequestLock();
+      return;
+    }
+
+    if (mode === "request") {
+      void runInRequestTab(request);
+      return;
+    }
+    void claimInHub(request).catch((error: unknown) => {
+      handlers.onStatus(messageOf(error), true);
+    });
   }
 
   function fromEvent(event: WalletKitTypes.SessionRequest): IncomingRequest {
@@ -357,7 +746,22 @@ export async function startWalletConnectSession(options: {
       method: event.params.request.method,
       params: event.params.request.params,
       chainId: event.params.chainId,
+      expiryTimestamp: event.params.request.expiryTimestamp,
       verifyContext: event.verifyContext,
+    };
+  }
+
+  function fromPending(
+    pending: ReturnType<typeof walletKit.getPendingSessionRequests>[number],
+  ): IncomingRequest {
+    return {
+      id: pending.id,
+      topic: pending.topic,
+      method: pending.params.request.method,
+      params: pending.params.request.params,
+      chainId: pending.params.chainId,
+      expiryTimestamp: pending.params.request.expiryTimestamp,
+      verifyContext: pending.verifyContext,
     };
   }
 
@@ -382,7 +786,15 @@ export async function startWalletConnectSession(options: {
   };
 
   const onSessionRequest = (event: WalletKitTypes.SessionRequest) => {
-    presentRequest(fromEvent(event));
+    acceptRequest(fromEvent(event));
+  };
+
+  const dismissThreat = () => {
+    activeRequest = null;
+    handlers.onRequest(null);
+    const resolve = resolveThreat;
+    resolveThreat = null;
+    resolve?.();
   };
 
   const onSessionDelete = () => {
@@ -391,8 +803,7 @@ export async function startWalletConnectSession(options: {
       activeRequest &&
       !walletKit.getActiveSessions()[activeRequest.topic]
     ) {
-      activeRequest = null;
-      handlers.onRequest(null);
+      dismissThreat();
     }
   };
 
@@ -405,8 +816,7 @@ export async function startWalletConnectSession(options: {
 
   const onRequestExpire = (event: WalletKitTypes.SessionRequestExpire) => {
     if (activeRequest?.id !== event.id) return;
-    activeRequest = null;
-    handlers.onRequest(null);
+    dismissThreat();
   };
 
   walletKit.on("session_proposal", onProposal);
@@ -424,12 +834,31 @@ export async function startWalletConnectSession(options: {
     // Branding may still be locked. The next signed call reads the chain again.
   }
 
+  const onStorage = (event: StorageEvent) => {
+    if (isOpensTabsKey(event.key)) publishSessions();
+  };
+
+  /**
+   * Sign-client emits the next request only after the current one is answered,
+   * so a request deferred to a dApp tab would hide everything queued behind it.
+   */
+  let pendingScan: number | null = null;
+  if (mode === "hub") {
+    window.addEventListener("storage", onStorage);
+    pendingScan = window.setInterval(queuePendingRequests, PENDING_SCAN_MS);
+  } else if (options.launch.kind === "request") {
+    const url =
+      walletKit.getActiveSessions()[options.launch.sessionTopic]?.peer.metadata.url;
+    const origin = originOf(url);
+    if (origin) claims.markOriginOpensTabs(origin);
+  }
+
   publishSessions();
 
   if (options.launch.kind === "pair") {
     void pair(options.launch.uri);
   } else if (options.launch.kind === "request") {
-    openPending(options.launch.requestId, options.launch.sessionTopic);
+    void openPending(options.launch.requestId, options.launch.sessionTopic);
   } else if (options.launch.kind === "invalid") {
     handlers.onStatus(options.launch.message, true);
   }
@@ -443,22 +872,26 @@ export async function startWalletConnectSession(options: {
     }
   }
 
-  function openPending(requestId: number, sessionTopic: string) {
-    const pending = walletKit.getPendingSessionRequests().find((item) => {
-      return item.id === requestId && item.topic === sessionTopic;
-    });
-    if (!pending) {
-      handlers.onStatus("That WalletConnect request is no longer pending.", true);
-      return;
+  /** The request can reach this tab after it loads, so look for it a while. */
+  async function openPending(requestId: number, sessionTopic: string) {
+    for (let attempt = 0; attempt < PENDING_POLL_ATTEMPTS; attempt += 1) {
+      if (seenRequests.has(requestId)) return;
+      if (claims.wasAnswered(requestId)) {
+        answeredElsewhere();
+        return;
+      }
+      const pending = walletKit.getPendingSessionRequests().find((item) => {
+        return item.id === requestId && item.topic === sessionTopic;
+      });
+      if (pending) {
+        acceptRequest(fromPending(pending));
+        return;
+      }
+      await delay(PENDING_POLL_MS);
     }
-    presentRequest({
-      id: pending.id,
-      topic: pending.topic,
-      method: pending.params.request.method,
-      params: pending.params.request.params,
-      chainId: pending.params.chainId,
-      verifyContext: pending.verifyContext,
-    });
+    if (seenRequests.has(requestId)) return;
+    releaseRequestLock();
+    handlers.onStatus("That WalletConnect request is no longer pending.", true);
   }
 
   return {
@@ -502,11 +935,58 @@ export async function startWalletConnectSession(options: {
           await proxy.ethereum.request({ method: "eth_chainId" }),
         );
         lastChainId = chainIdHex;
+        const supportedNamespaces: Parameters<
+          typeof buildApprovedNamespaces
+        >[0]["supportedNamespaces"] = {
+          eip155: supportedEip155Namespace(address),
+        };
+        const solanaRequest = proposalNamespaceRequest(proposal.params, "solana");
+        if (solanaRequest === "required") {
+          const solanaAddress = await proxy.solana.getAccountAddress();
+          supportedNamespaces.solana = supportedSolanaNamespace(solanaAddress);
+        } else if (solanaRequest === "optional") {
+          try {
+            const solanaAddress = await proxy.solana.getAccountAddress();
+            supportedNamespaces.solana = supportedSolanaNamespace(solanaAddress);
+          } catch {
+            // Optional Solana is unavailable. Approve the Ethereum session.
+          }
+        }
+        const bitcoinRequest = proposalNamespaceRequest(proposal.params, "bip122");
+        if (bitcoinRequest !== "none") {
+          const readBitcoin = async (chainId: "Bitcoin" | "BitcoinTestnet") => {
+            try {
+              const [entry] = await proxy.bitcoin.getAccountAddresses({
+                chainId: BitcoinChainId(chainId),
+              });
+              return entry?.address;
+            } catch {
+              return undefined;
+            }
+          };
+          const mainnet = await readBitcoin("Bitcoin");
+          const testnet = await readBitcoin("BitcoinTestnet");
+          const bitcoinNamespace = supportedBitcoinNamespace({ mainnet, testnet });
+          const requiredChains =
+            bitcoinRequest === "required"
+              ? requiredNamespaceChains(proposal.params, "bip122")
+              : [];
+          const missing = requiredChains.filter(
+            (chain) => !bitcoinNamespace.chains.includes(chain),
+          );
+          if (
+            bitcoinRequest === "required" &&
+            (bitcoinNamespace.accounts.length === 0 || missing.length > 0)
+          ) {
+            throw new Error("No Bitcoin address available");
+          }
+          if (bitcoinNamespace.accounts.length > 0) {
+            supportedNamespaces.bip122 = bitcoinNamespace;
+          }
+        }
         const namespaces = buildApprovedNamespaces({
           proposal: proposal.params,
-          supportedNamespaces: {
-            eip155: supportedEip155Namespace(address),
-          },
+          supportedNamespaces,
         });
         const session = await walletKit.approveSession({
           id: proposal.id,
@@ -514,9 +994,7 @@ export async function startWalletConnectSession(options: {
         });
         activeProposal = null;
         handlers.onProposal(null);
-        handlers.onStatus(null);
-        publishSessions();
-        returnToDapp(session.peer.metadata, handlers.onReturn);
+        noteConnected(session.peer.metadata, session.topic);
       } catch (error) {
         const metadata = proposal.params.proposer.metadata;
         const reason = isUserRejected(error)
@@ -545,17 +1023,12 @@ export async function startWalletConnectSession(options: {
     },
     async rejectRequest() {
       const request = activeRequest;
-      const metadata = request
-        ? walletKit.getActiveSessions()[request.topic]?.peer.metadata
-        : undefined;
-      activeRequest = null;
-      handlers.onRequest(null);
       if (!request) return;
       await failRequest(request, {
         code: 4001,
         message: "This domain is flagged as malicious.",
       });
-      noteDeclined(metadata);
+      dismissThreat();
     },
     async disconnect(topic: string) {
       await walletKit.disconnectSession({
@@ -573,6 +1046,9 @@ export async function startWalletConnectSession(options: {
       walletKit.off("session_request_expire", onRequestExpire);
       proxy.ethereum.removeListener("chainChanged", onChainChanged);
       proxy.ethereum.removeListener("accountsChanged", onAccountsChanged);
+      window.removeEventListener("storage", onStorage);
+      if (pendingScan !== null) window.clearInterval(pendingScan);
+      releaseRequestLock();
     },
   };
 }
