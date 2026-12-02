@@ -11,6 +11,7 @@ import { buildApprovedNamespaces, buildAuthObject, getSdkError, populateAuthPayl
 
 import { SITE_URL } from "../lib/site";
 
+import { appDisplayName } from "./appName";
 import {
   proposalNamespaceRequest,
   walletBitcoinChain,
@@ -81,6 +82,10 @@ type PeerMetadata = {
   url: string;
   redirect?: { native?: string; universal?: string };
 };
+
+function nameOf(metadata: { name?: string; url?: string } | undefined): string {
+  return appDisplayName(metadata?.name, metadata?.url);
+}
 
 function isUserRejected(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
@@ -229,9 +234,9 @@ export async function startWalletConnectSession(options: {
     const sessions = Object.values(walletKit.getActiveSessions()).map(
       (session): SessionSummary => ({
         topic: session.topic,
-        name: session.peer.metadata.name,
+        name: nameOf(session.peer.metadata),
         url: session.peer.metadata.url,
-        opensOwnTabs: sessionOpensOwnTabs(session.topic),
+        opensOwnTabs: claims.topicOpensTabs(session.topic),
       }),
     );
     handlers.onSessions(sessions);
@@ -299,7 +304,7 @@ export async function startWalletConnectSession(options: {
   function noteDeclined(metadata?: PeerMetadata) {
     if (mode === "hub") {
       handlers.onStatus(
-        `You declined the request from ${metadata?.name || "the app"}.`,
+        `You declined the request from ${nameOf(metadata)}.`,
         false,
       );
       return;
@@ -307,7 +312,7 @@ export async function startWalletConnectSession(options: {
     handlers.onStatus("You declined this request.", false);
     returnToDapp(
       {
-        name: metadata?.name || "app",
+        name: nameOf(metadata),
         url: metadata?.url ?? "",
         redirect: metadata?.redirect,
       },
@@ -315,23 +320,14 @@ export async function startWalletConnectSession(options: {
     );
   }
 
-  function noteConnected(metadata: PeerMetadata, topic: string | null) {
+  function noteConnected(metadata: PeerMetadata) {
     handlers.onStatus(null);
     publishSessions();
     if (mode === "request") {
-      returnToDapp(metadata, handlers.onReturn);
+      returnToDapp({ ...metadata, name: nameOf(metadata) }, handlers.onReturn);
       return;
     }
-    const name = metadata.name || "the app";
-    const origin = originOf(metadata.url);
-    if (claims.opensOwnTabs({ topic, origin })) {
-      handlers.onStatus(`Connected to ${name}.`, false);
-      return;
-    }
-    handlers.onStatus(
-      `Connected to ${name}. Keep this tab open while you use ${name}.`,
-      false,
-    );
+    handlers.onStatus(`Connected to ${nameOf(metadata)}.`, false);
   }
 
   async function declineAuth(reason = getSdkError("USER_REJECTED")) {
@@ -380,10 +376,7 @@ export async function startWalletConnectSession(options: {
     });
     activeAuth = null;
     handlers.onProposal(null);
-    noteConnected(
-      session?.peer.metadata ?? auth.params.requester.metadata,
-      session?.topic ?? null,
-    );
+    noteConnected(session?.peer.metadata ?? auth.params.requester.metadata);
   }
 
   async function declineProposal(reason = getSdkError("USER_REJECTED")) {
@@ -597,7 +590,7 @@ export async function startWalletConnectSession(options: {
       if (outcome.kind === "failed") {
         handlers.onStatus(outcome.message, true);
       } else if (!quiet) {
-        handlers.onStatus(`Done. Switch back to ${peer?.name || "the app"}.`, false);
+        handlers.onStatus(`Done. Switch back to ${nameOf(peer)}.`, false);
       }
       return;
     }
@@ -608,7 +601,7 @@ export async function startWalletConnectSession(options: {
     handlers.onStatus(null);
     returnToDapp(
       {
-        name: peer?.name || "app",
+        name: nameOf(peer),
         url: peer?.url ?? "",
         redirect: peer?.redirect,
       },
@@ -723,7 +716,7 @@ export async function startWalletConnectSession(options: {
     if (isExpired(request.expiryTimestamp, nowSeconds())) {
       void dropPending(request.id, "Request expired");
       handlers.onStatus(
-        `An earlier request from ${peerOf(request)?.name || "the app"} expired.`,
+        `An earlier request from ${nameOf(peerOf(request))} expired.`,
         false,
       );
       if (mode === "request") releaseRequestLock();
@@ -994,7 +987,7 @@ export async function startWalletConnectSession(options: {
         });
         activeProposal = null;
         handlers.onProposal(null);
-        noteConnected(session.peer.metadata, session.topic);
+        noteConnected(session.peer.metadata);
       } catch (error) {
         const metadata = proposal.params.proposer.metadata;
         const reason = isUserRejected(error)

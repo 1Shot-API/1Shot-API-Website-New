@@ -144,13 +144,17 @@ export class RequestClaims {
     this.write(`${ORIGIN_PREFIX}${origin}`, "1");
   }
 
-  opensOwnTabs(peer: { topic: string | null; origin: string | null }): boolean {
-    if (
-      peer.topic !== null &&
-      this.read(`${TOPIC_PREFIX}${peer.topic}`) !== null
-    ) {
-      return true;
-    }
+  /** This session has opened its own 1Shot tab, so closing the open tab is safe. */
+  topicOpensTabs(topic: string): boolean {
+    return this.read(`${TOPIC_PREFIX}${topic}`) !== null;
+  }
+
+  /**
+   * Topic or origin. The origin only says the app opened a tab for some earlier
+   * session, so use this for the claim delay, never to decide the tab can close.
+   */
+  opensOwnTabs(peer: { topic: string; origin: string | null }): boolean {
+    if (this.topicOpensTabs(peer.topic)) return true;
     return (
       peer.origin !== null &&
       this.read(`${ORIGIN_PREFIX}${peer.origin}`) !== null

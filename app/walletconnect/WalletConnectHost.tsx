@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
+import { appHost } from "./appName";
 import { readWalletConnectLaunch } from "./link";
 import {
   RequestClaims,
@@ -187,9 +188,18 @@ export function WalletConnectHost() {
   const hubReturnName =
     showSessions && sessions.every((session) => session.opensOwnTabs)
       ? sessions.length === 1
-        ? sessions[0].name || "app"
+        ? sessions[0].name
         : "your apps"
       : null;
+  const needsOpenTab = showSessions
+    ? sessions.filter((session) => !session.opensOwnTabs)
+    : [];
+  const keepOpenNames =
+    needsOpenTab.length === 0
+      ? null
+      : needsOpenTab.length === 1
+        ? needsOpenTab[0].name
+        : "these apps";
 
   return (
     <div className="walletconnect-backdrop fixed inset-0 flex flex-col items-center justify-[safe_center] gap-3 overflow-y-auto p-4 text-[var(--color-text-primary)]">
@@ -204,14 +214,19 @@ export function WalletConnectHost() {
           {status ? (
             <p
               aria-live="polite"
-              className={
+              className={`text-center text-xs ${
                 status.isError
                   ? "text-red-700"
-                  : "text-[var(--color-text-body)]"
-              }
+                  : "text-[var(--color-text-muted)]"
+              }`}
               role={status.isError ? "alert" : "status"}
             >
               {status.message}
+            </p>
+          ) : null}
+          {keepOpenNames ? (
+            <p className="text-center text-xs text-[var(--color-text-muted)]">
+              Keep this tab open while you use {keepOpenNames}.
             </p>
           ) : null}
           {showSessions ? (
@@ -222,9 +237,9 @@ export function WalletConnectHost() {
                   key={session.topic}
                 >
                   <span className="min-w-0 truncate">
-                    <span className="font-medium">{session.name || "App"}</span>
-                    <span className="ml-2 text-[var(--color-text-muted)]">
-                      {session.url}
+                    <span className="font-medium">{session.name}</span>
+                    <span className="ml-2 text-xs text-[var(--color-text-muted)]">
+                      {appHost(session.url)}
                     </span>
                   </span>
                   <button
@@ -238,6 +253,17 @@ export function WalletConnectHost() {
               ))}
             </ul>
           ) : null}
+          {hubReturnName && !consent ? (
+            <div className="flex justify-center pt-1">
+              <button
+                className="max-w-full truncate rounded-full bg-[var(--color-action)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--panel-shadow)]"
+                onClick={() => window.close()}
+                type="button"
+              >
+                Return to {hubReturnName}
+              </button>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -250,17 +276,6 @@ export function WalletConnectHost() {
           Return to {returnTarget.name || "app"}
         </button>
       ) : null}
-
-      {hubReturnName && !consent ? (
-        <button
-          className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-full bg-[var(--color-action)] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--panel-shadow)]"
-          onClick={() => window.close()}
-          type="button"
-        >
-          Return to {hubReturnName}
-        </button>
-      ) : null}
-
       {consent && !busy ? (
         <div className="fixed inset-0 z-30 flex items-end justify-center bg-slate-950/45 p-4 sm:items-center">
           <div

@@ -117,6 +117,16 @@ describe("WalletConnect request claim storage", () => {
     assert.equal(claims.opensOwnTabs({ topic: "t2", origin: "https://b.xyz" }), false);
   });
 
+  it("lets only a session's own tab make it safe to close the open tab", () => {
+    const storage = memoryStorage();
+    const claims = new RequestClaims(storage);
+    claims.markOriginOpensTabs("https://a.xyz");
+    assert.equal(claims.topicOpensTabs("t1"), false);
+    claims.markTopicOpensTabs("t1");
+    assert.equal(claims.topicOpensTabs("t1"), true);
+    assert.equal(claims.topicOpensTabs("t2"), false);
+  });
+
   it("works without storage", () => {
     const claims = new RequestClaims(null);
     claims.markAnswered(1);
