@@ -138,6 +138,8 @@ export interface IStyleFormState {
   solanaTxSignAndSendLabel: string;
   solanaTxSigningHint: string;
   solanaTxSubmittingHint: string;
+  solanaTxRelayerFeePayerLabel: string;
+  solanaTxRelayerFeeInstruction: string;
 
   // Text — SIWS
   siwsTitle: string;
@@ -237,6 +239,332 @@ export interface IStyleFormState {
   cctpBridgeCancel: string;
   cctpBridgeBack: string;
   cctpBridgeSentTitle: string;
+  paymentFeeTitle: string;
+  paymentFeeNativeTitle: string;
+  paymentFeeEstimatedFeeLabel: string;
+  paymentFeeFinalFeeLabel: string;
+  paymentFeePayWithLabel: string;
+  paymentFeeSelectTokenPlaceholder: string;
+  paymentFeePaidOnNotice: string;
+  paymentFeeTokenChainLabel: string;
+  paymentFeePayWithSummary: string;
+  paymentFeeQuoteFailedError: string;
+  paymentFeeQuoteUpdatingLabel: string;
+  paymentFeeQuoteValidLabel: string;
+  paymentFeeInsufficientTokenError: string;
+  paymentFeeAmountPlusFeeError: string;
+  paymentFeeBlockedFormatNotice: string;
+  paymentFeeBlockedDurableNonceNotice: string;
+  paymentFeeBlockedTooLargeNotice: string;
+  solanaBridgeTitle: string;
+  solanaBridgeBody: string;
+  solanaBridgeConfirmTitle: string;
+  solanaBridgeConfirmBody: string;
+  solanaBridgeAmountLabel: string;
+  solanaBridgeAmountPlaceholder: string;
+  solanaBridgeSourceChainLabel: string;
+  solanaBridgeDestinationLabel: string;
+  solanaBridgeDestinationPlaceholder: string;
+  solanaBridgeSpeedLabel: string;
+  solanaBridgeSpeedFastLabel: string;
+  solanaBridgeSpeedSlowLabel: string;
+  solanaBridgeRecipientLabel: string;
+  solanaBridgeRecipientHint: string;
+  solanaBridgeEvmRecipientPlaceholder: string;
+  solanaBridgeInvalidEvmRecipientError: string;
+  solanaBridgeGetQuoteLabel: string;
+  solanaBridgeConfirmLabel: string;
+  solanaBridgeCancelLabel: string;
+  solanaBridgeBackLabel: string;
+  solanaBridgeRetryLabel: string;
+  solanaBridgeTransferAmountLabel: string;
+  solanaBridgeForwardFeeLabel: string;
+  solanaBridgeProtocolFeeLabel: string;
+  solanaBridgeTotalBurnLabel: string;
+  solanaBridgeNetReceivedLabel: string;
+  solanaBridgeSolNetworkFeeHint: string;
+  solanaBridgeRelayerRentHint: string;
+  solanaBridgeQuotingLabel: string;
+  solanaBridgeSubmittingLabel: string;
+  solanaBridgePollingLabel: string;
+  solanaBridgeSourceHashLabel: string;
+  solanaBridgeDestHashLabel: string;
+  solanaBridgeSuccessTitle: string;
+  solanaBridgeSuccessBody: string;
+  solanaBridgeQuoteFailedError: string;
+  solanaBridgeSubmitFailedError: string;
+  solanaBridgeTimeoutError: string;
+  solanaBridgeInsufficientBalanceError: string;
+  solanaBridgeInvalidAmountError: string;
+  solanaBridgeNoDestinationError: string;
+  solanaBridgeViewOnExplorerLabel: string;
+  solanaBridgeDoneLabel: string;
+  relayerSubmitFinalFeeNotice: string;
+  relayerSubmitSigningMessage: string;
+  relayerSubmitSubmittedMessage: string;
+  relayerSubmitWaitingMessage: string;
+  passkeyNameFieldLabel: string;
+  passkeyNamePlaceholder: string;
+  passkeyNameEmptyError: string;
+  passkeyNameTermsOfServiceUrl: string;
+  passkeyNamePrivacyPolicyUrl: string;
+  sendTransactionAccountLabel: string;
+  sendTransactionContractLabel: string;
+  sendTransactionContractCreationLabel: string;
+  sendTransactionValueLabel: string;
+  sendTransactionDataLabel: string;
+  sendTransactionChainLabel: string;
+  confirmTransferAmountLabel: string;
+  confirmTransferTokenLabel: string;
+  confirmTransferReceiverLabel: string;
+  confirmTransferIntentLabel: string;
+  confirmTransferChainLabel: string;
+  confirmApproveTitle: string;
+  confirmApproveBody: string;
+  confirmApproveSpenderLabel: string;
+  confirmApproveIntentLabel: string;
+  transferTokensBody: string;
+  transferTokensAmountLabel: string;
+  transferTokensAmountPlaceholder: string;
+  transferTokensRecipientLabel: string;
+  transferTokensRecipientPlaceholder: string;
+  transferTokensScanQrLabel: string;
+  transferTokensInvalidAmountError: string;
+  transferTokensInsufficientBalanceError: string;
+  transferTokensInvalidAddressError: string;
+  transferTokensSendFailedError: string;
+  transferTokensSentBody: string;
+  transferTokensHashLabel: string;
+  transferTokensCopyHashLabel: string;
+  transferTokensHashCopiedLabel: string;
+  transferTokensHashCopyFailedLabel: string;
+  sendNativeTokenBody: string;
+  sendNativeTokenAmountLabel: string;
+  sendNativeTokenAmountPlaceholder: string;
+  sendNativeTokenRecipientLabel: string;
+  sendNativeTokenRecipientPlaceholder: string;
+  sendNativeTokenScanQrLabel: string;
+  sendNativeTokenFeeEstimatingLabel: string;
+  sendNativeTokenFeeEstimateFailedError: string;
+  sendNativeTokenYouSendLabel: string;
+  sendNativeTokenTheyReceiveLabel: string;
+  sendNativeTokenInvalidAmountError: string;
+  sendNativeTokenInsufficientBalanceError: string;
+  sendNativeTokenInvalidAddressError: string;
+  sendNativeTokenSendFailedError: string;
+  cctpBridgeAmountLabel: string;
+  cctpBridgeAmountPlaceholder: string;
+  cctpBridgeSourceChainLabel: string;
+  cctpBridgeDestinationLabel: string;
+  cctpBridgeDestinationPlaceholder: string;
+  cctpBridgeSpeedLabel: string;
+  cctpBridgeSpeedFastLabel: string;
+  cctpBridgeSpeedSlowLabel: string;
+  cctpBridgeRecipientLabel: string;
+  cctpBridgeRecipientHint: string;
+  cctpBridgeSolanaRecipientPlaceholder: string;
+  cctpBridgeSolanaRecipientHint: string;
+  cctpBridgeInvalidSolanaRecipientError: string;
+  cctpBridgeRetryLabel: string;
+  cctpBridgeTransferAmountLabel: string;
+  cctpBridgeForwardFeeLabel: string;
+  cctpBridgeProtocolFeeLabel: string;
+  cctpBridgeCctpFeeLabel: string;
+  cctpBridgeRelayerFeeLabel: string;
+  cctpBridgeTotalBurnLabel: string;
+  cctpBridgeNetReceivedLabel: string;
+  cctpBridgeQuotingLabel: string;
+  cctpBridgeSubmittingLabel: string;
+  cctpBridgePollingLabel: string;
+  cctpBridgeSourceHashLabel: string;
+  cctpBridgeDestHashLabel: string;
+  cctpBridgeSuccessBody: string;
+  cctpBridgeQuoteFailedError: string;
+  cctpBridgeSubmitFailedError: string;
+  cctpBridgeTimeoutError: string;
+  cctpBridgeInsufficientBalanceError: string;
+  cctpBridgeInvalidAmountError: string;
+  cctpBridgeNoDestinationError: string;
+  cctpBridgeViewOnExplorerLabel: string;
+  cctpBridgeDoneLabel: string;
+  grantExecutionPermissionBody: string;
+  grantExecutionPermissionHostLabel: string;
+  grantExecutionPermissionToLabel: string;
+  grantExecutionPermissionChainLabel: string;
+  grantExecutionPermissionPermissionTypeLabel: string;
+  grantExecutionPermissionTokenLabel: string;
+  grantExecutionPermissionPeriodAmountLabel: string;
+  grantExecutionPermissionPeriodAmountPlaceholder: string;
+  grantExecutionPermissionPeriodDurationLabel: string;
+  grantExecutionPermissionPeriodDurationPlaceholder: string;
+  grantExecutionPermissionPeriodDurationHint: string;
+  grantExecutionPermissionStartLabel: string;
+  grantExecutionPermissionEndLabel: string;
+  grantExecutionPermissionMemoLabel: string;
+  grantExecutionPermissionMemoPlaceholder: string;
+  grantExecutionPermissionInvalidAmountError: string;
+  grantExecutionPermissionInvalidDurationError: string;
+  grantExecutionPermissionNextLabel: string;
+  grantExecutionPermissionAppendedCaveatKindLabel: string;
+  grantKitScopeTermsErc20TransferKindLabel: string;
+  grantKitScopeTermsErc20StreamingKindLabel: string;
+  grantKitScopeTermsNativeTransferKindLabel: string;
+  grantKitScopeTermsNativeStreamingKindLabel: string;
+  grantKitScopeTermsNativePeriodTransferKindLabel: string;
+  grantKitScopeTermsErc721TransferKindLabel: string;
+  grantKitScopeTermsOwnershipTransferKindLabel: string;
+  grantKitScopeTermsFunctionCallKindLabel: string;
+  grantKitScopeTermsTokenLabel: string;
+  grantKitScopeTermsMaxAmountLabel: string;
+  grantKitScopeTermsStreamDurationLabel: string;
+  grantKitScopeTermsAmountPerPeriodLabel: string;
+  grantKitScopeTermsResetPeriodLabel: string;
+  grantKitScopeTermsStartsLabel: string;
+  grantKitScopeTermsNftContractLabel: string;
+  grantKitScopeTermsTokenIdLabel: string;
+  grantKitScopeTermsContractLabel: string;
+  grantKitScopeTermsNewOwnerLabel: string;
+  grantKitScopeTermsNewOwnerAnyLabel: string;
+  grantKitScopeTermsAllowedContractsLabel: string;
+  grantKitScopeTermsAllowedFunctionsLabel: string;
+  grantKitScopeTermsMaxValueLabel: string;
+  grantKitScopeTermsPinnedParametersLabel: string;
+  grantLiFiSwapPermissionTitle: string;
+  grantLiFiSwapPermissionBody: string;
+  grantLiFiSwapPermissionQuoteNote: string;
+  grantLiFiSwapPermissionPermissionKindLabel: string;
+  grantLiFiSwapPermissionAmountLabel: string;
+  grantLiFiSwapPermissionTransferWindowLabel: string;
+  grantLiFiSwapPermissionEndLabel: string;
+  grantLiFiSwapPermissionViewOnExplorerLabel: string;
+  grantLiFiSwapPermissionHostLabel: string;
+  grantLiFiSwapPermissionToLabel: string;
+  grantLiFiSwapPermissionChainLabel: string;
+  grantLiFiSwapPermissionPermissionTypeLabel: string;
+  grantLiFiSwapPermissionTokenLabel: string;
+  grantLiFiSwapPermissionPeriodAmountLabel: string;
+  grantLiFiSwapPermissionPeriodAmountPlaceholder: string;
+  grantLiFiSwapPermissionPeriodDurationLabel: string;
+  grantLiFiSwapPermissionPeriodDurationPlaceholder: string;
+  grantLiFiSwapPermissionPeriodDurationHint: string;
+  grantLiFiSwapPermissionStartLabel: string;
+  grantLiFiSwapPermissionSlippageLabel: string;
+  grantLiFiSwapPermissionSlippageHint: string;
+  grantLiFiSwapPermissionLifiDiamondLabel: string;
+  grantLiFiSwapPermissionQuoteSignerLabel: string;
+  grantLiFiSwapPermissionOutputAssetLabel: string;
+  grantLiFiSwapPermissionOutputRecipientLabel: string;
+  grantLiFiSwapPermissionDestinationChainLabel: string;
+  grantLiFiSwapPermissionMemoLabel: string;
+  grantLiFiSwapPermissionMemoPlaceholder: string;
+  grantLiFiSwapPermissionInvalidAmountError: string;
+  grantLiFiSwapPermissionInvalidDurationError: string;
+  grantLiFiSwapPermissionInvalidSlippageError: string;
+  grantLiFiSwapPermissionRejectLabel: string;
+  grantLiFiSwapPermissionNextLabel: string;
+  grantLiFiSwapPermissionGrantLabel: string;
+  grantLiFiApprovePermissionTitle: string;
+  grantLiFiApprovePermissionBody: string;
+  grantLiFiApprovePermissionPermissionKindLabel: string;
+  grantLiFiApprovePermissionViewOnExplorerLabel: string;
+  grantLiFiApprovePermissionHostLabel: string;
+  grantLiFiApprovePermissionToLabel: string;
+  grantLiFiApprovePermissionChainLabel: string;
+  grantLiFiApprovePermissionPermissionTypeLabel: string;
+  grantLiFiApprovePermissionTokenLabel: string;
+  grantLiFiApprovePermissionSpenderLabel: string;
+  grantLiFiApprovePermissionMemoLabel: string;
+  grantLiFiApprovePermissionMemoPlaceholder: string;
+  grantLiFiApprovePermissionRejectLabel: string;
+  grantLiFiApprovePermissionNextLabel: string;
+  grantLiFiApprovePermissionGrantLabel: string;
+  cancelDelegationBody: string;
+  cancelDelegationHostLabel: string;
+  cancelDelegationChainLabel: string;
+  cancelDelegationSigningMessage: string;
+  cancelDelegationWaitingMessage: string;
+  passkeyPromptUnlockBody: string;
+  passkeyPromptCreateBody: string;
+  passkeyPromptSignBody: string;
+  passkeyPromptEncryptBody: string;
+  passkeyPromptDecryptBody: string;
+  passkeyPromptRelayerAuthBody: string;
+  passkeyPromptWalletUpgradeTitle: string;
+  passkeyPromptWalletUpgradeBody: string;
+  passkeyPromptApproveTransactionTitle: string;
+  passkeyPromptApproveTransactionBody: string;
+  passkeyPromptAdjustFeeTitle: string;
+  passkeyPromptAdjustFeeBody: string;
+  passkeyPromptBackupBody: string;
+  passkeyPromptExportPrivateKeyBody: string;
+  credentialOfferOfferedHeading: string;
+  credentialOfferPasskeyNote: string;
+  credentialPresentationCredentialDetail: string;
+  credentialPresentationClaimsHeading: string;
+  credentialPresentationPasskeyNote: string;
+  credentialsLoadingBody: string;
+  credentialsLoadFailedError: string;
+  credentialsRefreshFailedError: string;
+  credentialsNotFoundError: string;
+  credentialsOpenFailedError: string;
+  credentialsTypeColumn: string;
+  credentialsIssuerColumn: string;
+  credentialsIssuedColumn: string;
+  credentialsDetailFallbackTitle: string;
+  credentialsIssuerLabel: string;
+  credentialsFormatLabel: string;
+  credentialsIssuedLabel: string;
+  credentialsValidUntilLabel: string;
+  credentialsIdLabel: string;
+  credentialsClaimsLoading: string;
+  credentialsClaimsEmpty: string;
+  delegationsLoadingBody: string;
+  delegationsLoadFailedError: string;
+  delegationsRefreshFailedError: string;
+  delegationsCancelFailedError: string;
+  delegationsNotFoundError: string;
+  delegationsPeriodSummary: string;
+  delegationsPermissionSummary: string;
+  delegationsSwapSummary: string;
+  delegationsApproveSummary: string;
+  balancesEmptyCountLabel: string;
+  balancesCountLabel: string;
+  balancesAddLabel: string;
+  balancesLoadingBody: string;
+  balancesEmptyBody: string;
+  balancesLoadFailedError: string;
+  balancesRefreshFailedError: string;
+  balancesAddFailedError: string;
+  balancesInvalidAddressError: string;
+  balancesAssetColumn: string;
+  balancesChainColumn: string;
+  balancesBalanceColumn: string;
+  balancesViewLabel: string;
+  balancesCloseLabel: string;
+  balancesAddDialogTitle: string;
+  balancesAddDialogBody: string;
+  balancesAddressLabel: string;
+  balancesAddressPlaceholder: string;
+  balancesAddDialogCancelLabel: string;
+  balancesAddDialogSubmitLabel: string;
+  balancesAddConfirmTitle: string;
+  balancesAddConfirmBody: string;
+  balancesAddConfirmRejectLabel: string;
+  balancesAddConfirmAcceptLabel: string;
+  balancesBalanceUnavailable: string;
+  balancesBalanceNonErc20: string;
+  exportPrivateKeyCloseLabel: string;
+  exportPrivateKeyCancelledError: string;
+  exportPrivateKeyFailedError: string;
+  importPrivateKeyCloseLabel: string;
+  importPrivateKeyImportingBody: string;
+  importPrivateKeyCancelledError: string;
+  importPrivateKeyInvalidKeyError: string;
+  importPrivateKeyFailedError: string;
+  advancedOptionsOnboardingLabel: string;
+  advancedOptionsExportLabel: string;
+  advancedOptionsImportLabel: string;
+  advancedOptionsCloseLabel: string;
 
   // Text — Confirm transfer (host ERC-20)
   confirmTransferTitle: string;
@@ -362,6 +690,11 @@ export interface IStyleFormState {
   solanaCloseAtaFailedError: string;
   solanaStopTrackingLabel: string;
   solanaStopTrackingBody: string;
+  solanaSendMaxLabel: string;
+  solanaSendRecipientRentError: string;
+  solanaSendSenderRentError: string;
+  solanaSendRequirementsLoadError: string;
+  solanaSenderRentReserveError: string;
 }
 
 export const ACME_PRESET: IStyleFormState = {
@@ -463,7 +796,7 @@ export const ACME_PRESET: IStyleFormState = {
   solanaTxBodySign:
     "{domain} is requesting a signature on a Solana transaction. Signing does not submit it to the network.",
   solanaTxBodySignAndSend:
-    "{domain} is requesting to sign and submit a Solana transaction. You pay network fees from this account.",
+    "{domain} is requesting to sign and submit a Solana transaction.",
   solanaTxNetworkLabel: "Network",
   solanaTxAccountLabel: "Account",
   solanaTxFeePayerLabel: "Fee payer",
@@ -473,6 +806,9 @@ export const ACME_PRESET: IStyleFormState = {
   solanaTxSignAndSendLabel: "Confirm",
   solanaTxSigningHint: "Confirm in the signing panel…",
   solanaTxSubmittingHint: "Submitting to the network…",
+  solanaTxRelayerFeePayerLabel: "Fee payer (1Shot Relayer)",
+  solanaTxRelayerFeeInstruction:
+    "Pay network fee: {fee} {symbol} → 1Shot Relayer (added by your wallet)",
   siwsTitle: "Sign-in request",
   siwsBody:
     "{domain} is requesting to sign in with your Solana account. This will not spend tokens or change on-chain balances.",
@@ -560,6 +896,377 @@ export const ACME_PRESET: IStyleFormState = {
   cctpBridgeCancel: "Cancel",
   cctpBridgeBack: "Back",
   cctpBridgeSentTitle: "Bridge complete",
+  paymentFeeTitle: "Network fee (1Shot Relayer)",
+  paymentFeeNativeTitle: "Network fee",
+  paymentFeeEstimatedFeeLabel: "Est. fee:",
+  paymentFeeFinalFeeLabel: "Final fee:",
+  paymentFeePayWithLabel: "Pay with",
+  paymentFeeSelectTokenPlaceholder: "Select payment token",
+  paymentFeePaidOnNotice: "Paid on {chainLabel}",
+  paymentFeeTokenChainLabel: "on {chainLabel}",
+  paymentFeePayWithSummary: "Pay with {symbol} on {chainLabel}",
+  paymentFeeQuoteFailedError: "Failed to quote fee",
+  paymentFeeQuoteUpdatingLabel: "Updating…",
+  paymentFeeQuoteValidLabel: "Quote good for {seconds}s",
+  paymentFeeInsufficientTokenError:
+    "Not enough {symbol} to pay the network fee. Choose another option.",
+  paymentFeeAmountPlusFeeError:
+    "The amount plus the {fee} {symbol} network fee is more than your balance. Lower the amount or use Max.",
+  paymentFeeBlockedFormatNotice:
+    "This transaction's format can't be sponsored by the 1Shot Relayer, so the network fee is paid in {symbol}.",
+  paymentFeeBlockedDurableNonceNotice:
+    "Durable-nonce transactions can't be sponsored by the 1Shot Relayer, so the network fee is paid in {symbol}.",
+  paymentFeeBlockedTooLargeNotice:
+    "This transaction is too large for the 1Shot Relayer to sponsor, so the network fee is paid in {symbol}.",
+  solanaBridgeTitle: "Bridge USDC",
+  solanaBridgeBody:
+    "Send USDC from Solana to an EVM network. You pay SOL for the burn transaction; Circle mints on the destination.",
+  solanaBridgeConfirmTitle: "Confirm bridge",
+  solanaBridgeConfirmBody:
+    "Review the quote, then confirm to burn USDC on Solana. Destination mint uses Circle Forwarding.",
+  solanaBridgeAmountLabel: "Amount",
+  solanaBridgeAmountPlaceholder: "0.0",
+  solanaBridgeSourceChainLabel: "Source",
+  solanaBridgeDestinationLabel: "Destination",
+  solanaBridgeDestinationPlaceholder: "Select network",
+  solanaBridgeSpeedLabel: "Speed",
+  solanaBridgeSpeedFastLabel: "Fast",
+  solanaBridgeSpeedSlowLabel: "Standard",
+  solanaBridgeRecipientLabel: "Recipient",
+  solanaBridgeRecipientHint: "EVM address that receives minted USDC.",
+  solanaBridgeEvmRecipientPlaceholder: "0x…",
+  solanaBridgeInvalidEvmRecipientError: "Enter a valid EVM address.",
+  solanaBridgeGetQuoteLabel: "Get quote",
+  solanaBridgeConfirmLabel: "Confirm bridge",
+  solanaBridgeCancelLabel: "Cancel",
+  solanaBridgeBackLabel: "Back",
+  solanaBridgeRetryLabel: "Retry",
+  solanaBridgeTransferAmountLabel: "Transfer",
+  solanaBridgeForwardFeeLabel: "Forwarding fee",
+  solanaBridgeProtocolFeeLabel: "CCTP protocol fee",
+  solanaBridgeTotalBurnLabel: "Total burned",
+  solanaBridgeNetReceivedLabel: "You receive",
+  solanaBridgeSolNetworkFeeHint:
+    "You pay SOL for the burn transaction and MessageSent account rent — not a relayer USDC fee.",
+  solanaBridgeRelayerRentHint:
+    "The 1Shot Relayer pays the network fee. You still pay a small amount of SOL as rent for the MessageSent account.",
+  solanaBridgeQuotingLabel: "Fetching quote…",
+  solanaBridgeSubmittingLabel: "Submitting burn…",
+  solanaBridgePollingLabel: "Waiting for destination mint…",
+  solanaBridgeSourceHashLabel: "Source transaction",
+  solanaBridgeDestHashLabel: "Destination mint",
+  solanaBridgeSuccessTitle: "Bridge complete",
+  solanaBridgeSuccessBody: "USDC has been minted on the destination network.",
+  solanaBridgeQuoteFailedError: "Could not fetch a bridge quote.",
+  solanaBridgeSubmitFailedError: "Bridge failed.",
+  solanaBridgeTimeoutError:
+    "Destination mint is taking longer than expected. Retry to keep waiting.",
+  solanaBridgeInsufficientBalanceError:
+    "Insufficient USDC for amount and CCTP fees.",
+  solanaBridgeInvalidAmountError: "Enter a valid amount.",
+  solanaBridgeNoDestinationError: "Select a destination network.",
+  solanaBridgeViewOnExplorerLabel: "View on explorer",
+  solanaBridgeDoneLabel: "Done",
+  relayerSubmitFinalFeeNotice:
+    "The transaction fee changed after signing. Review the final fee before submitting.",
+  relayerSubmitSigningMessage: "Approve with your passkey.",
+  relayerSubmitSubmittedMessage: "Submitted to the network.",
+  relayerSubmitWaitingMessage: "Waiting for on-chain confirmation…",
+  passkeyNameFieldLabel: "Account name",
+  passkeyNamePlaceholder: "e.g. My wallet",
+  passkeyNameEmptyError: "Enter a name for your passkey.",
+  passkeyNameTermsOfServiceUrl: "https://1shotapi.com/terms-of-service",
+  passkeyNamePrivacyPolicyUrl: "https://1shotapi.com/privacy-policy",
+  sendTransactionAccountLabel: "Account",
+  sendTransactionContractLabel: "Contract",
+  sendTransactionContractCreationLabel: "(contract creation)",
+  sendTransactionValueLabel: "Value",
+  sendTransactionDataLabel: "Data",
+  sendTransactionChainLabel: "Chain",
+  confirmTransferAmountLabel: "Amount",
+  confirmTransferTokenLabel: "Token",
+  confirmTransferReceiverLabel: "To",
+  confirmTransferIntentLabel: "Transfer",
+  confirmTransferChainLabel: "Network",
+  confirmApproveTitle: "Confirm approval",
+  confirmApproveBody:
+    "{domain} is requesting permission to spend tokens from your wallet. Review the amount and spender before confirming.",
+  confirmApproveSpenderLabel: "Spender",
+  confirmApproveIntentLabel: "Approve",
+  transferTokensBody: "Enter the recipient and amount to send.",
+  transferTokensAmountLabel: "Amount",
+  transferTokensAmountPlaceholder: "0.0",
+  transferTokensRecipientLabel: "Recipient",
+  transferTokensRecipientPlaceholder: "0x… or name.eth",
+  transferTokensScanQrLabel: "Scan QR",
+  transferTokensInvalidAmountError: "Enter a valid amount.",
+  transferTokensInsufficientBalanceError: "Insufficient balance.",
+  transferTokensInvalidAddressError: "Enter a valid address or ENS name.",
+  transferTokensSendFailedError: "Send failed.",
+  transferTokensSentBody: "Your transfer has been submitted to the network.",
+  transferTokensHashLabel: "Transaction hash",
+  transferTokensCopyHashLabel: "Copy hash",
+  transferTokensHashCopiedLabel: "Copied",
+  transferTokensHashCopyFailedLabel: "Copy failed",
+  sendNativeTokenBody:
+    "Enter the recipient and amount. Network fees are paid from your balance.",
+  sendNativeTokenAmountLabel: "Amount",
+  sendNativeTokenAmountPlaceholder: "0.0",
+  sendNativeTokenRecipientLabel: "Recipient",
+  sendNativeTokenRecipientPlaceholder: "0x… or name.eth",
+  sendNativeTokenScanQrLabel: "Scan QR",
+  sendNativeTokenFeeEstimatingLabel: "Estimating…",
+  sendNativeTokenFeeEstimateFailedError: "Could not estimate network fee.",
+  sendNativeTokenYouSendLabel: "You send",
+  sendNativeTokenTheyReceiveLabel: "They receive",
+  sendNativeTokenInvalidAmountError: "Enter a valid amount.",
+  sendNativeTokenInsufficientBalanceError:
+    "Insufficient balance for amount plus network fee.",
+  sendNativeTokenInvalidAddressError: "Enter a valid address or ENS name.",
+  sendNativeTokenSendFailedError: "Send failed.",
+  cctpBridgeAmountLabel: "Amount",
+  cctpBridgeAmountPlaceholder: "0.0",
+  cctpBridgeSourceChainLabel: "Source",
+  cctpBridgeDestinationLabel: "Destination",
+  cctpBridgeDestinationPlaceholder: "Select network",
+  cctpBridgeSpeedLabel: "Speed",
+  cctpBridgeSpeedFastLabel: "Fast",
+  cctpBridgeSpeedSlowLabel: "Standard",
+  cctpBridgeRecipientLabel: "Recipient",
+  cctpBridgeRecipientHint: "Always your wallet on the destination network.",
+  cctpBridgeSolanaRecipientPlaceholder: "Solana address",
+  cctpBridgeSolanaRecipientHint:
+    "USDC mints to this wallet’s associated token account. The ATA must already exist.",
+  cctpBridgeInvalidSolanaRecipientError: "Enter a valid Solana address.",
+  cctpBridgeRetryLabel: "Retry",
+  cctpBridgeTransferAmountLabel: "Transfer",
+  cctpBridgeForwardFeeLabel: "Forwarding fee",
+  cctpBridgeProtocolFeeLabel: "CCTP protocol fee",
+  cctpBridgeCctpFeeLabel: "CCTP fees",
+  cctpBridgeRelayerFeeLabel: "Relayer fee",
+  cctpBridgeTotalBurnLabel: "Total burned",
+  cctpBridgeNetReceivedLabel: "You receive",
+  cctpBridgeQuotingLabel: "Fetching quote…",
+  cctpBridgeSubmittingLabel: "Submitting burn…",
+  cctpBridgePollingLabel: "Waiting for destination mint…",
+  cctpBridgeSourceHashLabel: "Source transaction",
+  cctpBridgeDestHashLabel: "Destination mint",
+  cctpBridgeSuccessBody: "USDC has been minted on the destination network.",
+  cctpBridgeQuoteFailedError: "Could not fetch a bridge quote.",
+  cctpBridgeSubmitFailedError: "Bridge failed.",
+  cctpBridgeTimeoutError:
+    "Destination mint is taking longer than expected. Retry to keep waiting.",
+  cctpBridgeInsufficientBalanceError:
+    "Insufficient USDC for amount, CCTP fees, and relayer fee.",
+  cctpBridgeInvalidAmountError: "Enter a valid amount.",
+  cctpBridgeNoDestinationError: "Select a destination network.",
+  cctpBridgeViewOnExplorerLabel: "View on explorer",
+  cctpBridgeDoneLabel: "Done",
+  grantExecutionPermissionBody:
+    "{domain} wants a periodic ERC-20 spending permission for {to} on {chainName}.",
+  grantExecutionPermissionHostLabel: "App",
+  grantExecutionPermissionToLabel: "Delegate Account",
+  grantExecutionPermissionChainLabel: "Network",
+  grantExecutionPermissionPermissionTypeLabel: "Permission",
+  grantExecutionPermissionTokenLabel: "Token",
+  grantExecutionPermissionPeriodAmountLabel: "Amount per period",
+  grantExecutionPermissionPeriodAmountPlaceholder: "0.0",
+  grantExecutionPermissionPeriodDurationLabel: "Period duration (seconds)",
+  grantExecutionPermissionPeriodDurationPlaceholder: "86400",
+  grantExecutionPermissionPeriodDurationHint:
+    "How often the allowance resets (e.g. 86400 = 1 day).",
+  grantExecutionPermissionStartLabel: "Start Time",
+  grantExecutionPermissionEndLabel: "End Time",
+  grantExecutionPermissionMemoLabel: "Memo",
+  grantExecutionPermissionMemoPlaceholder: "Note for your records",
+  grantExecutionPermissionInvalidAmountError: "Enter a valid period amount.",
+  grantExecutionPermissionInvalidDurationError:
+    "Enter a period duration of at least 1 second.",
+  grantExecutionPermissionNextLabel: "Next",
+  grantExecutionPermissionAppendedCaveatKindLabel: "Additional Restriction",
+  grantKitScopeTermsErc20TransferKindLabel: "Transfer ERC-20 Tokens",
+  grantKitScopeTermsErc20StreamingKindLabel: "Stream ERC-20 Tokens",
+  grantKitScopeTermsNativeTransferKindLabel: "Transfer Native Tokens",
+  grantKitScopeTermsNativeStreamingKindLabel: "Stream Native Tokens",
+  grantKitScopeTermsNativePeriodTransferKindLabel: "Recurring Native Transfers",
+  grantKitScopeTermsErc721TransferKindLabel: "Transfer NFT",
+  grantKitScopeTermsOwnershipTransferKindLabel: "Transfer Contract Ownership",
+  grantKitScopeTermsFunctionCallKindLabel: "Call Contract Functions",
+  grantKitScopeTermsTokenLabel: "Token",
+  grantKitScopeTermsMaxAmountLabel: "Max Amount",
+  grantKitScopeTermsStreamDurationLabel: "Stream Duration",
+  grantKitScopeTermsAmountPerPeriodLabel: "Amount per Period",
+  grantKitScopeTermsResetPeriodLabel: "Reset Period",
+  grantKitScopeTermsStartsLabel: "Starts",
+  grantKitScopeTermsNftContractLabel: "NFT Contract",
+  grantKitScopeTermsTokenIdLabel: "Token ID",
+  grantKitScopeTermsContractLabel: "Contract",
+  grantKitScopeTermsNewOwnerLabel: "New Owner",
+  grantKitScopeTermsNewOwnerAnyLabel: "Set at execution time",
+  grantKitScopeTermsAllowedContractsLabel: "Allowed Contracts",
+  grantKitScopeTermsAllowedFunctionsLabel: "Allowed Functions",
+  grantKitScopeTermsMaxValueLabel: "Max Value",
+  grantKitScopeTermsPinnedParametersLabel: "Pinned Parameters",
+  grantLiFiSwapPermissionTitle: "Permission Request",
+  grantLiFiSwapPermissionBody:
+    "{domain} wants a periodic LiFi swap permission for {to} on {chainName}.",
+  grantLiFiSwapPermissionQuoteNote:
+    "Each swap still requires a signed quote from the quote signer within these terms.",
+  grantLiFiSwapPermissionPermissionKindLabel: "Periodic Swap Permission",
+  grantLiFiSwapPermissionAmountLabel: "Periodic Budget",
+  grantLiFiSwapPermissionTransferWindowLabel: "Budget Refresh Period",
+  grantLiFiSwapPermissionEndLabel: "End Time",
+  grantLiFiSwapPermissionViewOnExplorerLabel: "View on explorer",
+  grantLiFiSwapPermissionHostLabel: "App",
+  grantLiFiSwapPermissionToLabel: "Delegate Account",
+  grantLiFiSwapPermissionChainLabel: "Network",
+  grantLiFiSwapPermissionPermissionTypeLabel: "Permission",
+  grantLiFiSwapPermissionTokenLabel: "Input token",
+  grantLiFiSwapPermissionPeriodAmountLabel: "Spend up to (per period)",
+  grantLiFiSwapPermissionPeriodAmountPlaceholder: "0.0",
+  grantLiFiSwapPermissionPeriodDurationLabel: "Period duration (seconds)",
+  grantLiFiSwapPermissionPeriodDurationPlaceholder: "86400",
+  grantLiFiSwapPermissionPeriodDurationHint:
+    "How often the input budget resets (e.g. 86400 = 1 day).",
+  grantLiFiSwapPermissionStartLabel: "Start Time",
+  grantLiFiSwapPermissionSlippageLabel: "Max slippage",
+  grantLiFiSwapPermissionSlippageHint:
+    "Basis points; 50 = 0.5%. Must be less than 10000.",
+  grantLiFiSwapPermissionLifiDiamondLabel: "Via LiFi Diamond",
+  grantLiFiSwapPermissionQuoteSignerLabel: "Quotes signed by",
+  grantLiFiSwapPermissionOutputAssetLabel: "Output asset",
+  grantLiFiSwapPermissionOutputRecipientLabel: "Deliver to",
+  grantLiFiSwapPermissionDestinationChainLabel: "Destination chain",
+  grantLiFiSwapPermissionMemoLabel: "Memo",
+  grantLiFiSwapPermissionMemoPlaceholder: "Note for your records",
+  grantLiFiSwapPermissionInvalidAmountError: "Enter a valid period amount.",
+  grantLiFiSwapPermissionInvalidDurationError:
+    "Enter a period duration of at least 1 second.",
+  grantLiFiSwapPermissionInvalidSlippageError:
+    "Enter slippage as an integer between 0 and 9999.",
+  grantLiFiSwapPermissionRejectLabel: "Reject",
+  grantLiFiSwapPermissionNextLabel: "Next",
+  grantLiFiSwapPermissionGrantLabel: "Grant",
+  grantLiFiApprovePermissionTitle: "Permission Request",
+  grantLiFiApprovePermissionBody:
+    "{domain} wants permission for {to} to approve the LiFi Diamond to spend a token on {chainName}.",
+  grantLiFiApprovePermissionPermissionKindLabel: "Swap Token Approval",
+  grantLiFiApprovePermissionViewOnExplorerLabel: "View on explorer",
+  grantLiFiApprovePermissionHostLabel: "App",
+  grantLiFiApprovePermissionToLabel: "Delegate Account",
+  grantLiFiApprovePermissionChainLabel: "Network",
+  grantLiFiApprovePermissionPermissionTypeLabel: "Permission",
+  grantLiFiApprovePermissionTokenLabel: "Token",
+  grantLiFiApprovePermissionSpenderLabel: "Spender (LiFi Diamond)",
+  grantLiFiApprovePermissionMemoLabel: "Memo",
+  grantLiFiApprovePermissionMemoPlaceholder: "Note for your records",
+  grantLiFiApprovePermissionRejectLabel: "Reject",
+  grantLiFiApprovePermissionNextLabel: "Next",
+  grantLiFiApprovePermissionGrantLabel: "Grant",
+  cancelDelegationBody:
+    "Cancel this spending permission on {chainName}? This submits an on-chain transaction and requires a small fee.",
+  cancelDelegationHostLabel: "App",
+  cancelDelegationChainLabel: "Network",
+  cancelDelegationSigningMessage: "Confirm in the signing panel…",
+  cancelDelegationWaitingMessage: "Waiting for on-chain confirmation…",
+  passkeyPromptUnlockBody: "Confirm with your passkey to unlock this wallet.",
+  passkeyPromptCreateBody:
+    "Follow the device prompts to create a passkey and unlock this wallet. You may be asked to confirm twice.",
+  passkeyPromptSignBody: "Confirm with your passkey to approve this signature.",
+  passkeyPromptEncryptBody:
+    "Confirm with your passkey to encrypt data for secure storage.",
+  passkeyPromptDecryptBody:
+    "Confirm with your passkey to decrypt stored wallet data.",
+  passkeyPromptRelayerAuthBody: "Confirm with your passkey to authenticate.",
+  passkeyPromptWalletUpgradeTitle: "Authorize upgrading your wallet",
+  passkeyPromptWalletUpgradeBody:
+    "Confirm with your passkey for a one-time smart account upgrade.",
+  passkeyPromptApproveTransactionTitle: "Approve transaction",
+  passkeyPromptApproveTransactionBody:
+    "Confirm with your passkey to authorize this transaction.",
+  passkeyPromptAdjustFeeTitle: "Confirm fee update",
+  passkeyPromptAdjustFeeBody:
+    "Confirm with your passkey to authorize the updated relayer fee for this transaction.",
+  passkeyPromptBackupBody:
+    "Confirm with your passkey to create an encrypted recovery backup.",
+  passkeyPromptExportPrivateKeyBody:
+    "Confirm with your passkey to reveal your private key.",
+  credentialOfferOfferedHeading: "Offered credentials:",
+  credentialOfferPasskeyNote:
+    "You may be asked to verify with your passkey after you continue.",
+  credentialPresentationCredentialDetail:
+    "Credential: {credentialType} from {credentialIssuer}",
+  credentialPresentationClaimsHeading: "Claims to disclose:",
+  credentialPresentationPasskeyNote:
+    "You may be asked to verify with your passkey after you continue.",
+  credentialsLoadingBody: "Loading…",
+  credentialsLoadFailedError: "Failed to load credentials",
+  credentialsRefreshFailedError: "Failed to refresh from relayer",
+  credentialsNotFoundError: "Credential not found in local cache.",
+  credentialsOpenFailedError: "Failed to open credential",
+  credentialsTypeColumn: "Type",
+  credentialsIssuerColumn: "Issuer",
+  credentialsIssuedColumn: "Issued",
+  credentialsDetailFallbackTitle: "Credential",
+  credentialsIssuerLabel: "Issuer",
+  credentialsFormatLabel: "Format",
+  credentialsIssuedLabel: "Issued",
+  credentialsValidUntilLabel: "Valid until",
+  credentialsIdLabel: "Id",
+  credentialsClaimsLoading: "Loading claims…",
+  credentialsClaimsEmpty: "No claims.",
+  delegationsLoadingBody: "Loading…",
+  delegationsLoadFailedError: "Failed to load permissions",
+  delegationsRefreshFailedError: "Failed to refresh from relayer",
+  delegationsCancelFailedError: "Failed to cancel permission",
+  delegationsNotFoundError: "Permission not found in local cache.",
+  delegationsPeriodSummary: "{amount} {symbol} every {duration}",
+  delegationsPermissionSummary: "{permissionType} → {to}",
+  delegationsSwapSummary: "{amount} {symbol} every {duration} → {dest}",
+  delegationsApproveSummary: "Approve {symbol} for LiFi",
+  balancesEmptyCountLabel: "No assets tracked yet.",
+  balancesCountLabel: "{count} asset(s)",
+  balancesAddLabel: "Add asset",
+  balancesLoadingBody: "Loading…",
+  balancesEmptyBody:
+    "Add an asset yourself or accept a host addAsset request to start tracking balances.",
+  balancesLoadFailedError: "Failed to load tracked assets",
+  balancesRefreshFailedError: "Failed to refresh balances",
+  balancesAddFailedError: "Failed to add asset",
+  balancesInvalidAddressError: "Enter a valid 0x address.",
+  balancesAssetColumn: "Asset",
+  balancesChainColumn: "Chain",
+  balancesBalanceColumn: "Balance",
+  balancesViewLabel: "View",
+  balancesCloseLabel: "Close",
+  balancesAddDialogTitle: "Add asset",
+  balancesAddDialogBody:
+    "Track an ERC-20 (or other) contract on the currently selected network.",
+  balancesAddressLabel: "Contract address",
+  balancesAddressPlaceholder: "0x…",
+  balancesAddDialogCancelLabel: "Cancel",
+  balancesAddDialogSubmitLabel: "Add",
+  balancesAddConfirmTitle: "Add asset",
+  balancesAddConfirmBody:
+    "The connected app is requesting to add a custom token to your wallet for tracking. Please verify the contract details before proceeding.",
+  balancesAddConfirmRejectLabel: "Reject",
+  balancesAddConfirmAcceptLabel: "Add",
+  balancesBalanceUnavailable: "—",
+  balancesBalanceNonErc20: "—",
+  exportPrivateKeyCloseLabel: "Close",
+  exportPrivateKeyCancelledError: "Passkey prompt was cancelled or blocked.",
+  exportPrivateKeyFailedError: "Could not export private key.",
+  importPrivateKeyCloseLabel: "Close",
+  importPrivateKeyImportingBody:
+    "Enter your private key in the secure panel, then confirm.",
+  importPrivateKeyCancelledError: "Import was cancelled.",
+  importPrivateKeyInvalidKeyError:
+    "That does not look like a valid private key.",
+  importPrivateKeyFailedError: "Could not import private key.",
+  advancedOptionsOnboardingLabel: "Advanced options",
+  advancedOptionsExportLabel: "Export private key",
+  advancedOptionsImportLabel: "Import private key",
+  advancedOptionsCloseLabel: "Close",
   confirmTransferTitle: "Confirm transfer",
   confirmTransferBody:
     "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
@@ -680,6 +1387,15 @@ export const ACME_PRESET: IStyleFormState = {
   solanaStopTrackingLabel: "Stop tracking",
   solanaStopTrackingBody:
     "Hides this asset in the wallet. Your on-chain token account stays open until you close it.",
+  solanaSendMaxLabel: "Max",
+  solanaSendRecipientRentError:
+    "This address is new to Solana. Send at least {minimum} SOL to open it.",
+  solanaSendSenderRentError:
+    "Solana wallets must keep at least {minimum} SOL or be emptied completely. Lower the amount or use Max.",
+  solanaSendRequirementsLoadError:
+    "Couldn't check the recipient account. Try again.",
+  solanaSenderRentReserveError:
+    "This would leave less than Solana's {minimum} SOL minimum in your wallet. Add SOL and try again.",
 };
 
 export const OCEAN_PRESET: IStyleFormState = {
@@ -933,6 +1649,11 @@ export const DEFAULTS_PRESET: IStyleFormState = {
   solanaCloseAtaFailedError: "",
   solanaStopTrackingLabel: "",
   solanaStopTrackingBody: "",
+  solanaSendMaxLabel: "",
+  solanaSendRecipientRentError: "",
+  solanaSendSenderRentError: "",
+  solanaSendRequirementsLoadError: "",
+  solanaSenderRentReserveError: "",
 };
 
 function put(
@@ -1001,6 +1722,11 @@ export function buildConfigurePayload(
   put(passkeyName, "termsAcceptanceJoiner", form.passkeyTermsJoiner);
   put(passkeyName, "privacyPolicyLabel", form.passkeyPrivacyLabel);
   put(passkeyName, "termsAcceptanceError", form.passkeyTermsError);
+  put(passkeyName, "fieldLabel", form.passkeyNameFieldLabel);
+  put(passkeyName, "placeholder", form.passkeyNamePlaceholder);
+  put(passkeyName, "emptyError", form.passkeyNameEmptyError);
+  put(passkeyName, "termsOfServiceUrl", form.passkeyNameTermsOfServiceUrl);
+  put(passkeyName, "privacyPolicyUrl", form.passkeyNamePrivacyPolicyUrl);
   if (Object.keys(passkeyName).length > 0) copy.passkeyName = passkeyName;
 
   const personalSign: Record<string, string> = {};
@@ -1071,6 +1797,16 @@ export function buildConfigurePayload(
   put(solanaSignAndSend, "signAndSendLabel", form.solanaTxSignAndSendLabel);
   put(solanaSignAndSend, "signingHint", form.solanaTxSigningHint);
   put(solanaSignAndSend, "submittingHint", form.solanaTxSubmittingHint);
+  put(
+    solanaSignAndSend,
+    "relayerFeePayerLabel",
+    form.solanaTxRelayerFeePayerLabel,
+  );
+  put(
+    solanaSignAndSend,
+    "relayerFeeInstruction",
+    form.solanaTxRelayerFeeInstruction,
+  );
   if (Object.keys(solanaSignAndSend).length > 0) {
     copy.solanaSignAndSend = solanaSignAndSend;
   }
@@ -1097,6 +1833,16 @@ export function buildConfigurePayload(
   put(sendTransaction, "title", form.txTitle);
   put(sendTransaction, "signLabel", form.txSignLabel);
   put(sendTransaction, "rejectLabel", form.txReject);
+  put(sendTransaction, "accountLabel", form.sendTransactionAccountLabel);
+  put(sendTransaction, "contractLabel", form.sendTransactionContractLabel);
+  put(
+    sendTransaction,
+    "contractCreationLabel",
+    form.sendTransactionContractCreationLabel,
+  );
+  put(sendTransaction, "valueLabel", form.sendTransactionValueLabel);
+  put(sendTransaction, "dataLabel", form.sendTransactionDataLabel);
+  put(sendTransaction, "chainLabel", form.sendTransactionChainLabel);
   if (Object.keys(sendTransaction).length > 0) {
     copy.sendTransaction = sendTransaction;
   }
@@ -1138,6 +1884,11 @@ export function buildConfigurePayload(
   put(confirmTransfer, "body", form.confirmTransferBody);
   put(confirmTransfer, "confirmLabel", form.confirmTransferConfirm);
   put(confirmTransfer, "rejectLabel", form.confirmTransferReject);
+  put(confirmTransfer, "amountLabel", form.confirmTransferAmountLabel);
+  put(confirmTransfer, "tokenLabel", form.confirmTransferTokenLabel);
+  put(confirmTransfer, "receiverLabel", form.confirmTransferReceiverLabel);
+  put(confirmTransfer, "intentLabel", form.confirmTransferIntentLabel);
+  put(confirmTransfer, "chainLabel", form.confirmTransferChainLabel);
   if (Object.keys(confirmTransfer).length > 0) {
     copy.confirmTransfer = confirmTransfer;
   }
@@ -1164,6 +1915,45 @@ export function buildConfigurePayload(
   put(transferTokens, "sentTitle", form.transferTokensSentTitle);
   put(transferTokens, "viewOnExplorerLabel", form.transferTokensViewExplorer);
   put(transferTokens, "doneLabel", form.transferTokensDone);
+  put(transferTokens, "body", form.transferTokensBody);
+  put(transferTokens, "amountLabel", form.transferTokensAmountLabel);
+  put(
+    transferTokens,
+    "amountPlaceholder",
+    form.transferTokensAmountPlaceholder,
+  );
+  put(transferTokens, "recipientLabel", form.transferTokensRecipientLabel);
+  put(
+    transferTokens,
+    "recipientPlaceholder",
+    form.transferTokensRecipientPlaceholder,
+  );
+  put(transferTokens, "scanQrLabel", form.transferTokensScanQrLabel);
+  put(
+    transferTokens,
+    "invalidAmountError",
+    form.transferTokensInvalidAmountError,
+  );
+  put(
+    transferTokens,
+    "insufficientBalanceError",
+    form.transferTokensInsufficientBalanceError,
+  );
+  put(
+    transferTokens,
+    "invalidAddressError",
+    form.transferTokensInvalidAddressError,
+  );
+  put(transferTokens, "sendFailedError", form.transferTokensSendFailedError);
+  put(transferTokens, "sentBody", form.transferTokensSentBody);
+  put(transferTokens, "hashLabel", form.transferTokensHashLabel);
+  put(transferTokens, "copyHashLabel", form.transferTokensCopyHashLabel);
+  put(transferTokens, "hashCopiedLabel", form.transferTokensHashCopiedLabel);
+  put(
+    transferTokens,
+    "hashCopyFailedLabel",
+    form.transferTokensHashCopyFailedLabel,
+  );
   if (Object.keys(transferTokens).length > 0) {
     copy.transferTokens = transferTokens;
   }
@@ -1174,6 +1964,52 @@ export function buildConfigurePayload(
   put(sendNativeToken, "cancelLabel", form.sendNativeTokenCancel);
   put(sendNativeToken, "maxLabel", form.sendNativeTokenMax);
   put(sendNativeToken, "feeLabel", form.sendNativeTokenFee);
+  put(sendNativeToken, "body", form.sendNativeTokenBody);
+  put(sendNativeToken, "amountLabel", form.sendNativeTokenAmountLabel);
+  put(
+    sendNativeToken,
+    "amountPlaceholder",
+    form.sendNativeTokenAmountPlaceholder,
+  );
+  put(sendNativeToken, "recipientLabel", form.sendNativeTokenRecipientLabel);
+  put(
+    sendNativeToken,
+    "recipientPlaceholder",
+    form.sendNativeTokenRecipientPlaceholder,
+  );
+  put(sendNativeToken, "scanQrLabel", form.sendNativeTokenScanQrLabel);
+  put(
+    sendNativeToken,
+    "feeEstimatingLabel",
+    form.sendNativeTokenFeeEstimatingLabel,
+  );
+  put(
+    sendNativeToken,
+    "feeEstimateFailedError",
+    form.sendNativeTokenFeeEstimateFailedError,
+  );
+  put(sendNativeToken, "youSendLabel", form.sendNativeTokenYouSendLabel);
+  put(
+    sendNativeToken,
+    "theyReceiveLabel",
+    form.sendNativeTokenTheyReceiveLabel,
+  );
+  put(
+    sendNativeToken,
+    "invalidAmountError",
+    form.sendNativeTokenInvalidAmountError,
+  );
+  put(
+    sendNativeToken,
+    "insufficientBalanceError",
+    form.sendNativeTokenInsufficientBalanceError,
+  );
+  put(
+    sendNativeToken,
+    "invalidAddressError",
+    form.sendNativeTokenInvalidAddressError,
+  );
+  put(sendNativeToken, "sendFailedError", form.sendNativeTokenSendFailedError);
   if (Object.keys(sendNativeToken).length > 0) {
     copy.sendNativeToken = sendNativeToken;
   }
@@ -1208,6 +2044,97 @@ export function buildConfigurePayload(
   );
   put(grantExecutionPermission, "grantLabel", form.grantPermissionGrant);
   put(grantExecutionPermission, "rejectLabel", form.grantPermissionReject);
+  put(grantExecutionPermission, "body", form.grantExecutionPermissionBody);
+  put(
+    grantExecutionPermission,
+    "hostLabel",
+    form.grantExecutionPermissionHostLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "toLabel",
+    form.grantExecutionPermissionToLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "chainLabel",
+    form.grantExecutionPermissionChainLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "permissionTypeLabel",
+    form.grantExecutionPermissionPermissionTypeLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "tokenLabel",
+    form.grantExecutionPermissionTokenLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "periodAmountLabel",
+    form.grantExecutionPermissionPeriodAmountLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "periodAmountPlaceholder",
+    form.grantExecutionPermissionPeriodAmountPlaceholder,
+  );
+  put(
+    grantExecutionPermission,
+    "periodDurationLabel",
+    form.grantExecutionPermissionPeriodDurationLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "periodDurationPlaceholder",
+    form.grantExecutionPermissionPeriodDurationPlaceholder,
+  );
+  put(
+    grantExecutionPermission,
+    "periodDurationHint",
+    form.grantExecutionPermissionPeriodDurationHint,
+  );
+  put(
+    grantExecutionPermission,
+    "startLabel",
+    form.grantExecutionPermissionStartLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "endLabel",
+    form.grantExecutionPermissionEndLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "memoLabel",
+    form.grantExecutionPermissionMemoLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "memoPlaceholder",
+    form.grantExecutionPermissionMemoPlaceholder,
+  );
+  put(
+    grantExecutionPermission,
+    "invalidAmountError",
+    form.grantExecutionPermissionInvalidAmountError,
+  );
+  put(
+    grantExecutionPermission,
+    "invalidDurationError",
+    form.grantExecutionPermissionInvalidDurationError,
+  );
+  put(
+    grantExecutionPermission,
+    "nextLabel",
+    form.grantExecutionPermissionNextLabel,
+  );
+  put(
+    grantExecutionPermission,
+    "appendedCaveatKindLabel",
+    form.grantExecutionPermissionAppendedCaveatKindLabel,
+  );
   if (Object.keys(grantExecutionPermission).length > 0) {
     copy.grantExecutionPermission = grantExecutionPermission;
   }
@@ -1222,6 +2149,11 @@ export function buildConfigurePayload(
     "insufficientBalanceError",
     form.cancelDelegationInsufficientBalanceError,
   );
+  put(cancelDelegation, "body", form.cancelDelegationBody);
+  put(cancelDelegation, "hostLabel", form.cancelDelegationHostLabel);
+  put(cancelDelegation, "chainLabel", form.cancelDelegationChainLabel);
+  put(cancelDelegation, "signingMessage", form.cancelDelegationSigningMessage);
+  put(cancelDelegation, "waitingMessage", form.cancelDelegationWaitingMessage);
   if (Object.keys(cancelDelegation).length > 0) {
     copy.cancelDelegation = cancelDelegation;
   }
@@ -1271,43 +2203,69 @@ export function buildConfigurePayload(
   const passkeyPrompt: Record<string, Record<string, string>> = {};
   const unlock: Record<string, string> = {};
   put(unlock, "title", form.passkeyPromptUnlockTitle);
+  put(unlock, "body", form.passkeyPromptUnlockBody);
   if (Object.keys(unlock).length > 0) {
     passkeyPrompt.unlock = unlock;
   }
   const create: Record<string, string> = {};
   put(create, "title", form.passkeyPromptCreateTitle);
+  put(create, "body", form.passkeyPromptCreateBody);
   if (Object.keys(create).length > 0) {
     passkeyPrompt.create = create;
   }
   const sign: Record<string, string> = {};
   put(sign, "title", form.passkeyPromptSignTitle);
+  put(sign, "body", form.passkeyPromptSignBody);
   if (Object.keys(sign).length > 0) {
     passkeyPrompt.sign = sign;
   }
   const encrypt: Record<string, string> = {};
   put(encrypt, "title", form.passkeyPromptEncryptTitle);
+  put(encrypt, "body", form.passkeyPromptEncryptBody);
   if (Object.keys(encrypt).length > 0) {
     passkeyPrompt.encrypt = encrypt;
   }
   const decrypt: Record<string, string> = {};
   put(decrypt, "title", form.passkeyPromptDecryptTitle);
+  put(decrypt, "body", form.passkeyPromptDecryptBody);
   if (Object.keys(decrypt).length > 0) {
     passkeyPrompt.decrypt = decrypt;
   }
   const relayerAuth: Record<string, string> = {};
   put(relayerAuth, "title", form.passkeyPromptRelayerTitle);
+  put(relayerAuth, "body", form.passkeyPromptRelayerAuthBody);
   if (Object.keys(relayerAuth).length > 0) {
     passkeyPrompt.relayerAuth = relayerAuth;
   }
   const backup: Record<string, string> = {};
   put(backup, "title", form.passkeyPromptBackupTitle);
+  put(backup, "body", form.passkeyPromptBackupBody);
   if (Object.keys(backup).length > 0) {
     passkeyPrompt.backup = backup;
   }
   const exportPrivateKeyPrompt: Record<string, string> = {};
   put(exportPrivateKeyPrompt, "title", form.passkeyPromptExportPrivateKeyTitle);
+  put(exportPrivateKeyPrompt, "body", form.passkeyPromptExportPrivateKeyBody);
   if (Object.keys(exportPrivateKeyPrompt).length > 0) {
     passkeyPrompt.exportPrivateKey = exportPrivateKeyPrompt;
+  }
+  const walletUpgrade: Record<string, string> = {};
+  put(walletUpgrade, "title", form.passkeyPromptWalletUpgradeTitle);
+  put(walletUpgrade, "body", form.passkeyPromptWalletUpgradeBody);
+  if (Object.keys(walletUpgrade).length > 0) {
+    passkeyPrompt.walletUpgrade = walletUpgrade;
+  }
+  const approveTransaction: Record<string, string> = {};
+  put(approveTransaction, "title", form.passkeyPromptApproveTransactionTitle);
+  put(approveTransaction, "body", form.passkeyPromptApproveTransactionBody);
+  if (Object.keys(approveTransaction).length > 0) {
+    passkeyPrompt.approveTransaction = approveTransaction;
+  }
+  const adjustFee: Record<string, string> = {};
+  put(adjustFee, "title", form.passkeyPromptAdjustFeeTitle);
+  put(adjustFee, "body", form.passkeyPromptAdjustFeeBody);
+  if (Object.keys(adjustFee).length > 0) {
+    passkeyPrompt.adjustFee = adjustFee;
   }
   if (Object.keys(passkeyPrompt).length > 0) {
     copy.passkeyPrompt = passkeyPrompt;
@@ -1318,6 +2276,8 @@ export function buildConfigurePayload(
   put(credentialOffer, "body", form.credOfferBody);
   put(credentialOffer, "acceptLabel", form.credOfferAccept);
   put(credentialOffer, "rejectLabel", form.credOfferReject);
+  put(credentialOffer, "offeredHeading", form.credentialOfferOfferedHeading);
+  put(credentialOffer, "passkeyNote", form.credentialOfferPasskeyNote);
   if (Object.keys(credentialOffer).length > 0) {
     copy.credentialOffer = credentialOffer;
   }
@@ -1327,6 +2287,21 @@ export function buildConfigurePayload(
   put(credentialPresentation, "body", form.credPresentBody);
   put(credentialPresentation, "shareLabel", form.credPresentShare);
   put(credentialPresentation, "rejectLabel", form.credPresentReject);
+  put(
+    credentialPresentation,
+    "credentialDetail",
+    form.credentialPresentationCredentialDetail,
+  );
+  put(
+    credentialPresentation,
+    "claimsHeading",
+    form.credentialPresentationClaimsHeading,
+  );
+  put(
+    credentialPresentation,
+    "passkeyNote",
+    form.credentialPresentationPasskeyNote,
+  );
   if (Object.keys(credentialPresentation).length > 0) {
     copy.credentialPresentation = credentialPresentation;
   }
@@ -1341,6 +2316,22 @@ export function buildConfigurePayload(
   put(credentials, "detailDescription", form.credDetailDescription);
   put(credentials, "claimsHeading", form.credClaimsHeading);
   put(credentials, "closeLabel", form.credClose);
+  put(credentials, "loadingBody", form.credentialsLoadingBody);
+  put(credentials, "loadFailedError", form.credentialsLoadFailedError);
+  put(credentials, "refreshFailedError", form.credentialsRefreshFailedError);
+  put(credentials, "notFoundError", form.credentialsNotFoundError);
+  put(credentials, "openFailedError", form.credentialsOpenFailedError);
+  put(credentials, "typeColumn", form.credentialsTypeColumn);
+  put(credentials, "issuerColumn", form.credentialsIssuerColumn);
+  put(credentials, "issuedColumn", form.credentialsIssuedColumn);
+  put(credentials, "detailFallbackTitle", form.credentialsDetailFallbackTitle);
+  put(credentials, "issuerLabel", form.credentialsIssuerLabel);
+  put(credentials, "formatLabel", form.credentialsFormatLabel);
+  put(credentials, "issuedLabel", form.credentialsIssuedLabel);
+  put(credentials, "validUntilLabel", form.credentialsValidUntilLabel);
+  put(credentials, "idLabel", form.credentialsIdLabel);
+  put(credentials, "claimsLoading", form.credentialsClaimsLoading);
+  put(credentials, "claimsEmpty", form.credentialsClaimsEmpty);
   if (Object.keys(credentials).length > 0) copy.credentials = credentials;
 
   const delegations: Record<string, string> = {};
@@ -1351,6 +2342,15 @@ export function buildConfigurePayload(
   put(delegations, "refreshLabel", form.delRefresh);
   put(delegations, "cancelLabel", form.delCancel);
   put(delegations, "noMemoLabel", form.delNoMemo);
+  put(delegations, "loadingBody", form.delegationsLoadingBody);
+  put(delegations, "loadFailedError", form.delegationsLoadFailedError);
+  put(delegations, "refreshFailedError", form.delegationsRefreshFailedError);
+  put(delegations, "cancelFailedError", form.delegationsCancelFailedError);
+  put(delegations, "notFoundError", form.delegationsNotFoundError);
+  put(delegations, "periodSummary", form.delegationsPeriodSummary);
+  put(delegations, "permissionSummary", form.delegationsPermissionSummary);
+  put(delegations, "swapSummary", form.delegationsSwapSummary);
+  put(delegations, "approveSummary", form.delegationsApproveSummary);
   if (Object.keys(delegations).length > 0) copy.delegations = delegations;
 
   const balances: Record<string, string> = {};
@@ -1367,6 +2367,32 @@ export function buildConfigurePayload(
   put(balances, "receiveCloseLabel", form.receiveCloseLabel);
   put(balances, "sendLabel", form.sendLabel);
   put(balances, "bridgeLabel", form.bridgeLabel);
+  put(balances, "emptyCountLabel", form.balancesEmptyCountLabel);
+  put(balances, "countLabel", form.balancesCountLabel);
+  put(balances, "addLabel", form.balancesAddLabel);
+  put(balances, "loadingBody", form.balancesLoadingBody);
+  put(balances, "emptyBody", form.balancesEmptyBody);
+  put(balances, "loadFailedError", form.balancesLoadFailedError);
+  put(balances, "refreshFailedError", form.balancesRefreshFailedError);
+  put(balances, "addFailedError", form.balancesAddFailedError);
+  put(balances, "invalidAddressError", form.balancesInvalidAddressError);
+  put(balances, "assetColumn", form.balancesAssetColumn);
+  put(balances, "chainColumn", form.balancesChainColumn);
+  put(balances, "balanceColumn", form.balancesBalanceColumn);
+  put(balances, "viewLabel", form.balancesViewLabel);
+  put(balances, "closeLabel", form.balancesCloseLabel);
+  put(balances, "addDialogTitle", form.balancesAddDialogTitle);
+  put(balances, "addDialogBody", form.balancesAddDialogBody);
+  put(balances, "addressLabel", form.balancesAddressLabel);
+  put(balances, "addressPlaceholder", form.balancesAddressPlaceholder);
+  put(balances, "addDialogCancelLabel", form.balancesAddDialogCancelLabel);
+  put(balances, "addDialogSubmitLabel", form.balancesAddDialogSubmitLabel);
+  put(balances, "addConfirmTitle", form.balancesAddConfirmTitle);
+  put(balances, "addConfirmBody", form.balancesAddConfirmBody);
+  put(balances, "addConfirmRejectLabel", form.balancesAddConfirmRejectLabel);
+  put(balances, "addConfirmAcceptLabel", form.balancesAddConfirmAcceptLabel);
+  put(balances, "balanceUnavailable", form.balancesBalanceUnavailable);
+  put(balances, "balanceNonErc20", form.balancesBalanceNonErc20);
   if (Object.keys(balances).length > 0) copy.balances = balances;
 
   const cctpBridge: Record<string, string> = {};
@@ -1379,12 +2405,535 @@ export function buildConfigurePayload(
   put(cctpBridge, "cancelLabel", form.cctpBridgeCancel);
   put(cctpBridge, "backLabel", form.cctpBridgeBack);
   put(cctpBridge, "successTitle", form.cctpBridgeSentTitle);
+  put(cctpBridge, "amountLabel", form.cctpBridgeAmountLabel);
+  put(cctpBridge, "amountPlaceholder", form.cctpBridgeAmountPlaceholder);
+  put(cctpBridge, "sourceChainLabel", form.cctpBridgeSourceChainLabel);
+  put(cctpBridge, "destinationLabel", form.cctpBridgeDestinationLabel);
+  put(
+    cctpBridge,
+    "destinationPlaceholder",
+    form.cctpBridgeDestinationPlaceholder,
+  );
+  put(cctpBridge, "speedLabel", form.cctpBridgeSpeedLabel);
+  put(cctpBridge, "speedFastLabel", form.cctpBridgeSpeedFastLabel);
+  put(cctpBridge, "speedSlowLabel", form.cctpBridgeSpeedSlowLabel);
+  put(cctpBridge, "recipientLabel", form.cctpBridgeRecipientLabel);
+  put(cctpBridge, "recipientHint", form.cctpBridgeRecipientHint);
+  put(
+    cctpBridge,
+    "solanaRecipientPlaceholder",
+    form.cctpBridgeSolanaRecipientPlaceholder,
+  );
+  put(cctpBridge, "solanaRecipientHint", form.cctpBridgeSolanaRecipientHint);
+  put(
+    cctpBridge,
+    "invalidSolanaRecipientError",
+    form.cctpBridgeInvalidSolanaRecipientError,
+  );
+  put(cctpBridge, "retryLabel", form.cctpBridgeRetryLabel);
+  put(cctpBridge, "transferAmountLabel", form.cctpBridgeTransferAmountLabel);
+  put(cctpBridge, "forwardFeeLabel", form.cctpBridgeForwardFeeLabel);
+  put(cctpBridge, "protocolFeeLabel", form.cctpBridgeProtocolFeeLabel);
+  put(cctpBridge, "cctpFeeLabel", form.cctpBridgeCctpFeeLabel);
+  put(cctpBridge, "relayerFeeLabel", form.cctpBridgeRelayerFeeLabel);
+  put(cctpBridge, "totalBurnLabel", form.cctpBridgeTotalBurnLabel);
+  put(cctpBridge, "netReceivedLabel", form.cctpBridgeNetReceivedLabel);
+  put(cctpBridge, "quotingLabel", form.cctpBridgeQuotingLabel);
+  put(cctpBridge, "submittingLabel", form.cctpBridgeSubmittingLabel);
+  put(cctpBridge, "pollingLabel", form.cctpBridgePollingLabel);
+  put(cctpBridge, "sourceHashLabel", form.cctpBridgeSourceHashLabel);
+  put(cctpBridge, "destHashLabel", form.cctpBridgeDestHashLabel);
+  put(cctpBridge, "successBody", form.cctpBridgeSuccessBody);
+  put(cctpBridge, "quoteFailedError", form.cctpBridgeQuoteFailedError);
+  put(cctpBridge, "submitFailedError", form.cctpBridgeSubmitFailedError);
+  put(cctpBridge, "timeoutError", form.cctpBridgeTimeoutError);
+  put(
+    cctpBridge,
+    "insufficientBalanceError",
+    form.cctpBridgeInsufficientBalanceError,
+  );
+  put(cctpBridge, "invalidAmountError", form.cctpBridgeInvalidAmountError);
+  put(cctpBridge, "noDestinationError", form.cctpBridgeNoDestinationError);
+  put(cctpBridge, "viewOnExplorerLabel", form.cctpBridgeViewOnExplorerLabel);
+  put(cctpBridge, "doneLabel", form.cctpBridgeDoneLabel);
   if (Object.keys(cctpBridge).length > 0) copy.cctpBridge = cctpBridge;
+
+  const paymentFee: Record<string, string> = {};
+  put(paymentFee, "title", form.paymentFeeTitle);
+  put(paymentFee, "nativeTitle", form.paymentFeeNativeTitle);
+  put(paymentFee, "estimatedFeeLabel", form.paymentFeeEstimatedFeeLabel);
+  put(paymentFee, "finalFeeLabel", form.paymentFeeFinalFeeLabel);
+  put(paymentFee, "payWithLabel", form.paymentFeePayWithLabel);
+  put(
+    paymentFee,
+    "selectTokenPlaceholder",
+    form.paymentFeeSelectTokenPlaceholder,
+  );
+  put(paymentFee, "paidOnNotice", form.paymentFeePaidOnNotice);
+  put(paymentFee, "tokenChainLabel", form.paymentFeeTokenChainLabel);
+  put(paymentFee, "payWithSummary", form.paymentFeePayWithSummary);
+  put(paymentFee, "quoteFailedError", form.paymentFeeQuoteFailedError);
+  put(paymentFee, "quoteUpdatingLabel", form.paymentFeeQuoteUpdatingLabel);
+  put(paymentFee, "quoteValidLabel", form.paymentFeeQuoteValidLabel);
+  put(
+    paymentFee,
+    "insufficientTokenError",
+    form.paymentFeeInsufficientTokenError,
+  );
+  put(paymentFee, "amountPlusFeeError", form.paymentFeeAmountPlusFeeError);
+  put(paymentFee, "blockedFormatNotice", form.paymentFeeBlockedFormatNotice);
+  put(
+    paymentFee,
+    "blockedDurableNonceNotice",
+    form.paymentFeeBlockedDurableNonceNotice,
+  );
+  put(
+    paymentFee,
+    "blockedTooLargeNotice",
+    form.paymentFeeBlockedTooLargeNotice,
+  );
+  if (Object.keys(paymentFee).length > 0) copy.paymentFee = paymentFee;
+
+  const solanaBridge: Record<string, string> = {};
+  put(solanaBridge, "title", form.solanaBridgeTitle);
+  put(solanaBridge, "body", form.solanaBridgeBody);
+  put(solanaBridge, "confirmTitle", form.solanaBridgeConfirmTitle);
+  put(solanaBridge, "confirmBody", form.solanaBridgeConfirmBody);
+  put(solanaBridge, "amountLabel", form.solanaBridgeAmountLabel);
+  put(solanaBridge, "amountPlaceholder", form.solanaBridgeAmountPlaceholder);
+  put(solanaBridge, "sourceChainLabel", form.solanaBridgeSourceChainLabel);
+  put(solanaBridge, "destinationLabel", form.solanaBridgeDestinationLabel);
+  put(
+    solanaBridge,
+    "destinationPlaceholder",
+    form.solanaBridgeDestinationPlaceholder,
+  );
+  put(solanaBridge, "speedLabel", form.solanaBridgeSpeedLabel);
+  put(solanaBridge, "speedFastLabel", form.solanaBridgeSpeedFastLabel);
+  put(solanaBridge, "speedSlowLabel", form.solanaBridgeSpeedSlowLabel);
+  put(solanaBridge, "recipientLabel", form.solanaBridgeRecipientLabel);
+  put(solanaBridge, "recipientHint", form.solanaBridgeRecipientHint);
+  put(
+    solanaBridge,
+    "evmRecipientPlaceholder",
+    form.solanaBridgeEvmRecipientPlaceholder,
+  );
+  put(
+    solanaBridge,
+    "invalidEvmRecipientError",
+    form.solanaBridgeInvalidEvmRecipientError,
+  );
+  put(solanaBridge, "getQuoteLabel", form.solanaBridgeGetQuoteLabel);
+  put(solanaBridge, "confirmLabel", form.solanaBridgeConfirmLabel);
+  put(solanaBridge, "cancelLabel", form.solanaBridgeCancelLabel);
+  put(solanaBridge, "backLabel", form.solanaBridgeBackLabel);
+  put(solanaBridge, "retryLabel", form.solanaBridgeRetryLabel);
+  put(
+    solanaBridge,
+    "transferAmountLabel",
+    form.solanaBridgeTransferAmountLabel,
+  );
+  put(solanaBridge, "forwardFeeLabel", form.solanaBridgeForwardFeeLabel);
+  put(solanaBridge, "protocolFeeLabel", form.solanaBridgeProtocolFeeLabel);
+  put(solanaBridge, "totalBurnLabel", form.solanaBridgeTotalBurnLabel);
+  put(solanaBridge, "netReceivedLabel", form.solanaBridgeNetReceivedLabel);
+  put(solanaBridge, "solNetworkFeeHint", form.solanaBridgeSolNetworkFeeHint);
+  put(solanaBridge, "relayerRentHint", form.solanaBridgeRelayerRentHint);
+  put(solanaBridge, "quotingLabel", form.solanaBridgeQuotingLabel);
+  put(solanaBridge, "submittingLabel", form.solanaBridgeSubmittingLabel);
+  put(solanaBridge, "pollingLabel", form.solanaBridgePollingLabel);
+  put(solanaBridge, "sourceHashLabel", form.solanaBridgeSourceHashLabel);
+  put(solanaBridge, "destHashLabel", form.solanaBridgeDestHashLabel);
+  put(solanaBridge, "successTitle", form.solanaBridgeSuccessTitle);
+  put(solanaBridge, "successBody", form.solanaBridgeSuccessBody);
+  put(solanaBridge, "quoteFailedError", form.solanaBridgeQuoteFailedError);
+  put(solanaBridge, "submitFailedError", form.solanaBridgeSubmitFailedError);
+  put(solanaBridge, "timeoutError", form.solanaBridgeTimeoutError);
+  put(
+    solanaBridge,
+    "insufficientBalanceError",
+    form.solanaBridgeInsufficientBalanceError,
+  );
+  put(solanaBridge, "invalidAmountError", form.solanaBridgeInvalidAmountError);
+  put(solanaBridge, "noDestinationError", form.solanaBridgeNoDestinationError);
+  put(
+    solanaBridge,
+    "viewOnExplorerLabel",
+    form.solanaBridgeViewOnExplorerLabel,
+  );
+  put(solanaBridge, "doneLabel", form.solanaBridgeDoneLabel);
+  if (Object.keys(solanaBridge).length > 0) copy.solanaBridge = solanaBridge;
+
+  const relayerSubmit: Record<string, string> = {};
+  put(relayerSubmit, "finalFeeNotice", form.relayerSubmitFinalFeeNotice);
+  put(relayerSubmit, "signingMessage", form.relayerSubmitSigningMessage);
+  put(relayerSubmit, "submittedMessage", form.relayerSubmitSubmittedMessage);
+  put(relayerSubmit, "waitingMessage", form.relayerSubmitWaitingMessage);
+  if (Object.keys(relayerSubmit).length > 0) copy.relayerSubmit = relayerSubmit;
+
+  const confirmApprove: Record<string, string> = {};
+  put(confirmApprove, "title", form.confirmApproveTitle);
+  put(confirmApprove, "body", form.confirmApproveBody);
+  put(confirmApprove, "spenderLabel", form.confirmApproveSpenderLabel);
+  put(confirmApprove, "intentLabel", form.confirmApproveIntentLabel);
+  if (Object.keys(confirmApprove).length > 0) {
+    copy.confirmApprove = confirmApprove;
+  }
+
+  const grantKitScopeTerms: Record<string, string> = {};
+  put(
+    grantKitScopeTerms,
+    "erc20TransferKindLabel",
+    form.grantKitScopeTermsErc20TransferKindLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "erc20StreamingKindLabel",
+    form.grantKitScopeTermsErc20StreamingKindLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "nativeTransferKindLabel",
+    form.grantKitScopeTermsNativeTransferKindLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "nativeStreamingKindLabel",
+    form.grantKitScopeTermsNativeStreamingKindLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "nativePeriodTransferKindLabel",
+    form.grantKitScopeTermsNativePeriodTransferKindLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "erc721TransferKindLabel",
+    form.grantKitScopeTermsErc721TransferKindLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "ownershipTransferKindLabel",
+    form.grantKitScopeTermsOwnershipTransferKindLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "functionCallKindLabel",
+    form.grantKitScopeTermsFunctionCallKindLabel,
+  );
+  put(grantKitScopeTerms, "tokenLabel", form.grantKitScopeTermsTokenLabel);
+  put(
+    grantKitScopeTerms,
+    "maxAmountLabel",
+    form.grantKitScopeTermsMaxAmountLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "streamDurationLabel",
+    form.grantKitScopeTermsStreamDurationLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "amountPerPeriodLabel",
+    form.grantKitScopeTermsAmountPerPeriodLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "resetPeriodLabel",
+    form.grantKitScopeTermsResetPeriodLabel,
+  );
+  put(grantKitScopeTerms, "startsLabel", form.grantKitScopeTermsStartsLabel);
+  put(
+    grantKitScopeTerms,
+    "nftContractLabel",
+    form.grantKitScopeTermsNftContractLabel,
+  );
+  put(grantKitScopeTerms, "tokenIdLabel", form.grantKitScopeTermsTokenIdLabel);
+  put(
+    grantKitScopeTerms,
+    "contractLabel",
+    form.grantKitScopeTermsContractLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "newOwnerLabel",
+    form.grantKitScopeTermsNewOwnerLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "newOwnerAnyLabel",
+    form.grantKitScopeTermsNewOwnerAnyLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "allowedContractsLabel",
+    form.grantKitScopeTermsAllowedContractsLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "allowedFunctionsLabel",
+    form.grantKitScopeTermsAllowedFunctionsLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "maxValueLabel",
+    form.grantKitScopeTermsMaxValueLabel,
+  );
+  put(
+    grantKitScopeTerms,
+    "pinnedParametersLabel",
+    form.grantKitScopeTermsPinnedParametersLabel,
+  );
+  if (Object.keys(grantKitScopeTerms).length > 0) {
+    copy.grantKitScopeTerms = grantKitScopeTerms;
+  }
+
+  const grantLiFiSwapPermission: Record<string, string> = {};
+  put(grantLiFiSwapPermission, "title", form.grantLiFiSwapPermissionTitle);
+  put(grantLiFiSwapPermission, "body", form.grantLiFiSwapPermissionBody);
+  put(
+    grantLiFiSwapPermission,
+    "quoteNote",
+    form.grantLiFiSwapPermissionQuoteNote,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "permissionKindLabel",
+    form.grantLiFiSwapPermissionPermissionKindLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "amountLabel",
+    form.grantLiFiSwapPermissionAmountLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "transferWindowLabel",
+    form.grantLiFiSwapPermissionTransferWindowLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "endLabel",
+    form.grantLiFiSwapPermissionEndLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "viewOnExplorerLabel",
+    form.grantLiFiSwapPermissionViewOnExplorerLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "hostLabel",
+    form.grantLiFiSwapPermissionHostLabel,
+  );
+  put(grantLiFiSwapPermission, "toLabel", form.grantLiFiSwapPermissionToLabel);
+  put(
+    grantLiFiSwapPermission,
+    "chainLabel",
+    form.grantLiFiSwapPermissionChainLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "permissionTypeLabel",
+    form.grantLiFiSwapPermissionPermissionTypeLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "tokenLabel",
+    form.grantLiFiSwapPermissionTokenLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "periodAmountLabel",
+    form.grantLiFiSwapPermissionPeriodAmountLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "periodAmountPlaceholder",
+    form.grantLiFiSwapPermissionPeriodAmountPlaceholder,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "periodDurationLabel",
+    form.grantLiFiSwapPermissionPeriodDurationLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "periodDurationPlaceholder",
+    form.grantLiFiSwapPermissionPeriodDurationPlaceholder,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "periodDurationHint",
+    form.grantLiFiSwapPermissionPeriodDurationHint,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "startLabel",
+    form.grantLiFiSwapPermissionStartLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "slippageLabel",
+    form.grantLiFiSwapPermissionSlippageLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "slippageHint",
+    form.grantLiFiSwapPermissionSlippageHint,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "lifiDiamondLabel",
+    form.grantLiFiSwapPermissionLifiDiamondLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "quoteSignerLabel",
+    form.grantLiFiSwapPermissionQuoteSignerLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "outputAssetLabel",
+    form.grantLiFiSwapPermissionOutputAssetLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "outputRecipientLabel",
+    form.grantLiFiSwapPermissionOutputRecipientLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "destinationChainLabel",
+    form.grantLiFiSwapPermissionDestinationChainLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "memoLabel",
+    form.grantLiFiSwapPermissionMemoLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "memoPlaceholder",
+    form.grantLiFiSwapPermissionMemoPlaceholder,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "invalidAmountError",
+    form.grantLiFiSwapPermissionInvalidAmountError,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "invalidDurationError",
+    form.grantLiFiSwapPermissionInvalidDurationError,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "invalidSlippageError",
+    form.grantLiFiSwapPermissionInvalidSlippageError,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "rejectLabel",
+    form.grantLiFiSwapPermissionRejectLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "nextLabel",
+    form.grantLiFiSwapPermissionNextLabel,
+  );
+  put(
+    grantLiFiSwapPermission,
+    "grantLabel",
+    form.grantLiFiSwapPermissionGrantLabel,
+  );
+  if (Object.keys(grantLiFiSwapPermission).length > 0) {
+    copy.grantLiFiSwapPermission = grantLiFiSwapPermission;
+  }
+
+  const grantLiFiApprovePermission: Record<string, string> = {};
+  put(
+    grantLiFiApprovePermission,
+    "title",
+    form.grantLiFiApprovePermissionTitle,
+  );
+  put(grantLiFiApprovePermission, "body", form.grantLiFiApprovePermissionBody);
+  put(
+    grantLiFiApprovePermission,
+    "permissionKindLabel",
+    form.grantLiFiApprovePermissionPermissionKindLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "viewOnExplorerLabel",
+    form.grantLiFiApprovePermissionViewOnExplorerLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "hostLabel",
+    form.grantLiFiApprovePermissionHostLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "toLabel",
+    form.grantLiFiApprovePermissionToLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "chainLabel",
+    form.grantLiFiApprovePermissionChainLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "permissionTypeLabel",
+    form.grantLiFiApprovePermissionPermissionTypeLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "tokenLabel",
+    form.grantLiFiApprovePermissionTokenLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "spenderLabel",
+    form.grantLiFiApprovePermissionSpenderLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "memoLabel",
+    form.grantLiFiApprovePermissionMemoLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "memoPlaceholder",
+    form.grantLiFiApprovePermissionMemoPlaceholder,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "rejectLabel",
+    form.grantLiFiApprovePermissionRejectLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "nextLabel",
+    form.grantLiFiApprovePermissionNextLabel,
+  );
+  put(
+    grantLiFiApprovePermission,
+    "grantLabel",
+    form.grantLiFiApprovePermissionGrantLabel,
+  );
+  if (Object.keys(grantLiFiApprovePermission).length > 0) {
+    copy.grantLiFiApprovePermission = grantLiFiApprovePermission;
+  }
 
   const exportPrivateKey: Record<string, string> = {};
   put(exportPrivateKey, "title", form.exportPrivateKeyTitle);
   put(exportPrivateKey, "continueLabel", form.exportPrivateKeyContinue);
   put(exportPrivateKey, "cancelLabel", form.exportPrivateKeyCancel);
+  put(exportPrivateKey, "closeLabel", form.exportPrivateKeyCloseLabel);
+  put(exportPrivateKey, "cancelledError", form.exportPrivateKeyCancelledError);
+  put(exportPrivateKey, "failedError", form.exportPrivateKeyFailedError);
   if (Object.keys(exportPrivateKey).length > 0) {
     copy.exportPrivateKey = exportPrivateKey;
   }
@@ -1394,6 +2943,15 @@ export function buildConfigurePayload(
   put(importPrivateKey, "body", form.importPrivateKeyBody);
   put(importPrivateKey, "continueLabel", form.importPrivateKeyContinue);
   put(importPrivateKey, "cancelLabel", form.importPrivateKeyCancel);
+  put(importPrivateKey, "closeLabel", form.importPrivateKeyCloseLabel);
+  put(importPrivateKey, "importingBody", form.importPrivateKeyImportingBody);
+  put(importPrivateKey, "cancelledError", form.importPrivateKeyCancelledError);
+  put(
+    importPrivateKey,
+    "invalidKeyError",
+    form.importPrivateKeyInvalidKeyError,
+  );
+  put(importPrivateKey, "failedError", form.importPrivateKeyFailedError);
   if (Object.keys(importPrivateKey).length > 0) {
     copy.importPrivateKey = importPrivateKey;
   }
@@ -1407,6 +2965,10 @@ export function buildConfigurePayload(
     "changeAccountLabel",
     form.advancedOptionsChangeAccountLabel,
   );
+  put(advancedOptions, "onboardingLabel", form.advancedOptionsOnboardingLabel);
+  put(advancedOptions, "exportLabel", form.advancedOptionsExportLabel);
+  put(advancedOptions, "importLabel", form.advancedOptionsImportLabel);
+  put(advancedOptions, "closeLabel", form.advancedOptionsCloseLabel);
   if (Object.keys(advancedOptions).length > 0) {
     copy.advancedOptions = advancedOptions;
   }
@@ -1463,6 +3025,15 @@ export function buildConfigurePayload(
   put(solana, "closeAtaFailedError", form.solanaCloseAtaFailedError);
   put(solana, "stopTrackingLabel", form.solanaStopTrackingLabel);
   put(solana, "stopTrackingBody", form.solanaStopTrackingBody);
+  put(solana, "sendMaxLabel", form.solanaSendMaxLabel);
+  put(solana, "sendRecipientRentError", form.solanaSendRecipientRentError);
+  put(solana, "sendSenderRentError", form.solanaSendSenderRentError);
+  put(
+    solana,
+    "sendRequirementsLoadError",
+    form.solanaSendRequirementsLoadError,
+  );
+  put(solana, "senderRentReserveError", form.solanaSenderRentReserveError);
   if (Object.keys(solana).length > 0) {
     copy.solana = solana;
   }
@@ -1671,6 +3242,16 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (termsAcceptanceError !== undefined) {
         next.passkeyTermsError = termsAcceptanceError;
       }
+      const fieldLabel = pickString(passkeyName, "fieldLabel");
+      if (fieldLabel !== undefined) next.passkeyNameFieldLabel = fieldLabel;
+      const placeholder = pickString(passkeyName, "placeholder");
+      if (placeholder !== undefined) next.passkeyNamePlaceholder = placeholder;
+      const emptyError = pickString(passkeyName, "emptyError");
+      if (emptyError !== undefined) next.passkeyNameEmptyError = emptyError;
+      const termsOfServiceUrl = pickString(passkeyName, "termsOfServiceUrl");
+      if (termsOfServiceUrl !== undefined) next.passkeyNameTermsOfServiceUrl = termsOfServiceUrl;
+      const privacyPolicyUrl = pickString(passkeyName, "privacyPolicyUrl");
+      if (privacyPolicyUrl !== undefined) next.passkeyNamePrivacyPolicyUrl = privacyPolicyUrl;
     }
 
     const personalSign = asRecord(copy.personalSign);
@@ -1813,6 +3394,10 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (signingHint !== undefined) next.solanaTxSigningHint = signingHint;
       const submittingHint = pickString(solanaSignAndSend, "submittingHint");
       if (submittingHint !== undefined) next.solanaTxSubmittingHint = submittingHint;
+      const relayerFeePayerLabel = pickString(solanaSignAndSend, "relayerFeePayerLabel");
+      if (relayerFeePayerLabel !== undefined) next.solanaTxRelayerFeePayerLabel = relayerFeePayerLabel;
+      const relayerFeeInstruction = pickString(solanaSignAndSend, "relayerFeeInstruction");
+      if (relayerFeeInstruction !== undefined) next.solanaTxRelayerFeeInstruction = relayerFeeInstruction;
     }
 
     const siws = asRecord(copy.siws);
@@ -1857,6 +3442,18 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (signLabel !== undefined) next.txSignLabel = signLabel;
       const rejectLabel = pickString(sendTransaction, "rejectLabel");
       if (rejectLabel !== undefined) next.txReject = rejectLabel;
+      const accountLabel = pickString(sendTransaction, "accountLabel");
+      if (accountLabel !== undefined) next.sendTransactionAccountLabel = accountLabel;
+      const contractLabel = pickString(sendTransaction, "contractLabel");
+      if (contractLabel !== undefined) next.sendTransactionContractLabel = contractLabel;
+      const contractCreationLabel = pickString(sendTransaction, "contractCreationLabel");
+      if (contractCreationLabel !== undefined) next.sendTransactionContractCreationLabel = contractCreationLabel;
+      const valueLabel = pickString(sendTransaction, "valueLabel");
+      if (valueLabel !== undefined) next.sendTransactionValueLabel = valueLabel;
+      const dataLabel = pickString(sendTransaction, "dataLabel");
+      if (dataLabel !== undefined) next.sendTransactionDataLabel = dataLabel;
+      const chainLabel = pickString(sendTransaction, "chainLabel");
+      if (chainLabel !== undefined) next.sendTransactionChainLabel = chainLabel;
     }
 
     const sendCalls = asRecord(copy.sendCalls);
@@ -1917,6 +3514,16 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (confirmLabel !== undefined) next.confirmTransferConfirm = confirmLabel;
       const rejectLabel = pickString(confirmTransfer, "rejectLabel");
       if (rejectLabel !== undefined) next.confirmTransferReject = rejectLabel;
+      const amountLabel = pickString(confirmTransfer, "amountLabel");
+      if (amountLabel !== undefined) next.confirmTransferAmountLabel = amountLabel;
+      const tokenLabel = pickString(confirmTransfer, "tokenLabel");
+      if (tokenLabel !== undefined) next.confirmTransferTokenLabel = tokenLabel;
+      const receiverLabel = pickString(confirmTransfer, "receiverLabel");
+      if (receiverLabel !== undefined) next.confirmTransferReceiverLabel = receiverLabel;
+      const intentLabel = pickString(confirmTransfer, "intentLabel");
+      if (intentLabel !== undefined) next.confirmTransferIntentLabel = intentLabel;
+      const chainLabel = pickString(confirmTransfer, "chainLabel");
+      if (chainLabel !== undefined) next.confirmTransferChainLabel = chainLabel;
     }
 
     const onramp = asRecord(copy.onramp);
@@ -1965,6 +3572,36 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       }
       const doneLabel = pickString(transferTokens, "doneLabel");
       if (doneLabel !== undefined) next.transferTokensDone = doneLabel;
+      const body = pickString(transferTokens, "body");
+      if (body !== undefined) next.transferTokensBody = body;
+      const amountLabel = pickString(transferTokens, "amountLabel");
+      if (amountLabel !== undefined) next.transferTokensAmountLabel = amountLabel;
+      const amountPlaceholder = pickString(transferTokens, "amountPlaceholder");
+      if (amountPlaceholder !== undefined) next.transferTokensAmountPlaceholder = amountPlaceholder;
+      const recipientLabel = pickString(transferTokens, "recipientLabel");
+      if (recipientLabel !== undefined) next.transferTokensRecipientLabel = recipientLabel;
+      const recipientPlaceholder = pickString(transferTokens, "recipientPlaceholder");
+      if (recipientPlaceholder !== undefined) next.transferTokensRecipientPlaceholder = recipientPlaceholder;
+      const scanQrLabel = pickString(transferTokens, "scanQrLabel");
+      if (scanQrLabel !== undefined) next.transferTokensScanQrLabel = scanQrLabel;
+      const invalidAmountError = pickString(transferTokens, "invalidAmountError");
+      if (invalidAmountError !== undefined) next.transferTokensInvalidAmountError = invalidAmountError;
+      const insufficientBalanceError = pickString(transferTokens, "insufficientBalanceError");
+      if (insufficientBalanceError !== undefined) next.transferTokensInsufficientBalanceError = insufficientBalanceError;
+      const invalidAddressError = pickString(transferTokens, "invalidAddressError");
+      if (invalidAddressError !== undefined) next.transferTokensInvalidAddressError = invalidAddressError;
+      const sendFailedError = pickString(transferTokens, "sendFailedError");
+      if (sendFailedError !== undefined) next.transferTokensSendFailedError = sendFailedError;
+      const sentBody = pickString(transferTokens, "sentBody");
+      if (sentBody !== undefined) next.transferTokensSentBody = sentBody;
+      const hashLabel = pickString(transferTokens, "hashLabel");
+      if (hashLabel !== undefined) next.transferTokensHashLabel = hashLabel;
+      const copyHashLabel = pickString(transferTokens, "copyHashLabel");
+      if (copyHashLabel !== undefined) next.transferTokensCopyHashLabel = copyHashLabel;
+      const hashCopiedLabel = pickString(transferTokens, "hashCopiedLabel");
+      if (hashCopiedLabel !== undefined) next.transferTokensHashCopiedLabel = hashCopiedLabel;
+      const hashCopyFailedLabel = pickString(transferTokens, "hashCopyFailedLabel");
+      if (hashCopyFailedLabel !== undefined) next.transferTokensHashCopyFailedLabel = hashCopyFailedLabel;
     }
 
     const sendNativeToken = asRecord(copy.sendNativeToken);
@@ -1979,6 +3616,34 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (maxLabel !== undefined) next.sendNativeTokenMax = maxLabel;
       const feeLabel = pickString(sendNativeToken, "feeLabel");
       if (feeLabel !== undefined) next.sendNativeTokenFee = feeLabel;
+      const body = pickString(sendNativeToken, "body");
+      if (body !== undefined) next.sendNativeTokenBody = body;
+      const amountLabel = pickString(sendNativeToken, "amountLabel");
+      if (amountLabel !== undefined) next.sendNativeTokenAmountLabel = amountLabel;
+      const amountPlaceholder = pickString(sendNativeToken, "amountPlaceholder");
+      if (amountPlaceholder !== undefined) next.sendNativeTokenAmountPlaceholder = amountPlaceholder;
+      const recipientLabel = pickString(sendNativeToken, "recipientLabel");
+      if (recipientLabel !== undefined) next.sendNativeTokenRecipientLabel = recipientLabel;
+      const recipientPlaceholder = pickString(sendNativeToken, "recipientPlaceholder");
+      if (recipientPlaceholder !== undefined) next.sendNativeTokenRecipientPlaceholder = recipientPlaceholder;
+      const scanQrLabel = pickString(sendNativeToken, "scanQrLabel");
+      if (scanQrLabel !== undefined) next.sendNativeTokenScanQrLabel = scanQrLabel;
+      const feeEstimatingLabel = pickString(sendNativeToken, "feeEstimatingLabel");
+      if (feeEstimatingLabel !== undefined) next.sendNativeTokenFeeEstimatingLabel = feeEstimatingLabel;
+      const feeEstimateFailedError = pickString(sendNativeToken, "feeEstimateFailedError");
+      if (feeEstimateFailedError !== undefined) next.sendNativeTokenFeeEstimateFailedError = feeEstimateFailedError;
+      const youSendLabel = pickString(sendNativeToken, "youSendLabel");
+      if (youSendLabel !== undefined) next.sendNativeTokenYouSendLabel = youSendLabel;
+      const theyReceiveLabel = pickString(sendNativeToken, "theyReceiveLabel");
+      if (theyReceiveLabel !== undefined) next.sendNativeTokenTheyReceiveLabel = theyReceiveLabel;
+      const invalidAmountError = pickString(sendNativeToken, "invalidAmountError");
+      if (invalidAmountError !== undefined) next.sendNativeTokenInvalidAmountError = invalidAmountError;
+      const insufficientBalanceError = pickString(sendNativeToken, "insufficientBalanceError");
+      if (insufficientBalanceError !== undefined) next.sendNativeTokenInsufficientBalanceError = insufficientBalanceError;
+      const invalidAddressError = pickString(sendNativeToken, "invalidAddressError");
+      if (invalidAddressError !== undefined) next.sendNativeTokenInvalidAddressError = invalidAddressError;
+      const sendFailedError = pickString(sendNativeToken, "sendFailedError");
+      if (sendFailedError !== undefined) next.sendNativeTokenSendFailedError = sendFailedError;
     }
 
     const grantExecutionPermission = asRecord(copy.grantExecutionPermission);
@@ -2028,6 +3693,44 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (grantLabel !== undefined) next.grantPermissionGrant = grantLabel;
       const rejectLabel = pickString(grantExecutionPermission, "rejectLabel");
       if (rejectLabel !== undefined) next.grantPermissionReject = rejectLabel;
+      const body = pickString(grantExecutionPermission, "body");
+      if (body !== undefined) next.grantExecutionPermissionBody = body;
+      const hostLabel = pickString(grantExecutionPermission, "hostLabel");
+      if (hostLabel !== undefined) next.grantExecutionPermissionHostLabel = hostLabel;
+      const toLabel = pickString(grantExecutionPermission, "toLabel");
+      if (toLabel !== undefined) next.grantExecutionPermissionToLabel = toLabel;
+      const chainLabel = pickString(grantExecutionPermission, "chainLabel");
+      if (chainLabel !== undefined) next.grantExecutionPermissionChainLabel = chainLabel;
+      const permissionTypeLabel = pickString(grantExecutionPermission, "permissionTypeLabel");
+      if (permissionTypeLabel !== undefined) next.grantExecutionPermissionPermissionTypeLabel = permissionTypeLabel;
+      const tokenLabel = pickString(grantExecutionPermission, "tokenLabel");
+      if (tokenLabel !== undefined) next.grantExecutionPermissionTokenLabel = tokenLabel;
+      const periodAmountLabel = pickString(grantExecutionPermission, "periodAmountLabel");
+      if (periodAmountLabel !== undefined) next.grantExecutionPermissionPeriodAmountLabel = periodAmountLabel;
+      const periodAmountPlaceholder = pickString(grantExecutionPermission, "periodAmountPlaceholder");
+      if (periodAmountPlaceholder !== undefined) next.grantExecutionPermissionPeriodAmountPlaceholder = periodAmountPlaceholder;
+      const periodDurationLabel = pickString(grantExecutionPermission, "periodDurationLabel");
+      if (periodDurationLabel !== undefined) next.grantExecutionPermissionPeriodDurationLabel = periodDurationLabel;
+      const periodDurationPlaceholder = pickString(grantExecutionPermission, "periodDurationPlaceholder");
+      if (periodDurationPlaceholder !== undefined) next.grantExecutionPermissionPeriodDurationPlaceholder = periodDurationPlaceholder;
+      const periodDurationHint = pickString(grantExecutionPermission, "periodDurationHint");
+      if (periodDurationHint !== undefined) next.grantExecutionPermissionPeriodDurationHint = periodDurationHint;
+      const startLabel = pickString(grantExecutionPermission, "startLabel");
+      if (startLabel !== undefined) next.grantExecutionPermissionStartLabel = startLabel;
+      const endLabel = pickString(grantExecutionPermission, "endLabel");
+      if (endLabel !== undefined) next.grantExecutionPermissionEndLabel = endLabel;
+      const memoLabel = pickString(grantExecutionPermission, "memoLabel");
+      if (memoLabel !== undefined) next.grantExecutionPermissionMemoLabel = memoLabel;
+      const memoPlaceholder = pickString(grantExecutionPermission, "memoPlaceholder");
+      if (memoPlaceholder !== undefined) next.grantExecutionPermissionMemoPlaceholder = memoPlaceholder;
+      const invalidAmountError = pickString(grantExecutionPermission, "invalidAmountError");
+      if (invalidAmountError !== undefined) next.grantExecutionPermissionInvalidAmountError = invalidAmountError;
+      const invalidDurationError = pickString(grantExecutionPermission, "invalidDurationError");
+      if (invalidDurationError !== undefined) next.grantExecutionPermissionInvalidDurationError = invalidDurationError;
+      const nextLabel = pickString(grantExecutionPermission, "nextLabel");
+      if (nextLabel !== undefined) next.grantExecutionPermissionNextLabel = nextLabel;
+      const appendedCaveatKindLabel = pickString(grantExecutionPermission, "appendedCaveatKindLabel");
+      if (appendedCaveatKindLabel !== undefined) next.grantExecutionPermissionAppendedCaveatKindLabel = appendedCaveatKindLabel;
     }
 
     const cancelDelegation = asRecord(copy.cancelDelegation);
@@ -2050,6 +3753,16 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
         next.cancelDelegationInsufficientBalanceError =
           insufficientBalanceError;
       }
+      const body = pickString(cancelDelegation, "body");
+      if (body !== undefined) next.cancelDelegationBody = body;
+      const hostLabel = pickString(cancelDelegation, "hostLabel");
+      if (hostLabel !== undefined) next.cancelDelegationHostLabel = hostLabel;
+      const chainLabel = pickString(cancelDelegation, "chainLabel");
+      if (chainLabel !== undefined) next.cancelDelegationChainLabel = chainLabel;
+      const signingMessage = pickString(cancelDelegation, "signingMessage");
+      if (signingMessage !== undefined) next.cancelDelegationSigningMessage = signingMessage;
+      const waitingMessage = pickString(cancelDelegation, "waitingMessage");
+      if (waitingMessage !== undefined) next.cancelDelegationWaitingMessage = waitingMessage;
     }
 
     const activateOfflinePermissions = asRecord(
@@ -2109,41 +3822,78 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (unlock) {
         const title = pickString(unlock, "title");
         if (title !== undefined) next.passkeyPromptUnlockTitle = title;
+        const body = pickString(unlock, "body");
+        if (body !== undefined) next.passkeyPromptUnlockBody = body;
       }
       const create = asRecord(passkeyPrompt.create);
       if (create) {
         const title = pickString(create, "title");
         if (title !== undefined) next.passkeyPromptCreateTitle = title;
+        const body = pickString(create, "body");
+        if (body !== undefined) next.passkeyPromptCreateBody = body;
       }
       const sign = asRecord(passkeyPrompt.sign);
       if (sign) {
         const title = pickString(sign, "title");
         if (title !== undefined) next.passkeyPromptSignTitle = title;
+        const body = pickString(sign, "body");
+        if (body !== undefined) next.passkeyPromptSignBody = body;
       }
       const encrypt = asRecord(passkeyPrompt.encrypt);
       if (encrypt) {
         const title = pickString(encrypt, "title");
         if (title !== undefined) next.passkeyPromptEncryptTitle = title;
+        const body = pickString(encrypt, "body");
+        if (body !== undefined) next.passkeyPromptEncryptBody = body;
       }
       const decrypt = asRecord(passkeyPrompt.decrypt);
       if (decrypt) {
         const title = pickString(decrypt, "title");
         if (title !== undefined) next.passkeyPromptDecryptTitle = title;
+        const body = pickString(decrypt, "body");
+        if (body !== undefined) next.passkeyPromptDecryptBody = body;
       }
       const relayerAuth = asRecord(passkeyPrompt.relayerAuth);
       if (relayerAuth) {
         const title = pickString(relayerAuth, "title");
         if (title !== undefined) next.passkeyPromptRelayerTitle = title;
+        const body = pickString(relayerAuth, "body");
+        if (body !== undefined) next.passkeyPromptRelayerAuthBody = body;
       }
       const backup = asRecord(passkeyPrompt.backup);
       if (backup) {
         const title = pickString(backup, "title");
         if (title !== undefined) next.passkeyPromptBackupTitle = title;
+        const body = pickString(backup, "body");
+        if (body !== undefined) next.passkeyPromptBackupBody = body;
       }
       const exportPrivateKey = asRecord(passkeyPrompt.exportPrivateKey);
       if (exportPrivateKey) {
         const title = pickString(exportPrivateKey, "title");
         if (title !== undefined) next.passkeyPromptExportPrivateKeyTitle = title;
+        const body = pickString(exportPrivateKey, "body");
+        if (body !== undefined) next.passkeyPromptExportPrivateKeyBody = body;
+      }
+      const walletUpgrade = asRecord(passkeyPrompt.walletUpgrade);
+      if (walletUpgrade) {
+        const title = pickString(walletUpgrade, "title");
+        if (title !== undefined) next.passkeyPromptWalletUpgradeTitle = title;
+        const body = pickString(walletUpgrade, "body");
+        if (body !== undefined) next.passkeyPromptWalletUpgradeBody = body;
+      }
+      const approveTransaction = asRecord(passkeyPrompt.approveTransaction);
+      if (approveTransaction) {
+        const title = pickString(approveTransaction, "title");
+        if (title !== undefined) next.passkeyPromptApproveTransactionTitle = title;
+        const body = pickString(approveTransaction, "body");
+        if (body !== undefined) next.passkeyPromptApproveTransactionBody = body;
+      }
+      const adjustFee = asRecord(passkeyPrompt.adjustFee);
+      if (adjustFee) {
+        const title = pickString(adjustFee, "title");
+        if (title !== undefined) next.passkeyPromptAdjustFeeTitle = title;
+        const body = pickString(adjustFee, "body");
+        if (body !== undefined) next.passkeyPromptAdjustFeeBody = body;
       }
     }
 
@@ -2157,6 +3907,10 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (acceptLabel !== undefined) next.credOfferAccept = acceptLabel;
       const rejectLabel = pickString(credentialOffer, "rejectLabel");
       if (rejectLabel !== undefined) next.credOfferReject = rejectLabel;
+      const offeredHeading = pickString(credentialOffer, "offeredHeading");
+      if (offeredHeading !== undefined) next.credentialOfferOfferedHeading = offeredHeading;
+      const passkeyNote = pickString(credentialOffer, "passkeyNote");
+      if (passkeyNote !== undefined) next.credentialOfferPasskeyNote = passkeyNote;
     }
 
     const credentialPresentation = asRecord(copy.credentialPresentation);
@@ -2169,6 +3923,12 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (shareLabel !== undefined) next.credPresentShare = shareLabel;
       const rejectLabel = pickString(credentialPresentation, "rejectLabel");
       if (rejectLabel !== undefined) next.credPresentReject = rejectLabel;
+      const credentialDetail = pickString(credentialPresentation, "credentialDetail");
+      if (credentialDetail !== undefined) next.credentialPresentationCredentialDetail = credentialDetail;
+      const claimsHeading = pickString(credentialPresentation, "claimsHeading");
+      if (claimsHeading !== undefined) next.credentialPresentationClaimsHeading = claimsHeading;
+      const passkeyNote = pickString(credentialPresentation, "passkeyNote");
+      if (passkeyNote !== undefined) next.credentialPresentationPasskeyNote = passkeyNote;
     }
 
     const credentials = asRecord(copy.credentials);
@@ -2191,6 +3951,38 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (claimsHeading !== undefined) next.credClaimsHeading = claimsHeading;
       const closeLabel = pickString(credentials, "closeLabel");
       if (closeLabel !== undefined) next.credClose = closeLabel;
+      const loadingBody = pickString(credentials, "loadingBody");
+      if (loadingBody !== undefined) next.credentialsLoadingBody = loadingBody;
+      const loadFailedError = pickString(credentials, "loadFailedError");
+      if (loadFailedError !== undefined) next.credentialsLoadFailedError = loadFailedError;
+      const refreshFailedError = pickString(credentials, "refreshFailedError");
+      if (refreshFailedError !== undefined) next.credentialsRefreshFailedError = refreshFailedError;
+      const notFoundError = pickString(credentials, "notFoundError");
+      if (notFoundError !== undefined) next.credentialsNotFoundError = notFoundError;
+      const openFailedError = pickString(credentials, "openFailedError");
+      if (openFailedError !== undefined) next.credentialsOpenFailedError = openFailedError;
+      const typeColumn = pickString(credentials, "typeColumn");
+      if (typeColumn !== undefined) next.credentialsTypeColumn = typeColumn;
+      const issuerColumn = pickString(credentials, "issuerColumn");
+      if (issuerColumn !== undefined) next.credentialsIssuerColumn = issuerColumn;
+      const issuedColumn = pickString(credentials, "issuedColumn");
+      if (issuedColumn !== undefined) next.credentialsIssuedColumn = issuedColumn;
+      const detailFallbackTitle = pickString(credentials, "detailFallbackTitle");
+      if (detailFallbackTitle !== undefined) next.credentialsDetailFallbackTitle = detailFallbackTitle;
+      const issuerLabel = pickString(credentials, "issuerLabel");
+      if (issuerLabel !== undefined) next.credentialsIssuerLabel = issuerLabel;
+      const formatLabel = pickString(credentials, "formatLabel");
+      if (formatLabel !== undefined) next.credentialsFormatLabel = formatLabel;
+      const issuedLabel = pickString(credentials, "issuedLabel");
+      if (issuedLabel !== undefined) next.credentialsIssuedLabel = issuedLabel;
+      const validUntilLabel = pickString(credentials, "validUntilLabel");
+      if (validUntilLabel !== undefined) next.credentialsValidUntilLabel = validUntilLabel;
+      const idLabel = pickString(credentials, "idLabel");
+      if (idLabel !== undefined) next.credentialsIdLabel = idLabel;
+      const claimsLoading = pickString(credentials, "claimsLoading");
+      if (claimsLoading !== undefined) next.credentialsClaimsLoading = claimsLoading;
+      const claimsEmpty = pickString(credentials, "claimsEmpty");
+      if (claimsEmpty !== undefined) next.credentialsClaimsEmpty = claimsEmpty;
     }
 
     const delegations = asRecord(copy.delegations);
@@ -2209,6 +4001,24 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (cancelLabel !== undefined) next.delCancel = cancelLabel;
       const noMemoLabel = pickString(delegations, "noMemoLabel");
       if (noMemoLabel !== undefined) next.delNoMemo = noMemoLabel;
+      const loadingBody = pickString(delegations, "loadingBody");
+      if (loadingBody !== undefined) next.delegationsLoadingBody = loadingBody;
+      const loadFailedError = pickString(delegations, "loadFailedError");
+      if (loadFailedError !== undefined) next.delegationsLoadFailedError = loadFailedError;
+      const refreshFailedError = pickString(delegations, "refreshFailedError");
+      if (refreshFailedError !== undefined) next.delegationsRefreshFailedError = refreshFailedError;
+      const cancelFailedError = pickString(delegations, "cancelFailedError");
+      if (cancelFailedError !== undefined) next.delegationsCancelFailedError = cancelFailedError;
+      const notFoundError = pickString(delegations, "notFoundError");
+      if (notFoundError !== undefined) next.delegationsNotFoundError = notFoundError;
+      const periodSummary = pickString(delegations, "periodSummary");
+      if (periodSummary !== undefined) next.delegationsPeriodSummary = periodSummary;
+      const permissionSummary = pickString(delegations, "permissionSummary");
+      if (permissionSummary !== undefined) next.delegationsPermissionSummary = permissionSummary;
+      const swapSummary = pickString(delegations, "swapSummary");
+      if (swapSummary !== undefined) next.delegationsSwapSummary = swapSummary;
+      const approveSummary = pickString(delegations, "approveSummary");
+      if (approveSummary !== undefined) next.delegationsApproveSummary = approveSummary;
     }
 
     const balances = asRecord(copy.balances);
@@ -2241,6 +4051,58 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (sendLabel !== undefined) next.sendLabel = sendLabel;
       const bridgeLabel = pickString(balances, "bridgeLabel");
       if (bridgeLabel !== undefined) next.bridgeLabel = bridgeLabel;
+      const emptyCountLabel = pickString(balances, "emptyCountLabel");
+      if (emptyCountLabel !== undefined) next.balancesEmptyCountLabel = emptyCountLabel;
+      const countLabel = pickString(balances, "countLabel");
+      if (countLabel !== undefined) next.balancesCountLabel = countLabel;
+      const addLabel = pickString(balances, "addLabel");
+      if (addLabel !== undefined) next.balancesAddLabel = addLabel;
+      const loadingBody = pickString(balances, "loadingBody");
+      if (loadingBody !== undefined) next.balancesLoadingBody = loadingBody;
+      const emptyBody = pickString(balances, "emptyBody");
+      if (emptyBody !== undefined) next.balancesEmptyBody = emptyBody;
+      const loadFailedError = pickString(balances, "loadFailedError");
+      if (loadFailedError !== undefined) next.balancesLoadFailedError = loadFailedError;
+      const refreshFailedError = pickString(balances, "refreshFailedError");
+      if (refreshFailedError !== undefined) next.balancesRefreshFailedError = refreshFailedError;
+      const addFailedError = pickString(balances, "addFailedError");
+      if (addFailedError !== undefined) next.balancesAddFailedError = addFailedError;
+      const invalidAddressError = pickString(balances, "invalidAddressError");
+      if (invalidAddressError !== undefined) next.balancesInvalidAddressError = invalidAddressError;
+      const assetColumn = pickString(balances, "assetColumn");
+      if (assetColumn !== undefined) next.balancesAssetColumn = assetColumn;
+      const chainColumn = pickString(balances, "chainColumn");
+      if (chainColumn !== undefined) next.balancesChainColumn = chainColumn;
+      const balanceColumn = pickString(balances, "balanceColumn");
+      if (balanceColumn !== undefined) next.balancesBalanceColumn = balanceColumn;
+      const viewLabel = pickString(balances, "viewLabel");
+      if (viewLabel !== undefined) next.balancesViewLabel = viewLabel;
+      const closeLabel = pickString(balances, "closeLabel");
+      if (closeLabel !== undefined) next.balancesCloseLabel = closeLabel;
+      const addDialogTitle = pickString(balances, "addDialogTitle");
+      if (addDialogTitle !== undefined) next.balancesAddDialogTitle = addDialogTitle;
+      const addDialogBody = pickString(balances, "addDialogBody");
+      if (addDialogBody !== undefined) next.balancesAddDialogBody = addDialogBody;
+      const addressLabel = pickString(balances, "addressLabel");
+      if (addressLabel !== undefined) next.balancesAddressLabel = addressLabel;
+      const addressPlaceholder = pickString(balances, "addressPlaceholder");
+      if (addressPlaceholder !== undefined) next.balancesAddressPlaceholder = addressPlaceholder;
+      const addDialogCancelLabel = pickString(balances, "addDialogCancelLabel");
+      if (addDialogCancelLabel !== undefined) next.balancesAddDialogCancelLabel = addDialogCancelLabel;
+      const addDialogSubmitLabel = pickString(balances, "addDialogSubmitLabel");
+      if (addDialogSubmitLabel !== undefined) next.balancesAddDialogSubmitLabel = addDialogSubmitLabel;
+      const addConfirmTitle = pickString(balances, "addConfirmTitle");
+      if (addConfirmTitle !== undefined) next.balancesAddConfirmTitle = addConfirmTitle;
+      const addConfirmBody = pickString(balances, "addConfirmBody");
+      if (addConfirmBody !== undefined) next.balancesAddConfirmBody = addConfirmBody;
+      const addConfirmRejectLabel = pickString(balances, "addConfirmRejectLabel");
+      if (addConfirmRejectLabel !== undefined) next.balancesAddConfirmRejectLabel = addConfirmRejectLabel;
+      const addConfirmAcceptLabel = pickString(balances, "addConfirmAcceptLabel");
+      if (addConfirmAcceptLabel !== undefined) next.balancesAddConfirmAcceptLabel = addConfirmAcceptLabel;
+      const balanceUnavailable = pickString(balances, "balanceUnavailable");
+      if (balanceUnavailable !== undefined) next.balancesBalanceUnavailable = balanceUnavailable;
+      const balanceNonErc20 = pickString(balances, "balanceNonErc20");
+      if (balanceNonErc20 !== undefined) next.balancesBalanceNonErc20 = balanceNonErc20;
     }
 
     const cctpBridge = asRecord(copy.cctpBridge);
@@ -2263,6 +4125,384 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (backLabel !== undefined) next.cctpBridgeBack = backLabel;
       const successTitle = pickString(cctpBridge, "successTitle");
       if (successTitle !== undefined) next.cctpBridgeSentTitle = successTitle;
+      const amountLabel = pickString(cctpBridge, "amountLabel");
+      if (amountLabel !== undefined) next.cctpBridgeAmountLabel = amountLabel;
+      const amountPlaceholder = pickString(cctpBridge, "amountPlaceholder");
+      if (amountPlaceholder !== undefined) next.cctpBridgeAmountPlaceholder = amountPlaceholder;
+      const sourceChainLabel = pickString(cctpBridge, "sourceChainLabel");
+      if (sourceChainLabel !== undefined) next.cctpBridgeSourceChainLabel = sourceChainLabel;
+      const destinationLabel = pickString(cctpBridge, "destinationLabel");
+      if (destinationLabel !== undefined) next.cctpBridgeDestinationLabel = destinationLabel;
+      const destinationPlaceholder = pickString(cctpBridge, "destinationPlaceholder");
+      if (destinationPlaceholder !== undefined) next.cctpBridgeDestinationPlaceholder = destinationPlaceholder;
+      const speedLabel = pickString(cctpBridge, "speedLabel");
+      if (speedLabel !== undefined) next.cctpBridgeSpeedLabel = speedLabel;
+      const speedFastLabel = pickString(cctpBridge, "speedFastLabel");
+      if (speedFastLabel !== undefined) next.cctpBridgeSpeedFastLabel = speedFastLabel;
+      const speedSlowLabel = pickString(cctpBridge, "speedSlowLabel");
+      if (speedSlowLabel !== undefined) next.cctpBridgeSpeedSlowLabel = speedSlowLabel;
+      const recipientLabel = pickString(cctpBridge, "recipientLabel");
+      if (recipientLabel !== undefined) next.cctpBridgeRecipientLabel = recipientLabel;
+      const recipientHint = pickString(cctpBridge, "recipientHint");
+      if (recipientHint !== undefined) next.cctpBridgeRecipientHint = recipientHint;
+      const solanaRecipientPlaceholder = pickString(cctpBridge, "solanaRecipientPlaceholder");
+      if (solanaRecipientPlaceholder !== undefined) next.cctpBridgeSolanaRecipientPlaceholder = solanaRecipientPlaceholder;
+      const solanaRecipientHint = pickString(cctpBridge, "solanaRecipientHint");
+      if (solanaRecipientHint !== undefined) next.cctpBridgeSolanaRecipientHint = solanaRecipientHint;
+      const invalidSolanaRecipientError = pickString(cctpBridge, "invalidSolanaRecipientError");
+      if (invalidSolanaRecipientError !== undefined) next.cctpBridgeInvalidSolanaRecipientError = invalidSolanaRecipientError;
+      const retryLabel = pickString(cctpBridge, "retryLabel");
+      if (retryLabel !== undefined) next.cctpBridgeRetryLabel = retryLabel;
+      const transferAmountLabel = pickString(cctpBridge, "transferAmountLabel");
+      if (transferAmountLabel !== undefined) next.cctpBridgeTransferAmountLabel = transferAmountLabel;
+      const forwardFeeLabel = pickString(cctpBridge, "forwardFeeLabel");
+      if (forwardFeeLabel !== undefined) next.cctpBridgeForwardFeeLabel = forwardFeeLabel;
+      const protocolFeeLabel = pickString(cctpBridge, "protocolFeeLabel");
+      if (protocolFeeLabel !== undefined) next.cctpBridgeProtocolFeeLabel = protocolFeeLabel;
+      const cctpFeeLabel = pickString(cctpBridge, "cctpFeeLabel");
+      if (cctpFeeLabel !== undefined) next.cctpBridgeCctpFeeLabel = cctpFeeLabel;
+      const relayerFeeLabel = pickString(cctpBridge, "relayerFeeLabel");
+      if (relayerFeeLabel !== undefined) next.cctpBridgeRelayerFeeLabel = relayerFeeLabel;
+      const totalBurnLabel = pickString(cctpBridge, "totalBurnLabel");
+      if (totalBurnLabel !== undefined) next.cctpBridgeTotalBurnLabel = totalBurnLabel;
+      const netReceivedLabel = pickString(cctpBridge, "netReceivedLabel");
+      if (netReceivedLabel !== undefined) next.cctpBridgeNetReceivedLabel = netReceivedLabel;
+      const quotingLabel = pickString(cctpBridge, "quotingLabel");
+      if (quotingLabel !== undefined) next.cctpBridgeQuotingLabel = quotingLabel;
+      const submittingLabel = pickString(cctpBridge, "submittingLabel");
+      if (submittingLabel !== undefined) next.cctpBridgeSubmittingLabel = submittingLabel;
+      const pollingLabel = pickString(cctpBridge, "pollingLabel");
+      if (pollingLabel !== undefined) next.cctpBridgePollingLabel = pollingLabel;
+      const sourceHashLabel = pickString(cctpBridge, "sourceHashLabel");
+      if (sourceHashLabel !== undefined) next.cctpBridgeSourceHashLabel = sourceHashLabel;
+      const destHashLabel = pickString(cctpBridge, "destHashLabel");
+      if (destHashLabel !== undefined) next.cctpBridgeDestHashLabel = destHashLabel;
+      const successBody = pickString(cctpBridge, "successBody");
+      if (successBody !== undefined) next.cctpBridgeSuccessBody = successBody;
+      const quoteFailedError = pickString(cctpBridge, "quoteFailedError");
+      if (quoteFailedError !== undefined) next.cctpBridgeQuoteFailedError = quoteFailedError;
+      const submitFailedError = pickString(cctpBridge, "submitFailedError");
+      if (submitFailedError !== undefined) next.cctpBridgeSubmitFailedError = submitFailedError;
+      const timeoutError = pickString(cctpBridge, "timeoutError");
+      if (timeoutError !== undefined) next.cctpBridgeTimeoutError = timeoutError;
+      const insufficientBalanceError = pickString(cctpBridge, "insufficientBalanceError");
+      if (insufficientBalanceError !== undefined) next.cctpBridgeInsufficientBalanceError = insufficientBalanceError;
+      const invalidAmountError = pickString(cctpBridge, "invalidAmountError");
+      if (invalidAmountError !== undefined) next.cctpBridgeInvalidAmountError = invalidAmountError;
+      const noDestinationError = pickString(cctpBridge, "noDestinationError");
+      if (noDestinationError !== undefined) next.cctpBridgeNoDestinationError = noDestinationError;
+      const viewOnExplorerLabel = pickString(cctpBridge, "viewOnExplorerLabel");
+      if (viewOnExplorerLabel !== undefined) next.cctpBridgeViewOnExplorerLabel = viewOnExplorerLabel;
+      const doneLabel = pickString(cctpBridge, "doneLabel");
+      if (doneLabel !== undefined) next.cctpBridgeDoneLabel = doneLabel;
+    }
+
+    const paymentFee = asRecord(copy.paymentFee);
+    if (paymentFee) {
+      const title = pickString(paymentFee, "title");
+      if (title !== undefined) next.paymentFeeTitle = title;
+      const nativeTitle = pickString(paymentFee, "nativeTitle");
+      if (nativeTitle !== undefined) next.paymentFeeNativeTitle = nativeTitle;
+      const estimatedFeeLabel = pickString(paymentFee, "estimatedFeeLabel");
+      if (estimatedFeeLabel !== undefined) next.paymentFeeEstimatedFeeLabel = estimatedFeeLabel;
+      const finalFeeLabel = pickString(paymentFee, "finalFeeLabel");
+      if (finalFeeLabel !== undefined) next.paymentFeeFinalFeeLabel = finalFeeLabel;
+      const payWithLabel = pickString(paymentFee, "payWithLabel");
+      if (payWithLabel !== undefined) next.paymentFeePayWithLabel = payWithLabel;
+      const selectTokenPlaceholder = pickString(paymentFee, "selectTokenPlaceholder");
+      if (selectTokenPlaceholder !== undefined) next.paymentFeeSelectTokenPlaceholder = selectTokenPlaceholder;
+      const paidOnNotice = pickString(paymentFee, "paidOnNotice");
+      if (paidOnNotice !== undefined) next.paymentFeePaidOnNotice = paidOnNotice;
+      const tokenChainLabel = pickString(paymentFee, "tokenChainLabel");
+      if (tokenChainLabel !== undefined) next.paymentFeeTokenChainLabel = tokenChainLabel;
+      const payWithSummary = pickString(paymentFee, "payWithSummary");
+      if (payWithSummary !== undefined) next.paymentFeePayWithSummary = payWithSummary;
+      const quoteFailedError = pickString(paymentFee, "quoteFailedError");
+      if (quoteFailedError !== undefined) next.paymentFeeQuoteFailedError = quoteFailedError;
+      const quoteUpdatingLabel = pickString(paymentFee, "quoteUpdatingLabel");
+      if (quoteUpdatingLabel !== undefined) next.paymentFeeQuoteUpdatingLabel = quoteUpdatingLabel;
+      const quoteValidLabel = pickString(paymentFee, "quoteValidLabel");
+      if (quoteValidLabel !== undefined) next.paymentFeeQuoteValidLabel = quoteValidLabel;
+      const insufficientTokenError = pickString(paymentFee, "insufficientTokenError");
+      if (insufficientTokenError !== undefined) next.paymentFeeInsufficientTokenError = insufficientTokenError;
+      const amountPlusFeeError = pickString(paymentFee, "amountPlusFeeError");
+      if (amountPlusFeeError !== undefined) next.paymentFeeAmountPlusFeeError = amountPlusFeeError;
+      const blockedFormatNotice = pickString(paymentFee, "blockedFormatNotice");
+      if (blockedFormatNotice !== undefined) next.paymentFeeBlockedFormatNotice = blockedFormatNotice;
+      const blockedDurableNonceNotice = pickString(paymentFee, "blockedDurableNonceNotice");
+      if (blockedDurableNonceNotice !== undefined) next.paymentFeeBlockedDurableNonceNotice = blockedDurableNonceNotice;
+      const blockedTooLargeNotice = pickString(paymentFee, "blockedTooLargeNotice");
+      if (blockedTooLargeNotice !== undefined) next.paymentFeeBlockedTooLargeNotice = blockedTooLargeNotice;
+    }
+
+    const solanaBridge = asRecord(copy.solanaBridge);
+    if (solanaBridge) {
+      const title = pickString(solanaBridge, "title");
+      if (title !== undefined) next.solanaBridgeTitle = title;
+      const body = pickString(solanaBridge, "body");
+      if (body !== undefined) next.solanaBridgeBody = body;
+      const confirmTitle = pickString(solanaBridge, "confirmTitle");
+      if (confirmTitle !== undefined) next.solanaBridgeConfirmTitle = confirmTitle;
+      const confirmBody = pickString(solanaBridge, "confirmBody");
+      if (confirmBody !== undefined) next.solanaBridgeConfirmBody = confirmBody;
+      const amountLabel = pickString(solanaBridge, "amountLabel");
+      if (amountLabel !== undefined) next.solanaBridgeAmountLabel = amountLabel;
+      const amountPlaceholder = pickString(solanaBridge, "amountPlaceholder");
+      if (amountPlaceholder !== undefined) next.solanaBridgeAmountPlaceholder = amountPlaceholder;
+      const sourceChainLabel = pickString(solanaBridge, "sourceChainLabel");
+      if (sourceChainLabel !== undefined) next.solanaBridgeSourceChainLabel = sourceChainLabel;
+      const destinationLabel = pickString(solanaBridge, "destinationLabel");
+      if (destinationLabel !== undefined) next.solanaBridgeDestinationLabel = destinationLabel;
+      const destinationPlaceholder = pickString(solanaBridge, "destinationPlaceholder");
+      if (destinationPlaceholder !== undefined) next.solanaBridgeDestinationPlaceholder = destinationPlaceholder;
+      const speedLabel = pickString(solanaBridge, "speedLabel");
+      if (speedLabel !== undefined) next.solanaBridgeSpeedLabel = speedLabel;
+      const speedFastLabel = pickString(solanaBridge, "speedFastLabel");
+      if (speedFastLabel !== undefined) next.solanaBridgeSpeedFastLabel = speedFastLabel;
+      const speedSlowLabel = pickString(solanaBridge, "speedSlowLabel");
+      if (speedSlowLabel !== undefined) next.solanaBridgeSpeedSlowLabel = speedSlowLabel;
+      const recipientLabel = pickString(solanaBridge, "recipientLabel");
+      if (recipientLabel !== undefined) next.solanaBridgeRecipientLabel = recipientLabel;
+      const recipientHint = pickString(solanaBridge, "recipientHint");
+      if (recipientHint !== undefined) next.solanaBridgeRecipientHint = recipientHint;
+      const evmRecipientPlaceholder = pickString(solanaBridge, "evmRecipientPlaceholder");
+      if (evmRecipientPlaceholder !== undefined) next.solanaBridgeEvmRecipientPlaceholder = evmRecipientPlaceholder;
+      const invalidEvmRecipientError = pickString(solanaBridge, "invalidEvmRecipientError");
+      if (invalidEvmRecipientError !== undefined) next.solanaBridgeInvalidEvmRecipientError = invalidEvmRecipientError;
+      const getQuoteLabel = pickString(solanaBridge, "getQuoteLabel");
+      if (getQuoteLabel !== undefined) next.solanaBridgeGetQuoteLabel = getQuoteLabel;
+      const confirmLabel = pickString(solanaBridge, "confirmLabel");
+      if (confirmLabel !== undefined) next.solanaBridgeConfirmLabel = confirmLabel;
+      const cancelLabel = pickString(solanaBridge, "cancelLabel");
+      if (cancelLabel !== undefined) next.solanaBridgeCancelLabel = cancelLabel;
+      const backLabel = pickString(solanaBridge, "backLabel");
+      if (backLabel !== undefined) next.solanaBridgeBackLabel = backLabel;
+      const retryLabel = pickString(solanaBridge, "retryLabel");
+      if (retryLabel !== undefined) next.solanaBridgeRetryLabel = retryLabel;
+      const transferAmountLabel = pickString(solanaBridge, "transferAmountLabel");
+      if (transferAmountLabel !== undefined) next.solanaBridgeTransferAmountLabel = transferAmountLabel;
+      const forwardFeeLabel = pickString(solanaBridge, "forwardFeeLabel");
+      if (forwardFeeLabel !== undefined) next.solanaBridgeForwardFeeLabel = forwardFeeLabel;
+      const protocolFeeLabel = pickString(solanaBridge, "protocolFeeLabel");
+      if (protocolFeeLabel !== undefined) next.solanaBridgeProtocolFeeLabel = protocolFeeLabel;
+      const totalBurnLabel = pickString(solanaBridge, "totalBurnLabel");
+      if (totalBurnLabel !== undefined) next.solanaBridgeTotalBurnLabel = totalBurnLabel;
+      const netReceivedLabel = pickString(solanaBridge, "netReceivedLabel");
+      if (netReceivedLabel !== undefined) next.solanaBridgeNetReceivedLabel = netReceivedLabel;
+      const solNetworkFeeHint = pickString(solanaBridge, "solNetworkFeeHint");
+      if (solNetworkFeeHint !== undefined) next.solanaBridgeSolNetworkFeeHint = solNetworkFeeHint;
+      const relayerRentHint = pickString(solanaBridge, "relayerRentHint");
+      if (relayerRentHint !== undefined) next.solanaBridgeRelayerRentHint = relayerRentHint;
+      const quotingLabel = pickString(solanaBridge, "quotingLabel");
+      if (quotingLabel !== undefined) next.solanaBridgeQuotingLabel = quotingLabel;
+      const submittingLabel = pickString(solanaBridge, "submittingLabel");
+      if (submittingLabel !== undefined) next.solanaBridgeSubmittingLabel = submittingLabel;
+      const pollingLabel = pickString(solanaBridge, "pollingLabel");
+      if (pollingLabel !== undefined) next.solanaBridgePollingLabel = pollingLabel;
+      const sourceHashLabel = pickString(solanaBridge, "sourceHashLabel");
+      if (sourceHashLabel !== undefined) next.solanaBridgeSourceHashLabel = sourceHashLabel;
+      const destHashLabel = pickString(solanaBridge, "destHashLabel");
+      if (destHashLabel !== undefined) next.solanaBridgeDestHashLabel = destHashLabel;
+      const successTitle = pickString(solanaBridge, "successTitle");
+      if (successTitle !== undefined) next.solanaBridgeSuccessTitle = successTitle;
+      const successBody = pickString(solanaBridge, "successBody");
+      if (successBody !== undefined) next.solanaBridgeSuccessBody = successBody;
+      const quoteFailedError = pickString(solanaBridge, "quoteFailedError");
+      if (quoteFailedError !== undefined) next.solanaBridgeQuoteFailedError = quoteFailedError;
+      const submitFailedError = pickString(solanaBridge, "submitFailedError");
+      if (submitFailedError !== undefined) next.solanaBridgeSubmitFailedError = submitFailedError;
+      const timeoutError = pickString(solanaBridge, "timeoutError");
+      if (timeoutError !== undefined) next.solanaBridgeTimeoutError = timeoutError;
+      const insufficientBalanceError = pickString(solanaBridge, "insufficientBalanceError");
+      if (insufficientBalanceError !== undefined) next.solanaBridgeInsufficientBalanceError = insufficientBalanceError;
+      const invalidAmountError = pickString(solanaBridge, "invalidAmountError");
+      if (invalidAmountError !== undefined) next.solanaBridgeInvalidAmountError = invalidAmountError;
+      const noDestinationError = pickString(solanaBridge, "noDestinationError");
+      if (noDestinationError !== undefined) next.solanaBridgeNoDestinationError = noDestinationError;
+      const viewOnExplorerLabel = pickString(solanaBridge, "viewOnExplorerLabel");
+      if (viewOnExplorerLabel !== undefined) next.solanaBridgeViewOnExplorerLabel = viewOnExplorerLabel;
+      const doneLabel = pickString(solanaBridge, "doneLabel");
+      if (doneLabel !== undefined) next.solanaBridgeDoneLabel = doneLabel;
+    }
+
+    const relayerSubmit = asRecord(copy.relayerSubmit);
+    if (relayerSubmit) {
+      const finalFeeNotice = pickString(relayerSubmit, "finalFeeNotice");
+      if (finalFeeNotice !== undefined) next.relayerSubmitFinalFeeNotice = finalFeeNotice;
+      const signingMessage = pickString(relayerSubmit, "signingMessage");
+      if (signingMessage !== undefined) next.relayerSubmitSigningMessage = signingMessage;
+      const submittedMessage = pickString(relayerSubmit, "submittedMessage");
+      if (submittedMessage !== undefined) next.relayerSubmitSubmittedMessage = submittedMessage;
+      const waitingMessage = pickString(relayerSubmit, "waitingMessage");
+      if (waitingMessage !== undefined) next.relayerSubmitWaitingMessage = waitingMessage;
+    }
+
+    const confirmApprove = asRecord(copy.confirmApprove);
+    if (confirmApprove) {
+      const title = pickString(confirmApprove, "title");
+      if (title !== undefined) next.confirmApproveTitle = title;
+      const body = pickString(confirmApprove, "body");
+      if (body !== undefined) next.confirmApproveBody = body;
+      const spenderLabel = pickString(confirmApprove, "spenderLabel");
+      if (spenderLabel !== undefined) next.confirmApproveSpenderLabel = spenderLabel;
+      const intentLabel = pickString(confirmApprove, "intentLabel");
+      if (intentLabel !== undefined) next.confirmApproveIntentLabel = intentLabel;
+    }
+
+    const grantKitScopeTerms = asRecord(copy.grantKitScopeTerms);
+    if (grantKitScopeTerms) {
+      const erc20TransferKindLabel = pickString(grantKitScopeTerms, "erc20TransferKindLabel");
+      if (erc20TransferKindLabel !== undefined) next.grantKitScopeTermsErc20TransferKindLabel = erc20TransferKindLabel;
+      const erc20StreamingKindLabel = pickString(grantKitScopeTerms, "erc20StreamingKindLabel");
+      if (erc20StreamingKindLabel !== undefined) next.grantKitScopeTermsErc20StreamingKindLabel = erc20StreamingKindLabel;
+      const nativeTransferKindLabel = pickString(grantKitScopeTerms, "nativeTransferKindLabel");
+      if (nativeTransferKindLabel !== undefined) next.grantKitScopeTermsNativeTransferKindLabel = nativeTransferKindLabel;
+      const nativeStreamingKindLabel = pickString(grantKitScopeTerms, "nativeStreamingKindLabel");
+      if (nativeStreamingKindLabel !== undefined) next.grantKitScopeTermsNativeStreamingKindLabel = nativeStreamingKindLabel;
+      const nativePeriodTransferKindLabel = pickString(grantKitScopeTerms, "nativePeriodTransferKindLabel");
+      if (nativePeriodTransferKindLabel !== undefined) next.grantKitScopeTermsNativePeriodTransferKindLabel = nativePeriodTransferKindLabel;
+      const erc721TransferKindLabel = pickString(grantKitScopeTerms, "erc721TransferKindLabel");
+      if (erc721TransferKindLabel !== undefined) next.grantKitScopeTermsErc721TransferKindLabel = erc721TransferKindLabel;
+      const ownershipTransferKindLabel = pickString(grantKitScopeTerms, "ownershipTransferKindLabel");
+      if (ownershipTransferKindLabel !== undefined) next.grantKitScopeTermsOwnershipTransferKindLabel = ownershipTransferKindLabel;
+      const functionCallKindLabel = pickString(grantKitScopeTerms, "functionCallKindLabel");
+      if (functionCallKindLabel !== undefined) next.grantKitScopeTermsFunctionCallKindLabel = functionCallKindLabel;
+      const tokenLabel = pickString(grantKitScopeTerms, "tokenLabel");
+      if (tokenLabel !== undefined) next.grantKitScopeTermsTokenLabel = tokenLabel;
+      const maxAmountLabel = pickString(grantKitScopeTerms, "maxAmountLabel");
+      if (maxAmountLabel !== undefined) next.grantKitScopeTermsMaxAmountLabel = maxAmountLabel;
+      const streamDurationLabel = pickString(grantKitScopeTerms, "streamDurationLabel");
+      if (streamDurationLabel !== undefined) next.grantKitScopeTermsStreamDurationLabel = streamDurationLabel;
+      const amountPerPeriodLabel = pickString(grantKitScopeTerms, "amountPerPeriodLabel");
+      if (amountPerPeriodLabel !== undefined) next.grantKitScopeTermsAmountPerPeriodLabel = amountPerPeriodLabel;
+      const resetPeriodLabel = pickString(grantKitScopeTerms, "resetPeriodLabel");
+      if (resetPeriodLabel !== undefined) next.grantKitScopeTermsResetPeriodLabel = resetPeriodLabel;
+      const startsLabel = pickString(grantKitScopeTerms, "startsLabel");
+      if (startsLabel !== undefined) next.grantKitScopeTermsStartsLabel = startsLabel;
+      const nftContractLabel = pickString(grantKitScopeTerms, "nftContractLabel");
+      if (nftContractLabel !== undefined) next.grantKitScopeTermsNftContractLabel = nftContractLabel;
+      const tokenIdLabel = pickString(grantKitScopeTerms, "tokenIdLabel");
+      if (tokenIdLabel !== undefined) next.grantKitScopeTermsTokenIdLabel = tokenIdLabel;
+      const contractLabel = pickString(grantKitScopeTerms, "contractLabel");
+      if (contractLabel !== undefined) next.grantKitScopeTermsContractLabel = contractLabel;
+      const newOwnerLabel = pickString(grantKitScopeTerms, "newOwnerLabel");
+      if (newOwnerLabel !== undefined) next.grantKitScopeTermsNewOwnerLabel = newOwnerLabel;
+      const newOwnerAnyLabel = pickString(grantKitScopeTerms, "newOwnerAnyLabel");
+      if (newOwnerAnyLabel !== undefined) next.grantKitScopeTermsNewOwnerAnyLabel = newOwnerAnyLabel;
+      const allowedContractsLabel = pickString(grantKitScopeTerms, "allowedContractsLabel");
+      if (allowedContractsLabel !== undefined) next.grantKitScopeTermsAllowedContractsLabel = allowedContractsLabel;
+      const allowedFunctionsLabel = pickString(grantKitScopeTerms, "allowedFunctionsLabel");
+      if (allowedFunctionsLabel !== undefined) next.grantKitScopeTermsAllowedFunctionsLabel = allowedFunctionsLabel;
+      const maxValueLabel = pickString(grantKitScopeTerms, "maxValueLabel");
+      if (maxValueLabel !== undefined) next.grantKitScopeTermsMaxValueLabel = maxValueLabel;
+      const pinnedParametersLabel = pickString(grantKitScopeTerms, "pinnedParametersLabel");
+      if (pinnedParametersLabel !== undefined) next.grantKitScopeTermsPinnedParametersLabel = pinnedParametersLabel;
+    }
+
+    const grantLiFiSwapPermission = asRecord(copy.grantLiFiSwapPermission);
+    if (grantLiFiSwapPermission) {
+      const title = pickString(grantLiFiSwapPermission, "title");
+      if (title !== undefined) next.grantLiFiSwapPermissionTitle = title;
+      const body = pickString(grantLiFiSwapPermission, "body");
+      if (body !== undefined) next.grantLiFiSwapPermissionBody = body;
+      const quoteNote = pickString(grantLiFiSwapPermission, "quoteNote");
+      if (quoteNote !== undefined) next.grantLiFiSwapPermissionQuoteNote = quoteNote;
+      const permissionKindLabel = pickString(grantLiFiSwapPermission, "permissionKindLabel");
+      if (permissionKindLabel !== undefined) next.grantLiFiSwapPermissionPermissionKindLabel = permissionKindLabel;
+      const amountLabel = pickString(grantLiFiSwapPermission, "amountLabel");
+      if (amountLabel !== undefined) next.grantLiFiSwapPermissionAmountLabel = amountLabel;
+      const transferWindowLabel = pickString(grantLiFiSwapPermission, "transferWindowLabel");
+      if (transferWindowLabel !== undefined) next.grantLiFiSwapPermissionTransferWindowLabel = transferWindowLabel;
+      const endLabel = pickString(grantLiFiSwapPermission, "endLabel");
+      if (endLabel !== undefined) next.grantLiFiSwapPermissionEndLabel = endLabel;
+      const viewOnExplorerLabel = pickString(grantLiFiSwapPermission, "viewOnExplorerLabel");
+      if (viewOnExplorerLabel !== undefined) next.grantLiFiSwapPermissionViewOnExplorerLabel = viewOnExplorerLabel;
+      const hostLabel = pickString(grantLiFiSwapPermission, "hostLabel");
+      if (hostLabel !== undefined) next.grantLiFiSwapPermissionHostLabel = hostLabel;
+      const toLabel = pickString(grantLiFiSwapPermission, "toLabel");
+      if (toLabel !== undefined) next.grantLiFiSwapPermissionToLabel = toLabel;
+      const chainLabel = pickString(grantLiFiSwapPermission, "chainLabel");
+      if (chainLabel !== undefined) next.grantLiFiSwapPermissionChainLabel = chainLabel;
+      const permissionTypeLabel = pickString(grantLiFiSwapPermission, "permissionTypeLabel");
+      if (permissionTypeLabel !== undefined) next.grantLiFiSwapPermissionPermissionTypeLabel = permissionTypeLabel;
+      const tokenLabel = pickString(grantLiFiSwapPermission, "tokenLabel");
+      if (tokenLabel !== undefined) next.grantLiFiSwapPermissionTokenLabel = tokenLabel;
+      const periodAmountLabel = pickString(grantLiFiSwapPermission, "periodAmountLabel");
+      if (periodAmountLabel !== undefined) next.grantLiFiSwapPermissionPeriodAmountLabel = periodAmountLabel;
+      const periodAmountPlaceholder = pickString(grantLiFiSwapPermission, "periodAmountPlaceholder");
+      if (periodAmountPlaceholder !== undefined) next.grantLiFiSwapPermissionPeriodAmountPlaceholder = periodAmountPlaceholder;
+      const periodDurationLabel = pickString(grantLiFiSwapPermission, "periodDurationLabel");
+      if (periodDurationLabel !== undefined) next.grantLiFiSwapPermissionPeriodDurationLabel = periodDurationLabel;
+      const periodDurationPlaceholder = pickString(grantLiFiSwapPermission, "periodDurationPlaceholder");
+      if (periodDurationPlaceholder !== undefined) next.grantLiFiSwapPermissionPeriodDurationPlaceholder = periodDurationPlaceholder;
+      const periodDurationHint = pickString(grantLiFiSwapPermission, "periodDurationHint");
+      if (periodDurationHint !== undefined) next.grantLiFiSwapPermissionPeriodDurationHint = periodDurationHint;
+      const startLabel = pickString(grantLiFiSwapPermission, "startLabel");
+      if (startLabel !== undefined) next.grantLiFiSwapPermissionStartLabel = startLabel;
+      const slippageLabel = pickString(grantLiFiSwapPermission, "slippageLabel");
+      if (slippageLabel !== undefined) next.grantLiFiSwapPermissionSlippageLabel = slippageLabel;
+      const slippageHint = pickString(grantLiFiSwapPermission, "slippageHint");
+      if (slippageHint !== undefined) next.grantLiFiSwapPermissionSlippageHint = slippageHint;
+      const lifiDiamondLabel = pickString(grantLiFiSwapPermission, "lifiDiamondLabel");
+      if (lifiDiamondLabel !== undefined) next.grantLiFiSwapPermissionLifiDiamondLabel = lifiDiamondLabel;
+      const quoteSignerLabel = pickString(grantLiFiSwapPermission, "quoteSignerLabel");
+      if (quoteSignerLabel !== undefined) next.grantLiFiSwapPermissionQuoteSignerLabel = quoteSignerLabel;
+      const outputAssetLabel = pickString(grantLiFiSwapPermission, "outputAssetLabel");
+      if (outputAssetLabel !== undefined) next.grantLiFiSwapPermissionOutputAssetLabel = outputAssetLabel;
+      const outputRecipientLabel = pickString(grantLiFiSwapPermission, "outputRecipientLabel");
+      if (outputRecipientLabel !== undefined) next.grantLiFiSwapPermissionOutputRecipientLabel = outputRecipientLabel;
+      const destinationChainLabel = pickString(grantLiFiSwapPermission, "destinationChainLabel");
+      if (destinationChainLabel !== undefined) next.grantLiFiSwapPermissionDestinationChainLabel = destinationChainLabel;
+      const memoLabel = pickString(grantLiFiSwapPermission, "memoLabel");
+      if (memoLabel !== undefined) next.grantLiFiSwapPermissionMemoLabel = memoLabel;
+      const memoPlaceholder = pickString(grantLiFiSwapPermission, "memoPlaceholder");
+      if (memoPlaceholder !== undefined) next.grantLiFiSwapPermissionMemoPlaceholder = memoPlaceholder;
+      const invalidAmountError = pickString(grantLiFiSwapPermission, "invalidAmountError");
+      if (invalidAmountError !== undefined) next.grantLiFiSwapPermissionInvalidAmountError = invalidAmountError;
+      const invalidDurationError = pickString(grantLiFiSwapPermission, "invalidDurationError");
+      if (invalidDurationError !== undefined) next.grantLiFiSwapPermissionInvalidDurationError = invalidDurationError;
+      const invalidSlippageError = pickString(grantLiFiSwapPermission, "invalidSlippageError");
+      if (invalidSlippageError !== undefined) next.grantLiFiSwapPermissionInvalidSlippageError = invalidSlippageError;
+      const rejectLabel = pickString(grantLiFiSwapPermission, "rejectLabel");
+      if (rejectLabel !== undefined) next.grantLiFiSwapPermissionRejectLabel = rejectLabel;
+      const nextLabel = pickString(grantLiFiSwapPermission, "nextLabel");
+      if (nextLabel !== undefined) next.grantLiFiSwapPermissionNextLabel = nextLabel;
+      const grantLabel = pickString(grantLiFiSwapPermission, "grantLabel");
+      if (grantLabel !== undefined) next.grantLiFiSwapPermissionGrantLabel = grantLabel;
+    }
+
+    const grantLiFiApprovePermission = asRecord(copy.grantLiFiApprovePermission);
+    if (grantLiFiApprovePermission) {
+      const title = pickString(grantLiFiApprovePermission, "title");
+      if (title !== undefined) next.grantLiFiApprovePermissionTitle = title;
+      const body = pickString(grantLiFiApprovePermission, "body");
+      if (body !== undefined) next.grantLiFiApprovePermissionBody = body;
+      const permissionKindLabel = pickString(grantLiFiApprovePermission, "permissionKindLabel");
+      if (permissionKindLabel !== undefined) next.grantLiFiApprovePermissionPermissionKindLabel = permissionKindLabel;
+      const viewOnExplorerLabel = pickString(grantLiFiApprovePermission, "viewOnExplorerLabel");
+      if (viewOnExplorerLabel !== undefined) next.grantLiFiApprovePermissionViewOnExplorerLabel = viewOnExplorerLabel;
+      const hostLabel = pickString(grantLiFiApprovePermission, "hostLabel");
+      if (hostLabel !== undefined) next.grantLiFiApprovePermissionHostLabel = hostLabel;
+      const toLabel = pickString(grantLiFiApprovePermission, "toLabel");
+      if (toLabel !== undefined) next.grantLiFiApprovePermissionToLabel = toLabel;
+      const chainLabel = pickString(grantLiFiApprovePermission, "chainLabel");
+      if (chainLabel !== undefined) next.grantLiFiApprovePermissionChainLabel = chainLabel;
+      const permissionTypeLabel = pickString(grantLiFiApprovePermission, "permissionTypeLabel");
+      if (permissionTypeLabel !== undefined) next.grantLiFiApprovePermissionPermissionTypeLabel = permissionTypeLabel;
+      const tokenLabel = pickString(grantLiFiApprovePermission, "tokenLabel");
+      if (tokenLabel !== undefined) next.grantLiFiApprovePermissionTokenLabel = tokenLabel;
+      const spenderLabel = pickString(grantLiFiApprovePermission, "spenderLabel");
+      if (spenderLabel !== undefined) next.grantLiFiApprovePermissionSpenderLabel = spenderLabel;
+      const memoLabel = pickString(grantLiFiApprovePermission, "memoLabel");
+      if (memoLabel !== undefined) next.grantLiFiApprovePermissionMemoLabel = memoLabel;
+      const memoPlaceholder = pickString(grantLiFiApprovePermission, "memoPlaceholder");
+      if (memoPlaceholder !== undefined) next.grantLiFiApprovePermissionMemoPlaceholder = memoPlaceholder;
+      const rejectLabel = pickString(grantLiFiApprovePermission, "rejectLabel");
+      if (rejectLabel !== undefined) next.grantLiFiApprovePermissionRejectLabel = rejectLabel;
+      const nextLabel = pickString(grantLiFiApprovePermission, "nextLabel");
+      if (nextLabel !== undefined) next.grantLiFiApprovePermissionNextLabel = nextLabel;
+      const grantLabel = pickString(grantLiFiApprovePermission, "grantLabel");
+      if (grantLabel !== undefined) next.grantLiFiApprovePermissionGrantLabel = grantLabel;
     }
 
     const exportPrivateKey = asRecord(copy.exportPrivateKey);
@@ -2273,6 +4513,12 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (continueLabel !== undefined) next.exportPrivateKeyContinue = continueLabel;
       const cancelLabel = pickString(exportPrivateKey, "cancelLabel");
       if (cancelLabel !== undefined) next.exportPrivateKeyCancel = cancelLabel;
+      const closeLabel = pickString(exportPrivateKey, "closeLabel");
+      if (closeLabel !== undefined) next.exportPrivateKeyCloseLabel = closeLabel;
+      const cancelledError = pickString(exportPrivateKey, "cancelledError");
+      if (cancelledError !== undefined) next.exportPrivateKeyCancelledError = cancelledError;
+      const failedError = pickString(exportPrivateKey, "failedError");
+      if (failedError !== undefined) next.exportPrivateKeyFailedError = failedError;
     }
 
     const importPrivateKey = asRecord(copy.importPrivateKey);
@@ -2285,6 +4531,16 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (continueLabel !== undefined) next.importPrivateKeyContinue = continueLabel;
       const cancelLabel = pickString(importPrivateKey, "cancelLabel");
       if (cancelLabel !== undefined) next.importPrivateKeyCancel = cancelLabel;
+      const closeLabel = pickString(importPrivateKey, "closeLabel");
+      if (closeLabel !== undefined) next.importPrivateKeyCloseLabel = closeLabel;
+      const importingBody = pickString(importPrivateKey, "importingBody");
+      if (importingBody !== undefined) next.importPrivateKeyImportingBody = importingBody;
+      const cancelledError = pickString(importPrivateKey, "cancelledError");
+      if (cancelledError !== undefined) next.importPrivateKeyCancelledError = cancelledError;
+      const invalidKeyError = pickString(importPrivateKey, "invalidKeyError");
+      if (invalidKeyError !== undefined) next.importPrivateKeyInvalidKeyError = invalidKeyError;
+      const failedError = pickString(importPrivateKey, "failedError");
+      if (failedError !== undefined) next.importPrivateKeyFailedError = failedError;
     }
 
     const advancedOptions = asRecord(copy.advancedOptions);
@@ -2297,6 +4553,14 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (body !== undefined) next.advancedOptionsBody = body;
       const changeAccountLabel = pickString(advancedOptions, "changeAccountLabel");
       if (changeAccountLabel !== undefined) next.advancedOptionsChangeAccountLabel = changeAccountLabel;
+      const onboardingLabel = pickString(advancedOptions, "onboardingLabel");
+      if (onboardingLabel !== undefined) next.advancedOptionsOnboardingLabel = onboardingLabel;
+      const exportLabel = pickString(advancedOptions, "exportLabel");
+      if (exportLabel !== undefined) next.advancedOptionsExportLabel = exportLabel;
+      const importLabel = pickString(advancedOptions, "importLabel");
+      if (importLabel !== undefined) next.advancedOptionsImportLabel = importLabel;
+      const closeLabel = pickString(advancedOptions, "closeLabel");
+      if (closeLabel !== undefined) next.advancedOptionsCloseLabel = closeLabel;
     }
 
     const bitcoin = asRecord(copy.bitcoin);
@@ -2377,6 +4641,16 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (stopTrackingLabel !== undefined) next.solanaStopTrackingLabel = stopTrackingLabel;
       const stopTrackingBody = pickString(solana, "stopTrackingBody");
       if (stopTrackingBody !== undefined) next.solanaStopTrackingBody = stopTrackingBody;
+      const sendMaxLabel = pickString(solana, "sendMaxLabel");
+      if (sendMaxLabel !== undefined) next.solanaSendMaxLabel = sendMaxLabel;
+      const sendRecipientRentError = pickString(solana, "sendRecipientRentError");
+      if (sendRecipientRentError !== undefined) next.solanaSendRecipientRentError = sendRecipientRentError;
+      const sendSenderRentError = pickString(solana, "sendSenderRentError");
+      if (sendSenderRentError !== undefined) next.solanaSendSenderRentError = sendSenderRentError;
+      const sendRequirementsLoadError = pickString(solana, "sendRequirementsLoadError");
+      if (sendRequirementsLoadError !== undefined) next.solanaSendRequirementsLoadError = sendRequirementsLoadError;
+      const senderRentReserveError = pickString(solana, "senderRentReserveError");
+      if (senderRentReserveError !== undefined) next.solanaSenderRentReserveError = senderRentReserveError;
     }
 
   }
