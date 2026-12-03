@@ -699,6 +699,21 @@
       radial-gradient(circle at bottom left, rgba(35, 154, 170, 0.03), transparent 40%);
   }
 
+  .walletconnect-backdrop {
+    background-color: var(--color-page);
+    background-image:
+      radial-gradient(
+        520px 420px at calc(50% + 160px) calc(50% - 260px),
+        rgba(35, 154, 170, 0.2) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        520px 420px at calc(50% - 160px) calc(50% + 260px),
+        rgba(124, 96, 226, 0.16) 0%,
+        transparent 70%
+      );
+  }
+
   .use-case-hero-gradient {
     background:
       radial-gradient(65% 50% at 88% 100%, rgba(52, 190, 220, 0.22) 0%, transparent 70%),

@@ -7,7 +7,11 @@ declare global {
   }
 }
 
-export type WalletAnalyticsSurface = "homepage" | "wallet_page" | "playground";
+export type WalletAnalyticsSurface =
+  | "homepage"
+  | "wallet_page"
+  | "playground"
+  | "walletconnect";
 
 const WALLET_FIELD_TO_GA_PARAM: Record<string, string> = {
   accountAddress: "account_address",

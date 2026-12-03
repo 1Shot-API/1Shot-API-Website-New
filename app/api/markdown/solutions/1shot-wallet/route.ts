@@ -17,6 +17,7 @@ function buildMarkdown(): string {
   const blogExplainer = absoluteUrl("/blog/what-are-embedded-wallets");
   const blogAlternatives = absoluteUrl("/blog/rip-embedded-wallets-stop-paying-privy");
   const blogOnboarding = absoluteUrl("/blog/stablecoin-onboarding-conversion");
+  const blogClearSigning = absoluteUrl("/blog/erc-7730-clear-signing");
   const home = absoluteUrl("/");
   const apiCatalog = absoluteUrl("/.well-known/api-catalog");
   const agentSkills = absoluteUrl("/.well-known/agent-skills/index.json");
@@ -176,7 +177,7 @@ How 1Shot compares to common embedded-wallet vendors:
 | Turnkey | yes | yes | no | yes | API-driven | no |
 | **1Shot** | **no** | **no** | **yes** | **yes** | **yes** | **yes** |
 
-See also: [What are embedded wallets?](${blogExplainer}), [compare embedded wallet pricing](${blogRoundup}), and [embedded wallet alternatives analysis](${blogAlternatives}).
+See also: [What are embedded wallets?](${blogExplainer}), [compare embedded wallet pricing](${blogRoundup}), [embedded wallet alternatives analysis](${blogAlternatives}), and [ERC-7730 clear signing](${blogClearSigning}).
 
 ## FAQ
 
@@ -197,6 +198,7 @@ ${WALLET_CTA_SUBCOPY}
 - [Compare embedded wallet pricing](${blogRoundup})
 - [Embedded wallet alternatives blog](${blogAlternatives})
 - [Why stablecoin onboarding loses most users](${blogOnboarding})
+- [ERC-7730 clear signing](${blogClearSigning})
 - [Pair with the gas relayer](${gasRelayer})
 - [Agent Skills Index](${agentSkills})
 - [API Catalog (Linkset)](${apiCatalog})

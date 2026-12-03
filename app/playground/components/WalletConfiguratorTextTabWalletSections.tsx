@@ -569,6 +569,30 @@ export function WalletConfiguratorTextTabWalletSections({
             onChange={(value) => patch("confirmTransferChainLabel", value)}
           />
           <TextField
+            id="confirm-approve-title"
+            label="Confirm approval title"
+            value={form.confirmApproveTitle}
+            onChange={(value) => patch("confirmApproveTitle", value)}
+          />
+          <BodyField
+            id="confirm-approve-body"
+            label="Confirm approval body"
+            value={form.confirmApproveBody}
+            onChange={(value) => patch("confirmApproveBody", value)}
+          />
+          <TextField
+            id="confirm-approve-spender"
+            label="Confirm approval spender"
+            value={form.confirmApproveSpenderLabel}
+            onChange={(value) => patch("confirmApproveSpenderLabel", value)}
+          />
+          <TextField
+            id="confirm-approve-intent"
+            label="Confirm approval intent"
+            value={form.confirmApproveIntentLabel}
+            onChange={(value) => patch("confirmApproveIntentLabel", value)}
+          />
+          <TextField
             id="onramp-title"
             label="Onramp title"
             value={form.onrampTitle}
@@ -1709,36 +1733,6 @@ export function WalletConfiguratorTextTabWalletSections({
             label="Waiting message"
             value={form.relayerSubmitWaitingMessage}
             onChange={(value) => patch("relayerSubmitWaitingMessage", value)}
-          />
-        </AccordionContent>
-      </AccordionItem>
-
-      <AccordionItem value="confirm-approve">
-        <AccordionTrigger>Confirm approve</AccordionTrigger>
-        <AccordionContent className="flex flex-col gap-3">
-          <TextField
-            id="confirm-approve-title"
-            label="Title"
-            value={form.confirmApproveTitle}
-            onChange={(value) => patch("confirmApproveTitle", value)}
-          />
-          <BodyField
-            id="confirm-approve-body"
-            label="Body"
-            value={form.confirmApproveBody}
-            onChange={(value) => patch("confirmApproveBody", value)}
-          />
-          <TextField
-            id="confirm-approve-spender-label"
-            label="Spender label"
-            value={form.confirmApproveSpenderLabel}
-            onChange={(value) => patch("confirmApproveSpenderLabel", value)}
-          />
-          <TextField
-            id="confirm-approve-intent-label"
-            label="Intent label"
-            value={form.confirmApproveIntentLabel}
-            onChange={(value) => patch("confirmApproveIntentLabel", value)}
           />
         </AccordionContent>
       </AccordionItem>

@@ -42,6 +42,7 @@ const STATIC_ROUTES: Array<{
     priority: 0.9,
   },
   { path: "/playground", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/walletconnect", changeFrequency: "weekly", priority: 0.5 },
   {
     path: "/.well-known/agent-skills/index.json",
     changeFrequency: "daily",

@@ -485,6 +485,13 @@ function EnterpriseUseCasesSection() {
             >
               Compare embedded wallet pricing.
               <Icon name="open_in_new" className="text-base" />
+            </Link>{" "}
+            <Link
+              href="/blog/erc-7730-clear-signing"
+              className="inline-flex items-center gap-1 text-[#0c6bb8] font-semibold hover:text-[#0a5e9f] transition-colors"
+            >
+              See how clear signing replaces blind signing.
+              <Icon name="open_in_new" className="text-base" />
             </Link>
           </p>
         </div>

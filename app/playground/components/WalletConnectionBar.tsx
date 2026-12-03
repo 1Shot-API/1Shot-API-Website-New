@@ -68,7 +68,7 @@ export function WalletConnectionBar({
 
   return (
     <div className="border-border bg-muted/50 flex flex-col gap-3 rounded-lg border border-dashed p-3">
-      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex w-full min-w-0 items-center gap-2 sm:gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
             <WalletIcon className="size-[1.15rem]" />
@@ -82,43 +82,39 @@ export function WalletConnectionBar({
             </p>
           </div>
         </div>
-        <div className="w-full sm:w-auto sm:shrink-0">
-          <PlaygroundChainSelect
-            id="chain-select"
-            ariaLabel="Select chain"
-            value={chainId}
-            disabled={!ready || busy}
-            groupedCatalog
-            triggerClassName={cn(
-              playgroundConnectionBarChainSelectTriggerClassName,
-              "w-full min-w-0 max-w-none sm:w-44 sm:max-w-44 sm:min-w-44",
-            )}
-            onValueChange={onChainChange}
-          />
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-2">
+        {isConnected ? (
+          <div className="shrink-0">
+            <PlaygroundChainSelect
+              id="chain-select"
+              ariaLabel="Select chain"
+              value={chainId}
+              disabled={!ready || busy}
+              groupedCatalog
+              triggerClassName={cn(
+                playgroundConnectionBarChainSelectTriggerClassName,
+                "w-[7.25rem] max-w-[7.25rem] min-w-0 sm:w-44 sm:max-w-44 sm:min-w-44",
+              )}
+              onValueChange={onChainChange}
+            />
+          </div>
+        ) : null}
         <Button
           type="button"
-          className={
-            isConnected
-              ? "w-full cursor-default border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-600"
-              : "w-full border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]"
-          }
-          disabled={!ready || busy || isConnected}
-          onClick={onConnect}
-          aria-pressed={isConnected}
+          size="lg"
+          variant={isConnected ? "outline" : "default"}
+          className={cn(
+            "h-9 shrink-0 self-center px-3",
+            !isConnected &&
+              "border-[#239aaa] bg-[#239aaa] text-white hover:bg-[#1d7f8d]",
+          )}
+          disabled={isConnected ? !ready : !ready || busy}
+          onClick={isConnected ? onToggleWallet : onConnect}
         >
-          {isConnected ? "Connected" : "Connect"}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="w-full"
-          disabled={!ready}
-          onClick={onToggleWallet}
-        >
-          {walletVisible ? "Hide Wallet" : "Show Wallet"}
+          {isConnected
+            ? walletVisible
+              ? "Hide Wallet"
+              : "Show Wallet"
+            : "Connect"}
         </Button>
       </div>
       {faucets.length > 0 ? (

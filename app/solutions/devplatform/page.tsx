@@ -6,7 +6,6 @@ import { Footer } from "../../components/Footer";
 import { AccentHeading } from "../../components/home/HomePrimitives";
 import { Icon } from "../../components/Icon";
 import { JsonLd } from "../../components/JsonLd";
-import { NamefiCustomerSpotlight } from "../../components/NamefiCustomerSpotlight";
 import { Nav } from "../../components/Nav";
 import { PlatformPricingTiers } from "../../components/PlatformPricingTiers";
 import { pageMetaDescription } from "../../lib/meta-description";
@@ -108,7 +107,6 @@ export default function DevPlatformPage() {
       <Nav />
       <main className="pt-20">
         <HeroSection />
-        <NamefiCustomerSpotlight />
         <PillarsSection />
         <WalletsMockSection />
         <TransactionsMockSection />
@@ -258,22 +256,7 @@ function PillarsSection() {
                 {p.title}
               </h3>
               <p className="text-slate-600 text-sm md:text-[15px] leading-relaxed max-w-md">
-                {"promptsLink" in p && p.promptsLink ? (
-                  <>
-                    Pull from the{" "}
-                    <Link
-                      href="/1shotprompts"
-                      className="font-semibold text-[#239aaa] hover:underline"
-                    >
-                      1Shot Prompts
-                    </Link>{" "}
-                    library of pre-verified smart contracts, or generate
-                    endpoints for any custom, unverified contract with or
-                    without an ABI.
-                  </>
-                ) : (
-                  p.body
-                )}
+                {p.body}
               </p>
             </article>
           ))}
@@ -341,11 +324,11 @@ function ServerWalletsMock() {
       bal: "0.05 ETH",
     },
     {
-      name: "Gas Reserve",
-      chainLabel: "Polygon",
-      chainLogo: "/images/logos/networks/polygon-logo.png",
-      addr: "0x99B...d221",
-      bal: "120 POL",
+      name: "Rewards Treasury",
+      chainLabel: "Solana",
+      chainLogo: "/images/logos/networks/solana-logo.svg",
+      addr: "7xKp...9fQ2",
+      bal: "4.5 SOL",
     },
     {
       name: "L2 Liquidity",
@@ -368,7 +351,7 @@ function ServerWalletsMock() {
             Ethereum
           </span>
           <span className="px-3 py-1.5 text-slate-500 whitespace-nowrap">
-            Polygon
+            Solana
           </span>
           <span className="px-3 py-1.5 text-slate-500 whitespace-nowrap">
             Base

@@ -51,6 +51,8 @@ export interface ISwapToken {
   address: string;
   decimals: number;
   logoURI: string;
+  /** HTTPS icon sent with addAsset. The picker may use a local logoURI instead. */
+  trackIconUrl?: string;
 }
 
 const ETH_LOGO_URI =
@@ -61,6 +63,42 @@ const USDC_LOGO_URI =
 
 const USDT_LOGO_URI =
   "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png";
+
+/** Arc mainnet (`5042`). Gas is USDC; there is no native ETH swap leg. */
+const ARC_MAINNET_CHAIN_ID = "0x13b2";
+
+const ARC_MAINNET_SWAP_TOKENS: readonly ISwapToken[] = [
+  {
+    symbol: "USDC",
+    address: "0x3600000000000000000000000000000000000000",
+    decimals: 6,
+    logoURI: USDC_LOGO_URI,
+  },
+  {
+    symbol: "cirBTC",
+    address: "0x171A4217b86A807A64eB94757Db6849fb4bDbAA0",
+    decimals: 8,
+    logoURI: "/images/logos/tokens/cirBTC.png",
+    trackIconUrl: "https://s2.coinmarketcap.com/static/img/coins/64x64/39829.png",
+  },
+  {
+    symbol: "WETH",
+    address: "0x128cC466B61f542da60c70e3aA11c10e19B84EDB",
+    decimals: 18,
+    logoURI: ETH_LOGO_URI,
+  },
+  {
+    symbol: "EURC",
+    address: "0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1",
+    decimals: 6,
+    logoURI: "/images/logos/tokens/EURC.png",
+    trackIconUrl: "https://s2.coinmarketcap.com/static/img/coins/64x64/20641.png",
+  },
+];
+
+function isArcMainnet(hexChainId: string): boolean {
+  return hexChainId.toLowerCase() === ARC_MAINNET_CHAIN_ID;
+}
 
 export function findSwapChain(hexChainId: string): ISwapChain | undefined {
   return SWAP_MAINNET_CHAINS.find(
@@ -96,6 +134,10 @@ export function getSwapTokensForChain(hexChainId: string): ISwapToken[] {
   const chain = findSwapChain(hexChainId);
   if (!chain) {
     return [];
+  }
+
+  if (isArcMainnet(chain.value)) {
+    return [...ARC_MAINNET_SWAP_TOKENS];
   }
 
   const tokens: ISwapToken[] = [
@@ -144,13 +186,31 @@ export function defaultFromToken(hexChainId: string): ISwapToken | undefined {
 export function defaultToToken(hexChainId: string): ISwapToken | undefined {
   const chain = findSwapChain(hexChainId);
   if (!chain) return undefined;
-  return getSwapTokensForChain(hexChainId).find(
-    (token) => token.symbol === chain.nativeSymbol,
+  const tokens = getSwapTokensForChain(hexChainId);
+  return (
+    tokens.find((token) => token.symbol === chain.nativeSymbol) ??
+    tokens.find((token) => token.symbol === "WETH") ??
+    tokens[1] ??
+    tokens[0]
   );
 }
 
 export function isNativeToken(address: string): boolean {
   return address.toLowerCase() === LIFI_NATIVE_TOKEN.toLowerCase();
+}
+
+/** True when the received token is neither USDC nor the chain's native gas token. */
+export function swapDestinationNeedsTracking(
+  hexChainId: string,
+  token: ISwapToken,
+): boolean {
+  const chain = findSwapChain(hexChainId);
+  if (!chain) return false;
+  if (token.address.toLowerCase() === chain.usdc.toLowerCase()) return false;
+  if (token.symbol === chain.usdcSymbol) return false;
+  if (isNativeToken(token.address)) return false;
+  if (token.symbol === chain.nativeSymbol) return false;
+  return true;
 }
 
 export function swapChainLabel(hexChainId: string): string | undefined {

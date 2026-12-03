@@ -63,6 +63,7 @@ const surfaces: WalletAnalyticsSurface[] = [
   "homepage",
   "wallet_page",
   "playground",
+  "walletconnect",
 ];
 for (const surface of surfaces) {
   const surfaceParams = buildWalletGaParams(

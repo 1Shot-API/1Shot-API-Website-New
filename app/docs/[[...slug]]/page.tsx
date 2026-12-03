@@ -2060,6 +2060,56 @@ await proxy.rpc("bridge", {
 
                   <section className="space-y-4">
                     <h2 className="font-headline text-xl font-semibold text-slate-900">
+                      Clear signing
+                    </h2>
+                    <p>
+                      Other contract calls and typed messages use{" "}
+                      <a
+                        href="https://eips.ethereum.org/EIPS/eip-7730"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 hover:text-[#0a5e9f]"
+                      >
+                        ERC-7730
+                      </a>{" "}
+                      clear signing when a descriptor matches. The consent
+                      screen shows the intent — token, amount, spender,
+                      recipient — with a line that the description comes from
+                      the ERC-7730 registry.
+                    </p>
+                    <p>
+                      A decoded token transfer, Sign-In with Ethereum, and a
+                      batched{" "}
+                      <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
+                        wallet_sendCalls
+                      </code>{" "}
+                      keep their own screens. When the registry has no match,
+                      the wallet keeps the generic transaction or message view,
+                      and signing still completes.
+                    </p>
+                    <p>
+                      Descriptors come from the{" "}
+                      <a
+                        href="/docs/relayer/get-started/clear-signing"
+                        className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                      >
+                        1Shot Public Relayer
+                      </a>
+                      , which stays current with the official{" "}
+                      <a
+                        href="https://github.com/ethereum/clear-signing-erc7730-registry"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#0c6bb8] underline decoration-[#0c6bb8]/60 underline-offset-2 hover:text-[#0a5e9f]"
+                      >
+                        Ethereum clear-signing registry
+                      </a>
+                      .
+                    </p>
+                  </section>
+
+                  <section className="space-y-4">
+                    <h2 className="font-headline text-xl font-semibold text-slate-900">
                       Branding Customization
                     </h2>
                     <p>

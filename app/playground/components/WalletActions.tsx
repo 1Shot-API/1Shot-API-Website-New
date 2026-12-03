@@ -1,9 +1,10 @@
 "use client";
 
 import type { EIP1193Provider } from "@1shotapi/ows-provider";
-import { lazy, Suspense, type ReactNode } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 
 import type { CapabilityToken } from "../../docs/components/relayerBundleUtils";
+import { ARC_AAVE_MARKET } from "../constants/aaveYield";
 import type { SignMode } from "../constants/signDemo";
 import { testActionSectionDescription } from "../constants/testActionSections";
 
@@ -24,6 +25,11 @@ import { WalletConnectionBar } from "./WalletConnectionBar";
 const SwapsPanel = lazy(async () => {
   const mod = await import("./SwapsPanel");
   return { default: mod.SwapsPanel };
+});
+
+const YieldPanel = lazy(async () => {
+  const mod = await import("./YieldPanel");
+  return { default: mod.YieldPanel };
 });
 
 const X402PanelContent = lazy(async () => {
@@ -82,6 +88,7 @@ export type TestTaskTab =
   | "transfers"
   | "delegations"
   | "swaps"
+  | "yield"
   | "x402";
 export type TestActionSection =
   | "focus"
@@ -186,6 +193,12 @@ export interface IWalletActionsProps {
   onCancelDelegation: (id: string) => void;
   onGetGrantedPermissions: () => void;
   getEthereumProvider: () => EIP1193Provider | null;
+  /** Before a swap into a non-USDC, non-native token, ask the wallet to track it. */
+  onSwapDestinationReceived?: (asset: {
+    chainId: string;
+    assetAddress: string;
+    iconUrl?: string;
+  }) => Promise<boolean>;
 }
 
 export function WalletActions({
@@ -252,7 +265,11 @@ export function WalletActions({
   onCancelDelegation,
   onGetGrantedPermissions,
   getEthereumProvider,
+  onSwapDestinationReceived,
 }: IWalletActionsProps) {
+  const [yieldMode, setYieldMode] = useState<"deposit" | "withdraw">("deposit");
+  const [yieldChainId, setYieldChainId] = useState(ARC_AAVE_MARKET.chainId);
+
   return (
     <section className="flex flex-col gap-5" aria-label="Wallet actions">
       <WalletConnectionBar
@@ -266,7 +283,12 @@ export function WalletActions({
         onToggleWallet={onToggleWallet}
       />
 
-      <ActionCodeSnippet activeSection={activeSection} signMode={signMode} />
+      <ActionCodeSnippet
+        activeSection={activeSection}
+        signMode={signMode}
+        yieldMode={yieldMode}
+        yieldChainId={yieldChainId}
+      />
 
       {activeSection === "focus" ? (
         <PlaygroundPanelAnchor section="focus">
@@ -417,9 +439,35 @@ export function WalletActions({
               account={account}
               chainId={chainId}
               getEthereumProvider={getEthereumProvider}
+              onSwapDestinationReceived={onSwapDestinationReceived}
             />
           </Suspense>
         </div>
+        </PlaygroundPanelAnchor>
+      ) : null}
+
+      {activeSection === "yield" ? (
+        <PlaygroundPanelAnchor section="yield">
+          <div className="flex flex-col gap-4 [overflow-anchor:none]">
+            <ActionSectionHeading
+              description={testActionSectionDescription("yield")}
+            />
+            <Suspense
+              fallback={
+                <p className="text-muted-foreground text-sm">Loading yield…</p>
+              }
+            >
+              <YieldPanel
+                ready={ready}
+                account={account}
+                chainId={chainId}
+                getEthereumProvider={getEthereumProvider}
+                onSwapDestinationReceived={onSwapDestinationReceived}
+                onModeChange={setYieldMode}
+                onMarketChange={setYieldChainId}
+              />
+            </Suspense>
+          </div>
         </PlaygroundPanelAnchor>
       ) : null}
 

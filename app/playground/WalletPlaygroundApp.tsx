@@ -1481,6 +1481,31 @@ export function WalletPlaygroundApp() {
     })();
   };
 
+  const handleSwapDestinationReceived = async (params: {
+    chainId: string;
+    assetAddress: string;
+    iconUrl?: string;
+  }): Promise<boolean> => {
+    const proxy = proxyRef.current;
+    if (!proxy) return false;
+    try {
+      await proxy.rpc("addAsset", {
+        chainId: params.chainId,
+        assetAddress: params.assetAddress,
+        ...(params.iconUrl ? { iconUrl: params.iconUrl } : {}),
+      });
+      proxy.showWallet();
+      setWalletVisible(true);
+      reportStatus("Asset added to tracked assets.");
+      return true;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      if (/reject/i.test(message)) return false;
+      reportStatus(message || "Could not add the swapped asset.", true);
+      return false;
+    }
+  };
+
   const handleOnramp = () => {
     const proxy = proxyRef.current;
     if (!proxy) return;
@@ -1698,6 +1723,7 @@ export function WalletPlaygroundApp() {
     onCancelDelegation: handleCancelDelegation,
     onGetGrantedPermissions: handleGetGrantedPermissions,
     getEthereumProvider,
+    onSwapDestinationReceived: handleSwapDestinationReceived,
   };
 
   return (

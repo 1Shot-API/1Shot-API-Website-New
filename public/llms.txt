@@ -13,6 +13,10 @@
 - [Pricing](https://1shotapi.com/pricing)
   - Wallet is free: no MAU fees, no signing fees, no API key. Relayer is a flat $0.01 when gas is under $0.01, or a 20% premium when gas is over $0.01. Developer platform plans start at $0/mo.
 - [Blog index](https://1shotapi.com/blog)
+- [Solana server wallets](https://1shotapi.com/blog/solana-server-wallets)
+  - Dev Platform server wallets on Solana mainnet and devnet: register or create SPL Token and Token-2022 mints, import Anchor programs from their IDL, call instructions by name over REST, simulate before sending, and receive the same webhooks as EVM.
+- [ERC-7730 clear signing in 1Shot Wallet](https://1shotapi.com/blog/erc-7730-clear-signing)
+  - 1Shot Wallet shows ERC-7730 clear signing instead of raw hex when the Ethereum registry describes the contract. The public relayer exposes the same lookups to any wallet, with no API key.
 - [1Shot vs Coinbase CDP](https://1shotapi.com/blog/1shot-vs-coinbase-cdp)
   - Free stablecoin wallet versus Coinbase CDP Embedded Wallets: $0 versus about $4,975 a month at 100,000 users, key custody, login, chains, onramps, and x402.
 - [Best embedded wallets in 2026](https://1shotapi.com/blog/best-embedded-wallets)
@@ -103,6 +107,7 @@ Permissionless JSON-RPC relayer for gas-abstracted ERC-7710 delegated transactio
 - [Production endpoint](https://relayer.1shotapi.com/relayers): mainnet chains
 - [Dev endpoint](https://relayer.1shotapi.dev/relayers): Base Sepolia 84532 recommended, Ethereum Sepolia 11155111
 - [Supported networks](https://1shotapi.com/docs/relayer/get-started/overview)
+- [Clear signing lookups](https://1shotapi.com/docs/relayer/get-started/clear-signing): `GET /clear-signing/calldata` and `GET /clear-signing/eip712` serve ERC-7730 descriptors mirrored hourly from the official Ethereum registry
 - [OpenRPC spec](https://1shotapi.com/openrpc/openrpc.json)
 - [Example script (single-chain)](https://1shotapi.com/examples/relayer-first-json-rpc-call.ts)
 - [Example script (multichain)](https://1shotapi.com/examples/relayer-first-json-rpc-call-multichain.ts)

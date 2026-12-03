@@ -55,6 +55,8 @@ jobs:
           # Public (inlined into the playground bundle); set as repository variables.
           NEXT_PUBLIC_SOLANA_RPC_URL: ${{ vars.SOLANA_RPC_URL }}
           NEXT_PUBLIC_SOLANA_DEVNET_RPC_URL: ${{ vars.SOLANA_DEVNET_RPC_URL }}
+          # Public project id (inlined into the /walletconnect bundle).
+          NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID: ${{ vars.WALLETCONNECT_PROJECT_ID }}
         run: yarn build
 
       - name: Deploy (production)

@@ -13,11 +13,17 @@ export function SwapsPanel({
   account,
   chainId,
   getEthereumProvider,
+  onSwapDestinationReceived,
 }: {
   ready: boolean;
   account: string | null;
   chainId: string;
   getEthereumProvider: () => EIP1193Provider | null;
+  onSwapDestinationReceived?: (asset: {
+    chainId: string;
+    assetAddress: string;
+    iconUrl?: string;
+  }) => Promise<boolean>;
 }) {
   return (
     <div className="flex justify-center [overflow-anchor:none]">
@@ -31,6 +37,7 @@ export function SwapsPanel({
           account={account}
           chainId={chainId}
           getEthereumProvider={getEthereumProvider}
+          onSwapDestinationReceived={onSwapDestinationReceived}
         />
       </Suspense>
     </div>

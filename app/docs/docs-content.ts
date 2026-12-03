@@ -135,6 +135,7 @@ export const DOC_NAV_GROUPS: DocNavGroup[] = [
       },
       { label: "Webhooks", href: "/docs/relayer/get-started/webhooks" },
       { label: "Error Handling", href: "/docs/relayer/get-started/error-handling" },
+      { label: "Clear Signing", href: "/docs/relayer/get-started/clear-signing" },
     ],
   },
   {
@@ -505,6 +506,12 @@ export const DOC_PAGES: Record<string, DocPage> = {
             title: "Gas Abstraction Quickstart",
             description: "End-to-end EIP-7710 flow with environment matrix and integration rules.",
             href: "/docs/quickstarts/gas-sponsorship-eip7710",
+          },
+          {
+            title: "Clear Signing",
+            description:
+              "Public ERC-7730 descriptor lookups the embedded wallet uses before a user signs.",
+            href: "/docs/relayer/get-started/clear-signing",
           },
         ],
       },
@@ -945,6 +952,124 @@ async function verifyRelayerWebhook(body, jwksUrl) {
       },
     ],
   },
+  "/docs/relayer/get-started/clear-signing": {
+    title: "Public Relayer: Clear Signing",
+    description:
+      "Look up ERC-7730 clear-signing descriptors for a contract call or an EIP-712 message. The relayer mirrors the official Ethereum registry.",
+    category: "Public Relayer",
+    socialPreview: relayerDocSocialPreview("Public Relayer: Clear Signing"),
+    descriptionEmphasisLines: [
+      {
+        label: "Mainnet",
+        text: "https://relayer.1shotapi.com",
+        href: "https://relayer.1shotapi.com",
+      },
+      {
+        label: "Testnet",
+        text: "https://relayer.1shotapi.dev",
+        href: "https://relayer.1shotapi.dev",
+      },
+    ],
+    sections: [
+      {
+        heading: "What this serves",
+        paragraphs: [
+          "[ERC-7730](https://eips.ethereum.org/EIPS/eip-7730) clear signing replaces raw calldata and typed-data trees with a human-readable intent: the token, the amount, the spender, the recipient. Descriptors live in the official [Ethereum clear-signing registry](https://github.com/ethereum/clear-signing-erc7730-registry).",
+          "The Public Relayer mirrors that registry every hour, pinned to the HEAD commit of the registry git ref it tracks. That ref defaults to `master` (`CLEAR_SIGNING_REGISTRY_REF`). Each lookup returns one descriptor with `includes` merged, field references inlined, and only the format that matched the call or the message.",
+          "These routes sit on the relayer origin (`https://relayer.1shotapi.com` and `https://relayer.1shotapi.dev`). They are separate from the JSON-RPC endpoint at `/relayers`.",
+        ],
+      },
+      {
+        heading: "Who calls it",
+        paragraphs: [
+          "The [1Shot Wallet](/docs/quickstarts/1shot-wallet) calls these routes for a contract call on `eth_sendTransaction` and for an EIP-712 message other than Sign-In with Ethereum. An app that embeds the wallet receives the rendered consent screen with no extra integration. A recognized ERC-20 transfer, Sign-In with Ethereum, and a `wallet_sendCalls` batch keep their existing screens.",
+          "Any other wallet can call the same public routes. Requests are unauthorized and share the wallet credential rate limit. A wallet still verifies the descriptor locally — deployment binding, the selector or `encodeType`, and the EIP-712 domain — before showing it to the user.",
+        ],
+      },
+      {
+        heading: "Contract call lookup",
+        paragraphs: [
+          "`GET /clear-signing/calldata` keys off the registry's contract index (`eip155:<chainId>:<address>`) plus the 4-byte selector. The selector picks the one `display.formats` entry whose function signature has that same 4-byte selector.",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "**`chainId`** (required) — chain id as hex (`0x2105`) or decimal (`8453`).",
+          "**`address`** (required) — called contract, the transaction `to`. `0x` plus 40 hex characters.",
+          "**`selector`** (required) — first 4 bytes of the calldata. `0x` plus 8 hex characters.",
+        ],
+        codeBlocks: [
+          {
+            label: "1inch clipperSwap on Base (8453)",
+            language: "bash",
+            code: `curl -sG "https://relayer.1shotapi.com/clear-signing/calldata" \\
+  --data-urlencode "chainId=8453" \\
+  --data-urlencode "address=0x111111125421cA6dc452d289314280a0f8842A65" \\
+  --data-urlencode "selector=0xd2d374e5"`,
+          },
+        ],
+      },
+      {
+        heading: "EIP-712 lookup",
+        paragraphs: [
+          "`GET /clear-signing/eip712` matches the registry's `index.eip712.json`: verifying contract, `primaryType`, and `keccak256(encodeType(primaryType))`. The served format's key is that `encodeType` string.",
+        ],
+        bulletsBeforeCode: true,
+        bullets: [
+          "**`chainId`** (required) — chain id as hex (`0xa`) or decimal (`10`).",
+          "**`verifyingContract`** (required) — EIP-712 `domain.verifyingContract`. `0x` plus 40 hex characters.",
+          "**`primaryType`** (required) — EIP-712 primary type name, such as `Permit`.",
+          "**`encodeTypeHash`** (required) — `keccak256(encodeType(primaryType))`. `0x` plus 64 hex characters.",
+        ],
+        codeBlocks: [
+          {
+            label: "USDC Permit on Optimism (10)",
+            language: "bash",
+            code: `curl -sG "https://relayer.1shotapi.com/clear-signing/eip712" \\
+  --data-urlencode "chainId=10" \\
+  --data-urlencode "verifyingContract=0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85" \\
+  --data-urlencode "primaryType=Permit" \\
+  --data-urlencode "encodeTypeHash=0x6e71edae12b1b97f4d1f60370fef10105fa2faae0126114a169c64845d6126c9"`,
+          },
+        ],
+      },
+      {
+        heading: "Response",
+        paragraphs: [
+          "A hit is HTTP 200 with `found: true`, the registry commit in `registrySha`, the registry file in `path`, and one `descriptor`. A miss is also HTTP 200, with `{ \"found\": false }`, so a wallet can fall back to its generic signing display.",
+          "Hits and misses send `Cache-Control: public, max-age=3600` and an `ETag` set to the registry commit. Send `If-None-Match` to receive `304` when that commit is unchanged. Before the first registry sync, responses use `max-age=60` and omit the `ETag`.",
+        ],
+        bullets: [
+          "**`descriptor.context`** — `context.contract` or `context.eip712`, including deployments and domain.",
+          "**`descriptor.metadata`** — owner, contract name, token info, constants, enums, and maps.",
+          "**`descriptor.format`** — the single matching format. `format.key` is the function fragment for calldata, or the `encodeType` string for EIP-712. `format.fields` are inlined (no `$ref`). `includes` from the registry file are already merged.",
+          "**`400`** — a query parameter failed validation, including a chain id that is neither hex nor decimal.",
+          "**`429`** — rate limit, shared with the wallet credential routes.",
+          "**`502`** — the relayer could not fetch a registry file from GitHub.",
+        ],
+      },
+      {
+        heading: "Verify before you display",
+        paragraphs: [
+          "The relayer trims the descriptor to the one format the lookup asked for. Check the deployment binding for this chain and address, confirm the selector or `encodeType` matches the request, and confirm the EIP-712 domain before rendering the intent to a user.",
+          "The descriptor format follows [ERC-7730](https://eips.ethereum.org/EIPS/eip-7730). Source files come from the [Ethereum clear-signing registry](https://github.com/ethereum/clear-signing-erc7730-registry). Apps that embed the wallet get this rendering from the [1Shot Wallet quickstart](/docs/quickstarts/1shot-wallet) with no separate registry client. The [clear signing announcement](/blog/erc-7730-clear-signing) walks through what the consent screen shows.",
+        ],
+        cards: [
+          {
+            title: "Quickstart: 1Shot Wallet",
+            description:
+              "Embed the wallet. Clear signing is already on for contract calls and EIP-712 prompts.",
+            href: "/docs/quickstarts/1shot-wallet",
+          },
+          {
+            title: "Clear signing announcement",
+            description:
+              "What users see before they sign, and which prompts stay on their existing screens.",
+            href: "/blog/erc-7730-clear-signing",
+          },
+        ],
+      },
+    ],
+  },
   "/docs/quickstarts/1shot-wallet": {
     title: "Quickstart: 1Shot Wallet",
     description:
@@ -1009,7 +1134,7 @@ async function verifyRelayerWebhook(body, jwksUrl) {
       {
         heading: "Test in the playground",
         paragraphs: [
-          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, on-ramp USDC via **Onramp**, bridge USDC cross-chain via CCTP, grant EIP-7715 **Delegations**, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide, [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) for the host `onramp` RPC, [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the host `bridge` RPC, and [Embedded Wallet: Delegations](/docs/embedded-wallet/delegations) for `wallet_requestExecutionPermissions`.",
+          "Use the [wallet playground](/playground) to exercise EIP-1193 flows (connect, sign, send), preview branding in **Design** mode, try **x402** HTTP micropayments against a live gated API, on-ramp USDC via **Onramp**, bridge USDC cross-chain via CCTP, deposit Arc USDC into Aave via **Yield**, grant EIP-7715 **Delegations**, and inspect live Branding→Host `proxy.analytics` events before shipping your integration. See [Embedded Wallet: x402 Payments](/docs/embedded-wallet/x402-payments) for the buyer integration guide, [Embedded Wallet: Built-in USDC Onramp](/docs/embedded-wallet/usdc-onramp) for the host `onramp` RPC, [Embedded Wallet: USDC Bridging](/docs/embedded-wallet/usdc-bridging) for the host `bridge` RPC, and [Embedded Wallet: Delegations](/docs/embedded-wallet/delegations) for `wallet_requestExecutionPermissions`.",
         ],
       },
       {
@@ -1595,7 +1720,7 @@ function trackWalletAnalyticsEvent(
           },
         ],
         trailParagraphs: [
-          "The live marketing site implementation lives in `app/lib/wallet-analytics.ts` and uses `wallet_surface` values `homepage`, `wallet_page`, and `playground`.",
+          "The live marketing site implementation lives in `app/lib/wallet-analytics.ts` and uses `wallet_surface` values `homepage`, `wallet_page`, `playground`, and `walletconnect`.",
         ],
       },
       {

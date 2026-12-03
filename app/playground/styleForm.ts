@@ -317,12 +317,7 @@ export interface IStyleFormState {
   confirmTransferAmountLabel: string;
   confirmTransferTokenLabel: string;
   confirmTransferReceiverLabel: string;
-  confirmTransferIntentLabel: string;
   confirmTransferChainLabel: string;
-  confirmApproveTitle: string;
-  confirmApproveBody: string;
-  confirmApproveSpenderLabel: string;
-  confirmApproveIntentLabel: string;
   transferTokensBody: string;
   transferTokensAmountLabel: string;
   transferTokensAmountPlaceholder: string;
@@ -571,6 +566,11 @@ export interface IStyleFormState {
   confirmTransferBody: string;
   confirmTransferConfirm: string;
   confirmTransferReject: string;
+  confirmTransferIntentLabel: string;
+  confirmApproveTitle: string;
+  confirmApproveBody: string;
+  confirmApproveSpenderLabel: string;
+  confirmApproveIntentLabel: string;
 
   // Text — Circle onramp (Buy)
   onrampTitle: string;
@@ -986,13 +986,7 @@ export const ACME_PRESET: IStyleFormState = {
   confirmTransferAmountLabel: "Amount",
   confirmTransferTokenLabel: "Token",
   confirmTransferReceiverLabel: "To",
-  confirmTransferIntentLabel: "Transfer",
   confirmTransferChainLabel: "Network",
-  confirmApproveTitle: "Confirm approval",
-  confirmApproveBody:
-    "{domain} is requesting permission to spend tokens from your wallet. Review the amount and spender before confirming.",
-  confirmApproveSpenderLabel: "Spender",
-  confirmApproveIntentLabel: "Approve",
   transferTokensBody: "Enter the recipient and amount to send.",
   transferTokensAmountLabel: "Amount",
   transferTokensAmountPlaceholder: "0.0",
@@ -1272,6 +1266,12 @@ export const ACME_PRESET: IStyleFormState = {
     "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
   confirmTransferConfirm: "Confirm",
   confirmTransferReject: "Reject",
+  confirmTransferIntentLabel: "Transfer",
+  confirmApproveTitle: "Confirm approval",
+  confirmApproveBody:
+    "{domain} is requesting permission to spend tokens from your wallet. Review the amount and spender before confirming.",
+  confirmApproveSpenderLabel: "Spender",
+  confirmApproveIntentLabel: "Approve",
   onrampTitle: "Onramp with Circle",
   onrampBody:
     "Purchase {token} on {network} with Circle Onramp. Pay with card or bank transfer—you receive {token} 1-to-1.",
@@ -1547,6 +1547,12 @@ export const DEFAULTS_PRESET: IStyleFormState = {
     "{domain} is requesting to send tokens from your wallet. Review the amount and recipient before confirming.",
   confirmTransferConfirm: "Confirm",
   confirmTransferReject: "Reject",
+  confirmTransferIntentLabel: "Transfer",
+  confirmApproveTitle: "Confirm approval",
+  confirmApproveBody:
+    "{domain} is requesting permission to spend tokens from your wallet. Review the amount and spender before confirming.",
+  confirmApproveSpenderLabel: "Spender",
+  confirmApproveIntentLabel: "Approve",
   onrampTitle: "Onramp with Circle",
   onrampBody:
     "Purchase {token} on {network} with Circle Onramp. Pay with card or bank transfer—you receive {token} 1-to-1.",
@@ -1891,6 +1897,15 @@ export function buildConfigurePayload(
   put(confirmTransfer, "chainLabel", form.confirmTransferChainLabel);
   if (Object.keys(confirmTransfer).length > 0) {
     copy.confirmTransfer = confirmTransfer;
+  }
+
+  const confirmApprove: Record<string, string> = {};
+  put(confirmApprove, "title", form.confirmApproveTitle);
+  put(confirmApprove, "body", form.confirmApproveBody);
+  put(confirmApprove, "spenderLabel", form.confirmApproveSpenderLabel);
+  put(confirmApprove, "intentLabel", form.confirmApproveIntentLabel);
+  if (Object.keys(confirmApprove).length > 0) {
+    copy.confirmApprove = confirmApprove;
   }
 
   const onramp: Record<string, string> = {};
@@ -2571,14 +2586,6 @@ export function buildConfigurePayload(
   put(relayerSubmit, "waitingMessage", form.relayerSubmitWaitingMessage);
   if (Object.keys(relayerSubmit).length > 0) copy.relayerSubmit = relayerSubmit;
 
-  const confirmApprove: Record<string, string> = {};
-  put(confirmApprove, "title", form.confirmApproveTitle);
-  put(confirmApprove, "body", form.confirmApproveBody);
-  put(confirmApprove, "spenderLabel", form.confirmApproveSpenderLabel);
-  put(confirmApprove, "intentLabel", form.confirmApproveIntentLabel);
-  if (Object.keys(confirmApprove).length > 0) {
-    copy.confirmApprove = confirmApprove;
-  }
 
   const grantKitScopeTerms: Record<string, string> = {};
   put(
@@ -3526,6 +3533,18 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (chainLabel !== undefined) next.confirmTransferChainLabel = chainLabel;
     }
 
+    const confirmApprove = asRecord(copy.confirmApprove);
+    if (confirmApprove) {
+      const title = pickString(confirmApprove, "title");
+      if (title !== undefined) next.confirmApproveTitle = title;
+      const body = pickString(confirmApprove, "body");
+      if (body !== undefined) next.confirmApproveBody = body;
+      const spenderLabel = pickString(confirmApprove, "spenderLabel");
+      if (spenderLabel !== undefined) next.confirmApproveSpenderLabel = spenderLabel;
+      const approveIntent = pickString(confirmApprove, "intentLabel");
+      if (approveIntent !== undefined) next.confirmApproveIntentLabel = approveIntent;
+    }
+
     const onramp = asRecord(copy.onramp);
     if (onramp) {
       const title = pickString(onramp, "title");
@@ -4337,17 +4356,6 @@ export function parseConfigureImportJson(json: string): IStyleFormState {
       if (waitingMessage !== undefined) next.relayerSubmitWaitingMessage = waitingMessage;
     }
 
-    const confirmApprove = asRecord(copy.confirmApprove);
-    if (confirmApprove) {
-      const title = pickString(confirmApprove, "title");
-      if (title !== undefined) next.confirmApproveTitle = title;
-      const body = pickString(confirmApprove, "body");
-      if (body !== undefined) next.confirmApproveBody = body;
-      const spenderLabel = pickString(confirmApprove, "spenderLabel");
-      if (spenderLabel !== undefined) next.confirmApproveSpenderLabel = spenderLabel;
-      const intentLabel = pickString(confirmApprove, "intentLabel");
-      if (intentLabel !== undefined) next.confirmApproveIntentLabel = intentLabel;
-    }
 
     const grantKitScopeTerms = asRecord(copy.grantKitScopeTerms);
     if (grantKitScopeTerms) {

@@ -140,6 +140,7 @@ Update `app/components/Nav.tsx` and `Footer.tsx` when adding major sections so h
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Search Console |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Plausible analytics |
 | `NEXT_PUBLIC_GA4_MEASUREMENT_ID` | Google Analytics 4 |
+| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Public WalletConnect Cloud project id for the `/walletconnect` host. Inlined at build time. The page loads the wallet iframe without it and shows that WalletConnect is not configured. |
 
 ## Post-deploy verification
 
