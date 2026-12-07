@@ -10,6 +10,7 @@ import {
   isExpired,
   isOpensTabsKey,
   isQuietMethod,
+  keepsRequestTabOpen,
   originOf,
   shouldHandle,
   tabModeForLaunch,
@@ -28,14 +29,20 @@ describe("WalletConnect request claims", () => {
   });
 
   it("lets the hub handle every request", () => {
-    assert.equal(shouldHandle("hub", null, 1), true);
-    assert.equal(shouldHandle("hub", null, 2), true);
+    const launch = { requestId: null, sessionTopic: null };
+    assert.equal(shouldHandle("hub", launch, { id: 1, topic: "a" }), true);
+    assert.equal(shouldHandle("hub", launch, { id: 2, topic: "b" }), true);
   });
 
-  it("limits a request tab to the request it was opened for", () => {
-    assert.equal(shouldHandle("request", 42, 42), true);
-    assert.equal(shouldHandle("request", 42, 43), false);
-    assert.equal(shouldHandle("request", null, 42), false);
+  it("keeps a request tab for later requests on the same session", () => {
+    const launch = { requestId: 42, sessionTopic: "topic-a" };
+    assert.equal(shouldHandle("request", launch, { id: 42, topic: "topic-a" }), true);
+    assert.equal(shouldHandle("request", launch, { id: 99, topic: "topic-a" }), true);
+    assert.equal(shouldHandle("request", launch, { id: 99, topic: "topic-b" }), false);
+    assert.equal(
+      shouldHandle("request", { requestId: null, sessionTopic: null }, { id: 42, topic: "topic-a" }),
+      false,
+    );
   });
 
   it("flags requests whose expiry has passed", () => {
@@ -60,6 +67,14 @@ describe("WalletConnect request claims", () => {
     assert.equal(isQuietMethod("wallet_getCallsStatus"), true);
     assert.equal(isQuietMethod("eth_sendTransaction"), false);
     assert.equal(isQuietMethod("personal_sign"), false);
+    assert.equal(isQuietMethod("wallet_switchEthereumChain"), false);
+  });
+
+  it("keeps a dApp tab open after a chain switch", () => {
+    assert.equal(keepsRequestTabOpen("eth_chainId"), true);
+    assert.equal(keepsRequestTabOpen("wallet_switchEthereumChain"), true);
+    assert.equal(keepsRequestTabOpen("eth_sendTransaction"), false);
+    assert.equal(keepsRequestTabOpen("personal_sign"), false);
   });
 
   it("recognizes only opens-tabs storage keys", () => {

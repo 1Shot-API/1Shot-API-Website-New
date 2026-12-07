@@ -48,13 +48,17 @@ export function tabModeForLaunch(
   return launch.kind === "request" ? "request" : "hub";
 }
 
+/**
+ * A dApp tab stays for the whole session it was opened for. The first request
+ * is often a silent lookup; the signature arrives afterwards with a new id.
+ */
 export function shouldHandle(
   mode: WalletConnectTabMode,
-  launchRequestId: number | null,
-  requestId: number,
+  launch: { requestId: number | null; sessionTopic: string | null },
+  request: { id: number; topic: string },
 ): boolean {
   if (mode === "hub") return true;
-  return launchRequestId === requestId;
+  return launch.sessionTopic !== null && request.topic === launch.sessionTopic;
 }
 
 /** `expiryTimestamp` is WalletConnect's request expiry in unix seconds. */
@@ -74,6 +78,15 @@ export function claimDelayMs(opensOwnTabs: boolean): number {
 
 export function isQuietMethod(method: string): boolean {
   return QUIET_METHODS.has(method);
+}
+
+/**
+ * A dApp tab should wait for a signature after this request. Includes silent
+ * lookups and a chain switch, which often arrives just before the transaction.
+ * A chain switch can still show a confirmation, so it is not a quiet method.
+ */
+export function keepsRequestTabOpen(method: string): boolean {
+  return isQuietMethod(method) || method === "wallet_switchEthereumChain";
 }
 
 export function originOf(url: string | undefined): string | null {

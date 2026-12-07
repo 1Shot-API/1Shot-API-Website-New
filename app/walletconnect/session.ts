@@ -29,6 +29,7 @@ import {
   isExpired,
   isOpensTabsKey,
   isQuietMethod,
+  keepsRequestTabOpen,
   originOf,
   shouldHandle,
   type RequestClaims,
@@ -185,6 +186,8 @@ function nowSeconds(): number {
 const PENDING_POLL_MS = 500;
 const PENDING_POLL_ATTEMPTS = 20;
 const PENDING_SCAN_MS = 1000;
+/** How long a dApp tab waits for a signature after a silent lookup. */
+const REQUEST_FOLLOW_MS = 10_000;
 
 export async function startWalletConnectSession(options: {
   proxy: OWSProxy;
@@ -198,6 +201,8 @@ export async function startWalletConnectSession(options: {
   const { proxy, handlers, mode, claims } = options;
   const launchRequestId =
     options.launch.kind === "request" ? options.launch.requestId : null;
+  const launchSessionTopic =
+    options.launch.kind === "request" ? options.launch.sessionTopic : null;
   const core = new Core({ projectId: options.projectId });
   const walletKit = await WalletKit.init({
     core,
@@ -219,6 +224,8 @@ export async function startWalletConnectSession(options: {
   const seenRequests = new Set<number>();
   let hubQueue: Promise<void> = Promise.resolve();
   let waiting = 0;
+  let handlingRequest = false;
+  let followTimer: number | null = null;
 
   const setWaiting = (delta: number) => {
     waiting = Math.max(0, waiting + delta);
@@ -628,22 +635,86 @@ export async function startWalletConnectSession(options: {
   }
 
   function answeredElsewhere() {
+    clearFollow();
     releaseRequestLock();
     handlers.onStatus("This request was answered in another 1Shot Wallet tab.", false);
     window.close();
   }
 
-  async function runInRequestTab(request: IncomingRequest) {
+  function clearFollow() {
+    if (followTimer === null) return;
+    window.clearTimeout(followTimer);
+    followTimer = null;
+  }
+
+  /** Close a dApp tab that only answered silent lookups. */
+  function scheduleFollow(request: IncomingRequest) {
+    clearFollow();
+    const peer = peerOf(request);
+    followTimer = window.setTimeout(() => {
+      followTimer = null;
+      if (handlingRequest) return;
+      returnToDapp(
+        {
+          name: nameOf(peer),
+          url: peer?.url ?? "",
+          redirect: peer?.redirect,
+        },
+        handlers.onReturn,
+      );
+    }, REQUEST_FOLLOW_MS);
+  }
+
+  function releaseRequest(request: IncomingRequest, extraLock: RequestLock | null) {
+    if (request.id === launchRequestId) releaseRequestLock();
+    else extraLock?.release();
+  }
+
+  async function runInRequestTab(request: IncomingRequest): Promise<"stay" | "done"> {
+    clearFollow();
+    const openedForThis = request.id === launchRequestId;
     if (claims.wasAnswered(request.id)) {
-      answeredElsewhere();
-      return;
+      if (openedForThis) answeredElsewhere();
+      else {
+        await dropPending(request.id, "Answered in another tab");
+        scheduleFollow(request);
+      }
+      return "done";
     }
+
+    // The launch id is already held. Requesting it again deadlocks.
+    let extraLock: RequestLock | null = null;
+    if (!openedForThis) {
+      extraLock = await claims.tryHold(request.id);
+      if (!extraLock) {
+        scheduleFollow(request);
+        return "done";
+      }
+    }
+
+    if (claims.wasAnswered(request.id)) {
+      releaseRequest(request, extraLock);
+      if (openedForThis) answeredElsewhere();
+      else {
+        await dropPending(request.id, "Answered in another tab");
+        scheduleFollow(request);
+      }
+      return "done";
+    }
+
+    handlingRequest = true;
     try {
       const outcome = await handleRequest(request);
-      releaseRequestLock();
-      finishRequest(request, outcome);
+      const quiet = isQuietMethod(request.method);
+      if (keepsRequestTabOpen(request.method) && outcome.kind !== "declined") {
+        if (outcome.kind === "failed") handlers.onStatus(outcome.message, true);
+        return "stay";
+      }
+      finishRequest(request, outcome, quiet);
+      return "done";
     } finally {
-      releaseRequestLock();
+      handlingRequest = false;
+      releaseRequest(request, extraLock);
     }
   }
 
@@ -708,8 +779,18 @@ export async function startWalletConnectSession(options: {
     }
   }
 
+  let requestQueue: Promise<void> = Promise.resolve();
+
   function acceptRequest(request: IncomingRequest) {
-    if (!shouldHandle(mode, launchRequestId, request.id)) return;
+    if (
+      !shouldHandle(
+        mode,
+        { requestId: launchRequestId, sessionTopic: launchSessionTopic },
+        request,
+      )
+    ) {
+      return;
+    }
     if (seenRequests.has(request.id)) return;
     seenRequests.add(request.id);
 
@@ -719,12 +800,25 @@ export async function startWalletConnectSession(options: {
         `An earlier request from ${nameOf(peerOf(request))} expired.`,
         false,
       );
-      if (mode === "request") releaseRequestLock();
+      if (mode === "request") {
+        if (request.id === launchRequestId) releaseRequestLock();
+        scheduleFollow(request);
+      }
       return;
     }
 
     if (mode === "request") {
-      void runInRequestTab(request);
+      requestQueue = requestQueue
+        .then(async () => {
+          const result = await runInRequestTab(request);
+          if (result !== "stay") return;
+          const queued = seenRequests.size;
+          queuePendingRequests();
+          if (seenRequests.size === queued) scheduleFollow(request);
+        })
+        .catch((error: unknown) => {
+          handlers.onStatus(messageOf(error), true);
+        });
       return;
     }
     void claimInHub(request).catch((error: unknown) => {
@@ -1041,6 +1135,7 @@ export async function startWalletConnectSession(options: {
       proxy.ethereum.removeListener("accountsChanged", onAccountsChanged);
       window.removeEventListener("storage", onStorage);
       if (pendingScan !== null) window.clearInterval(pendingScan);
+      clearFollow();
       releaseRequestLock();
     },
   };
