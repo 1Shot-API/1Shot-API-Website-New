@@ -7,10 +7,16 @@ import {
   HUB_CLAIM_GRACE_MS,
   RequestClaims,
   claimDelayMs,
+  CALLS_FOLLOW_MS,
+  REQUEST_FOLLOW_MS,
+  awaitsCallsConfirmation,
+  followDelayMs,
   isExpired,
   isOpensTabsKey,
   isQuietMethod,
+  isTerminalCallsStatus,
   keepsRequestTabOpen,
+  trackCallsPending,
   originOf,
   shouldHandle,
   tabModeForLaunch,
@@ -73,8 +79,52 @@ describe("WalletConnect request claims", () => {
   it("keeps a dApp tab open after a chain switch", () => {
     assert.equal(keepsRequestTabOpen("eth_chainId"), true);
     assert.equal(keepsRequestTabOpen("wallet_switchEthereumChain"), true);
+    assert.equal(keepsRequestTabOpen("wallet_sendCalls"), true);
     assert.equal(keepsRequestTabOpen("eth_sendTransaction"), false);
     assert.equal(keepsRequestTabOpen("personal_sign"), false);
+  });
+
+  it("stays for an in-flight batch and returns on a finished status", () => {
+    assert.equal(isTerminalCallsStatus({ status: 100 }), false);
+    assert.equal(isTerminalCallsStatus({ status: 200 }), true);
+    assert.equal(isTerminalCallsStatus({ status: 400 }), true);
+    assert.equal(isTerminalCallsStatus({ status: 500 }), true);
+    assert.equal(isTerminalCallsStatus({}), false);
+    assert.equal(isTerminalCallsStatus(null), false);
+    assert.equal(awaitsCallsConfirmation("wallet_sendCalls", { id: "0x1" }), true);
+    assert.equal(awaitsCallsConfirmation("wallet_getCallsStatus", { status: 100 }), true);
+    assert.equal(awaitsCallsConfirmation("wallet_getCallsStatus", {}), true);
+    assert.equal(awaitsCallsConfirmation("wallet_getCallsStatus", { status: 200 }), false);
+    assert.equal(awaitsCallsConfirmation("wallet_getCallsStatus", { status: 400 }), false);
+    assert.equal(awaitsCallsConfirmation("wallet_getCallsStatus", { status: 500 }), false);
+    assert.equal(awaitsCallsConfirmation("eth_sendTransaction", "0xabc"), false);
+  });
+
+  it("keeps the long idle until a terminal calls status", () => {
+    let pending = trackCallsPending(false, "wallet_sendCalls", "answered", { id: "0x1" });
+    assert.equal(pending, true);
+    pending = trackCallsPending(pending, "wallet_getCallsStatus", "answered", { status: 100 });
+    assert.equal(pending, true);
+    pending = trackCallsPending(pending, "wallet_getCallsStatus", "failed", undefined);
+    assert.equal(pending, true);
+    pending = trackCallsPending(pending, "eth_chainId", "answered", "0x1");
+    assert.equal(pending, true);
+    assert.equal(followDelayMs(pending), CALLS_FOLLOW_MS);
+    assert.equal(
+      trackCallsPending(false, "wallet_sendCalls", "declined", undefined),
+      false,
+    );
+    assert.equal(
+      trackCallsPending(false, "wallet_sendCalls", "failed", undefined),
+      false,
+    );
+    for (const status of [200, 400, 500]) {
+      assert.equal(
+        trackCallsPending(true, "wallet_getCallsStatus", "answered", { status }),
+        false,
+      );
+    }
+    assert.equal(followDelayMs(false), REQUEST_FOLLOW_MS);
   });
 
   it("recognizes only opens-tabs storage keys", () => {
