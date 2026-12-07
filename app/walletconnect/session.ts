@@ -26,12 +26,15 @@ import {
 import type { WalletConnectLaunch } from "./link";
 import {
   claimDelayMs,
+  followDelayMs,
   isExpired,
   isOpensTabsKey,
   isQuietMethod,
+  isTerminalCallsStatus,
   keepsRequestTabOpen,
   originOf,
   shouldHandle,
+  trackCallsPending,
   type RequestClaims,
   type RequestLock,
   type WalletConnectTabMode,
@@ -65,9 +68,12 @@ type IncomingRequest = {
 };
 
 type RequestOutcome =
-  | { kind: "answered" }
+  | { kind: "answered"; result: unknown }
   | { kind: "declined" }
   | { kind: "failed"; message: string; returnAnyway: boolean };
+
+/** How a request tab continues after answering one request. */
+type RequestTabResult = "done" | "stay";
 
 /** Sign-client engine method missing from its public `IEngine` typing. */
 type PendingRequestEngine = {
@@ -186,8 +192,6 @@ function nowSeconds(): number {
 const PENDING_POLL_MS = 500;
 const PENDING_POLL_ATTEMPTS = 20;
 const PENDING_SCAN_MS = 1000;
-/** How long a dApp tab waits for a signature after a silent lookup. */
-const REQUEST_FOLLOW_MS = 10_000;
 
 export async function startWalletConnectSession(options: {
   proxy: OWSProxy;
@@ -226,6 +230,7 @@ export async function startWalletConnectSession(options: {
   let waiting = 0;
   let handlingRequest = false;
   let followTimer: number | null = null;
+  let callsPending = false;
 
   const setWaiting = (delta: number) => {
     waiting = Math.max(0, waiting + delta);
@@ -520,15 +525,17 @@ export async function startWalletConnectSession(options: {
     });
   }
 
-  async function fulfillRequest(request: IncomingRequest) {
+  async function fulfillRequest(request: IncomingRequest): Promise<unknown> {
     if (request.chainId.startsWith("bip122:")) {
-      await respond(request, await fulfillBitcoinRequest(request));
-      return;
+      const result = await fulfillBitcoinRequest(request);
+      await respond(request, result);
+      return result;
     }
 
     if (request.chainId.startsWith("solana:")) {
-      await respond(request, await fulfillSolanaRequest(request));
-      return;
+      const result = await fulfillSolanaRequest(request);
+      await respond(request, result);
+      return result;
     }
 
     if (request.chainId.startsWith("eip155:")) {
@@ -551,6 +558,7 @@ export async function startWalletConnectSession(options: {
     } as Parameters<OWSProxy["ethereum"]["request"]>[0]);
 
     await respond(request, result);
+    return result;
   }
 
   function peerOf(request: IncomingRequest): PeerMetadata | undefined {
@@ -570,8 +578,8 @@ export async function startWalletConnectSession(options: {
     }
     handlers.onStatus(null);
     try {
-      await fulfillRequest(request);
-      return { kind: "answered" };
+      const result = await fulfillRequest(request);
+      return { kind: "answered", result };
     } catch (error) {
       await failRequest(request, error);
       if (isUserRejected(error)) return { kind: "declined" };
@@ -647,7 +655,7 @@ export async function startWalletConnectSession(options: {
     followTimer = null;
   }
 
-  /** Close a dApp tab that only answered silent lookups. */
+  /** Close a dApp tab that is waiting for a later request. */
   function scheduleFollow(request: IncomingRequest) {
     clearFollow();
     const peer = peerOf(request);
@@ -662,7 +670,7 @@ export async function startWalletConnectSession(options: {
         },
         handlers.onReturn,
       );
-    }, REQUEST_FOLLOW_MS);
+    }, followDelayMs(callsPending));
   }
 
   function releaseRequest(request: IncomingRequest, extraLock: RequestLock | null) {
@@ -670,7 +678,7 @@ export async function startWalletConnectSession(options: {
     else extraLock?.release();
   }
 
-  async function runInRequestTab(request: IncomingRequest): Promise<"stay" | "done"> {
+  async function runInRequestTab(request: IncomingRequest): Promise<RequestTabResult> {
     clearFollow();
     const openedForThis = request.id === launchRequestId;
     if (claims.wasAnswered(request.id)) {
@@ -706,6 +714,20 @@ export async function startWalletConnectSession(options: {
     try {
       const outcome = await handleRequest(request);
       const quiet = isQuietMethod(request.method);
+      callsPending = trackCallsPending(
+        callsPending,
+        request.method,
+        outcome.kind,
+        outcome.kind === "answered" ? outcome.result : undefined,
+      );
+      if (
+        request.method === "wallet_getCallsStatus" &&
+        outcome.kind === "answered" &&
+        isTerminalCallsStatus(outcome.result)
+      ) {
+        finishRequest(request, outcome, quiet);
+        return "done";
+      }
       if (keepsRequestTabOpen(request.method) && outcome.kind !== "declined") {
         if (outcome.kind === "failed") handlers.onStatus(outcome.message, true);
         return "stay";
@@ -811,7 +833,7 @@ export async function startWalletConnectSession(options: {
       requestQueue = requestQueue
         .then(async () => {
           const result = await runInRequestTab(request);
-          if (result !== "stay") return;
+          if (result === "done") return;
           const queued = seenRequests.size;
           queuePendingRequests();
           if (seenRequests.size === queued) scheduleFollow(request);

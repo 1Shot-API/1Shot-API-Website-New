@@ -81,12 +81,81 @@ export function isQuietMethod(method: string): boolean {
 }
 
 /**
- * A dApp tab should wait for a signature after this request. Includes silent
- * lookups and a chain switch, which often arrives just before the transaction.
- * A chain switch can still show a confirmation, so it is not a quiet method.
+ * A dApp tab should wait for a later request. Includes silent lookups, a chain
+ * switch (often just before the transaction), and `wallet_sendCalls`, whose
+ * confirmation arrives as later `wallet_getCallsStatus` polls. A chain switch
+ * can still show a confirmation, so it is not a quiet method.
  */
 export function keepsRequestTabOpen(method: string): boolean {
-  return isQuietMethod(method) || method === "wallet_switchEthereumChain";
+  return (
+    isQuietMethod(method) ||
+    method === "wallet_switchEthereumChain" ||
+    method === "wallet_sendCalls"
+  );
+}
+
+/** EIP-5792 `wallet_getCallsStatus` code, when the result carries one. */
+export function callsStatusCode(result: unknown): number | null {
+  if (!result || typeof result !== "object" || !("status" in result)) return null;
+  const status = (result as { status: unknown }).status;
+  return typeof status === "number" && Number.isFinite(status) ? status : null;
+}
+
+/**
+ * `200` confirmed, `400` rejected, `500` reverted. `100` and a missing code
+ * are still in flight, so the tab stays to answer the next poll.
+ */
+export function isTerminalCallsStatus(result: unknown): boolean {
+  const status = callsStatusCode(result);
+  return status === 200 || status === 400 || status === 500;
+}
+
+/**
+ * The batch id is already with the dApp, and confirmation is a later poll.
+ * A terminal status poll is the last request, so it does not count.
+ */
+export function awaitsCallsConfirmation(method: string, result: unknown): boolean {
+  if (method === "wallet_sendCalls") return true;
+  if (method === "wallet_getCallsStatus") return !isTerminalCallsStatus(result);
+  return false;
+}
+
+/** How long a dApp tab waits for a signature after a silent lookup. */
+export const REQUEST_FOLLOW_MS = 10_000;
+/**
+ * How long a dApp tab keeps answering `wallet_getCallsStatus` after a batch
+ * submit. Each poll resets it, so a slow confirmation can run longer.
+ */
+export const CALLS_FOLLOW_MS = 180_000;
+
+export type CallsPendingOutcome = "answered" | "declined" | "failed";
+
+/**
+ * A batch stays pending across later quiet calls and failed status polls.
+ * Only a terminal `wallet_getCallsStatus` clears it. A declined or failed
+ * `wallet_sendCalls` does not start it.
+ */
+export function trackCallsPending(
+  pending: boolean,
+  method: string,
+  outcome: CallsPendingOutcome,
+  result: unknown,
+): boolean {
+  if (
+    method === "wallet_getCallsStatus" &&
+    outcome === "answered" &&
+    isTerminalCallsStatus(result)
+  ) {
+    return false;
+  }
+  if (outcome === "answered" && awaitsCallsConfirmation(method, result)) {
+    return true;
+  }
+  return pending;
+}
+
+export function followDelayMs(callsPending: boolean): number {
+  return callsPending ? CALLS_FOLLOW_MS : REQUEST_FOLLOW_MS;
 }
 
 export function originOf(url: string | undefined): string | null {
