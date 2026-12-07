@@ -48,13 +48,17 @@ export function tabModeForLaunch(
   return launch.kind === "request" ? "request" : "hub";
 }
 
+/**
+ * A dApp tab stays for the whole session it was opened for. The first request
+ * is often a silent lookup; the signature arrives afterwards with a new id.
+ */
 export function shouldHandle(
   mode: WalletConnectTabMode,
-  launchRequestId: number | null,
-  requestId: number,
+  launch: { requestId: number | null; sessionTopic: string | null },
+  request: { id: number; topic: string },
 ): boolean {
   if (mode === "hub") return true;
-  return launchRequestId === requestId;
+  return launch.sessionTopic !== null && request.topic === launch.sessionTopic;
 }
 
 /** `expiryTimestamp` is WalletConnect's request expiry in unix seconds. */
@@ -74,6 +78,15 @@ export function claimDelayMs(opensOwnTabs: boolean): number {
 
 export function isQuietMethod(method: string): boolean {
   return QUIET_METHODS.has(method);
+}
+
+/**
+ * A dApp tab should wait for a signature after this request. Includes silent
+ * lookups and a chain switch, which often arrives just before the transaction.
+ * A chain switch can still show a confirmation, so it is not a quiet method.
+ */
+export function keepsRequestTabOpen(method: string): boolean {
+  return isQuietMethod(method) || method === "wallet_switchEthereumChain";
 }
 
 export function originOf(url: string | undefined): string | null {
@@ -144,13 +157,17 @@ export class RequestClaims {
     this.write(`${ORIGIN_PREFIX}${origin}`, "1");
   }
 
-  opensOwnTabs(peer: { topic: string | null; origin: string | null }): boolean {
-    if (
-      peer.topic !== null &&
-      this.read(`${TOPIC_PREFIX}${peer.topic}`) !== null
-    ) {
-      return true;
-    }
+  /** This session has opened its own 1Shot tab, so closing the open tab is safe. */
+  topicOpensTabs(topic: string): boolean {
+    return this.read(`${TOPIC_PREFIX}${topic}`) !== null;
+  }
+
+  /**
+   * Topic or origin. The origin only says the app opened a tab for some earlier
+   * session, so use this for the claim delay, never to decide the tab can close.
+   */
+  opensOwnTabs(peer: { topic: string; origin: string | null }): boolean {
+    if (this.topicOpensTabs(peer.topic)) return true;
     return (
       peer.origin !== null &&
       this.read(`${ORIGIN_PREFIX}${peer.origin}`) !== null
