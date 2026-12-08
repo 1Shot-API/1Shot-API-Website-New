@@ -65,6 +65,10 @@ describe("WalletConnect request claims", () => {
   it("waits longer before claiming for apps that open their own tabs", () => {
     assert.equal(claimDelayMs(true), DEFERRED_CLAIM_MS);
     assert.equal(claimDelayMs(false), HUB_CLAIM_GRACE_MS);
+    assert.equal(claimDelayMs(true, "wallet_sendCalls"), DEFERRED_CLAIM_MS);
+    assert.equal(claimDelayMs(true, "wallet_getCallsStatus"), HUB_CLAIM_GRACE_MS);
+    assert.equal(claimDelayMs(true, "eth_chainId"), HUB_CLAIM_GRACE_MS);
+    assert.equal(claimDelayMs(false, "wallet_getCallsStatus"), HUB_CLAIM_GRACE_MS);
     assert.ok(DEFERRED_CLAIM_MS > HUB_CLAIM_GRACE_MS);
   });
 

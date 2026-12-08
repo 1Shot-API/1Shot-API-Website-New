@@ -72,7 +72,14 @@ export function isExpired(
   return expiryTimestamp <= nowSeconds;
 }
 
-export function claimDelayMs(opensOwnTabs: boolean): number {
+/**
+ * Quiet polls (`wallet_getCallsStatus`, `eth_chainId`, …) use the short grace
+ * even when the app opens its own tab, so a live hub can answer them. A
+ * prompt such as `wallet_sendCalls` still waits out {@link DEFERRED_CLAIM_MS}
+ * so the request tab can take it first.
+ */
+export function claimDelayMs(opensOwnTabs: boolean, method?: string): number {
+  if (method !== undefined && isQuietMethod(method)) return HUB_CLAIM_GRACE_MS;
   return opensOwnTabs ? DEFERRED_CLAIM_MS : HUB_CLAIM_GRACE_MS;
 }
 
