@@ -192,6 +192,8 @@ function nowSeconds(): number {
 const PENDING_POLL_MS = 500;
 const PENDING_POLL_ATTEMPTS = 20;
 const PENDING_SCAN_MS = 1000;
+/** Let the relay finish publishing a reply before the page unloads. */
+const RESPONSE_SETTLE_MS = 400;
 
 export async function startWalletConnectSession(options: {
   proxy: OWSProxy;
@@ -725,12 +727,16 @@ export async function startWalletConnectSession(options: {
         outcome.kind === "answered" &&
         isTerminalCallsStatus(outcome.result)
       ) {
+        await delay(RESPONSE_SETTLE_MS);
         finishRequest(request, outcome, quiet);
         return "done";
       }
       if (keepsRequestTabOpen(request.method) && outcome.kind !== "declined") {
         if (outcome.kind === "failed") handlers.onStatus(outcome.message, true);
         return "stay";
+      }
+      if (outcome.kind === "answered") {
+        await delay(RESPONSE_SETTLE_MS);
       }
       finishRequest(request, outcome, quiet);
       return "done";
@@ -750,7 +756,9 @@ export async function startWalletConnectSession(options: {
    * lock never holds up requests from other apps.
    */
   async function claimInHub(request: IncomingRequest) {
-    await delay(claimDelayMs(sessionOpensOwnTabs(request.topic)));
+    await delay(
+      claimDelayMs(sessionOpensOwnTabs(request.topic), request.method),
+    );
     const lock =
       (await claims.tryHold(request.id)) ?? (await claims.hold(request.id));
     if (claims.wasAnswered(request.id)) {
@@ -950,11 +958,18 @@ export async function startWalletConnectSession(options: {
   /**
    * Sign-client emits the next request only after the current one is answered,
    * so a request deferred to a dApp tab would hide everything queued behind it.
+   * Both tab modes scan, and a request tab also scans when it becomes visible:
+   * Chrome suspends the relay socket in a background tab, so a status poll can
+   * sit queued until the page wakes.
    */
   let pendingScan: number | null = null;
+  const onVisible = () => {
+    if (document.visibilityState === "visible") queuePendingRequests();
+  };
+  window.addEventListener("visibilitychange", onVisible);
+  pendingScan = window.setInterval(queuePendingRequests, PENDING_SCAN_MS);
   if (mode === "hub") {
     window.addEventListener("storage", onStorage);
-    pendingScan = window.setInterval(queuePendingRequests, PENDING_SCAN_MS);
   } else if (options.launch.kind === "request") {
     const url =
       walletKit.getActiveSessions()[options.launch.sessionTopic]?.peer.metadata.url;
@@ -1156,6 +1171,7 @@ export async function startWalletConnectSession(options: {
       proxy.ethereum.removeListener("chainChanged", onChainChanged);
       proxy.ethereum.removeListener("accountsChanged", onAccountsChanged);
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener("visibilitychange", onVisible);
       if (pendingScan !== null) window.clearInterval(pendingScan);
       clearFollow();
       releaseRequestLock();
