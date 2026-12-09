@@ -13,6 +13,8 @@
 - [Pricing](https://1shotapi.com/pricing)
   - Wallet is free: no MAU fees, no signing fees, no API key. Relayer is a flat $0.01 when gas is under $0.01, or a 20% premium when gas is over $0.01. Developer platform plans start at $0/mo.
 - [Blog index](https://1shotapi.com/blog)
+- [1Shot Wallet on any WalletConnect dApp](https://1shotapi.com/blog/1shot-wallet-walletconnect)
+  - Search "1Shot" in any WalletConnect modal to connect a passkey-secured 1Shot Wallet to any dApp, with no browser extension, mobile app or seed phrase. Requests are approved with a passkey in a browser tab.
 - [Solana server wallets](https://1shotapi.com/blog/solana-server-wallets)
   - Dev Platform server wallets on Solana mainnet and devnet: register or create SPL Token and Token-2022 mints, import Anchor programs from their IDL, call instructions by name over REST, simulate before sending, and receive the same webhooks as EVM.
 - [ERC-7730 clear signing in 1Shot Wallet](https://1shotapi.com/blog/erc-7730-clear-signing)
