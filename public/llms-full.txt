@@ -80,6 +80,9 @@ Primary themes:
 - https://1shotapi.com/blog
   - Blog index with product updates and technical notes.
 
+- https://1shotapi.com/blog/1shot-wallet-walletconnect
+  - Announcement: 1Shot Wallet is a WalletConnect wallet. On any dApp with a WalletConnect modal (Reown AppKit, Web3Modal, RainbowKit), search "1Shot" in the wallet search tab, pick 1Shot Wallet, and approve the connection with a passkey in a new browser tab (1shotapi.com/walletconnect). No browser extension, mobile app or seed phrase. Later signature and transaction requests open the same tab for passkey approval. EVM: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Linea, Sonic, Unichain, Monad, Celo, Robinhood Chain, Arc, plus Sepolia, Base Sepolia and Arc Testnet; methods include eth_sendTransaction, personal_sign, eth_signTypedData_v4, wallet_switchEthereumChain and EIP-5792 wallet_sendCalls. Solana and Bitcoin WalletConnect namespaces are also supported. WalletConnect Verify API runs on every connection and sites flagged as malicious are blocked. Prompts use ERC-7730 clear signing when a descriptor exists.
+
 - https://1shotapi.com/blog/solana-server-wallets
   - Announcement: Solana server wallets on the 1Shot API Developer Platform (chainId -1 mainnet, -2 devnet; Solana testnet is not supported). Register or create SPL Token and Token-2022 mints with REST transfer, mintTo, burn, createAta, freeze and thaw operations; import Anchor programs (0.30+) from JSON or the on-chain IDL and call instructions by name; simulate, estimate and encode before sending; read IDL-decoded accounts; track status by polling or with TransactionExecutionSuccess/Failure webhooks. Includes a sourced comparison with Coinbase CDP, Circle, thirdweb, Turnkey and Privy.
 

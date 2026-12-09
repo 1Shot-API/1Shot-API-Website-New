@@ -77,6 +77,16 @@ export const WALLET_FAQ: WalletFaqItem[] = [
       "Users control a passkey-derived EOA that is not locked to a single vendor dashboard. The same onchain identity can move between integrator apps that embed 1Shot Wallet, with portable verifiable credentials issued under OpenID standards.",
   },
   {
+    question:
+      "Can users connect 1Shot Wallet to dApps outside our product?",
+    answer:
+      "Yes. 1Shot Wallet is available in the WalletConnect modal. Users search for 1Shot in the wallet search tab, approve the connection with a passkey, and sign requests in a browser tab—no extension or mobile app. You can try it with your favorite dApps right now with WalletConnect.",
+    answerLink: {
+      phrase: "try it with your favorite dApps right now with WalletConnect",
+      href: "/blog/1shot-wallet-walletconnect",
+    },
+  },
+  {
     question: "How long does integration typically take?",
     answer:
       "Most product teams ship a working embed in a day: OWSProxy in the Host, configure for branding, and eth_requestAccounts for connect. Pair with the passkey-wallet quickstart and the 1shot-wallet agent skill for guided implementation.",

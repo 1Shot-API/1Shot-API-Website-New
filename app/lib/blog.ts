@@ -46,6 +46,12 @@ import {
   SEO_CATEGORY as ARC_ONRAMP_SEO_CATEGORY,
 } from "./blog/1shot-wallet-arc-onramp-kit-markdown";
 import {
+  SEO_DESCRIPTION as WALLETCONNECT_SEO_DESCRIPTION,
+  SEO_HEADLINE as WALLETCONNECT_SEO_HEADLINE,
+  ONE_SHOT_WALLET_WALLETCONNECT_SLUG,
+  SEO_CATEGORY as WALLETCONNECT_SEO_CATEGORY,
+} from "./blog/1shot-wallet-walletconnect-markdown";
+import {
   SEO_DESCRIPTION as AUTOMATED_CRYPTO_SAVINGS_SEO_DESCRIPTION,
   SEO_HEADLINE as AUTOMATED_CRYPTO_SAVINGS_SEO_HEADLINE,
   AUTOMATED_CRYPTO_SAVINGS_SLUG,
@@ -114,6 +120,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: ONE_SHOT_WALLET_WALLETCONNECT_SLUG,
+    title: WALLETCONNECT_SEO_HEADLINE,
+    description: WALLETCONNECT_SEO_DESCRIPTION,
+    date: "2026-12-09",
+    modifiedDate: "2026-12-09",
+    seoCategory: WALLETCONNECT_SEO_CATEGORY,
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: SOLANA_SERVER_WALLETS_SLUG,
     title: SOLANA_SERVER_WALLETS_SEO_HEADLINE,
