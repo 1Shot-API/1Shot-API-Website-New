@@ -37,6 +37,10 @@ import {
   GAS_RELAYER_STABLECOIN_BODY,
   GAS_RELAYER_STABLECOIN_BULLETS,
   GAS_RELAYER_STABLECOIN_HEADING,
+  GAS_RELAYER_SOLANA_BODY,
+  GAS_RELAYER_SOLANA_BULLETS,
+  GAS_RELAYER_SOLANA_HEADING,
+  GAS_RELAYER_SOLANA_LINK,
   GAS_RELAYER_TITLE,
   RELAYER_FAQ,
   RELAYER_PILLARS,
@@ -65,6 +69,8 @@ export const metadata: Metadata = {
     "smart account gas sponsorship",
     "sponsored transactions",
     "stablecoin gas payments",
+    "Solana gas sponsorship",
+    "pay Solana fees in USDC",
   ],
   alternates: { canonical: PATH },
   openGraph: {
@@ -145,6 +151,7 @@ export default function GasRelayerPage() {
         <HeroSection />
         <PillarsSection />
         <VisualSection />
+        <SolanaSection />
         <CrossNetworkStablecoinSection />
         <PricingSection />
         <CompatibilitySection />
@@ -180,12 +187,11 @@ function HeroSection() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,460px)] lg:items-start">
           <div className="min-w-0 w-full max-w-full">
             <h1 className="font-headline w-full min-w-0 text-[34px] sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-slate-900 mb-5 leading-[1.08] max-w-4xl">
-              Permissionless gas{" "}
-              <span className="whitespace-nowrap">abstraction</span> for{" "}
               <span className="bg-gradient-to-br from-[#239aaa] to-[#1d7f8d] bg-clip-text text-transparent">
-                smart accounts
+                Permissionless
               </span>
-              .
+              <br />
+              gas <span className="whitespace-nowrap">abstraction</span>.
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-3xl min-w-0 [overflow-wrap:anywhere]">
               {GAS_RELAYER_HERO_SUBCOPY}
@@ -196,6 +202,13 @@ function HeroSection() {
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
               >
                 View documentation
+                <Icon name="open_in_new" className="text-base" />
+              </Link>
+              <Link
+                href={GAS_RELAYER_SOLANA_LINK.href}
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 px-6 py-3 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+              >
+                Solana sponsorship
                 <Icon name="open_in_new" className="text-base" />
               </Link>
             </div>
@@ -554,6 +567,40 @@ function VisualSection() {
   );
 }
 
+function SolanaSection() {
+  return (
+    <section className="border-b border-slate-100 bg-white px-5 py-16 sm:px-8 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-3xl">
+          <h2 className="mb-5 font-headline text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl md:text-4xl">
+            {GAS_RELAYER_SOLANA_HEADING}
+          </h2>
+          <p className="mb-6 text-base leading-relaxed text-slate-600 sm:text-lg">
+            {GAS_RELAYER_SOLANA_BODY}
+          </p>
+          <ul className="mb-6 list-disc space-y-3 pl-5 marker:text-[#239aaa]">
+            {GAS_RELAYER_SOLANA_BULLETS.map((item) => (
+              <li
+                key={item}
+                className="pl-1 text-sm leading-relaxed text-slate-700 md:text-base"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={GAS_RELAYER_SOLANA_LINK.href}
+            className="inline-flex items-center gap-1.5 font-semibold text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+          >
+            {GAS_RELAYER_SOLANA_LINK.label}
+            <Icon name="arrow_forward" className="text-base" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- Cross-network stablecoin gas section ---------------- */
 
 function CrossNetworkStablecoinSection() {
@@ -866,7 +913,8 @@ function CtaSection() {
           <span className="font-mono text-[var(--color-link)]">
             relayer.1shotapi.com/relayers
           </span>
-          , provide a delegation, and start executing.
+          , provide a delegation, and start executing. For Solana, submit a
+          user-signed transaction whose fee payer is the relayer.
         </>
       }
       actions={

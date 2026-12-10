@@ -2,8 +2,8 @@
   "openrpc": "1.4.1",
   "info": {
     "title": "1Shot Relayer JSON-RPC API",
-    "description": "OpenRPC description of the relayer JSON-RPC surface exposed at POST /relayers.",
-    "version": "1.0.0"
+    "description": "OpenRPC description of the relayer JSON-RPC surface exposed at POST /relayers. EVM chains are named by decimal chain id strings; Solana chains by SolanaChainId (\"solana:mainnet\", \"solana:devnet\"). The estimate and send methods share a per-IP rate limit counted per call (a JSON-RPC batch of n limited calls costs n; default 60 per minute). Over the limit, every request in the body gets error 4203 with data.retryAfterSeconds, and the HTTP response carries Retry-After.",
+    "version": "1.1.0"
   },
   "servers": [
     {
@@ -20,7 +20,7 @@
     {
       "name": "relayer_getFeeData",
       "summary": "Get exchange rate and fee metadata",
-      "description": "Fetches fee quote and token pricing metadata for a chain/token pair.",
+      "description": "Fetches fee quote and token pricing metadata for a chain/token pair. For a Solana chain (chainId a SolanaChainId, token a mint) the result is SolanaGetFeeDataResult, whose context locks the rate for relayer_sendSolanaTransaction.",
       "params": [
         {
           "$ref": "#/components/contentDescriptors/RelayerGetFeeDataParams"
@@ -38,6 +38,12 @@
         },
         {
           "$ref": "#/components/errors/RateLimitExceeded"
+        },
+        {
+          "$ref": "#/components/errors/UnsupportedChain"
+        },
+        {
+          "$ref": "#/components/errors/UnsupportedPaymentToken"
         },
         {
           "$ref": "#/components/errors/ServerError"
@@ -74,13 +80,44 @@
               "context": "{\"quote\":\"signed\"}"
             }
           }
+        },
+        {
+          "name": "GetFeeDataSolanaExample",
+          "params": [
+            {
+              "name": "params",
+              "value": {
+                "chainId": "solana:devnet",
+                "token": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "chainId": "solana:devnet",
+              "token": {
+                "address": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+                "decimals": 6,
+                "symbol": "USDC",
+                "name": "USDC"
+              },
+              "rate": 150,
+              "minFee": "0.01",
+              "expiry": 1796244994,
+              "feePayer": "AUcjGDgBSPi2uvJz6UfKRwPGiDbkFcsfyqiyAzhfrN5D",
+              "feeReceiverTokenAccount": "CPFuQ8TAuCF7UmhWiyihZBrZPMubdYofVLZUuE4yuVMY",
+              "lamportsPerSignature": "5000",
+              "context": "{\"chain\":-2,\"expiresAt\":1796244994,\"minFee\":\"0.01\",\"mint\":\"4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU\",\"rate\":150,\"signature\":\"…\",\"tokenDecimals\":6}"
+            }
+          }
         }
       ]
     },
     {
       "name": "relayer_getCapabilities",
       "summary": "Get relayer capabilities by chain",
-      "description": "Returns supported payment token metadata and fee collector/target addresses by chain id.",
+      "description": "Returns supported payment token metadata and fee collector/target addresses by chain id. A SolanaChainId answers with a SolanaCapability: the fee payer to set, the accepted payment tokens with their fee receiver token accounts, and the compute and signature limits.",
       "params": [
         {
           "$ref": "#/components/contentDescriptors/RelayerGetCapabilitiesParams"
@@ -112,10 +149,7 @@
           "params": [
             {
               "name": "params",
-              "value": [
-                "8453",
-                "84532"
-              ]
+              "value": ["8453", "84532"]
             }
           ],
           "result": {
@@ -131,6 +165,38 @@
                     "decimals": "6"
                   }
                 ]
+              }
+            }
+          }
+        },
+        {
+          "name": "GetCapabilitiesSolanaExample",
+          "params": [
+            {
+              "name": "params",
+              "value": ["solana:devnet"]
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "solana:devnet": {
+                "feePayer": "AUcjGDgBSPi2uvJz6UfKRwPGiDbkFcsfyqiyAzhfrN5D",
+                "tokens": [
+                  {
+                    "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+                    "symbol": "USDC",
+                    "decimals": 6,
+                    "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                    "feeReceiverTokenAccount": "CPFuQ8TAuCF7UmhWiyihZBrZPMubdYofVLZUuE4yuVMY"
+                  }
+                ],
+                "limits": {
+                  "maxComputeUnitLimit": 400000,
+                  "maxComputeUnitPrice": "1000000",
+                  "maxPriorityFeeLamports": "400000",
+                  "maxSignatures": 3
+                }
               }
             }
           }
@@ -259,6 +325,9 @@
           "$ref": "#/components/errors/DuplicateTaskId"
         },
         {
+          "$ref": "#/components/errors/RateLimitExceeded"
+        },
+        {
           "$ref": "#/components/errors/ServerError"
         }
       ],
@@ -332,6 +401,9 @@
         },
         {
           "$ref": "#/components/errors/DelegationSecretMismatch"
+        },
+        {
+          "$ref": "#/components/errors/RateLimitExceeded"
         },
         {
           "$ref": "#/components/errors/ServerError"
@@ -415,6 +487,9 @@
           "$ref": "#/components/errors/DelegationSecretMismatch"
         },
         {
+          "$ref": "#/components/errors/RateLimitExceeded"
+        },
+        {
           "$ref": "#/components/errors/ServerError"
         }
       ],
@@ -471,7 +546,7 @@
     {
       "name": "relayer_estimate7710Transaction",
       "summary": "Estimate 7710 delegated bundle fee (synchronous)",
-      "description": "Same params as relayer_send7710Transaction; runs validation and 1Shot gas estimate without persisting a task or relayer row. Returns combined fee in the first mock payment token plus signed price quote `context` / `contextByChainId` (same signing as relayer_getFeeData) for params.context on send.",
+      "description": "Same params as relayer_send7710Transaction; runs validation and 1Shot gas estimate without persisting a task or relayer row. Returns combined fee in the first mock payment token plus signed price quote `context` / `contextByChainId` (same signing as relayer_getFeeData) for params.context on send. Estimate-only: when every delegation signature in a chain is empty or bytes32(0), the relayer applies Geth state overrides (delegator shim code only; no token balance/allowance faking) during the 1Shot estimate (unsigned quote). With placeholder delegations, authorizationList may use zero r/s and yParity 0 (real address/chainId/nonce); invalid auth is not sent to 1Shot and fixed auth gas (default 40100) is added to the quote. Send rejects placeholder delegation and authorization signatures.",
       "params": [
         {
           "$ref": "#/components/contentDescriptors/RelayerEstimate7710TransactionParams"
@@ -486,6 +561,9 @@
         },
         {
           "$ref": "#/components/errors/InvalidParams"
+        },
+        {
+          "$ref": "#/components/errors/RateLimitExceeded"
         },
         {
           "$ref": "#/components/errors/ServerError"
@@ -512,14 +590,162 @@
           "$ref": "#/components/errors/InvalidParams"
         },
         {
+          "$ref": "#/components/errors/RateLimitExceeded"
+        },
+        {
           "$ref": "#/components/errors/ServerError"
+        }
+      ]
+    },
+    {
+      "name": "relayer_estimateSolanaTransaction",
+      "summary": "Quote a sponsored Solana transaction (synchronous)",
+      "description": "Checks a client-built Solana transaction against the sponsorship policy (it decodes; the fee payer is the relayer's and no instruction uses it; signature and compute caps; payment token; sanctions), prices its network fee in the payment token with a fresh signed quote, and simulates it on the platform. Nothing is stored. A failed simulation is success: false with error, not a JSON-RPC error. Build the transaction with a placeholder payment amount, then rebuild it with requiredPaymentAmount before signing.",
+      "params": [
+        {
+          "$ref": "#/components/contentDescriptors/RelayerEstimateSolanaTransactionParams"
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/RelayerEstimateSolanaTransactionResult"
+      },
+      "errors": [
+        {
+          "$ref": "#/components/errors/MethodNotFound"
+        },
+        {
+          "$ref": "#/components/errors/InvalidParams"
+        },
+        {
+          "$ref": "#/components/errors/UnsupportedChain"
+        },
+        {
+          "$ref": "#/components/errors/UnsupportedPaymentToken"
+        },
+        {
+          "$ref": "#/components/errors/InvalidSignature"
+        },
+        {
+          "$ref": "#/components/errors/TransactionTooLarge"
+        },
+        {
+          "$ref": "#/components/errors/SanctionedAddress"
+        },
+        {
+          "$ref": "#/components/errors/RateLimitExceeded"
+        },
+        {
+          "$ref": "#/components/errors/ServerError"
+        }
+      ],
+      "examples": [
+        {
+          "name": "EstimateSolanaTransactionExample",
+          "params": [
+            {
+              "name": "params",
+              "value": {
+                "chainId": "solana:devnet",
+                "transaction": "AgAAAAAAAAAA…(base64 wire transaction)"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "success": true,
+              "feePayer": "AUcjGDgBSPi2uvJz6UfKRwPGiDbkFcsfyqiyAzhfrN5D",
+              "feeLamports": "10020",
+              "paymentTokenAddress": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+              "requiredPaymentAmount": "10000",
+              "context": "{\"chain\":-2,\"expiresAt\":1796245392,\"minFee\":\"0.01\",\"mint\":\"4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU\",\"rate\":150,\"signature\":\"…\",\"tokenDecimals\":6}",
+              "error": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "relayer_sendSolanaTransaction",
+      "summary": "Submit a sponsored Solana transaction",
+      "description": "Runs the sponsorship policy plus the send-only checks (every signature but the fee payer's present and valid; payment at least the required amount at the context's rate; no duplicate task or message in flight), stores a Pending task and returns its TaskId. The relayer submits it to the platform, which signs as fee payer and broadcasts. A transaction whose blockhash expires before it lands ends Rejected (no fee charged); one that lands and fails ends Reverted. Track it with relayer_getStatus or destinationUrl.",
+      "params": [
+        {
+          "$ref": "#/components/contentDescriptors/RelayerSendSolanaTransactionParams"
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/RelayerSendSolanaTransactionResult"
+      },
+      "errors": [
+        {
+          "$ref": "#/components/errors/MethodNotFound"
+        },
+        {
+          "$ref": "#/components/errors/InvalidParams"
+        },
+        {
+          "$ref": "#/components/errors/UnsupportedChain"
+        },
+        {
+          "$ref": "#/components/errors/UnsupportedPaymentToken"
+        },
+        {
+          "$ref": "#/components/errors/InsufficientPayment"
+        },
+        {
+          "$ref": "#/components/errors/InvalidSignature"
+        },
+        {
+          "$ref": "#/components/errors/TransactionTooLarge"
+        },
+        {
+          "$ref": "#/components/errors/QuoteExpired"
+        },
+        {
+          "$ref": "#/components/errors/QuoteChainMismatch"
+        },
+        {
+          "$ref": "#/components/errors/SanctionedAddress"
+        },
+        {
+          "$ref": "#/components/errors/InvalidTaskId"
+        },
+        {
+          "$ref": "#/components/errors/DuplicateTaskId"
+        },
+        {
+          "$ref": "#/components/errors/RateLimitExceeded"
+        },
+        {
+          "$ref": "#/components/errors/ServerError"
+        }
+      ],
+      "examples": [
+        {
+          "name": "SendSolanaTransactionExample",
+          "params": [
+            {
+              "name": "params",
+              "value": {
+                "chainId": "solana:devnet",
+                "transaction": "AgAAAAAAAAAA…(base64 wire transaction)",
+                "context": "{\"chain\":-2,\"expiresAt\":1796245392,\"minFee\":\"0.01\",\"mint\":\"4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU\",\"rate\":150,\"signature\":\"…\",\"tokenDecimals\":6}",
+                "memo": "order-1234"
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": "0x37f2efc185585148d7a1077322547b9e278eb972e82f0d9455e7257808b7e8e9"
+          }
         }
       ]
     },
     {
       "name": "relayer_getStatus",
       "summary": "Get relayed transaction status",
-      "description": "Fetches status for a previously submitted task id.",
+      "description": "Fetches status for a previously submitted task id. Works for EVM and Solana tasks. For a Solana task, chainId is the SolanaChainId, hash and receipt.transactionHash are the signature, receipt.gasUsed is the fee in lamports, and receipt.blockHash / blockNumber are null.",
       "params": [
         {
           "$ref": "#/components/contentDescriptors/RelayerGetStatusParams"
@@ -569,6 +795,34 @@
               }
             }
           }
+        },
+        {
+          "name": "GetStatusSolanaConfirmedExample",
+          "params": [
+            {
+              "name": "params",
+              "value": {
+                "id": "0x37f2efc185585148d7a1077322547b9e278eb972e82f0d9455e7257808b7e8e9",
+                "logs": false
+              }
+            }
+          ],
+          "result": {
+            "name": "result",
+            "value": {
+              "id": "0x37f2efc185585148d7a1077322547b9e278eb972e82f0d9455e7257808b7e8e9",
+              "chainId": "solana:devnet",
+              "createdAt": 1796245364,
+              "memo": "order-1234",
+              "status": 200,
+              "receipt": {
+                "blockHash": null,
+                "blockNumber": null,
+                "gasUsed": "10020",
+                "transactionHash": "5kk3gzja1vbPFY3r2TAY6JgpTe94c6mea5DJ3FhRq671j3sCXeX7GfjNMBJSpSEDvnLxPeVTkAwfYLjjBbNzausG"
+              }
+            }
+          }
         }
       ]
     }
@@ -598,21 +852,11 @@
         ]
       },
       "JSONRPCErrorData": {
-        "type": [
-          "object",
-          "string",
-          "number",
-          "boolean",
-          "array",
-          "null"
-        ]
+        "type": ["object", "string", "number", "boolean", "array", "null"]
       },
       "JSONRPCError": {
         "type": "object",
-        "required": [
-          "code",
-          "message"
-        ],
+        "required": ["code", "message"],
         "properties": {
           "code": {
             "type": "integer"
@@ -627,10 +871,7 @@
       },
       "TokenDetails": {
         "type": "object",
-        "required": [
-          "address",
-          "decimals"
-        ],
+        "required": ["address", "decimals"],
         "properties": {
           "address": {
             "$ref": "#/components/schemas/Address"
@@ -657,16 +898,11 @@
         "oneOf": [
           {
             "type": "object",
-            "required": [
-              "type",
-              "address"
-            ],
+            "required": ["type", "address"],
             "properties": {
               "type": {
                 "type": "string",
-                "enum": [
-                  "token"
-                ]
+                "enum": ["token"]
               },
               "address": {
                 "$ref": "#/components/schemas/Address"
@@ -677,15 +913,11 @@
           },
           {
             "type": "object",
-            "required": [
-              "type"
-            ],
+            "required": ["type"],
             "properties": {
               "type": {
                 "type": "string",
-                "enum": [
-                  "sponsored"
-                ]
+                "enum": ["sponsored"]
               },
               "data": {}
             },
@@ -695,14 +927,7 @@
       },
       "AuthorizationListEntry": {
         "type": "object",
-        "required": [
-          "address",
-          "chainId",
-          "nonce",
-          "r",
-          "s",
-          "yParity"
-        ],
+        "required": ["address", "chainId", "nonce", "r", "s", "yParity"],
         "properties": {
           "address": {
             "$ref": "#/components/schemas/Address"
@@ -748,12 +973,7 @@
       },
       "SendTransactionParams": {
         "type": "object",
-        "required": [
-          "chainId",
-          "payment",
-          "to",
-          "data"
-        ],
+        "required": ["chainId", "payment", "to", "data"],
         "properties": {
           "chainId": {
             "type": "string"
@@ -784,11 +1004,7 @@
       },
       "Caveat7710": {
         "type": "object",
-        "required": [
-          "enforcer",
-          "terms",
-          "args"
-        ],
+        "required": ["enforcer", "terms", "args"],
         "properties": {
           "enforcer": {
             "$ref": "#/components/schemas/Address"
@@ -839,11 +1055,7 @@
       },
       "Execution7710": {
         "type": "object",
-        "required": [
-          "target",
-          "value",
-          "data"
-        ],
+        "required": ["target", "value", "data"],
         "properties": {
           "target": {
             "$ref": "#/components/schemas/Address"
@@ -859,10 +1071,7 @@
       },
       "DelegatedTransaction7710": {
         "type": "object",
-        "required": [
-          "permissionContext",
-          "executions"
-        ],
+        "required": ["permissionContext", "executions"],
         "properties": {
           "permissionContext": {
             "type": "array",
@@ -882,10 +1091,7 @@
       },
       "Send7710TransactionParams": {
         "type": "object",
-        "required": [
-          "chainId",
-          "transactions"
-        ],
+        "required": ["chainId", "transactions"],
         "properties": {
           "chainId": {
             "type": "string"
@@ -921,7 +1127,7 @@
             "type": "string",
             "minLength": 10,
             "maxLength": 1024,
-            "description": "Optional on send (recommended). One app-level secret (10–1024 chars), decoupled from delegation fields, reused on all submissions from the same client — not per delegation. Never stored on-chain. On first use the relayer binds delegation and secret hashes; later sends with the same delegation require the matching secret or are rejected (4216). Omit on estimate. Unbound delegations without a secret are accepted; bound delegations require the matching secret."
+            "description": "Optional on send (recommended). One app-level secret reused on all submissions from the same client — not per delegation. Binds delegations when provided; omit on estimate. Unbound delegations without a secret are accepted; bound delegations require the matching secret."
           }
         },
         "additionalProperties": false
@@ -952,7 +1158,7 @@
           },
           "context": {
             "type": "string",
-            "description": "Serialized signed price quote for the first payment chain; pass as params.context on send7710."
+            "description": "Serialized signed price quote for the first payment chain; pass as params.context on send7710. Quote embeds chain; send returns 4217 QUOTE_CHAIN_MISMATCH if it differs from params.chainId."
           },
           "contextByChainId": {
             "type": "object",
@@ -970,10 +1176,7 @@
       },
       "GetFeeDataParams": {
         "type": "object",
-        "required": [
-          "chainId",
-          "token"
-        ],
+        "required": ["chainId", "token"],
         "properties": {
           "chainId": {
             "type": "string"
@@ -1028,11 +1231,7 @@
       },
       "Capability": {
         "type": "object",
-        "required": [
-          "feeCollector",
-          "targetAddress",
-          "tokens"
-        ],
+        "required": ["feeCollector", "targetAddress", "tokens"],
         "properties": {
           "feeCollector": {
             "$ref": "#/components/schemas/Address"
@@ -1052,15 +1251,20 @@
       "GetCapabilitiesResult": {
         "type": "object",
         "additionalProperties": {
-          "$ref": "#/components/schemas/Capability"
-        }
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/Capability"
+            },
+            {
+              "$ref": "#/components/schemas/SolanaCapability"
+            }
+          ]
+        },
+        "description": "Keyed by the requested chain id. EVM chains answer with Capability, Solana chains with SolanaCapability."
       },
       "GetStatusParams": {
         "type": "object",
-        "required": [
-          "id",
-          "logs"
-        ],
+        "required": ["id", "logs"],
         "properties": {
           "id": {
             "$ref": "#/components/schemas/TaskId"
@@ -1073,11 +1277,7 @@
       },
       "StatusLog": {
         "type": "object",
-        "required": [
-          "address",
-          "topics",
-          "data"
-        ],
+        "required": ["address", "topics", "data"],
         "properties": {
           "address": {
             "type": "string"
@@ -1096,24 +1296,23 @@
       },
       "StatusReceipt": {
         "type": "object",
-        "required": [
-          "blockHash",
-          "blockNumber",
-          "gasUsed",
-          "transactionHash"
-        ],
+        "required": ["blockHash", "blockNumber", "gasUsed", "transactionHash"],
         "properties": {
           "blockHash": {
-            "type": "string"
+            "type": ["string", "null"],
+            "description": "Null where the chain has no equivalent (Solana)."
           },
           "blockNumber": {
-            "type": "string"
+            "type": ["string", "null"],
+            "description": "Null where the chain has no equivalent (Solana)."
           },
           "gasUsed": {
-            "type": "string"
+            "type": "string",
+            "description": "Gas used (EVM), or the fee paid in lamports (Solana)."
           },
           "transactionHash": {
-            "type": "string"
+            "type": "string",
+            "description": "Transaction hash (EVM), or the base58 signature (Solana)."
           },
           "logs": {
             "type": "array",
@@ -1126,18 +1325,14 @@
       },
       "BaseStatus": {
         "type": "object",
-        "required": [
-          "id",
-          "chainId",
-          "createdAt",
-          "status"
-        ],
+        "required": ["id", "chainId", "createdAt", "status"],
         "properties": {
           "id": {
             "$ref": "#/components/schemas/TaskId"
           },
           "chainId": {
-            "type": "string"
+            "type": "string",
+            "description": "Decimal EVM chain id, or a SolanaChainId."
           },
           "createdAt": {
             "type": "number"
@@ -1162,9 +1357,7 @@
             "properties": {
               "status": {
                 "type": "integer",
-                "enum": [
-                  100
-                ]
+                "enum": [100]
               }
             }
           }
@@ -1177,18 +1370,15 @@
           },
           {
             "type": "object",
-            "required": [
-              "hash"
-            ],
+            "required": ["hash"],
             "properties": {
               "status": {
                 "type": "integer",
-                "enum": [
-                  110
-                ]
+                "enum": [110]
               },
               "hash": {
-                "type": "string"
+                "type": "string",
+                "description": "Transaction hash (EVM), or the base58 signature (Solana)."
               }
             }
           }
@@ -1201,15 +1391,11 @@
           },
           {
             "type": "object",
-            "required": [
-              "receipt"
-            ],
+            "required": ["receipt"],
             "properties": {
               "status": {
                 "type": "integer",
-                "enum": [
-                  200
-                ]
+                "enum": [200]
               },
               "receipt": {
                 "$ref": "#/components/schemas/StatusReceipt"
@@ -1225,18 +1411,15 @@
           },
           {
             "type": "object",
-            "required": [
-              "message"
-            ],
+            "required": ["message"],
             "properties": {
               "status": {
                 "type": "integer",
-                "enum": [
-                  400
-                ]
+                "enum": [400]
               },
               "message": {
-                "type": "string"
+                "type": "string",
+                "description": "Why the intent was rejected. For Solana, Rejected means the transaction never landed and no fee was charged."
               },
               "data": {}
             }
@@ -1250,18 +1433,15 @@
           },
           {
             "type": "object",
-            "required": [
-              "data"
-            ],
+            "required": ["data"],
             "properties": {
               "status": {
                 "type": "integer",
-                "enum": [
-                  500
-                ]
+                "enum": [500]
               },
               "message": {
-                "type": "string"
+                "type": "string",
+                "description": "For Solana, Reverted means the transaction landed and failed on chain; the payment transfer rolled back with it."
               },
               "data": {
                 "$ref": "#/components/schemas/HexData"
@@ -1288,6 +1468,264 @@
             "$ref": "#/components/schemas/RevertedStatus"
           }
         ]
+      },
+      "SolanaChainId": {
+        "type": "string",
+        "pattern": "^solana:(mainnet|devnet|testnet)$",
+        "description": "Solana chain id. solana:testnet is not supported (4206)."
+      },
+      "SolanaAddress": {
+        "type": "string",
+        "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+        "description": "Base58 Solana account, mint or program address."
+      },
+      "SolanaWireTransaction": {
+        "type": "string",
+        "contentEncoding": "base64",
+        "description": "Base64 wire transaction (legacy, v0 or v1 message), at most 1232 bytes (4096 for v1). The fee payer's signature slot is left empty; the platform signs as fee payer."
+      },
+      "LamportsAmount": {
+        "type": "string",
+        "pattern": "^[0-9]+$",
+        "description": "Amount in lamports (10^-9 SOL), as a decimal string."
+      },
+      "SolanaGetFeeDataParams": {
+        "type": "object",
+        "required": ["chainId", "token"],
+        "properties": {
+          "chainId": {
+            "$ref": "#/components/schemas/SolanaChainId"
+          },
+          "token": {
+            "$ref": "#/components/schemas/SolanaAddress",
+            "description": "Payment token mint."
+          }
+        },
+        "additionalProperties": false
+      },
+      "SolanaGetFeeDataResult": {
+        "type": "object",
+        "required": [
+          "chainId",
+          "token",
+          "rate",
+          "minFee",
+          "expiry",
+          "feePayer",
+          "feeReceiverTokenAccount",
+          "lamportsPerSignature",
+          "context"
+        ],
+        "properties": {
+          "chainId": {
+            "$ref": "#/components/schemas/SolanaChainId"
+          },
+          "token": {
+            "type": "object",
+            "required": ["address", "decimals", "symbol", "name"],
+            "properties": {
+              "address": {
+                "$ref": "#/components/schemas/SolanaAddress"
+              },
+              "decimals": {
+                "type": "integer"
+              },
+              "symbol": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "rate": {
+            "type": "number",
+            "description": "Payment token units per SOL."
+          },
+          "minFee": {
+            "type": "string",
+            "description": "Minimum fee in whole payment tokens (decimal string)."
+          },
+          "expiry": {
+            "type": "integer",
+            "description": "Unix time the quote expires."
+          },
+          "feePayer": {
+            "$ref": "#/components/schemas/SolanaAddress",
+            "description": "Set this as the transaction's fee payer."
+          },
+          "feeReceiverTokenAccount": {
+            "$ref": "#/components/schemas/SolanaAddress",
+            "description": "Token account the payment transfer must go to."
+          },
+          "lamportsPerSignature": {
+            "$ref": "#/components/schemas/LamportsAmount"
+          },
+          "context": {
+            "type": "string",
+            "description": "Signed quote that locks the rate; pass as params.context on relayer_sendSolanaTransaction."
+          }
+        },
+        "additionalProperties": false
+      },
+      "SolanaCapability": {
+        "type": "object",
+        "required": ["feePayer", "tokens", "limits"],
+        "properties": {
+          "feePayer": {
+            "$ref": "#/components/schemas/SolanaAddress"
+          },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "mint",
+                "symbol",
+                "decimals",
+                "tokenProgram",
+                "feeReceiverTokenAccount"
+              ],
+              "properties": {
+                "mint": {
+                  "$ref": "#/components/schemas/SolanaAddress"
+                },
+                "symbol": {
+                  "type": "string"
+                },
+                "decimals": {
+                  "type": "integer"
+                },
+                "tokenProgram": {
+                  "$ref": "#/components/schemas/SolanaAddress"
+                },
+                "feeReceiverTokenAccount": {
+                  "$ref": "#/components/schemas/SolanaAddress"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "limits": {
+            "type": "object",
+            "required": [
+              "maxComputeUnitLimit",
+              "maxComputeUnitPrice",
+              "maxPriorityFeeLamports",
+              "maxSignatures"
+            ],
+            "properties": {
+              "maxComputeUnitLimit": {
+                "type": "integer"
+              },
+              "maxComputeUnitPrice": {
+                "type": "string",
+                "description": "Micro-lamports per compute unit (legacy and v0 messages), decimal string."
+              },
+              "maxPriorityFeeLamports": {
+                "$ref": "#/components/schemas/LamportsAmount",
+                "description": "Total priority fee in lamports (v1 messages)."
+              },
+              "maxSignatures": {
+                "type": "integer",
+                "description": "Required signatures, the fee payer's included."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "EstimateSolanaTransactionParams": {
+        "type": "object",
+        "required": ["chainId", "transaction"],
+        "properties": {
+          "chainId": {
+            "$ref": "#/components/schemas/SolanaChainId"
+          },
+          "transaction": {
+            "$ref": "#/components/schemas/SolanaWireTransaction",
+            "description": "The transaction as it will be sent. Signatures may be missing and the payment amount may be a placeholder."
+          },
+          "token": {
+            "$ref": "#/components/schemas/SolanaAddress",
+            "description": "Payment token mint, when the transaction has no payment transfer yet. Defaults to the chain's first token."
+          }
+        },
+        "additionalProperties": false
+      },
+      "EstimateSolanaTransactionResult": {
+        "type": "object",
+        "required": [
+          "success",
+          "feePayer",
+          "feeLamports",
+          "paymentTokenAddress",
+          "requiredPaymentAmount",
+          "context",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "The platform simulation result. The amounts and context are filled either way."
+          },
+          "feePayer": {
+            "$ref": "#/components/schemas/SolanaAddress"
+          },
+          "feeLamports": {
+            "$ref": "#/components/schemas/LamportsAmount",
+            "description": "Network fee the relayer pays: 5000 per signature plus compute unit price × limit / 10^6 (legacy, v0), or plus the total priority fee (v1)."
+          },
+          "paymentTokenAddress": {
+            "$ref": "#/components/schemas/SolanaAddress"
+          },
+          "requiredPaymentAmount": {
+            "type": "string",
+            "description": "Payment in the token's smallest units (decimal string), at the context's rate and at least minFee. Rebuild the transfer with this amount."
+          },
+          "context": {
+            "type": "string",
+            "description": "Signed quote; pass as params.context on relayer_sendSolanaTransaction to lock the rate."
+          },
+          "error": {
+            "type": ["string", "null"],
+            "description": "Why the simulation failed (for example an expired blockhash); null on success."
+          }
+        },
+        "additionalProperties": false
+      },
+      "SendSolanaTransactionParams": {
+        "type": "object",
+        "required": ["chainId", "transaction"],
+        "properties": {
+          "chainId": {
+            "$ref": "#/components/schemas/SolanaChainId"
+          },
+          "transaction": {
+            "$ref": "#/components/schemas/SolanaWireTransaction",
+            "description": "Signed by every required signer except the fee payer, and paying at least requiredPaymentAmount to feeReceiverTokenAccount with a top-level Transfer or TransferChecked."
+          },
+          "context": {
+            "type": "string",
+            "description": "Signed quote from relayer_estimateSolanaTransaction or relayer_getFeeData. Without it the current rate applies."
+          },
+          "taskId": {
+            "$ref": "#/components/schemas/TaskId"
+          },
+          "destinationUrl": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Receives the task's status when it reaches a final state."
+          },
+          "memo": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Opaque memo, echoed in relayer_getStatus."
+          }
+        },
+        "additionalProperties": false
       }
     },
     "contentDescriptors": {
@@ -1296,19 +1734,33 @@
         "summary": "relayer_getFeeData params",
         "required": true,
         "schema": {
-          "$ref": "#/components/schemas/GetFeeDataParams"
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/GetFeeDataParams"
+            },
+            {
+              "$ref": "#/components/schemas/SolanaGetFeeDataParams"
+            }
+          ]
         }
       },
       "RelayerGetFeeDataResult": {
         "name": "result",
         "required": true,
         "schema": {
-          "$ref": "#/components/schemas/GetFeeDataResult"
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/GetFeeDataResult"
+            },
+            {
+              "$ref": "#/components/schemas/SolanaGetFeeDataResult"
+            }
+          ]
         }
       },
       "RelayerGetCapabilitiesParams": {
         "name": "params",
-        "summary": "Chain ids array",
+        "summary": "Chain ids array: decimal EVM chain ids and/or SolanaChainIds",
         "required": true,
         "schema": {
           "type": "array",
@@ -1429,6 +1881,34 @@
         "schema": {
           "$ref": "#/components/schemas/GetStatusResult"
         }
+      },
+      "RelayerEstimateSolanaTransactionParams": {
+        "name": "params",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/EstimateSolanaTransactionParams"
+        }
+      },
+      "RelayerEstimateSolanaTransactionResult": {
+        "name": "result",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/EstimateSolanaTransactionResult"
+        }
+      },
+      "RelayerSendSolanaTransactionParams": {
+        "name": "params",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/SendSolanaTransactionParams"
+        }
+      },
+      "RelayerSendSolanaTransactionResult": {
+        "name": "result",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/TaskId"
+        }
       }
     },
     "errors": {
@@ -1480,6 +1960,10 @@
         "code": 4204,
         "message": "Quote Expired"
       },
+      "QuoteChainMismatch": {
+        "code": 4217,
+        "message": "Quote Chain Mismatch"
+      },
       "InsufficientBalance": {
         "code": 4205,
         "message": "Insufficient Balance"
@@ -1523,6 +2007,10 @@
       "DelegationSecretMismatch": {
         "code": 4216,
         "message": "Delegation Secret Mismatch"
+      },
+      "SanctionedAddress": {
+        "code": 4215,
+        "message": "Sanctioned Address"
       }
     }
   }

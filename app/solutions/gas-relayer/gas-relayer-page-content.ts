@@ -3,7 +3,7 @@ import { absoluteUrl } from "../../lib/site";
 export const GAS_RELAYER_TITLE =
   "Permissionless Gas Sponsorship for Smart Accounts — No API Keys, No Paymasters | 1Shot API";
 export const GAS_RELAYER_DESCRIPTION =
-  "Sponsor smart-account transactions without users holding native gas — permissionless, non-custodial, and no API keys or SDK. Pay only when a transaction confirms; users can pay fees in stablecoins they already hold. Built on EIP-7702, EIP-7710, and EIP-7715.";
+  "Sponsor smart-account transactions and Solana fees without native gas. Users pay in USDC. No API keys. Built on EIP-7702, EIP-7710, and EIP-7715.";
 
 export const GAS_RELAYER_HERO_SUBCOPY =
   "No API keys, no sdk, no paymasters, and no business signup. Fully permissionless and 100% non-custodial. Agent ready out-of-the-box.";
@@ -11,7 +11,7 @@ export const GAS_RELAYER_HERO_SUBCOPY =
 export const GAS_RELAYER_PILLARS_HEADING =
   'The simplest path from "user has no ETH" to "transaction confirmed"';
 export const GAS_RELAYER_PILLARS_SUBCOPY =
-  "Permissionless gas abstraction and intent execution built around wallet standards that are already shipping — EIP-7702, EIP-7710, and EIP-7715 — with the operational rigor to run in production.";
+  "Permissionless gas abstraction and intent execution built around wallet standards that are already shipping — EIP-7702, EIP-7710, and EIP-7715 — with the operational rigor to run in production. The same endpoint also sponsors Solana: the user pays in USDC instead of SOL.";
 
 export const RELAYER_PILLARS = [
   {
@@ -44,6 +44,20 @@ export const GAS_RELAYER_FLOW_BULLETS = [
   "No prefunding - pay only when a transaction is confirmed",
   "Callable from any agentic environment with a simple POST request",
 ] as const;
+
+export const GAS_RELAYER_SOLANA_HEADING =
+  "Sponsor Solana fees in USDC. The user needs no SOL.";
+export const GAS_RELAYER_SOLANA_BODY =
+  "The same POST /relayers endpoint sponsors Solana. The relayer is the fee payer. The user signs the transaction and pays that fee with an SPL transfer inside it. There is no delegation and no permissionContext.";
+export const GAS_RELAYER_SOLANA_BULLETS = [
+  "solana:mainnet on relayer.1shotapi.com, and solana:devnet on relayer.1shotapi.dev. USDC only.",
+  "Quote with relayer_estimateSolanaTransaction, then send with relayer_sendSolanaTransaction.",
+  "Confirmed means the transaction landed. Rejected means it never landed and nothing was charged.",
+] as const;
+export const GAS_RELAYER_SOLANA_LINK = {
+  label: "Solana sponsorship guide",
+  href: "/docs/relayer/get-started/solana",
+} as const;
 
 export const GAS_RELAYER_STABLECOIN_HEADING =
   "Let users pay for transactions in stablecoins they already have";
@@ -92,6 +106,10 @@ export const RELAYER_READING = [
     label: "How eth_estimateGas quotes a relayer fee",
     href: "/blog/eth-estimategas-state-overrides",
   },
+  {
+    label: "Solana sponsorship",
+    href: "/docs/relayer/get-started/solana",
+  },
 ] as const;
 
 export type RelayerFaqItem = {
@@ -116,10 +134,19 @@ export const RELAYER_FAQ: RelayerFaqItem[] = [
   {
     question: "Which chains does the relayer support?",
     answer:
-      "Production includes Arc, Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Linea, Sonic, Monad, and Robinhood. Testnet calls go to relayer.1shotapi.dev for Base Sepolia, Sepolia, and Arc Testnet. Confirm the live set with relayer_getCapabilities. The supported networks page is the matrix of chains and payment tokens.",
+      "Production includes Arc, Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Linea, Sonic, Unichain, Monad, Celo, Robinhood, and Solana (solana:mainnet). Testnet calls go to relayer.1shotapi.dev for Base Sepolia, Sepolia, Arc Testnet, and Solana devnet (solana:devnet). Confirm the live set with relayer_getCapabilities. The supported networks page is the matrix of chains and payment tokens. Sponsored Solana is a separate flow from EIP-7710.",
     answerLink: {
       phrase: "supported networks",
       href: "/docs/relayer/get-started/overview",
+    },
+  },
+  {
+    question: "Does the relayer sponsor Solana?",
+    answer:
+      "Yes. The relayer is the fee payer, so the user needs no SOL. They sign the transaction and pay the fee with a USDC transfer inside it. There is no delegation. Start with the Solana sponsorship guide.",
+    answerLink: {
+      phrase: "Solana sponsorship guide",
+      href: "/docs/relayer/get-started/solana",
     },
   },
   {
@@ -145,7 +172,7 @@ export const RELAYER_FAQ: RelayerFaqItem[] = [
 export const GAS_RELAYER_CTA_HEADING =
   "Give agents an intent, not your keys.";
 export const GAS_RELAYER_CTA_SUBCOPY =
-  "Point at relayer.1shotapi.com/relayers, provide a delegation, and start executing.";
+  "Point at relayer.1shotapi.com/relayers, provide a delegation, and start executing. For Solana, submit a user-signed transaction whose fee payer is the relayer.";
 
 function markdownHref(href: string): string {
   return href.startsWith("/") ? absoluteUrl(href) : href;
@@ -153,6 +180,7 @@ function markdownHref(href: string): string {
 
 export function buildGasRelayerMarkdown(): string {
   const quickstart = absoluteUrl("/docs/quickstarts/gas-sponsorship-eip7710");
+  const solanaGuide = absoluteUrl(GAS_RELAYER_SOLANA_LINK.href);
   const overview = absoluteUrl("/docs/relayer/get-started/overview");
   const apiRef = absoluteUrl("/docs/api-reference/public-relayer");
   const openrpc = absoluteUrl("/openrpc/openrpc.json");
@@ -201,6 +229,7 @@ npx skills add 1Shot-API/skills/public-relayer
 \`\`\`
 
 - [View documentation](${quickstart})
+- [${GAS_RELAYER_SOLANA_LINK.label}](${solanaGuide})
 - [Public relayer overview](${overview})
 - [API reference](${apiRef})
 
@@ -215,6 +244,14 @@ ${pillars}
 ${GAS_RELAYER_FLOW_BODY}
 
 ${GAS_RELAYER_FLOW_BULLETS.map((b) => `- ${b}`).join("\n")}
+
+## ${GAS_RELAYER_SOLANA_HEADING}
+
+${GAS_RELAYER_SOLANA_BODY}
+
+${GAS_RELAYER_SOLANA_BULLETS.map((b) => `- ${b}`).join("\n")}
+
+[${GAS_RELAYER_SOLANA_LINK.label}](${solanaGuide})
 
 ## ${GAS_RELAYER_STABLECOIN_HEADING}
 

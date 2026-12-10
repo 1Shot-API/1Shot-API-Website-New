@@ -310,7 +310,7 @@ function PublicRelayerSupportedNetworksTable() {
 
   type NetworkRow = {
     network: string;
-    chainId: number;
+    chainId: string;
     logo: string;
     support: { usdc: boolean; usdt: boolean; usdg: boolean; musd: boolean };
   };
@@ -318,101 +318,113 @@ function PublicRelayerSupportedNetworksTable() {
   const mainnetRows: NetworkRow[] = [
     {
       network: "Arc",
-      chainId: 5042,
+      chainId: "5042",
       logo: "/images/logos/networks/Arc_network.png",
       support: { usdc: true, usdt: false, usdg: false, musd: false },
     },
     {
       network: "Ethereum",
-      chainId: 1,
+      chainId: "1",
       logo: "/images/logos/networks/ethereum-eth-logo.png",
       support: { usdc: true, usdt: true, usdg: true, musd: true },
     },
     {
       network: "Linea",
-      chainId: 59144,
+      chainId: "59144",
       logo: "/images/logos/networks/linea-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: true },
     },
     {
       network: "Arbitrum",
-      chainId: 42161,
+      chainId: "42161",
       logo: "/images/logos/networks/arbitrum-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Optimism",
-      chainId: 10,
+      chainId: "10",
       logo: "/images/logos/networks/optimism-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "BSC",
-      chainId: 56,
+      chainId: "56",
       logo: "/images/logos/networks/binance-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Base",
-      chainId: 8453,
+      chainId: "8453",
       logo: "/images/logos/networks/coinbase-base-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Polygon",
-      chainId: 137,
+      chainId: "137",
       logo: "/images/logos/networks/polygon-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Sonic",
-      chainId: 146,
+      chainId: "146",
       logo: "/images/logos/networks/Sonic-logo.jpg",
       support: { usdc: true, usdt: false, usdg: false, musd: false },
     },
     {
       network: "Unichain",
-      chainId: 130,
+      chainId: "130",
       logo: "/images/logos/networks/unichain-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Monad",
-      chainId: 143,
+      chainId: "143",
       logo: "/images/logos/networks/monad-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Celo",
-      chainId: 42220,
+      chainId: "42220",
       logo: "/images/logos/networks/celo-logo.png",
       support: { usdc: true, usdt: true, usdg: false, musd: false },
     },
     {
       network: "Robinhood",
-      chainId: 4663,
+      chainId: "4663",
       logo: "/images/logos/networks/robinhood-logo.png",
       support: { usdc: false, usdt: false, usdg: true, musd: false },
+    },
+    {
+      network: "Solana",
+      chainId: "solana:mainnet",
+      logo: "/images/logos/networks/solana-logo.svg",
+      support: { usdc: true, usdt: false, usdg: false, musd: false },
     },
   ];
 
   const testnetRows: NetworkRow[] = [
     {
       network: "Arc Testnet",
-      chainId: 5042002,
+      chainId: "5042002",
       logo: "/images/logos/networks/Arc_network.png",
       support: { usdc: true, usdt: false, usdg: false, musd: false },
     },
     {
       network: "Base Sepolia",
-      chainId: 84532,
+      chainId: "84532",
       logo: "/images/logos/networks/coinbase-base-logo.png",
       support: { usdc: true, usdt: false, usdg: false, musd: false },
     },
     {
       network: "Ethereum Sepolia",
-      chainId: 11155111,
+      chainId: "11155111",
       logo: "/images/logos/networks/ethereum-eth-logo.png",
+      support: { usdc: true, usdt: false, usdg: false, musd: false },
+    },
+    {
+      network: "Solana Devnet",
+      chainId: "solana:devnet",
+      logo: "/images/logos/networks/solana-logo.svg",
       support: { usdc: true, usdt: false, usdg: false, musd: false },
     },
   ];
@@ -516,8 +528,9 @@ function PublicRelayerSupportedNetworksTable() {
           <code className="text-sm bg-slate-100 px-1.5 py-0.5 rounded">
             https://relayer.1shotapi.dev/relayers
           </code>
-          . Use Base Sepolia (recommended) or Ethereum Sepolia for iteration
-          before moving to mainnet. Get testnet USDC from the{" "}
+          . Use Base Sepolia (recommended), Ethereum Sepolia, or Solana
+          devnet for iteration before moving to mainnet. Get testnet USDC from
+          the{" "}
           <a
             href="https://faucet.circle.com/"
             target="_blank"
@@ -543,7 +556,20 @@ function PublicRelayerSupportedNetworksTable() {
         <code>relayer_getCapabilities</code>. Token checkmarks above are
         indicative — always confirm addresses and support at runtime.
       </p>
-      <RelayerCapabilitiesCommandRow />
+      <RelayerCapabilitiesCommandRow
+        extraOptions={[
+          {
+            id: "solana:mainnet",
+            label: "Solana",
+            logo: "/images/logos/networks/solana-logo.svg",
+          },
+          {
+            id: "solana:devnet",
+            label: "Solana Devnet",
+            logo: "/images/logos/networks/solana-logo.svg",
+          },
+        ]}
+      />
     </section>
   );
 }
@@ -629,6 +655,7 @@ export default async function DocsPage({ params }: RouteParams) {
     path === "/docs/relayer/get-started/overview";
   const isRelayerFirstJsonRpcPage =
     path === "/docs/relayer/get-started/first-json-rpc-call";
+  const isRelayerSolanaPage = path === "/docs/relayer/get-started/solana";
   const isDevPlatformOverviewPage =
     path === "/docs/dev-platform/get-started/overview";
   const isDevPlatformServerWalletsPage =
@@ -957,6 +984,17 @@ export default async function DocsPage({ params }: RouteParams) {
                       },
                     ]}
                   />
+                  <p className="text-sm sm:text-base text-slate-600">
+                    Sponsored Solana uses the same endpoint and a different
+                    flow. See{" "}
+                    <Link
+                      href="/docs/relayer/get-started/solana"
+                      className="text-[#1d7f8d] underline decoration-[#1d7f8d]/60 underline-offset-2 hover:text-[#176b76]"
+                    >
+                      Solana Sponsorship
+                    </Link>
+                    .
+                  </p>
                 </section>
               ) : null}
 
@@ -2273,6 +2311,18 @@ await proxy.rpc("bridge", {
                         </p>
                       ),
                     )}
+                    {isRelayerSolanaPage &&
+                    section.heading === "TypeScript example" ? (
+                      <RemoteCodeBlock
+                        files={[
+                          {
+                            id: "solana",
+                            label: "relayer-solana-sponsored.ts",
+                            sourceUrl: "/examples/relayer-solana-sponsored.ts",
+                          },
+                        ]}
+                      />
+                    ) : null}
                     {section.bulletsBeforeCode && section.bullets?.length ? (
                       <ul className="list-disc pl-6 space-y-1 marker:text-[#239aaa]">
                         {section.bullets.map((bullet) => (

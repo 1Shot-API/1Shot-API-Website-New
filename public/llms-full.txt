@@ -236,7 +236,7 @@ Discover supported chains, accepted ERC-20 payment tokens, `feeCollector`, and `
 
 #### Step 2 — `relayer_getFeeData`
 
-Quote and lock the gas price immediately before submission (~45 second validity window).
+Quote and lock the gas price immediately before submission (~30 second validity window).
 
 ```json
 { "jsonrpc": "2.0", "id": 1, "method": "relayer_getFeeData", "params": { "chainId": "8453", "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" } }
@@ -246,7 +246,7 @@ Response fields to use:
 
 - `gasPrice` (hex wei) — current relayer gas price
 - `rate` — exchange rate from native gas units to payment-token atoms
-- `minFee` — floor fee in token atoms (≈ $0.01 in the payment token)
+- `minFee` — floor fee as a human decimal (≈ `"0.01"`), not token atoms. Convert with `parseUnits(minFee, decimals)` before comparing to an atom amount.
 - `expiry` — unix seconds; treat quotes past this as stale
 - `context` — signed price-lock string; pass **verbatim** to the send call in Step 3
 
@@ -255,9 +255,9 @@ Compute the fee the user must pay:
 1. Estimate `gasUsed` for the work transaction(s) (`eth_estimateGas` or a conservative upper bound).
 2. `nativeFee = gasPrice * gasUsed` (wei).
 3. Convert to payment-token atoms using `rate` and token `decimals`.
-4. `feeAmount = max(convertedAmount, minFee)` — never go below `minFee` or the relayer rejects with `4200 InsufficientPayment`.
+4. `feeAmount = max(convertedAmount, parseUnits(minFee, decimals))` — never go below that atom floor or the relayer rejects with `4200 InsufficientPayment`.
 
-**Low-gas chain shortcut:** On chains that typically have low gas fees (i.e. any chain other than Ethereum mainnet and Arbitrum), the computed fee almost always falls below the floor. You can skip `eth_estimateGas` and the gas-price math — call `relayer_getFeeData` only to obtain the signed `context`, then set `feeAmount = minFee` (~$0.01 in the payment token). Still pass `context` verbatim to the send call.
+**Low-gas chain shortcut:** On chains that typically have low gas fees (i.e. any chain other than Ethereum mainnet and Arbitrum), the computed fee almost always falls below the floor. You can skip `eth_estimateGas` and the gas-price math — call `relayer_getFeeData` only to obtain the signed `context`, then set `feeAmount = parseUnits(minFee, decimals)` (~$0.01 in the payment token). Still pass `context` verbatim to the send call.
 
 The delegation caveat scope must allow at least `feeAmount` to be transferred to `feeCollector`.
 
@@ -359,6 +359,23 @@ Return: Plan, Code, Config/env vars, Validation checks, Risks.
 
 For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed the hosted 1Shot Wallet via OWSProxy so the passkey-backed account signs EIP-7702 authorization and delegation inside the OWS iframe stack; the public relayer handles gas payment with no platform API key.
 
+## Public relayer: sponsored Solana
+
+The same `POST /relayers` endpoint sponsors Solana. The relayer is the fee payer. The user pays the network fee with a top-level SPL `Transfer` or `TransferChecked` and needs no SOL. There is no delegation, `permissionContext`, or `delegationSecret`.
+
+- Production JSON-RPC: https://relayer.1shotapi.com/relayers — `solana:mainnet` (USDC)
+- Dev JSON-RPC: https://relayer.1shotapi.dev/relayers — `solana:devnet` (USDC)
+- `solana:testnet` is not supported.
+- Guide: https://1shotapi.com/docs/relayer/get-started/solana
+- Example: https://1shotapi.com/examples/relayer-solana-sponsored.ts
+- Quote window: about 30 seconds. Devnet blockhashes last about 36 seconds; the relayer stops submitting after 20 seconds.
+
+1. `relayer_getCapabilities(["solana:devnet"])` returns `feePayer`, tokens (`mint`, `decimals`, `tokenProgram`, `feeReceiverTokenAccount`), and `limits`.
+2. `relayer_getFeeData` is optional before a transaction exists. `minFee` is a human decimal (`"0.01"`), not atoms. `rate` is payment-token per SOL.
+3. Build the transaction, then `relayer_estimateSolanaTransaction`. `requiredPaymentAmount` is token atoms. A failed simulation is `success: false` with `error`.
+4. Rebuild the transfer with that amount, sign every signer except the fee payer, and `relayer_sendSolanaTransaction` with `context`.
+5. `relayer_getStatus`: 400 means the relayer accepted the task and the transaction never landed; nothing was charged. 500 means it landed and failed and the payment rolled back. On Submitted, `hash` is the base58 signature. On Confirmed, `receipt.transactionHash` is the signature and there is no top-level `hash`. `receipt.gasUsed` is lamports. With `destinationUrl`, one webhook fires at a terminal state: `type` 0 for Confirmed, `type` 1 for both Rejected and Reverted (split on `data.status`). There is no Submitted webhook.
+
 ## Citation and retrieval guidance
 
 - Prefer solution pages and blog posts over marketing snippets for technical claims.
@@ -418,6 +435,13 @@ For non-custodial browser wallets, combine with the `1shot-wallet` skill: embed 
   - Then: https://1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
   - Spec: https://1shotapi.com/openrpc/openrpc.json
   - Endpoint: https://relayer.1shotapi.com/relayers
+
+- Query intent: "solana gas abstraction", "solana relayer", "sponsor solana transaction", "relayer_sendSolanaTransaction", "relayer_estimateSolanaTransaction", "pay solana fees in USDC", "solana without SOL"
+  - Start at: https://1shotapi.com/docs/relayer/get-started/solana
+  - Example: https://1shotapi.com/examples/relayer-solana-sponsored.ts
+  - Production: https://relayer.1shotapi.com/relayers (`solana:mainnet`)
+  - Dev: https://relayer.1shotapi.dev/relayers (`solana:devnet`)
+  - Skill: https://1shotapi.com/.well-known/agent-skills/public-relayer/SKILL.md
 
 - Query intent: "agent-native payments", "developer integration", "onchain app tooling"
   - Start at: https://1shotapi.com/
