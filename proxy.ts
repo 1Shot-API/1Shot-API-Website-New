@@ -32,6 +32,8 @@ const MARKDOWN_REWRITES: Record<string, string> = {
     "/api/markdown/blog/one-passkey-evm-solana-bitcoin-embedded-wallet",
   "/blog/erc-7730-clear-signing":
     "/api/markdown/blog/erc-7730-clear-signing",
+  "/blog/solana-fee-sponsorship":
+    "/api/markdown/blog/solana-fee-sponsorship",
   "/blog/1shot-wallet-walletconnect":
     "/api/markdown/blog/1shot-wallet-walletconnect",
   "/blog/solana-server-wallets": "/api/markdown/blog/solana-server-wallets",
@@ -124,6 +126,7 @@ export const config = {
     "/blog/eth-estimategas-state-overrides",
     "/blog/one-passkey-evm-solana-bitcoin-embedded-wallet",
     "/blog/erc-7730-clear-signing",
+    "/blog/solana-fee-sponsorship",
     "/blog/1shot-wallet-walletconnect",
     "/blog/solana-server-wallets",
     "/blog/1shot-vs-coinbase-cdp",

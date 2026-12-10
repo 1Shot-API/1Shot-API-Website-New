@@ -242,6 +242,7 @@ export function buildSolanaServerWalletsMarkdown(): string {
     "/blog/one-passkey-evm-solana-bitcoin-embedded-wallet",
   );
   const usdcBridging = absoluteUrl("/docs/embedded-wallet/usdc-bridging");
+  const feeSponsorshipPost = absoluteUrl("/blog/solana-fee-sponsorship");
 
   const faqBlock = BLOG_FAQ.map(
     (item) => `### ${item.question}\n\n${item.answer}`,
@@ -338,7 +339,7 @@ If you only need a signer and already build Solana transactions yourself, any of
 
 ## EVM and Solana on one platform
 
-The same account, API keys, dashboard, transaction history and webhooks now cover EVM networks and Solana. For user-facing wallets, the 1Shot embedded wallet gives every user [EVM, Solana and Bitcoin addresses from one passkey](${onePasskeyPost}), and [moves USDC between Solana and EVM networks](${usdcBridging}) with Circle's CCTP.
+The same account, API keys, dashboard, transaction history and webhooks now cover EVM networks and Solana. For user-facing wallets, the 1Shot embedded wallet gives every user [EVM, Solana and Bitcoin addresses from one passkey](${onePasskeyPost}), and [moves USDC between Solana and EVM networks](${usdcBridging}) with Circle's CCTP. When users sign their own transactions, the public relayer can [pay their Solana fees in USDC](${feeSponsorshipPost}).
 
 ## Get started
 
