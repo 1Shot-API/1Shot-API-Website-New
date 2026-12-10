@@ -48,6 +48,7 @@ const API_REFERENCE = "/docs/api-reference/dev-platform";
 const PRICING = "/pricing";
 const ONE_PASSKEY_POST = "/blog/one-passkey-evm-solana-bitcoin-embedded-wallet";
 const USDC_BRIDGING = "/docs/embedded-wallet/usdc-bridging";
+const SOLANA_FEE_SPONSORSHIP_POST = "/blog/solana-fee-sponsorship";
 const WALLET_DEMO_VIDEO = "/images/blog/Solana-wallet-demo.mp4";
 
 const linkClass =
@@ -518,7 +519,12 @@ export default function SolanaServerWalletsBlogPage() {
                 <Link href={USDC_BRIDGING} className={linkClass}>
                   moves USDC between Solana and EVM networks
                 </Link>{" "}
-                with Circle&apos;s CCTP.
+                with Circle&apos;s CCTP. When users sign their own transactions,
+                the public relayer can{" "}
+                <Link href={SOLANA_FEE_SPONSORSHIP_POST} className={linkClass}>
+                  pay their Solana fees in USDC
+                </Link>
+                .
               </p>
             </section>
 

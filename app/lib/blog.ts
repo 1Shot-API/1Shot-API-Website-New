@@ -94,6 +94,12 @@ import {
   SEO_CATEGORY as ONE_PASSKEY_SEO_CATEGORY,
 } from "./blog/one-passkey-evm-solana-bitcoin-embedded-wallet-markdown";
 import {
+  SEO_DESCRIPTION as SOLANA_FEE_SPONSORSHIP_SEO_DESCRIPTION,
+  SEO_HEADLINE as SOLANA_FEE_SPONSORSHIP_SEO_HEADLINE,
+  SOLANA_FEE_SPONSORSHIP_SLUG,
+  SEO_CATEGORY as SOLANA_FEE_SPONSORSHIP_SEO_CATEGORY,
+} from "./blog/solana-fee-sponsorship-markdown";
+import {
   SEO_DESCRIPTION as SOLANA_SERVER_WALLETS_SEO_DESCRIPTION,
   SEO_HEADLINE as SOLANA_SERVER_WALLETS_SEO_HEADLINE,
   SOLANA_SERVER_WALLETS_SLUG,
@@ -120,6 +126,16 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 
 /** Order: newest first */
 export const BLOG_POSTS: BlogListItem[] = [
+  {
+    slug: SOLANA_FEE_SPONSORSHIP_SLUG,
+    title: SOLANA_FEE_SPONSORSHIP_SEO_HEADLINE,
+    description: SOLANA_FEE_SPONSORSHIP_SEO_DESCRIPTION,
+    date: "2026-12-10",
+    modifiedDate: "2026-12-10",
+    seoCategory: SOLANA_FEE_SPONSORSHIP_SEO_CATEGORY,
+    category: "Announcement",
+    author: DEFAULT_AUTHOR,
+  },
   {
     slug: ONE_SHOT_WALLET_WALLETCONNECT_SLUG,
     title: WALLETCONNECT_SEO_HEADLINE,

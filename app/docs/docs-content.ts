@@ -617,6 +617,7 @@ export const DOC_PAGES: Record<string, DocPage> = {
           "The same `POST /relayers` endpoint sponsors Solana. The user signs a transaction whose **fee payer is the relayer** and pays the network fee with an SPL transfer in that transaction. The user needs no SOL.",
           "This is not the [EIP-7710 flow](/docs/quickstarts/gas-sponsorship-eip7710). There is no delegation, no `permissionContext`, and no `delegationSecret`.",
           "**Solana** (`solana:mainnet`, USDC) is on the production relayer. **Solana devnet** (`solana:devnet`, USDC) is on the dev relayer. `solana:testnet` is not supported.",
+          "For an overview, read the [Solana fee sponsorship announcement](/blog/solana-fee-sponsorship).",
         ],
       },
       {

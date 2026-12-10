@@ -110,6 +110,10 @@ export const RELAYER_READING = [
     label: "Solana sponsorship",
     href: "/docs/relayer/get-started/solana",
   },
+  {
+    label: "Solana fee sponsorship announcement",
+    href: "/blog/solana-fee-sponsorship",
+  },
 ] as const;
 
 export type RelayerFaqItem = {
