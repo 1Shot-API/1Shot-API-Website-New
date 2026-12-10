@@ -116,7 +116,7 @@ export const RELAYER_FAQ: RelayerFaqItem[] = [
   {
     question: "Which chains does the relayer support?",
     answer:
-      "Production includes Arc, Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Linea, Sonic, Monad, and Robinhood. Testnet calls go to relayer.1shotapi.dev for Base Sepolia, Sepolia, and Arc Testnet. Confirm the live set with relayer_getCapabilities. The supported networks page is the matrix of chains and payment tokens.",
+      "Production includes Arc, Ethereum, Base, Arbitrum, Optimism, Polygon, BSC, Linea, Sonic, Unichain, Monad, Celo, Robinhood, and Solana (solana:mainnet). Testnet calls go to relayer.1shotapi.dev for Base Sepolia, Sepolia, Arc Testnet, and Solana devnet (solana:devnet). Confirm the live set with relayer_getCapabilities. The supported networks page is the matrix of chains and payment tokens. Sponsored Solana is a separate flow from EIP-7710.",
     answerLink: {
       phrase: "supported networks",
       href: "/docs/relayer/get-started/overview",

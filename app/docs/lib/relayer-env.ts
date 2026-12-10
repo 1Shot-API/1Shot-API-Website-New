@@ -5,7 +5,12 @@ export const RELAYER_URL_DEV = "https://relayer.1shotapi.dev/relayers";
 export const RELAYER_JWKS_PROD = "https://relayer.1shotapi.com/.well-known/jwks.json";
 export const RELAYER_JWKS_DEV = "https://relayer.1shotapi.dev/.well-known/jwks.json";
 
-export const TESTNET_CHAIN_IDS = new Set(["5042002", "11155111", "84532"]);
+export const TESTNET_CHAIN_IDS = new Set([
+  "5042002",
+  "11155111",
+  "84532",
+  "solana:devnet",
+]);
 
 export const RELAYER_CHAIN_OPTIONS: ChainSelectorOption[] = [
   { id: "5042", label: "Arc", logo: "/images/logos/networks/Arc_network.png" },

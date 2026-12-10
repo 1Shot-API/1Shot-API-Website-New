@@ -140,7 +140,19 @@ paths:
         - `relayer_send7710TransactionMultichain`
         - `relayer_estimate7710Transaction`
         - `relayer_estimate7710TransactionMultichain`
+        - `relayer_estimateSolanaTransaction`
+        - `relayer_sendSolanaTransaction`
         - `relayer_getStatus`
+
+        **Solana (sponsored transactions)**: chains are named by `SolanaChainId` (`"solana:mainnet"`, `"solana:devnet"`).
+        `relayer_getCapabilities` names the relayer's fee payer, the payment tokens and their fee receiver token accounts.
+        The client builds a transaction with that fee payer, a compute unit limit (and price, for legacy and v0 messages)
+        within the limits, its own instructions, and a top-level SPL `Transfer` / `TransferChecked` to the fee receiver.
+        `relayer_estimateSolanaTransaction` returns the fee in lamports, the required payment amount and a signed quote
+        (`context`); the client rebuilds the transfer with that amount, signs as every signer except the fee payer, and
+        calls `relayer_sendSolanaTransaction`. The platform signs as fee payer and broadcasts. `relayer_getStatus` reports
+        Rejected (400) when the transaction never landed (no fee charged) and Reverted (500) when it landed and failed.
+
 
         **`relayer_sendTransaction`** validates the execution target `to` for OKX / EIP-7702:
         - If **`authorizationList`** is **provided** (single entry): the EIP-7702 signature must recover to `to`,
@@ -167,6 +179,8 @@ paths:
                 - $ref: "#/components/schemas/RelayerSend7710TransactionMultichainRequest"
                 - $ref: "#/components/schemas/RelayerEstimate7710TransactionRequest"
                 - $ref: "#/components/schemas/RelayerEstimate7710TransactionMultichainRequest"
+                - $ref: "#/components/schemas/RelayerEstimateSolanaTransactionRequest"
+                - $ref: "#/components/schemas/RelayerSendSolanaTransactionRequest"
                 - $ref: "#/components/schemas/RelayerGetStatusRequest"
       responses:
         "200":
@@ -474,10 +488,13 @@ components:
           properties:
             chainId:
               type: string
-              description: Chain ID as string (e.g. "8453")
+              description: Chain ID as string (e.g. "8453"), or a SolanaChainId (e.g. "solana:devnet")
             token:
               type: string
-              description: Token contract address (0x...)
+              description: >
+                Token contract address (0x...), or the payment token mint (base58) for a Solana chain. A Solana
+                answer has feePayer, feeReceiverTokenAccount and lamportsPerSignature instead of gasPrice,
+                feeCollector and targetAddress, and its context is a quote for relayer_sendSolanaTransaction.
 
     # --- Relayer: get capabilities ---
     RelayerGetCapabilitiesRequest:
@@ -498,7 +515,9 @@ components:
           type: array
           items:
             type: string
-          description: Array of chain IDs as strings (e.g. ["8453", "84532"])
+          description: >
+            Array of chain IDs as strings (e.g. ["8453", "84532"]); SolanaChainIds (e.g. "solana:devnet") answer
+            with a SolanaCapability (feePayer, tokens with mint / tokenProgram / feeReceiverTokenAccount, limits).
 
     # --- Relayer: send transaction (single) ---
     RelayerSendTransactionRequest:
@@ -839,6 +858,170 @@ components:
           type: string
           description: Present when success is false.
 
+    # --- Relayer: Solana sponsored transactions ---
+    SolanaChainId:
+      type: string
+      pattern: "^solana:(mainnet|devnet|testnet)$"
+      description: Solana chain id. solana:testnet is not supported (4206).
+      example: solana:devnet
+
+    SolanaAddress:
+      type: string
+      pattern: "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+      description: Base58 Solana account, mint or program address.
+
+    SolanaWireTransaction:
+      type: string
+      format: byte
+      description: >
+        Base64 wire transaction (legacy, v0 or v1 message), at most 1232 bytes (4096 for v1). The fee payer's
+        signature slot is left empty; the platform signs as fee payer.
+
+    SolanaCapability:
+      type: object
+      required: [feePayer, tokens, limits]
+      properties:
+        feePayer:
+          $ref: "#/components/schemas/SolanaAddress"
+        tokens:
+          type: array
+          items:
+            type: object
+            required: [mint, symbol, decimals, tokenProgram, feeReceiverTokenAccount]
+            properties:
+              mint:
+                $ref: "#/components/schemas/SolanaAddress"
+              symbol:
+                type: string
+              decimals:
+                type: integer
+              tokenProgram:
+                $ref: "#/components/schemas/SolanaAddress"
+              feeReceiverTokenAccount:
+                $ref: "#/components/schemas/SolanaAddress"
+        limits:
+          type: object
+          required: [maxComputeUnitLimit, maxComputeUnitPrice, maxPriorityFeeLamports, maxSignatures]
+          properties:
+            maxComputeUnitLimit:
+              type: integer
+            maxComputeUnitPrice:
+              type: string
+              description: Micro-lamports per compute unit (legacy and v0 messages), decimal string.
+            maxPriorityFeeLamports:
+              type: string
+              description: Total priority fee in lamports (v1 messages), decimal string.
+            maxSignatures:
+              type: integer
+              description: Required signatures, the fee payer's included.
+
+    RelayerEstimateSolanaTransactionRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_estimateSolanaTransaction"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: object
+          required: [chainId, transaction]
+          properties:
+            chainId:
+              $ref: "#/components/schemas/SolanaChainId"
+            transaction:
+              $ref: "#/components/schemas/SolanaWireTransaction"
+            token:
+              allOf:
+                - $ref: "#/components/schemas/SolanaAddress"
+              description: Payment token mint, when the transaction has no payment transfer yet. Defaults to the chain's first token.
+      description: >
+        Checks the transaction against the sponsorship policy, prices its fee with a fresh signed quote and
+        simulates it on the platform. Nothing is stored. Signatures may be missing and the payment amount may be a
+        placeholder. Result: EstimateSolanaTransactionResult. Errors: -32602, 4202, 4201, 4206, 4207, 4215, 4203.
+
+    EstimateSolanaTransactionResult:
+      type: object
+      required: [success, feePayer, feeLamports, paymentTokenAddress, requiredPaymentAmount, context, error]
+      properties:
+        success:
+          type: boolean
+          description: The platform simulation result. The amounts and context are filled either way.
+        feePayer:
+          $ref: "#/components/schemas/SolanaAddress"
+        feeLamports:
+          type: string
+          description: >
+            Network fee in lamports (decimal string): 5000 per signature plus compute unit price × limit / 10^6
+            (legacy, v0), or plus the total priority fee (v1).
+          example: "10020"
+        paymentTokenAddress:
+          $ref: "#/components/schemas/SolanaAddress"
+        requiredPaymentAmount:
+          type: string
+          description: >
+            Payment in the token's smallest units (decimal string), at the context's rate and at least minFee.
+            Rebuild the transfer with this amount before signing.
+          example: "10000"
+        context:
+          type: string
+          description: Signed quote; pass as params.context on relayer_sendSolanaTransaction to lock the rate.
+        error:
+          type: string
+          nullable: true
+          description: Why the simulation failed (for example an expired blockhash); null on success.
+
+    RelayerSendSolanaTransactionRequest:
+      type: object
+      required: [jsonrpc, method, id, params]
+      properties:
+        jsonrpc:
+          type: string
+          enum: ["2.0"]
+        method:
+          type: string
+          enum: ["relayer_sendSolanaTransaction"]
+        id:
+          oneOf:
+            - type: string
+            - type: number
+        params:
+          type: object
+          required: [chainId, transaction]
+          properties:
+            chainId:
+              $ref: "#/components/schemas/SolanaChainId"
+            transaction:
+              allOf:
+                - $ref: "#/components/schemas/SolanaWireTransaction"
+              description: >
+                Signed by every required signer except the fee payer, and paying at least requiredPaymentAmount
+                to feeReceiverTokenAccount with a top-level Transfer or TransferChecked.
+            context:
+              type: string
+              description: Signed quote from relayer_estimateSolanaTransaction or relayer_getFeeData. Without it the current rate applies.
+            taskId:
+              type: string
+              description: Optional client-chosen task id (32-byte hex, 0x-prefixed).
+            destinationUrl:
+              type: string
+              maxLength: 256
+              description: Receives the task's status when it reaches a final state.
+            memo:
+              type: string
+              maxLength: 256
+              description: Opaque memo, echoed in relayer_getStatus.
+      description: >
+        Runs the policy and the send-only checks (signatures, payment at the context's rate, duplicates), stores a
+        Pending task and returns its task id (32-byte hex). Errors: -32602, 4200, 4201, 4202, 4204, 4206, 4207,
+        4213, 4214, 4215, 4217, 4203.
+
     # --- Relayer: get status (single id + logs; result is one Status variant per spec) ---
     RelayerGetStatusRequest:
       type: object
@@ -885,6 +1068,7 @@ components:
           description: Task ID (32-byte hex, 0x-prefixed). This will match the id field in the request.
         chainId:
           type: string
+          description: Decimal EVM chain id, or a SolanaChainId.
         createdAt:
           type: number
           description: Unix timestamp when the intent was received
@@ -916,7 +1100,7 @@ components:
               description: Transaction submitted on-chain, awaiting confirmation
             hash:
               type: string
-              description: Transaction hash (0x-prefixed hex)
+              description: Transaction hash (0x-prefixed hex), or the base58 signature for a Solana task
 
     ConfirmedStatus:
       allOf:
@@ -941,6 +1125,7 @@ components:
               description: Relayer rejected the intent (e.g. invalid signature, insufficient fee)
             message:
               type: string
+              description: Why it was rejected. For Solana, Rejected means the transaction never landed and no fee was charged.
             data: {}
 
     RevertedStatus:
@@ -954,6 +1139,7 @@ components:
               description: Transaction reverted on-chain
             message:
               type: string
+              description: For Solana, the transaction landed and failed; the payment transfer rolled back with it.
             data:
               type: string
               description: Revert data (hex)
@@ -964,12 +1150,18 @@ components:
       properties:
         blockHash:
           type: string
+          nullable: true
+          description: Null where the chain has no equivalent (Solana).
         blockNumber:
           type: string
+          nullable: true
+          description: Null where the chain has no equivalent (Solana).
         gasUsed:
           type: string
+          description: Gas used (EVM), or the fee paid in lamports (Solana).
         transactionHash:
           type: string
+          description: Transaction hash (EVM), or the base58 signature (Solana).
         logs:
           type: array
           description: Present when params.logs was true; omitted otherwise to reduce size

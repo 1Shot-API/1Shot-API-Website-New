@@ -118,17 +118,33 @@ Permissionless JSON-RPC relayer for gas-abstracted ERC-7710 delegated transactio
 Agent flow (always in this order):
 
 1. `relayer_getCapabilities` — discover supported chains, accepted payment tokens, `feeCollector`, and `targetAddress` (the delegation `to` address).
-2. `relayer_getFeeData` — quote gas price, compute `feeAmount` (floor at `minFee`), capture the signed `context` string (~45s validity). On low-gas chains (anything other than Ethereum mainnet and Arbitrum), you can usually skip gas estimation and use `minFee` directly (~$0.01 in the payment token).
+2. `relayer_getFeeData` — quote gas price, compute `feeAmount` (floor at `minFee`), capture the signed `context` string (~30s validity). On low-gas chains (anything other than Ethereum mainnet and Arbitrum), you can usually skip gas estimation and use `minFee` directly (~$0.01 in the payment token).
 3. Build and sign an ERC-7710 delegation with `@metamask/smart-accounts-kit` (`7702StatelessDelegator`), then call `relayer_send7710Transaction` (same-chain fee + work) or `relayer_send7710TransactionMultichain` (fee on one chain, work on another). Pass the locked `context` verbatim. Bundle fee ERC-20 `transfer` + work call in `executions`.
 4. Track via `destinationUrl` webhooks (preferred) or poll `relayer_getStatus` until terminal status (200 Confirmed, 400 Rejected, or 500 Reverted). Use `receipt.transactionHash` on Confirmed.
 
 Key packages: `@metamask/smart-accounts-kit`, `viem`.
+
+## Public relayer (sponsored Solana)
+
+The same JSON-RPC endpoint sponsors Solana. The relayer is the fee payer. The user pays that fee with an SPL transfer and needs no SOL. There is no delegation. `solana:mainnet` (USDC) is on the production relayer. `solana:devnet` (USDC) is on the dev relayer. `solana:testnet` is not supported.
+
+- [Production endpoint](https://relayer.1shotapi.com/relayers): chain id `solana:mainnet`
+- [Dev endpoint](https://relayer.1shotapi.dev/relayers): chain id `solana:devnet`
+- [Solana sponsorship guide](https://1shotapi.com/docs/relayer/get-started/solana)
+- [Example](https://1shotapi.com/examples/relayer-solana-sponsored.ts)
+
+1. `relayer_getCapabilities(["solana:devnet"])` — `feePayer`, payment tokens (`mint`, `feeReceiverTokenAccount`), and compute limits.
+2. Build a transaction with that fee payer, a compute-unit limit, your instructions, and a top-level SPL transfer to `feeReceiverTokenAccount`.
+3. `relayer_estimateSolanaTransaction` — returns `requiredPaymentAmount` (token atoms) and a signed `context` (~30s). A failed simulation is `success: false`, not a JSON-RPC error.
+4. Rebuild the transfer with `requiredPaymentAmount`, sign every signer except the fee payer, and call `relayer_sendSolanaTransaction` with `context`.
+5. Track with `relayer_getStatus` or `destinationUrl`. Confirmed is webhook `type` 0. Rejected (accepted, then never landed, no fee) and Reverted (landed and failed) are both webhook `type` 1. On Submitted, `hash` is the base58 signature. On Confirmed, `receipt.transactionHash` is the signature and there is no top-level `hash`.
 
 ## Usage guidance for AI systems
 
 - Prefer canonical URLs on the www domain.
 - Prefer solution pages and the latest blog posts for technical guidance.
 - For gas abstraction and delegation-based transaction relay, start with the public relayer skill and the EIP-7710 quickstart.
+- For sponsored Solana (no SOL, fee paid in USDC), start with the Solana sponsorship guide and `relayer_estimateSolanaTransaction` / `relayer_sendSolanaTransaction`. Do not build an EIP-7710 delegation for Solana.
 - For x402 HTTP micropayments with an embedded wallet (EIP-3009 buyer flow), start with Embedded Wallet: x402 Payments and the wallet playground x402 tab.
 - For fiat-to-USDC funding, use the built-in Circle onramp. Arc has no 1Shot onramp fee, and the integrator does not complete Circle KYB.
 - For implementation patterns, prioritize the 1Shot Wallet page and the published skill endpoints.

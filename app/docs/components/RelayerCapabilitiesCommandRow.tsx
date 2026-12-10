@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 
 import { RELAYER_CHAIN_OPTIONS, relayerUrlForChain } from "../lib/relayer-env";
 
-import { ChainSelector } from "./ChainSelector";
+import { ChainSelector, type ChainSelectorOption } from "./ChainSelector";
 import { CopyCommandRow } from "./CopyCommandRow";
 
 function buildCapabilitiesCurl(chainId: string): string {
@@ -12,8 +12,16 @@ function buildCapabilitiesCurl(chainId: string): string {
   return `curl -X POST "${url}" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"relayer_getCapabilities","params":["${chainId}"]}' | jq`;
 }
 
-export function RelayerCapabilitiesCommandRow() {
-  const [chainId, setChainId] = useState(RELAYER_CHAIN_OPTIONS[0].id);
+export function RelayerCapabilitiesCommandRow({
+  extraOptions = [],
+}: {
+  extraOptions?: ChainSelectorOption[];
+}) {
+  const options = useMemo(
+    () => [...RELAYER_CHAIN_OPTIONS, ...extraOptions],
+    [extraOptions],
+  );
+  const [chainId, setChainId] = useState(options[0].id);
   const relayerUrl = relayerUrlForChain(chainId);
 
   const command = useMemo(() => buildCapabilitiesCurl(chainId), [chainId]);
@@ -23,7 +31,7 @@ export function RelayerCapabilitiesCommandRow() {
       <div className="max-w-[340px]">
         <ChainSelector
           value={chainId}
-          options={RELAYER_CHAIN_OPTIONS}
+          options={options}
           onChange={setChainId}
         />
       </div>
