@@ -567,11 +567,91 @@ function VisualSection() {
   );
 }
 
+function SolanaFeeCard() {
+  return (
+    <div
+      className="relative w-full max-w-[440px] rounded-[2rem] border border-[var(--color-border)] bg-white p-7 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)]"
+      aria-hidden
+    >
+      <div className="mb-6 flex items-center gap-3">
+        <img
+          alt=""
+          src="/images/logos/networks/solana-logo.svg"
+          width={32}
+          height={32}
+          loading="lazy"
+          decoding="async"
+          className="h-8 w-8 shrink-0"
+        />
+        <h3 className="font-headline text-lg font-semibold text-slate-900">
+          Solana transaction
+        </h3>
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-[#e8f6f8] px-3.5 py-3 ring-1 ring-[#239aaa]/25">
+          <span className="text-sm text-slate-600">Network fee</span>
+          <span className="text-sm font-semibold text-[#1d7f8d]">
+            Paid by 1Shot
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3">
+          <span className="text-sm text-slate-600">You approve</span>
+          <span className="text-sm font-semibold text-slate-900">
+            One signature
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-6 mb-2 text-xs text-slate-400">
+        Inside the transaction
+      </div>
+      <div className="space-y-2">
+        <div className="flex items-center gap-3 rounded-xl border border-slate-100 px-3.5 py-3">
+          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
+            1
+          </span>
+          <span className="text-sm font-semibold text-slate-900">
+            Your app&apos;s action
+          </span>
+        </div>
+        <div className="flex items-center gap-3 rounded-xl border border-slate-100 px-3.5 py-3">
+          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
+            2
+          </span>
+          <img
+            alt=""
+            src="/images/logos/tokens/CircleUSDC.svg"
+            width={20}
+            height={20}
+            loading="lazy"
+            decoding="async"
+            className="h-5 w-5 shrink-0"
+          />
+          <span className="min-w-0 flex-1 text-sm font-semibold text-slate-900">
+            Fee: 0.01 USDC
+          </span>
+          <span className="rounded-full bg-[#e8f6f8] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#1d7f8d]">
+            fee
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-xl bg-emerald-50 px-3 py-2.5 text-center text-sm font-semibold text-emerald-700 ring-1 ring-emerald-100">
+        Confirmed, 0 SOL spent
+      </div>
+    </div>
+  );
+}
+
 function SolanaSection() {
   return (
     <section className="border-b border-slate-100 bg-white px-5 py-16 sm:px-8 md:py-24">
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-3xl">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="order-2 flex items-center justify-center lg:order-1">
+          <SolanaFeeCard />
+        </div>
+        <div className="order-1 lg:order-2">
           <h2 className="mb-5 font-headline text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl md:text-4xl">
             {GAS_RELAYER_SOLANA_HEADING}
           </h2>
@@ -607,10 +687,10 @@ function CrossNetworkStablecoinSection() {
   return (
     <section className="py-16 md:py-24 px-5 sm:px-8 bg-white">
       <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div className="order-2 lg:order-1 flex items-center justify-center">
+        <div className="order-2 flex items-center justify-center">
           <NetworkFeeCard />
         </div>
-        <div className="order-1 lg:order-2">
+        <div className="order-1">
           <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 mb-5 leading-tight">
             {GAS_RELAYER_STABLECOIN_HEADING}
           </h2>

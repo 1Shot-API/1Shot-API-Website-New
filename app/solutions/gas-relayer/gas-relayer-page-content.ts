@@ -46,16 +46,16 @@ export const GAS_RELAYER_FLOW_BULLETS = [
 ] as const;
 
 export const GAS_RELAYER_SOLANA_HEADING =
-  "Sponsor Solana fees in USDC. The user needs no SOL.";
+  "Gasless Solana transactions. Users pay fees in USDC.";
 export const GAS_RELAYER_SOLANA_BODY =
-  "The same POST /relayers endpoint sponsors Solana. The relayer is the fee payer. The user signs the transaction and pays that fee with an SPL transfer inside it. There is no delegation and no permissionContext.";
+  "Most of your users hold USDC, not SOL. With 1Shot they never have to buy SOL before they can transact. The relayer covers the network fee, and your users pay it back in USDC inside the same transaction they approve. Same endpoint as EVM, no API keys, and no SOL treasury for you to manage.";
 export const GAS_RELAYER_SOLANA_BULLETS = [
-  "solana:mainnet on relayer.1shotapi.com, and solana:devnet on relayer.1shotapi.dev. USDC only.",
-  "Quote with relayer_estimateSolanaTransaction, then send with relayer_sendSolanaTransaction.",
-  "Confirmed means the transaction landed. Rejected means it never landed and nothing was charged.",
+  "Users never need to hold or buy SOL",
+  "Users only pay when the transaction succeeds",
+  "Live on Solana mainnet, with devnet for testing",
 ] as const;
 export const GAS_RELAYER_SOLANA_LINK = {
-  label: "Solana sponsorship guide",
+  label: "Read the Solana sponsorship guide",
   href: "/docs/relayer/get-started/solana",
 } as const;
 
